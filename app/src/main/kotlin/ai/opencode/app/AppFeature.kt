@@ -729,7 +729,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
     }
 
     private fun startLocalRuntimeSetup(state: State, runtime: LocalRuntimeClient): Reduced<State, Action> = Reduced(
-        state.copy(localRuntimeMode = State.LocalRuntimeMode.Setup, errorMessage = null),
+        state.copy(localRuntimeMode = State.LocalRuntimeMode.Setup),
         Effect.run<Action> { send ->
             send(Action.LocalRuntimeFinished(runtime.ensureSetupAndStart()))
         }.cancellable(CancelID.LocalRuntime, cancelInFlight = true),

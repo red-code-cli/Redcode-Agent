@@ -71,7 +71,7 @@ class LocalRuntimeTests {
                 homeSnapshot = { OpenCodeHomeSnapshot(projects = emptyList(), sessions = emptyList(), activeSessionIDs = emptySet()) },
             )
         }
-        store.exhaustivity = ai.opencode.core.store.Exhaustivity.OFF
+        store.exhaustive = false
 
         store.send(AppFeature.Action.Task) {
             it.copy(localRuntimeMode = AppFeature.State.LocalRuntimeMode.Setup)
@@ -131,7 +131,7 @@ class LocalRuntimeTests {
                 homeSnapshot = { OpenCodeHomeSnapshot(projects = emptyList(), sessions = emptyList(), activeSessionIDs = emptySet()) },
             )
         }
-        store.exhaustivity = ai.opencode.core.store.Exhaustivity.OFF
+        store.exhaustive = false
 
         store.send(AppFeature.Action.Task)
         store.receiveCase<AppFeature.Action.LocalRuntimeFinished>()

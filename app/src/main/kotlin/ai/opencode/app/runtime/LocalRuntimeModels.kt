@@ -72,7 +72,7 @@ interface LocalRuntimeClient {
             override fun hasInstalledRuntimeOnDisk(): Boolean = false
             override fun getOrCreateServerPassword(): String = ""
             override fun buildLocalServer(): OpenCodeServer =
-                OpenCodeServer(url = LOCAL_SERVER_URL, username = LOCAL_SERVER_USERNAME, name = LOCAL_SERVER_DISPLAY_NAME)
+                OpenCodeServer(url = LOCAL_SERVER_URL, username = LOCAL_SERVER_USERNAME, password = "", name = LOCAL_SERVER_DISPLAY_NAME)
 
             override suspend fun isServerHealthy(): Boolean = false
             override suspend fun ensureSetupAndStart(): Result<OpenCodeServer> = Result.success(buildLocalServer())

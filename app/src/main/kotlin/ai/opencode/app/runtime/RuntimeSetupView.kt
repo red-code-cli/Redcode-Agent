@@ -152,7 +152,7 @@ fun RuntimeSetupView(
                         Text(
                             text = "$pct%",
                             style = OpenCodeTextStyles.caption1.copy(
-                                fontFamily = OpenCodeFonts.mono,
+                                fontFamily = OpenCodeFonts.monospace,
                                 fontWeight = FontWeight.SemiBold,
                             ),
                             color = colors.strongText,
@@ -210,7 +210,7 @@ fun RuntimeSetupView(
                     state.opencodeVersion?.takeIf { it.isNotBlank() }?.let { version ->
                         Text(
                             text = "OpenCode $version",
-                            style = OpenCodeTextStyles.caption1.copy(fontFamily = OpenCodeFonts.mono),
+                            style = OpenCodeTextStyles.caption1.copy(fontFamily = OpenCodeFonts.monospace),
                             color = colors.secondaryText,
                         )
                     }
@@ -272,7 +272,7 @@ fun RuntimeSetupView(
                     Text(
                         text = stringResource(R.string.runtime_setup_terminal_header),
                         style = OpenCodeTextStyles.caption1.copy(
-                            fontFamily = OpenCodeFonts.mono,
+                            fontFamily = OpenCodeFonts.monospace,
                             fontWeight = FontWeight.Medium,
                         ),
                         color = colors.strongText,
@@ -280,7 +280,7 @@ fun RuntimeSetupView(
                     Text(
                         text = "ubuntu-24.04-arm64 • ${state.terminalLines.size} lines",
                         style = OpenCodeTextStyles.caption2.copy(
-                            fontFamily = OpenCodeFonts.mono,
+                            fontFamily = OpenCodeFonts.monospace,
                         ),
                         color = colors.tertiaryText,
                     )
@@ -296,7 +296,7 @@ fun RuntimeSetupView(
                         Text(
                             text = "$ initializing redcode ubuntu arm64 environment...",
                             style = OpenCodeTextStyles.caption1.copy(
-                                fontFamily = OpenCodeFonts.mono,
+                                fontFamily = OpenCodeFonts.monospace,
                                 fontSize = 12.sp,
                                 lineHeight = 17.sp,
                             ),
@@ -317,7 +317,7 @@ fun RuntimeSetupView(
                                 Text(
                                     text = line,
                                     style = OpenCodeTextStyles.caption1.copy(
-                                        fontFamily = OpenCodeFonts.mono,
+                                        fontFamily = OpenCodeFonts.monospace,
                                         fontSize = 11.5.sp,
                                         lineHeight = 16.sp,
                                     ),
