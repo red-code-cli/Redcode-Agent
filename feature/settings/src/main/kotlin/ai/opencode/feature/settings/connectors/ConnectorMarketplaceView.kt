@@ -84,7 +84,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ai.opencode.core.ui.OpenCodeShape
 
-typealias ConnectorMarketplaceStore = StoreOf<ConnectorMarketplaceFeature.State, ConnectorMarketplaceFeature.Action>
+typealias ConnectorMarketplaceStore = StoreOf<ConnectorMarketplaceFeature.State?, ConnectorMarketplaceFeature.Action>
 
 @Composable
 internal fun ConnectorsPage(settingsStore: SettingsStore) {
@@ -194,21 +194,19 @@ internal fun ConnectorsPage(settingsStore: SettingsStore) {
 
         val bannerError = state.marketplace.errorBanner
         val bannerStatus = state.marketplace.statusBanner
-        if (bannerError != null || bannerStatus != null) {
-            item(key = "marketplace-banner", contentType = "connector-banner") {
-                AnimatedVisibility(
-                    visible = true,
-                    enter = fadeIn(MotionRole.Dialog.animation(MotionPhase.Enter, reduceMotion)) +
-                        expandVertically(MotionRole.Layout.animation(MotionPhase.Enter, reduceMotion)),
-                    exit = fadeOut(MotionRole.Dialog.animation(MotionPhase.Exit, reduceMotion)) +
-                        shrinkVertically(MotionRole.Layout.animation(MotionPhase.Exit, reduceMotion)),
-                ) {
-                    BannerCard(
-                        message = bannerError ?: bannerStatus.orEmpty(),
-                        isError = bannerError != null,
-                        onDismiss = { store.send(ConnectorMarketplaceFeature.Action.DismissBanner) },
-                    )
-                }
+        item(key = "marketplace-banner", contentType = "connector-banner") {
+            AnimatedVisibility(
+                visible = bannerError != null || bannerStatus != null,
+                enter = fadeIn(MotionRole.MicroIn.animation(MotionPhase.Enter, reduceMotion)) +
+                    expandVertically(MotionRole.Layout.animation(MotionPhase.Enter, reduceMotion)),
+                exit = fadeOut(MotionRole.MicroOut.animation(MotionPhase.Exit, reduceMotion)) +
+                    shrinkVertically(MotionRole.Layout.animation(MotionPhase.Exit, reduceMotion)),
+            ) {
+                BannerCard(
+                    message = bannerError ?: bannerStatus.orEmpty(),
+                    isError = bannerError != null,
+                    onDismiss = { store.send(ConnectorMarketplaceFeature.Action.DismissBanner) },
+                )
             }
         }
 
