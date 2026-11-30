@@ -339,7 +339,7 @@ internal class TranscriptListScroller(
         run.job?.cancel()
     }
 
-    private companion object {
+    internal companion object {
         const val GLIDE_SCREENS = 1f
         const val CUT_SCREENS = 1.25f
 

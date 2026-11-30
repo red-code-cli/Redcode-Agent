@@ -518,7 +518,7 @@ private fun TranscriptListContent(
     val jumpThreshold = with(density) { JUMP_BUTTON_DISTANCE.dp.toPx() }
     LaunchedEffect(listState) {
         snapshotFlow {
-            scroller.distanceToEnd() > jumpThreshold && !scroller.glidingToEnd
+            (scroller.distanceToEndOrNull() ?: Int.MAX_VALUE) > jumpThreshold && !scroller.glidingToEnd
         }.collect { currentShowsJump(it) }
     }
     LaunchedEffect(listState) {
