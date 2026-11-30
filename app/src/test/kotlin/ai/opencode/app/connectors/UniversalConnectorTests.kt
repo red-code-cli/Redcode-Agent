@@ -203,6 +203,7 @@ class UniversalConnectorTests {
         try {
             val baseConnector = ConnectorCatalog.findById("linear")!!
             val testConnector = baseConnector.copy(
+                mcpSpec = null,
                 oauthSpec = baseConnector.oauthSpec!!.copy(
                     wellKnownMetadataUrl = "$baseUrl/.well-known/oauth-authorization-server",
                     authorizationEndpoint = "",
@@ -316,11 +317,12 @@ class UniversalConnectorTests {
             assertTrue(verifyOk.isSuccess)
             assertEquals("octocat", verifyOk.getOrThrow().accountLabel)
 
-            // Financial connector without confirmation must be blocked
+            val loopbackGithub = github.copy(mcpSpec = github.mcpSpec!!.copy(verificationUrl = endpoint))
             val manager = UniversalConnectorManager(
                 storeProvider = { sharedStore },
                 runtimeBaseDirProvider = { tempRoot },
                 verifierOverride = verifier,
+                findConnector = { id -> if (id == "github") loopbackGithub else ConnectorCatalog.findById(id) },
             )
             val stripeBlocked = manager.connect(
                 ConnectorConnectInput(
@@ -341,20 +343,35 @@ class UniversalConnectorTests {
             )
             assertTrue(adobeAttempt.isFailure)
 
-            // Keychain storage + env map generation check
-            sharedStore.reference(ConnectorKeys.credentialKey("github")).set(
-                Json.encodeToString(
-                    ConnectorCredentialRecord.serializer(),
-                    ConnectorCredentialRecord("github", ConnectorAuthType.PersonalAccessToken, "valid_pat_123"),
+            // Invalid token through manager is rejected cleanly
+            val invalidConnect = manager.connect(
+                ConnectorConnectInput(
+                    connectorId = "github",
+                    authType = ConnectorAuthType.PersonalAccessToken,
+                    secretToken = "bad_token",
                 ),
             )
+            assertTrue(invalidConnect.isFailure)
+
+            // Valid token connects, registers in opencode.json without raw secret, and populates env map
+            val connectedRecord = manager.connect(
+                ConnectorConnectInput(
+                    connectorId = "github",
+                    authType = ConnectorAuthType.PersonalAccessToken,
+                    secretToken = "valid_pat_123",
+                ),
+            ).getOrThrow()
+            assertEquals(ConnectorConnectionStatus.Connected, connectedRecord.connectionStatus)
+            assertEquals("octocat", connectedRecord.accountLabel)
+
             val envVars = manager.buildOpenCodeEnvVars()
             assertEquals("valid_pat_123", envVars["REDCODE_MCP_GITHUB_TOKEN"])
 
-            // Clean disconnect leaves empty error state
+            // Clean disconnect leaves Disconnected state and clears secret env var
             val disc = manager.disconnect("github", revokeToken = false)
             assertTrue(disc.isSuccess)
             assertEquals(ConnectorConnectionStatus.Disconnected, manager.state.value.runtimeById["github"]?.connectionStatus)
+            assertFalse("REDCODE_MCP_GITHUB_TOKEN" in manager.buildOpenCodeEnvVars())
         } finally {
             server.stop(0)
             tempRoot.deleteRecursively()

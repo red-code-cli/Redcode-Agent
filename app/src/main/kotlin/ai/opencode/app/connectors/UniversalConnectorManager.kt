@@ -16,6 +16,7 @@ import ai.opencode.server.connectors.ConnectorCredentialRecord
 import ai.opencode.server.connectors.ConnectorKeys
 import ai.opencode.server.connectors.ConnectorMarketplaceClient
 import ai.opencode.server.connectors.ConnectorMarketplaceState
+import ai.opencode.server.connectors.ConnectorMetadata
 import ai.opencode.server.connectors.ConnectorRuntimeRecord
 import ai.opencode.server.connectors.ConnectorSupportStatus
 import ai.opencode.server.connectors.DiscoveredMcpServer
@@ -42,6 +43,7 @@ class UniversalConnectorManager(
     verifierOverride: ConnectorVerificationClient? = null,
     registryClientOverride: McpRegistryDiscoveryClient? = null,
     private val nowMillisProvider: () -> Long = { System.currentTimeMillis() },
+    private val findConnector: (String) -> ConnectorMetadata? = ConnectorCatalog::findById,
 ) : ConnectorMarketplaceClient {
 
     private val mutex = Mutex()
@@ -98,7 +100,7 @@ class UniversalConnectorManager(
             if (configManager.isRuntimePresentOnDisk()) {
                 for ((id, record) in currentRecords) {
                     if (record.connectionStatus == ConnectorConnectionStatus.Connected) {
-                        val connector = ConnectorCatalog.findById(id) ?: continue
+                        val connector = findConnector(id) ?: continue
                         if (connector.uniqueMcpKey !in configKeys) {
                             val cred = loadCredential(id)
                             if (cred != null) {
@@ -116,7 +118,7 @@ class UniversalConnectorManager(
                     val caps = openCodeClientProvider().serverCapabilities(server)
                     val liveByKey = caps.mcpServers.associateBy { it.name }
                     for ((id, record) in currentRecords.toMap()) {
-                        val connector = ConnectorCatalog.findById(id) ?: continue
+                        val connector = findConnector(id) ?: continue
                         val live = liveByKey[connector.uniqueMcpKey] ?: continue
                         val updatedStatus = when (live.status) {
                             is ai.opencode.server.model.OpenCodeMCPServer.Status.Connected -> ConnectorConnectionStatus.Connected
@@ -166,7 +168,7 @@ class UniversalConnectorManager(
     }
 
     override suspend fun connect(input: ConnectorConnectInput): Result<ConnectorRuntimeRecord> = mutex.withLock {
-        val connector = ConnectorCatalog.findById(input.connectorId)
+        val connector = findConnector(input.connectorId)
             ?: return@withLock Result.failure(IllegalArgumentException("Unknown connector: ${input.connectorId}"))
 
         if (connector.supportStatus != ConnectorSupportStatus.Available) {
@@ -280,7 +282,7 @@ class UniversalConnectorManager(
     }
 
     override suspend fun reconnect(connectorId: String): Result<ConnectorRuntimeRecord> = mutex.withLock {
-        val connector = ConnectorCatalog.findById(connectorId)
+        val connector = findConnector(connectorId)
             ?: return@withLock Result.failure(IllegalArgumentException("Unknown connector: $connectorId"))
         val existingCred = loadCredential(connectorId)
             ?: return@withLock Result.failure(IllegalStateException("No saved credentials found for ${connector.displayName}; please connect again."))
@@ -339,7 +341,7 @@ class UniversalConnectorManager(
         reconnect(connectorId)
 
     override suspend fun disconnect(connectorId: String, revokeToken: Boolean): Result<Unit> = mutex.withLock {
-        val connector = ConnectorCatalog.findById(connectorId)
+        val connector = findConnector(connectorId)
             ?: return@withLock Result.failure(IllegalArgumentException("Unknown connector: $connectorId"))
 
         _state.update { it.copy(busyConnectorId = connectorId, errorBanner = null, statusBanner = null) }
