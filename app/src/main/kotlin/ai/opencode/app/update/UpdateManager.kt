@@ -120,11 +120,12 @@ class LiveUpdateManager(
                 )
                 if (!stillAvailable) {
                     clearPersistedRelease()
+                    clearCachedApkRef()
                     downloader.cleanupObsoleteFiles(keepCacheKey = null)
                     AppLog.app.notice { "verified app update to ${installed.versionName} (${installed.versionCode}); cleaned update cache" }
+                } else {
+                    downloader.cleanupObsoleteFiles(keepCacheKey = pending.cacheKey)
                 }
-            } else {
-                downloader.cleanupObsoleteFiles(keepCacheKey = null)
             }
         }.onFailure { error ->
             AppLog.app.error { "post-update verification failed: ${error.javaClass.simpleName}" }
@@ -230,6 +231,8 @@ class LiveUpdateManager(
 
             if (remote == null) {
                 clearPersistedRelease()
+                clearCachedApkRef()
+                downloader.cleanupObsoleteFiles(keepCacheKey = null)
                 if (!hadOngoingTransfer) {
                     _state.update {
                         it.copy(
