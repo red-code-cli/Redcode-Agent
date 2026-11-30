@@ -3,8 +3,9 @@ package ai.opencode.feature.settings.connectors
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.rememberReduceMotion
-import ai.opencode.core.store.Store
+import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.collectState
+import ai.opencode.core.store.scope
 import ai.opencode.core.ui.ConnectorBrandTile
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
@@ -83,14 +84,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ai.opencode.core.ui.OpenCodeShape
 
-typealias ConnectorMarketplaceStore = Store<ConnectorMarketplaceFeature.State, ConnectorMarketplaceFeature.Action>
+typealias ConnectorMarketplaceStore = StoreOf<ConnectorMarketplaceFeature.State, ConnectorMarketplaceFeature.Action>
 
 @Composable
 internal fun ConnectorsPage(settingsStore: SettingsStore) {
-    val store = remember(settingsStore) {
+    val store: ConnectorMarketplaceStore = remember(settingsStore) {
         settingsStore.scope(
             state = { it.connectors },
-            action = { SettingsFeature.Action.Connectors(it) },
+            action = { action: ConnectorMarketplaceFeature.Action -> SettingsFeature.Action.Connectors(action) },
         )
     }
     val stateOrNull by store.collectState()

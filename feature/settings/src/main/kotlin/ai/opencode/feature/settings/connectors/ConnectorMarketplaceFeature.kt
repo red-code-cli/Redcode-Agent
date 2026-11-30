@@ -6,6 +6,7 @@ import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
+import ai.opencode.core.store.cancellable
 import ai.opencode.feature.settings.serverdetails.OpenURLClient
 import ai.opencode.server.connectors.ConnectorAuthType
 import ai.opencode.server.connectors.ConnectorCatalog
@@ -119,13 +120,13 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
         Action.Task -> Reduced(
             state,
             Effect.merge(
-                Effect.run { send ->
+                Effect.run<Action> { send ->
                     val client = dependency(ConnectorMarketplaceClient)
                     client.state.collect { latest ->
                         send(Action.MarketplaceUpdated(latest))
                     }
                 }.cancellable(ObserveCancelId, cancelInFlight = true),
-                Effect.run { _ ->
+                Effect.run<Action> { _ ->
                     dependency(ConnectorMarketplaceClient).refreshAll(queryRegistry = false)
                 },
             ),
