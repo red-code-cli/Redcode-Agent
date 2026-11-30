@@ -53,12 +53,11 @@ import android.view.accessibility.AccessibilityManager
 import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.animateContentSize
@@ -127,6 +126,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalFoundationApi::class)
 private fun transcriptListState(index: Int, offset: Int) = LazyListState(
@@ -305,11 +305,13 @@ private fun TranscriptListContent(
     previousBuild.showedWorking = showsWorking
     // Rows under an undecided New mark appear at full height, so the decision measures them.
     val marksArrivals = mark != null && newDivider.decidedGeneration != mark.generation
-    if (firstBuild && position.anchor == null && items.isNotEmpty() && items.none { it == TranscriptItemID.Empty }) {
+    if (firstBuild && position.anchor == null && items.size > 1 && items.none { it == TranscriptItemID.Empty }) {
         listState.requestScrollToItem(items.lastIndex, TranscriptListScroller.END_SCROLL_OFFSET)
     }
     if (!firstBuild && newKeys.isNotEmpty() && scroller.isFollowing && items.isNotEmpty()) {
-        listState.requestScrollToItem(items.lastIndex, TranscriptListScroller.END_SCROLL_OFFSET)
+        if (scroller.needsScrollToEnd()) {
+            listState.requestScrollToItem(items.lastIndex, TranscriptListScroller.END_SCROLL_OFFSET)
+        }
         val animates = newKeys.size <= MAX_ARRIVING_ROWS && !marksArrivals && !workingLeft && !reduceMotion
         if (animates) arrivingKeys.addAll(newKeys)
         for (item in items) {
@@ -326,7 +328,9 @@ private fun TranscriptListContent(
     // Not following: keep the top visible row pinned when earlier history prepends above it.
     scroller.keys = { currentItems(builder).map { it.key } }
     scroller.reduceMotion = reduceMotion
-    if (!scroller.isFollowing && !listState.isScrollInProgress && position.anchor == null) {
+    if (!scroller.isFollowing && !listState.isScrollInProgress && position.anchor == null &&
+        (listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0)
+    ) {
         val keys = items.map { it.key }
         Snapshot.withoutReadObservation { scroller.holdTopRow(keys) }
     }
@@ -337,7 +341,7 @@ private fun TranscriptListContent(
         lastSendGeneration = configuration.sendGeneration
         if (replySelection.isSelected) replySelection.clear()
         if (scroller.isAtEnd) {
-            if (items.isNotEmpty()) {
+            if (items.isNotEmpty() && scroller.needsScrollToEnd()) {
                 listState.requestScrollToItem(items.lastIndex, TranscriptListScroller.END_SCROLL_OFFSET)
             }
         } else {
@@ -523,19 +527,31 @@ private fun TranscriptListContent(
     }
     LaunchedEffect(listState) {
         var lastVisibleHeight = 0
+        var lastTotalCount = 0
+        var lastBottomEdge: Pair<Int, Int>? = null
         var wasFollowingAtBottom = true
         snapshotFlow {
             val info = listState.layoutInfo
             val visibleHeight = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
-            Triple(visibleHeight, info.totalItemsCount, !listState.canScrollForward)
-        }.collect { (visibleHeight, totalCount, atEndNow) ->
-            if (lastVisibleHeight > 0 && visibleHeight < lastVisibleHeight && wasFollowingAtBottom && totalCount > 0) {
+            val newest = info.visibleItemsInfo.lastOrNull()?.let { it.index to (it.offset + it.size) }
+            Triple(visibleHeight, info.totalItemsCount, newest)
+        }.collect { (visibleHeight, totalCount, newestEdge) ->
+            val canFollow = wasFollowingAtBottom &&
+                !listState.isScrollInProgress &&
+                !scroller.glidingToEnd &&
+                !scroller.selectionHoldsEnd &&
+                position.anchor == null &&
+                totalCount > 0
+            val shrunk = lastVisibleHeight > 0 && visibleHeight < lastVisibleHeight
+            val contentChanged = totalCount != lastTotalCount || newestEdge != lastBottomEdge
+            if (canFollow && (shrunk || contentChanged) && scroller.needsScrollToEnd()) {
                 listState.scrollToItem(totalCount - 1, TranscriptListScroller.END_SCROLL_OFFSET)
-                wasFollowingAtBottom = true
             } else {
-                wasFollowingAtBottom = atEndNow
+                wasFollowingAtBottom = !listState.canScrollForward && !scroller.selectionHoldsEnd
             }
             lastVisibleHeight = visibleHeight
+            lastTotalCount = totalCount
+            lastBottomEdge = newestEdge
         }
     }
     LaunchedEffect(listState) {
@@ -720,7 +736,7 @@ private fun TranscriptListContent(
                                         rowModifier
                                             // The new size is reported a frame before the row moves, so the list can hold the reader.
                                             .then(
-                                                if (rowHeight.animatesItself || reduceMotion) Modifier
+                                                if (rowHeight.animatesItself || reduceMotion || props.isGrowing || arrives) Modifier
                                                 else Modifier.animateContentSize(
                                                     rowHeightSpring(closingRows[item.key])
                                                         .spec(IntSize.VisibilityThreshold),
@@ -821,11 +837,28 @@ private fun RowArrival(arrives: Boolean, content: @Composable () -> Unit) {
         content()
         return
     }
-    val visible = remember { MutableTransitionState(false).apply { targetState = true } }
-    AnimatedVisibility(
-        visibleState = visible,
-        enter = expandVertically(ARRIVAL_SPRING.spec(IntSize.VisibilityThreshold), expandFrom = Alignment.Top) +
-            fadeIn(tween(Motion.millis(ARRIVAL_FADE_SECONDS), easing = FastOutLinearInEasing)),
+    val reduceMotion = rememberReduceMotion()
+    val alpha = remember { Animatable(0f) }
+    val risePx = with(LocalDensity.current) { 10.dp.toPx() }
+    val offsetY = remember { Animatable(if (reduceMotion) 0f else risePx) }
+    LaunchedEffect(Unit) {
+        launch {
+            alpha.animateTo(
+                1f,
+                tween(Motion.millis(ARRIVAL_FADE_SECONDS), easing = FastOutLinearInEasing),
+            )
+        }
+        if (!reduceMotion) {
+            offsetY.animateTo(0f, ARRIVAL_SPRING.spec())
+        } else {
+            offsetY.snapTo(0f)
+        }
+    }
+    Box(
+        Modifier.graphicsLayer {
+            this.alpha = alpha.value
+            this.translationY = offsetY.value
+        },
     ) {
         content()
     }

@@ -100,4 +100,62 @@ class NewMessagesTests {
             NewMessagesMark.resolve(NewMessagesMark(itemID = "m4", generation = 1), listOf(reply("m3"), user("m4")), dated)?.entryID,
         )
     }
+
+    @Test
+    fun shouldAutoScrollToEndSkipsShortChatsAndFollowsOverflow() {
+        org.junit.Assert.assertFalse(
+            TranscriptListScroller.shouldAutoScrollToEnd(
+                totalItemsCount = 1,
+                canScrollForward = false,
+                lastVisibleIndex = 0,
+                lastVisibleBottom = 180,
+                visibleHeight = 900,
+            ),
+        )
+        org.junit.Assert.assertFalse(
+            TranscriptListScroller.shouldAutoScrollToEnd(
+                totalItemsCount = 3,
+                canScrollForward = false,
+                lastVisibleIndex = 2,
+                lastVisibleBottom = 420,
+                visibleHeight = 900,
+            ),
+        )
+        org.junit.Assert.assertFalse(
+            TranscriptListScroller.shouldAutoScrollToEnd(
+                totalItemsCount = 2,
+                canScrollForward = false,
+                lastVisibleIndex = 1,
+                lastVisibleBottom = 420,
+                visibleHeight = 520,
+            ),
+        )
+        org.junit.Assert.assertTrue(
+            TranscriptListScroller.shouldAutoScrollToEnd(
+                totalItemsCount = 2,
+                canScrollForward = false,
+                lastVisibleIndex = 1,
+                lastVisibleBottom = 600,
+                visibleHeight = 520,
+            ),
+        )
+        org.junit.Assert.assertTrue(
+            TranscriptListScroller.shouldAutoScrollToEnd(
+                totalItemsCount = 6,
+                canScrollForward = true,
+                lastVisibleIndex = 4,
+                lastVisibleBottom = 900,
+                visibleHeight = 900,
+            ),
+        )
+        org.junit.Assert.assertTrue(
+            TranscriptListScroller.shouldAutoScrollToEnd(
+                totalItemsCount = 20,
+                canScrollForward = true,
+                lastVisibleIndex = 12,
+                lastVisibleBottom = 880,
+                visibleHeight = 900,
+            ),
+        )
+    }
 }

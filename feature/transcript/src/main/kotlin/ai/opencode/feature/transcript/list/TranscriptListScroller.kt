@@ -51,9 +51,21 @@ internal class TranscriptListScroller(
 
     val isCoasting: Boolean get() = state.isScrollInProgress || glidingToEnd || borrowed != null
 
+    fun needsScrollToEnd(): Boolean {
+        val info = state.layoutInfo
+        val newest = info.visibleItemsInfo.lastOrNull()
+        return shouldAutoScrollToEnd(
+            totalItemsCount = info.totalItemsCount,
+            canScrollForward = state.canScrollForward,
+            lastVisibleIndex = newest?.index,
+            lastVisibleBottom = newest?.let { it.offset + it.size } ?: 0,
+            visibleHeight = visibleHeight(),
+        )
+    }
+
     fun snapToEnd() {
         val last = state.layoutInfo.totalItemsCount - 1
-        if (last >= 0) state.requestScrollToItem(last, END_SCROLL_OFFSET)
+        if (last >= 0 && needsScrollToEnd()) state.requestScrollToItem(last, END_SCROLL_OFFSET)
     }
 
     fun scrollToEnd() {
@@ -62,7 +74,7 @@ internal class TranscriptListScroller(
         cancelBorrowedDrag()
         glide?.cancel()
         val last = state.layoutInfo.totalItemsCount - 1
-        if (last < 0) return
+        if (last < 0 || !needsScrollToEnd()) return
         glidingToEnd = true
         val job = scope.launch {
             if (reduceMotion) {
@@ -156,17 +168,19 @@ internal class TranscriptListScroller(
         if (toggled != null && toggled.key == key) {
             toggled.target = target
             if (toggled.atEnd) {
-                snapToEnd()
+                if (needsScrollToEnd()) snapToEnd()
                 return
             }
             if (resizeHold?.isActive == true) return
         }
         val nearEnd = !state.canScrollForward || (distanceToEnd()?.let { it <= nearEndDistance } == true)
         if (nearEnd && !selectionHoldsEnd) {
-            snapToEnd()
+            if (needsScrollToEnd()) snapToEnd()
             return
         }
-        hold { holdTopRow(keys()) }
+        if (state.firstVisibleItemIndex > 0 || state.firstVisibleItemScrollOffset > 0) {
+            hold { holdTopRow(keys()) }
+        }
     }
 
     private fun hold(step: () -> Unit) {
@@ -357,5 +371,19 @@ internal class TranscriptListScroller(
         const val RESIZE_START_MILLIS = 100L
         const val SETTLED_FRAMES = 3
         const val RESIZE_HOLD_LIMIT_MILLIS = 5_000L
+
+        fun shouldAutoScrollToEnd(
+            totalItemsCount: Int,
+            canScrollForward: Boolean,
+            lastVisibleIndex: Int?,
+            lastVisibleBottom: Int,
+            visibleHeight: Int,
+        ): Boolean {
+            val lastIndex = totalItemsCount - 1
+            if (lastIndex < 0 || visibleHeight <= 0) return false
+            if (canScrollForward) return true
+            if (lastVisibleIndex == null || lastVisibleIndex < lastIndex) return true
+            return lastVisibleBottom > visibleHeight
+        }
     }
 }

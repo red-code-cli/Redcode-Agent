@@ -188,7 +188,7 @@ fun SessionView(
 
     // The header controls' laid-out height (dp); the backdrop follows it.
     // Saved with the composer's height (the bridge), so a recreated activity's first frame has the transcript's top inset.
-    var headerHeight by rememberSaveable { mutableFloatStateOf(SessionHeaderStyle.DEFAULT_HEADER_HEIGHT) }
+    var headerHeight by rememberSaveable { mutableFloatStateOf(64f) }
     var showsBackgroundWork by remember { mutableStateOf(false) }
 
     val headerEnvironment = SessionHeaderStyle.Environment(
