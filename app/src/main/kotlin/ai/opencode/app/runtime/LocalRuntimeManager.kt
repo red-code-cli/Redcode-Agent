@@ -7,6 +7,7 @@ import ai.opencode.core.sharing.SharedStore
 import ai.opencode.server.OpenCodeServer
 import android.content.Context
 import android.os.Build
+import android.os.Process as AndroidProcess
 import android.system.Os
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,6 +30,8 @@ import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStreamReader
+import java.net.InetSocketAddress
+import java.net.Socket
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.concurrent.TimeUnit
@@ -37,6 +40,7 @@ import kotlin.math.roundToLong
 class LiveLocalRuntimeClient(
     private val contextProvider: () -> Context = { dependency(AppContext) },
     private val storeProvider: () -> SharedStore = { dependency(SharedStore) },
+    private val serverPort: Int = LOCAL_SERVER_PORT,
 ) : LocalRuntimeClient {
 
     override val isManagedRuntimeEnabled: Boolean = true
@@ -50,6 +54,9 @@ class LiveLocalRuntimeClient(
 
     @Volatile
     private var serverProcess: Process? = null
+
+    private val serverBaseUrl: String
+        get() = "http://$LOCAL_SERVER_HOST:$serverPort"
 
     private val downloadHttpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
@@ -95,6 +102,9 @@ class LiveLocalRuntimeClient(
     private val opencodeBinaryFile: File
         get() = File(runtimeRootDir, "usr/local/bin/opencode")
 
+    private val pidFile: File
+        get() = File(runtimeRootDir, "tmp/redcode-server.pid")
+
     override fun isSetupComplete(): Boolean {
         val flag = runCatching { sharedStore.reference(LocalRuntimeKeys.setupComplete).value }.getOrDefault(false)
         return flag && hasInstalledRuntimeOnDisk()
@@ -124,24 +134,50 @@ class LiveLocalRuntimeClient(
     }
 
     override fun buildLocalServer(): OpenCodeServer = OpenCodeServer(
-        url = LOCAL_SERVER_URL,
+        url = serverBaseUrl,
         username = LOCAL_SERVER_USERNAME,
         password = getOrCreateServerPassword(),
         name = LOCAL_SERVER_DISPLAY_NAME,
     )
 
     override suspend fun isServerHealthy(): Boolean = withContext(Dispatchers.IO) {
-        val server = buildLocalServer()
-        val requestBuilder = Request.Builder()
-            .url("$LOCAL_SERVER_URL/api/info")
-            .get()
-        server.basicAuthorization?.let { requestBuilder.header("Authorization", it) }
-        try {
-            probeHttpClient.newCall(requestBuilder.build()).execute().use { response ->
-                response.isSuccessful
+        probePort() is PortProbeResult.Healthy
+    }
+
+    internal suspend fun probePort(): PortProbeResult = withContext(Dispatchers.IO) {
+        if (!isTcpPortOpen(LOCAL_SERVER_HOST, serverPort)) {
+            return@withContext PortProbeResult.Free
+        }
+        val configuredServer = buildLocalServer()
+        val withAuth = queryInfoEndpoint(configuredServer.basicAuthorization)
+        when (withAuth.status) {
+            in 200..299 -> PortProbeResult.Healthy(configuredServer)
+            503 -> PortProbeResult.Starting(configuredServer)
+            401, 403 -> {
+                // If an external local OpenCode instance runs unauthenticated, allow reusing it safely.
+                val withoutAuth = queryInfoEndpoint(authHeader = null)
+                when (withoutAuth.status) {
+                    in 200..299 -> PortProbeResult.Healthy(
+                        OpenCodeServer(
+                            url = serverBaseUrl,
+                            username = LOCAL_SERVER_USERNAME,
+                            password = "",
+                            name = LOCAL_SERVER_DISPLAY_NAME,
+                        ),
+                    )
+                    503 -> PortProbeResult.Starting(
+                        OpenCodeServer(
+                            url = serverBaseUrl,
+                            username = LOCAL_SERVER_USERNAME,
+                            password = "",
+                            name = LOCAL_SERVER_DISPLAY_NAME,
+                        ),
+                    )
+                    else -> PortProbeResult.Unauthorized
+                }
             }
-        } catch (_: Throwable) {
-            false
+            null -> PortProbeResult.Busy(withAuth.errorDetail ?: "Port $serverPort did not respond to HTTP health check")
+            else -> PortProbeResult.Busy("Port $serverPort responded with HTTP ${withAuth.status}")
         }
     }
 
@@ -167,7 +203,7 @@ class LiveLocalRuntimeClient(
                 _state.update {
                     it.copy(
                         phase = LocalRuntimePhase.Failed,
-                        stepTitle = "Setup failed",
+                        stepTitle = "Setup interrupted",
                         detail = readable,
                         errorMessage = readable,
                         serverReady = false,
@@ -183,8 +219,6 @@ class LiveLocalRuntimeClient(
                 if (!hasInstalledRuntimeOnDisk()) {
                     throw IllegalStateException("Local Ubuntu runtime is not installed yet")
                 }
-                ensureArm64Supported()
-                ensureProotAvailable()
                 startServerLocked()
             }.onFailure { error ->
                 val readable = error.message ?: error.javaClass.simpleName
@@ -197,14 +231,9 @@ class LiveLocalRuntimeClient(
     override fun stopServer() {
         val process = serverProcess
         serverProcess = null
-        if (process != null && process.isAlive) {
-            process.destroy()
-            runCatching {
-                if (!process.waitFor(2, TimeUnit.SECONDS)) {
-                    process.destroyForcibly()
-                }
-            }
-        }
+        terminateProcessHandle(process)
+        terminateOwnedProcesses()
+        runCatching { pidFile.delete() }
         _state.update { it.copy(serverReady = false) }
     }
 
@@ -212,8 +241,8 @@ class LiveLocalRuntimeClient(
         val savedVersion = runCatching { sharedStore.reference(LocalRuntimeKeys.opencodeVersion).value }.getOrDefault("")
         updateProgress(
             phase = LocalRuntimePhase.CheckingEnvironment,
-            stepTitle = "Checking device environment",
-            detail = "Inspecting ARM64 PRoot and existing Ubuntu filesystem",
+            stepTitle = "Preparing your environment",
+            detail = "Checking device compatibility",
             progress = 0.02f,
         )
         appendLog("Checking device ABI (${Build.SUPPORTED_ABIS.firstOrNull().orEmpty()}) and PRoot runtime...")
@@ -229,41 +258,41 @@ class LiveLocalRuntimeClient(
             if (needsDownload) {
                 updateProgress(
                     phase = LocalRuntimePhase.DownloadingRootfs,
-                    stepTitle = "Downloading Ubuntu 24.04 ARM64",
-                    detail = rootfsRelease.fileName,
+                    stepTitle = "Downloading system components",
+                    detail = "Fetching Ubuntu base image",
                     progress = 0.05f,
                 )
-                appendLog("Downloading ${rootfsRelease.fileName} from Ubuntu official release...")
+                appendLog("Downloading ${rootfsRelease.fileName} from Ubuntu release mirror...")
                 downloadWithRetry(
                     url = rootfsRelease.url,
                     destination = archiveFile,
                     phase = LocalRuntimePhase.DownloadingRootfs,
-                    stepTitle = "Downloading Ubuntu 24.04 ARM64",
+                    stepTitle = "Downloading system components",
                     progressStart = 0.05f,
                     progressEnd = 0.34f,
                 )
             } else {
-                appendLog("Verified cached Ubuntu rootfs tarball: ${rootfsRelease.fileName}")
+                appendLog("Verified cached rootfs archive: ${rootfsRelease.fileName}")
             }
 
             updateProgress(
                 phase = LocalRuntimePhase.VerifyingRootfs,
-                stepTitle = "Verifying Ubuntu rootfs checksum",
-                detail = "Checking SHA-256 integrity",
+                stepTitle = "Verifying system components",
+                detail = "Checking package integrity",
                 progress = 0.35f,
             )
             appendLog("Verifying SHA-256 checksum for ${rootfsRelease.fileName}...")
             val actualHash = computeSha256(archiveFile)
             if (!actualHash.equals(rootfsRelease.sha256, ignoreCase = true)) {
                 archiveFile.delete()
-                throw IllegalStateException("Ubuntu rootfs checksum mismatch. Deleted corrupted download; tap Retry.")
+                throw IllegalStateException("System archive checksum mismatch. Deleted corrupted download; tap Retry.")
             }
             appendLog("SHA-256 verified OK.")
 
             updateProgress(
                 phase = LocalRuntimePhase.ExtractingRootfs,
-                stepTitle = "Extracting Ubuntu 24.04 rootfs",
-                detail = "Unpacking system directories and symlinks",
+                stepTitle = "Setting up system components",
+                detail = "Unpacking system files",
                 progress = 0.37f,
             )
             appendLog("Extracting Ubuntu ARM64 rootfs to app storage...")
@@ -272,8 +301,9 @@ class LiveLocalRuntimeClient(
                 _state.update {
                     it.copy(
                         phase = LocalRuntimePhase.ExtractingRootfs,
+                        stepTitle = "Setting up system components",
                         progress = 0.37f + frac * 0.20f,
-                        detail = "Unpacking rootfs (${(frac * 100).toInt()}%)",
+                        detail = "Unpacking system files (${(frac * 100).toInt()}%)",
                     )
                 }
             }
@@ -288,8 +318,8 @@ class LiveLocalRuntimeClient(
         // 2. Configure Ubuntu filesystem defaults non-destructively.
         updateProgress(
             phase = LocalRuntimePhase.ConfiguringUbuntu,
-            stepTitle = "Configuring Ubuntu runtime",
-            detail = "Setting DNS, hosts, apt configuration, and directories",
+            stepTitle = "Configuring your workspace",
+            detail = "Preparing runtime configuration",
             progress = 0.58f,
         )
         configureUbuntuEnvironment()
@@ -298,24 +328,24 @@ class LiveLocalRuntimeClient(
         if (!packagesMarkerFile.exists()) {
             updateProgress(
                 phase = LocalRuntimePhase.InstallingPackages,
-                stepTitle = "Installing Ubuntu packages",
-                detail = "ca-certificates, curl, git, tar, xz-utils, ripgrep, python3",
+                stepTitle = "Setting up system components",
+                detail = "Installing core utilities",
                 progress = 0.60f,
             )
             appendLog("Updating apt repositories and installing OpenCode v2 dependencies...")
             installUbuntuPackagesWithRetry()
             packagesMarkerFile.writeText("packages-v1\n")
-            appendLog("Ubuntu dependencies installed successfully.")
+            appendLog("Core dependencies installed successfully.")
         } else {
-            appendLog("Ubuntu dependencies already installed; preserving existing packages.")
+            appendLog("Core dependencies already installed; preserving existing packages.")
         }
 
         // 4. Download & install latest OpenCode v2 binary (must be v2.*, NOT v1 releases/latest!).
         if (!opencodeBinaryFile.exists() || !readyMarkerFile.exists()) {
             updateProgress(
                 phase = LocalRuntimePhase.InstallingOpenCode,
-                stepTitle = "Installing latest OpenCode v2",
-                detail = "Resolving newest v2.x ARM64 release",
+                stepTitle = "Setting up assistant runtime",
+                detail = "Resolving latest v2 release",
                 progress = 0.80f,
             )
             val installedVer = installLatestOpenCodeV2()
@@ -328,89 +358,148 @@ class LiveLocalRuntimeClient(
         // 5. Generate & persist permanent server password.
         updateProgress(
             phase = LocalRuntimePhase.ConfiguringServer,
-            stepTitle = "Configuring permanent credentials",
-            detail = "Securing server password in Android Keystore",
+            stepTitle = "Configuring your workspace",
+            detail = "Securing local credentials",
             progress = 0.94f,
         )
         getOrCreateServerPassword()
-        appendLog("Permanent server credentials stored in Android Keystore.")
+        appendLog("Permanent server credentials stored securely in Android Keystore.")
 
         readyMarkerFile.writeText("ready-v1\n")
         sharedStore.reference(LocalRuntimeKeys.setupComplete).set(true)
         AppLog.app.info { "Ubuntu runtime + OpenCode v2 setup complete" }
     }
 
+    internal suspend fun tryReuseOrWaitExistingServer(existingVersion: String = ""): OpenCodeServer? {
+        return when (val initialProbe = probePort()) {
+            is PortProbeResult.Healthy -> {
+                appendLog("Existing OpenCode server on port $serverPort is healthy; reusing instance.")
+                markServerReady(initialProbe.server, existingVersion)
+            }
+            is PortProbeResult.Starting -> {
+                appendLog("Existing server on port $serverPort is still initializing; waiting for readiness...")
+                val waited = waitForStartingServer(timeoutMs = 25_000L)
+                waited?.let { markServerReady(it, existingVersion) }
+            }
+            PortProbeResult.Unauthorized, is PortProbeResult.Busy, PortProbeResult.Free -> null
+        }
+    }
+
     private suspend fun startServerLocked(): OpenCodeServer {
-        if (serverProcess?.isAlive == true && isServerHealthy()) {
-            appendLog("Local OpenCode server already running on $LOCAL_SERVER_HOST:$LOCAL_SERVER_PORT.")
-            val server = buildLocalServer()
-            _state.update {
-                it.copy(
-                    phase = LocalRuntimePhase.Running,
-                    stepTitle = "Server ready",
-                    detail = "Running on $LOCAL_SERVER_HOST:$LOCAL_SERVER_PORT",
-                    progress = 1.0f,
-                    serverReady = true,
-                    errorMessage = null,
-                )
-            }
-            return server
-        }
-
-        if (isServerHealthy()) {
-            appendLog("Reusing active local OpenCode server instance on $LOCAL_SERVER_HOST:$LOCAL_SERVER_PORT.")
-            val server = buildLocalServer()
-            _state.update {
-                it.copy(
-                    phase = LocalRuntimePhase.Running,
-                    stepTitle = "Server ready",
-                    detail = "Running on $LOCAL_SERVER_HOST:$LOCAL_SERVER_PORT",
-                    progress = 1.0f,
-                    serverReady = true,
-                    errorMessage = null,
-                )
-            }
-            return server
-        }
-
-        // Terminate any stale dead/hung process we previously spawned.
-        stopServer()
-
-        val password = getOrCreateServerPassword()
         val existingVersion = runCatching { sharedStore.reference(LocalRuntimeKeys.opencodeVersion).value }.getOrDefault("")
         updateProgress(
             phase = LocalRuntimePhase.StartingServer,
-            stepTitle = "Starting OpenCode server",
-            detail = "Launching headless OpenCode v2 on $LOCAL_SERVER_HOST:$LOCAL_SERVER_PORT",
+            stepTitle = "Starting your server",
+            detail = "Checking port $serverPort availability",
             progress = 0.96f,
         )
-        appendLog("Starting OpenCode server ($LOCAL_SERVER_HOST:$LOCAL_SERVER_PORT)...")
 
-        val cmd = buildProotCommand(
-            listOf(
-                "/usr/local/bin/opencode",
-                "serve",
-                "--hostname",
-                LOCAL_SERVER_HOST,
-                "--port",
-                LOCAL_SERVER_PORT.toString(),
-            ),
+        // 1. Check if an instance is already running or starting on port 4096.
+        tryReuseOrWaitExistingServer(existingVersion)?.let { return it }
+
+        // 2. Clean up any stale/orphan processes owned by this app before binding port 4096.
+        val recovered = recoverPortForLaunch()
+        if (recovered is PortProbeResult.Healthy) {
+            appendLog("Recovered and verified server on port $serverPort.")
+            return markServerReady(recovered.server, existingVersion)
+        }
+        if (recovered is PortProbeResult.Unauthorized) {
+            throw IllegalStateException(
+                "Port $serverPort is occupied by another OpenCode process outside Redcode with different credentials. Stop the external server on port $serverPort and tap Retry.",
+            )
+        }
+        if (recovered is PortProbeResult.Busy) {
+            throw IllegalStateException(
+                "Port $serverPort is already in use by another process (${recovered.detail}). Free port $serverPort and tap Retry.",
+            )
+        }
+
+        ensureArm64Supported()
+        ensureProotAvailable()
+
+        // 3. Spawn on port 4096 with health-check verification and retry recovery.
+        val password = getOrCreateServerPassword()
+        var lastError: Throwable? = null
+
+        repeat(MAX_START_ATTEMPTS) { attempt ->
+            if (attempt > 0) {
+                appendLog("Retrying server startup on port $serverPort (attempt ${attempt + 1}/$MAX_START_ATTEMPTS)...")
+                updateProgress(
+                    phase = LocalRuntimePhase.StartingServer,
+                    stepTitle = "Starting your server",
+                    detail = "Recovering and retrying startup",
+                    progress = 0.97f,
+                )
+                val probeAfterClean = recoverPortForLaunch()
+                if (probeAfterClean is PortProbeResult.Healthy) {
+                    return markServerReady(probeAfterClean.server, existingVersion)
+                }
+                if (probeAfterClean is PortProbeResult.Unauthorized || probeAfterClean is PortProbeResult.Busy) {
+                    throw IllegalStateException("Port $serverPort remains occupied by an external process. Free port $serverPort and tap Retry.")
+                }
+                delay(750L)
+            }
+
+            // Guard against another caller waking an instance right before spawn.
+            when (val preSpawnProbe = probePort()) {
+                is PortProbeResult.Healthy -> return markServerReady(preSpawnProbe.server, existingVersion)
+                is PortProbeResult.Starting -> {
+                    val waited = waitForStartingServer(timeoutMs = 25_000L)
+                    if (waited != null) return markServerReady(waited, existingVersion)
+                }
+                else -> Unit
+            }
+
+            updateProgress(
+                phase = LocalRuntimePhase.StartingServer,
+                stepTitle = "Starting your server",
+                detail = "Waiting for server health check",
+                progress = 0.98f,
+            )
+            appendLog("Launching OpenCode server on $LOCAL_SERVER_HOST:$serverPort...")
+
+            val result = launchAndVerifyProcess(password = password, existingVersion = existingVersion)
+            if (result.isSuccess) {
+                return result.getOrThrow()
+            }
+            lastError = result.exceptionOrNull()
+        }
+
+        throw IllegalStateException(
+            lastError?.message ?: "Could not start local server on port $serverPort after $MAX_START_ATTEMPTS attempts",
+            lastError,
         )
-        val builder = ProcessBuilder(cmd)
+    }
+
+    private suspend fun launchAndVerifyProcess(
+        password: String,
+        existingVersion: String,
+    ): Result<OpenCodeServer> = runCatching {
+        runCatching { pidFile.delete() }
+        val guestCmd = listOf(
+            "/bin/sh",
+            "-c",
+            "echo \$\$ > /tmp/redcode-server.pid && exec /usr/local/bin/opencode serve --hostname $LOCAL_SERVER_HOST --port $serverPort",
+        )
+        val builder = ProcessBuilder(buildProotCommand(guestCmd))
         builder.redirectErrorStream(true)
         applyProotHostEnvironment(builder.environment(), password = password)
 
         val process = builder.start()
         serverProcess = process
 
-        // Drain server output asynchronously in background without ever leaking secrets.
-        scope.launch {
+        val recentLines = ArrayList<String>(16)
+        val readerJob = scope.launch {
             runCatching {
                 BufferedReader(InputStreamReader(process.inputStream)).use { reader ->
                     while (true) {
                         val rawLine = reader.readLine() ?: break
                         val safeLine = sanitizeLogLine(rawLine, password)
                         if (safeLine.isNotBlank()) {
+                            synchronized(recentLines) {
+                                if (recentLines.size >= 24) recentLines.removeAt(0)
+                                recentLines.add(safeLine)
+                            }
                             appendLog("[server] $safeLine")
                         }
                     }
@@ -421,30 +510,176 @@ class LiveLocalRuntimeClient(
         val deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(40)
         while (System.nanoTime() < deadlineNanos) {
             if (!process.isAlive) {
+                delay(150)
                 val exitCode = process.exitValue()
-                throw IllegalStateException("OpenCode server exited early with code $exitCode")
-            }
-            if (isServerHealthy()) {
-                appendLog("OpenCode server is online and authenticated.")
-                val server = buildLocalServer()
-                _state.update {
-                    it.copy(
-                        phase = LocalRuntimePhase.Running,
-                        stepTitle = "Server ready",
-                        detail = "OpenCode ${existingVersion.ifBlank { "v2" }} active on $LOCAL_SERVER_HOST:$LOCAL_SERVER_PORT",
-                        progress = 1.0f,
-                        opencodeVersion = existingVersion.ifBlank { it.opencodeVersion },
-                        serverReady = true,
-                        errorMessage = null,
-                    )
+                val tail = synchronized(recentLines) { recentLines.takeLast(3).joinToString(" | ") }
+                val message = if (tail.isNotBlank()) {
+                    "Server exited (code $exitCode): $tail"
+                } else {
+                    "Server exited early with code $exitCode"
                 }
-                return server
+                throw IllegalStateException(message)
+            }
+            when (val probe = probePort()) {
+                is PortProbeResult.Healthy -> {
+                    appendLog("Server health check passed on port $serverPort.")
+                    return@runCatching markServerReady(probe.server, existingVersion)
+                }
+                is PortProbeResult.Starting -> {
+                    // Server socket is bound and OpenCode is initializing; stay attached and keep polling.
+                }
+                else -> Unit
             }
             delay(250)
         }
 
+        readerJob.cancel()
         stopServer()
-        throw IllegalStateException("Timed out waiting for local OpenCode server to become healthy on port $LOCAL_SERVER_PORT")
+        throw IllegalStateException("Timed out waiting for server health check on port $serverPort")
+    }
+
+    private suspend fun waitForStartingServer(timeoutMs: Long): OpenCodeServer? {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < deadline) {
+            when (val probe = probePort()) {
+                is PortProbeResult.Healthy -> return probe.server
+                is PortProbeResult.Starting -> delay(300)
+                is PortProbeResult.Free, PortProbeResult.Unauthorized, is PortProbeResult.Busy -> return null
+            }
+        }
+        return null
+    }
+
+    private suspend fun recoverPortForLaunch(): PortProbeResult {
+        val current = probePort()
+        if (current is PortProbeResult.Free || current is PortProbeResult.Healthy) {
+            return current
+        }
+        // Only terminate processes owned by our own app UID cleanly; never touch external UIDs.
+        terminateProcessHandle(serverProcess)
+        serverProcess = null
+        val terminatedCount = terminateOwnedProcesses()
+        if (terminatedCount > 0) {
+            appendLog("Cleaned up $terminatedCount stale local runtime process(es); waiting for port $serverPort release...")
+        }
+        waitForPortToClear(timeoutMs = 4_000L)
+        return probePort()
+    }
+
+    private suspend fun waitForPortToClear(timeoutMs: Long) {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < deadline) {
+            if (!isTcpPortOpen(LOCAL_SERVER_HOST, serverPort)) return
+            delay(200)
+        }
+    }
+
+    private fun markServerReady(server: OpenCodeServer, version: String): OpenCodeServer {
+        _state.update {
+            it.copy(
+                phase = LocalRuntimePhase.Running,
+                stepTitle = "Everything is ready",
+                detail = "Connected to local server",
+                progress = 1.0f,
+                opencodeVersion = version.ifBlank { it.opencodeVersion },
+                serverReady = true,
+                errorMessage = null,
+            )
+        }
+        return server
+    }
+
+    private fun terminateProcessHandle(process: Process?) {
+        if (process == null) return
+        runCatching {
+            if (process.isAlive) {
+                process.destroy()
+                if (!process.waitFor(1200, TimeUnit.MILLISECONDS)) {
+                    process.destroyForcibly()
+                    process.waitFor(800, TimeUnit.MILLISECONDS)
+                }
+            }
+        }
+    }
+
+    private fun terminateOwnedProcesses(): Int {
+        var killed = 0
+        val myPid = AndroidProcess.myPid()
+
+        // 1. Check tracked guest PID file if present.
+        val trackedPid = runCatching {
+            pidFile.takeIf { it.exists() }?.readText()?.trim()?.toIntOrNull()
+        }.getOrNull()
+
+        // 2. Scan /proc entries visible to our UID for stale libproot.so / opencode serve processes.
+        val procDir = File("/proc")
+        val targetPids = LinkedHashSet<Int>()
+        if (trackedPid != null && trackedPid > 1 && trackedPid != myPid) {
+            targetPids += trackedPid
+        }
+        runCatching {
+            val entries = procDir.listFiles() ?: return@runCatching
+            for (entry in entries) {
+                val pid = entry.name.toIntOrNull() ?: continue
+                if (pid <= 1 || pid == myPid) continue
+                val cmdlineFile = File(entry, "cmdline")
+                val cmdline = runCatching { cmdlineFile.readBytes().toString(Charsets.UTF_8) }.getOrNull() ?: continue
+                val normalized = cmdline.replace('\u0000', ' ').trim()
+                if (normalized.isEmpty()) continue
+                val isOurs = normalized.contains("ubuntu-rootfs") ||
+                    normalized.contains("libproot.so") ||
+                    (normalized.contains("/usr/local/bin/opencode") && normalized.contains("serve"))
+                if (isOurs) {
+                    targetPids += pid
+                }
+            }
+        }
+
+        for (pid in targetPids) {
+            val sentTerm = runCatching {
+                AndroidProcess.sendSignal(pid, 15) // SIGTERM
+                true
+            }.getOrDefault(false)
+            if (sentTerm) killed++
+        }
+
+        if (killed > 0) {
+            runCatching { Thread.sleep(450) }
+            for (pid in targetPids) {
+                if (File("/proc/$pid").exists()) {
+                    runCatching { AndroidProcess.killProcess(pid) } // SIGKILL
+                }
+            }
+        }
+        runCatching { pidFile.delete() }
+        return killed
+    }
+
+    private fun isTcpPortOpen(host: String, port: Int): Boolean = try {
+        Socket().use { socket ->
+            socket.connect(InetSocketAddress(host, port), 350)
+            true
+        }
+    } catch (_: Throwable) {
+        false
+    }
+
+    private data class ProbeHttpResponse(val status: Int?, val errorDetail: String?)
+
+    private fun queryInfoEndpoint(authHeader: String?): ProbeHttpResponse {
+        val requestBuilder = Request.Builder()
+            .url("$serverBaseUrl/api/info")
+            .get()
+        if (!authHeader.isNullOrBlank()) {
+            requestBuilder.header("Authorization", authHeader)
+        }
+        return try {
+            probeHttpClient.newCall(requestBuilder.build()).execute().use { response ->
+                ProbeHttpResponse(status = response.code, errorDetail = null)
+            }
+        } catch (t: Throwable) {
+            ProbeHttpResponse(status = null, errorDetail = t.message ?: t.javaClass.simpleName)
+        }
     }
 
     private fun configureUbuntuEnvironment() {
@@ -473,7 +708,7 @@ class LiveLocalRuntimeClient(
             DPkg::Options { "--force-confdef"; "--force-confold"; };
             """.trimIndent() + "\n",
         )
-        appendLog("Configured Ubuntu DNS, hosts, and PRoot-safe apt settings.")
+        appendLog("Configured workspace networking, hosts, and apt settings.")
     }
 
     private suspend fun installUbuntuPackagesWithRetry() {
@@ -487,24 +722,27 @@ class LiveLocalRuntimeClient(
         var lastError: Throwable? = null
         repeat(2) { attempt ->
             if (attempt > 0) {
-                appendLog("Retrying Ubuntu package installation (attempt ${attempt + 1}/2)...")
+                appendLog("Retrying core dependency setup (attempt ${attempt + 1}/2)...")
                 delay(1500)
             }
             try {
                 val exit = runProotLoggedCommand(
                     guestArgs = listOf("/bin/bash", "-c", aptScript),
                     phase = LocalRuntimePhase.InstallingPackages,
+                    stepTitle = "Setting up system components",
+                    detailFallback = "Installing core utilities",
                     progressBase = 0.60f,
                     progressSpan = 0.19f,
                     timeoutSeconds = 600,
                 )
                 if (exit == 0) return
-                lastError = IllegalStateException("apt-get exited with status $exit")
-                // Repair interrupted dpkg state before retrying.
+                lastError = IllegalStateException("Package installer exited with code $exit")
                 runCatching {
                     runProotLoggedCommand(
                         guestArgs = listOf("/bin/bash", "-c", "DEBIAN_FRONTEND=noninteractive dpkg --configure -a && apt-get install -f -y"),
                         phase = LocalRuntimePhase.InstallingPackages,
+                        stepTitle = "Setting up system components",
+                        detailFallback = "Repairing package database",
                         progressBase = 0.72f,
                         progressSpan = 0.05f,
                         timeoutSeconds = 180,
@@ -514,7 +752,7 @@ class LiveLocalRuntimeClient(
                 lastError = t
             }
         }
-        throw IllegalStateException("Failed to install Ubuntu packages: ${lastError?.message}", lastError)
+        throw IllegalStateException("Failed to install core utilities: ${lastError?.message}", lastError)
     }
 
     private suspend fun installLatestOpenCodeV2(): String {
@@ -526,7 +764,7 @@ class LiveLocalRuntimeClient(
             url = release.downloadUrl,
             destination = tarball,
             phase = LocalRuntimePhase.InstallingOpenCode,
-            stepTitle = "Downloading OpenCode ${release.tagName}",
+            stepTitle = "Setting up assistant runtime",
             progressStart = 0.81f,
             progressEnd = 0.90f,
         )
@@ -536,15 +774,15 @@ class LiveLocalRuntimeClient(
             val actual = computeSha256(tarball)
             if (!actual.equals(release.expectedSha256, ignoreCase = true)) {
                 tarball.delete()
-                throw IllegalStateException("OpenCode archive checksum mismatch for ${release.tagName}")
+                throw IllegalStateException("Assistant binary checksum mismatch for ${release.tagName}")
             }
-            appendLog("OpenCode SHA-256 verified OK.")
+            appendLog("SHA-256 checksum verified OK.")
         }
 
         updateProgress(
             phase = LocalRuntimePhase.InstallingOpenCode,
-            stepTitle = "Installing OpenCode ${release.tagName}",
-            detail = "Extracting binary to /usr/local/bin/opencode",
+            stepTitle = "Setting up assistant runtime",
+            detail = "Installing binary into workspace",
             progress = 0.91f,
         )
         TarExtractor.extractSingleBinaryFromTarGz(
@@ -558,22 +796,26 @@ class LiveLocalRuntimeClient(
         val exit = runProotLoggedCommand(
             guestArgs = listOf("/usr/local/bin/opencode", "--version"),
             phase = LocalRuntimePhase.InstallingOpenCode,
+            stepTitle = "Setting up assistant runtime",
+            detailFallback = "Verifying runtime binary",
             progressBase = 0.92f,
             progressSpan = 0.02f,
             timeoutSeconds = 30,
             capturedOutput = versionLines,
         )
         if (exit != 0) {
-            throw IllegalStateException("OpenCode verification ('opencode --version') failed with code $exit")
+            throw IllegalStateException("Runtime binary verification failed with code $exit")
         }
         val detectedVersion = versionLines.lastOrNull { it.isNotBlank() }?.trim() ?: release.tagName
-        appendLog("Verified OpenCode v2 binary: $detectedVersion")
+        appendLog("Verified OpenCode runtime: $detectedVersion")
         return detectedVersion
     }
 
     private suspend fun runProotLoggedCommand(
         guestArgs: List<String>,
         phase: LocalRuntimePhase,
+        stepTitle: String,
+        detailFallback: String,
         progressBase: Float,
         progressSpan: Float,
         timeoutSeconds: Long,
@@ -598,8 +840,9 @@ class LiveLocalRuntimeClient(
                             _state.update {
                                 it.copy(
                                     phase = phase,
+                                    stepTitle = stepTitle,
+                                    detail = detailFallback,
                                     progress = progressBase + progressSpan * frac,
-                                    detail = line.take(96),
                                 )
                             }
                         }
@@ -612,7 +855,7 @@ class LiveLocalRuntimeClient(
         if (!finished) {
             process.destroyForcibly()
             readerJob.cancel()
-            throw IllegalStateException("Command timed out after ${timeoutSeconds}s")
+            throw IllegalStateException("Operation timed out after ${timeoutSeconds}s")
         }
         readerJob.join()
         process.exitValue()
@@ -676,7 +919,7 @@ class LiveLocalRuntimeClient(
 
     private suspend fun resolveUbuntuRootfsRelease(): RootfsRelease {
         val checksumUrl = "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/SHA256SUMS"
-        appendLog("Fetching Ubuntu 24.04 ARM64 release manifest...")
+        appendLog("Fetching Ubuntu release manifest...")
         val body = runCatching { fetchTextWithRetry(checksumUrl) }.getOrNull()
         if (!body.isNullOrBlank()) {
             val regex = Regex("""^([0-9a-fA-F]{64})\s+\*?(ubuntu-base-24\.04(?:\.\d+)?-base-arm64\.tar\.gz)$""")
@@ -691,7 +934,7 @@ class LiveLocalRuntimeClient(
                 )
             }
         }
-        appendLog("Manifest lookup unavailable; using verified Ubuntu 24.04.5 ARM64 release.")
+        appendLog("Manifest lookup unavailable; using verified Ubuntu 24.04.5 release.")
         return RootfsRelease(
             fileName = "ubuntu-base-24.04.5-base-arm64.tar.gz",
             url = "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-arm64.tar.gz",
@@ -748,7 +991,7 @@ class LiveLocalRuntimeClient(
             }
         }
 
-        appendLog("Using pinned OpenCode v2.4.3 ARM64 release.")
+        appendLog("Using pinned OpenCode v2.4.3 release.")
         return OpenCodeRelease(
             tagName = "v2.4.3",
             assetName = "opencode-linux-arm64.tar.gz",
@@ -853,7 +1096,7 @@ class LiveLocalRuntimeClient(
                                     val mbRead = ((downloaded / (1024.0 * 1024.0)) * 10).roundToLong() / 10.0
                                     val detailText = if (totalBytes > 0L) {
                                         val mbTotal = ((totalBytes / (1024.0 * 1024.0)) * 10).roundToLong() / 10.0
-                                        "$mbRead MB / $mbTotal MB"
+                                        "$mbRead MB of $mbTotal MB"
                                     } else {
                                         "$mbRead MB downloaded"
                                     }
@@ -892,7 +1135,7 @@ class LiveLocalRuntimeClient(
     private fun ensureArm64Supported() {
         val abis = Build.SUPPORTED_ABIS.toList()
         if (abis.none { it.equals("arm64-v8a", ignoreCase = true) }) {
-            throw IllegalStateException("Ubuntu ARM64 runtime requires an arm64-v8a device (found: ${abis.joinToString()})")
+            throw IllegalStateException("Local runtime requires an arm64-v8a device (found: ${abis.joinToString()})")
         }
     }
 
@@ -901,7 +1144,7 @@ class LiveLocalRuntimeClient(
         val required = listOf("libproot.so", "libtalloc_2.so", "libproot-loader.so")
         val missing = required.filter { !File(nativeLibDir, it).exists() }
         if (missing.isNotEmpty()) {
-            throw IllegalStateException("Bundled PRoot runtime libraries missing (${missing.joinToString()}) in $nativeLibDir")
+            throw IllegalStateException("Bundled runtime libraries missing (${missing.joinToString()})")
         }
     }
 
@@ -945,6 +1188,14 @@ class LiveLocalRuntimeClient(
         }
     }
 
+    internal sealed interface PortProbeResult {
+        data object Free : PortProbeResult
+        data class Healthy(val server: OpenCodeServer) : PortProbeResult
+        data class Starting(val server: OpenCodeServer) : PortProbeResult
+        data object Unauthorized : PortProbeResult
+        data class Busy(val detail: String) : PortProbeResult
+    }
+
     private data class RootfsRelease(
         val fileName: String,
         val url: String,
@@ -960,5 +1211,6 @@ class LiveLocalRuntimeClient(
 
     companion object {
         private const val MAX_TERMINAL_LINES = 350
+        private const val MAX_START_ATTEMPTS = 3
     }
 }

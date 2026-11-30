@@ -1,10 +1,12 @@
 package ai.opencode.app
 
 import ai.opencode.app.runtime.LOCAL_SERVER_DISPLAY_NAME
+import ai.opencode.app.runtime.LOCAL_SERVER_HOST
 import ai.opencode.app.runtime.LOCAL_SERVER_URL
 import ai.opencode.app.runtime.LOCAL_SERVER_USERNAME
 import ai.opencode.app.runtime.LiveLocalRuntimeClient
 import ai.opencode.app.runtime.LocalRuntimeClient
+import ai.opencode.app.runtime.LocalRuntimePhase
 import ai.opencode.app.runtime.LocalRuntimeState
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
@@ -13,15 +15,20 @@ import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.OpenCodeHomeSnapshot
+import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import java.net.InetSocketAddress
+import java.util.concurrent.atomic.AtomicInteger
 
 class LocalRuntimeTests {
     @get:Rule val isolation = TestIsolationRule()
@@ -41,6 +48,102 @@ class LocalRuntimeTests {
         assertEquals(first, second)
         assertEquals(LOCAL_SERVER_URL, client.buildLocalServer().url)
         assertEquals(first, client.buildLocalServer().password)
+    }
+
+    @Test
+    fun portProbeReusesHealthyExistingInstance() = runBlocking {
+        val shared = AppTestShared()
+        val serverSocket = HttpServer.create(InetSocketAddress(LOCAL_SERVER_HOST, 0), 0)
+        val client = LiveLocalRuntimeClient(
+            contextProvider = { error("context not required for port probe") },
+            storeProvider = { shared.store },
+            serverPort = serverSocket.address.port,
+        )
+        val expectedAuth = client.buildLocalServer().basicAuthorization
+        serverSocket.createContext("/api/info") { exchange ->
+            val auth = exchange.requestHeaders.getFirst("Authorization")
+            val code = if (auth == expectedAuth) 200 else 401
+            val payload = """{"version":"2.4.3","pid":1234}""".toByteArray()
+            exchange.sendResponseHeaders(code, payload.size.toLong())
+            exchange.responseBody.use { it.write(payload) }
+        }
+        serverSocket.start()
+        try {
+            val probe = client.probePort()
+            assertTrue(probe is LiveLocalRuntimeClient.PortProbeResult.Healthy)
+            val reused = client.tryReuseOrWaitExistingServer()
+            assertNotNull(reused)
+            assertEquals(LocalRuntimePhase.Running, client.state.value.phase)
+            assertEquals("Everything is ready", client.state.value.stepTitle)
+            assertTrue(client.state.value.serverReady)
+        } finally {
+            serverSocket.stop(0)
+        }
+    }
+
+    @Test
+    fun portProbeWaitsFor503StartingServerAndReuses() = runBlocking {
+        val shared = AppTestShared()
+        val serverSocket = HttpServer.create(InetSocketAddress(LOCAL_SERVER_HOST, 0), 0)
+        val client = LiveLocalRuntimeClient(
+            contextProvider = { error("context not required for port probe") },
+            storeProvider = { shared.store },
+            serverPort = serverSocket.address.port,
+        )
+        val expectedAuth = client.buildLocalServer().basicAuthorization
+        val calls = AtomicInteger(0)
+        serverSocket.createContext("/api/info") { exchange ->
+            val auth = exchange.requestHeaders.getFirst("Authorization")
+            if (auth != expectedAuth) {
+                exchange.sendResponseHeaders(401, -1)
+                exchange.close()
+                return@createContext
+            }
+            val n = calls.incrementAndGet()
+            if (n <= 2) {
+                val payload = """{"code":"service_starting"}""".toByteArray()
+                exchange.sendResponseHeaders(503, payload.size.toLong())
+                exchange.responseBody.use { it.write(payload) }
+            } else {
+                val payload = """{"version":"2.4.3","pid":1234}""".toByteArray()
+                exchange.sendResponseHeaders(200, payload.size.toLong())
+                exchange.responseBody.use { it.write(payload) }
+            }
+        }
+        serverSocket.start()
+        try {
+            val firstProbe = client.probePort()
+            assertTrue(firstProbe is LiveLocalRuntimeClient.PortProbeResult.Starting)
+            val reused = client.tryReuseOrWaitExistingServer()
+            assertNotNull(reused)
+            assertEquals(LocalRuntimePhase.Running, client.state.value.phase)
+        } finally {
+            serverSocket.stop(0)
+        }
+    }
+
+    @Test
+    fun portProbeDetectsUnauthorizedBusyPort() = runBlocking {
+        val shared = AppTestShared()
+        val serverSocket = HttpServer.create(InetSocketAddress(LOCAL_SERVER_HOST, 0), 0)
+        val client = LiveLocalRuntimeClient(
+            contextProvider = { error("context not required for port probe") },
+            storeProvider = { shared.store },
+            serverPort = serverSocket.address.port,
+        )
+        serverSocket.createContext("/api/info") { exchange ->
+            val payload = """{"_tag":"UnauthorizedError"}""".toByteArray()
+            exchange.sendResponseHeaders(401, payload.size.toLong())
+            exchange.responseBody.use { it.write(payload) }
+        }
+        serverSocket.start()
+        try {
+            val probe = client.probePort()
+            assertEquals(LiveLocalRuntimeClient.PortProbeResult.Unauthorized, probe)
+            assertNull(client.tryReuseOrWaitExistingServer())
+        } finally {
+            serverSocket.stop(0)
+        }
     }
 
     @Test

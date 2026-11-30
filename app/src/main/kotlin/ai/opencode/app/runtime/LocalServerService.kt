@@ -52,6 +52,10 @@ class LocalServerService : Service() {
         }
 
         scope.launch {
+            if (runtime.isServerHealthy() && runtime.state.value.serverReady) {
+                updateNotification("Redcode OpenCode server running locally")
+                return@launch
+            }
             runtime.startServerIfReady()
                 .onSuccess {
                     updateNotification("Redcode OpenCode server running locally")
