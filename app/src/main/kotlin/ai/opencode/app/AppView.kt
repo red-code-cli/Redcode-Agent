@@ -1,8 +1,12 @@
 package ai.opencode.app
 
+import ai.opencode.app.runtime.LocalRuntimeClient
+import ai.opencode.app.runtime.LocalRuntimePermissionActions
+import ai.opencode.app.runtime.RuntimeSetupView
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.ui.OpenCodeErrorText
 import ai.opencode.core.ui.OpenCodeShape
+import ai.opencode.core.ui.OpenCodeSpacing
 import ai.opencode.core.ui.OpenCodeSheetHandle
 import ai.opencode.core.ui.OpenCodeSurfaces
 import androidx.compose.ui.unit.sp
@@ -165,6 +169,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
         store.send(AppFeature.Action.PendingSharesRequested)
     }
     val hasHome by store.observe { it.home != null }
+    val localRuntimeMode by store.observe { it.localRuntimeMode }
     val isEditingServer by store.observe { it.isEditingServer }
     val isScanning by store.observe { it.isScanningPairingCode }
     val hasSavedServers by store.observe { it.savedServers.value.isNotEmpty() }
@@ -174,6 +179,18 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val clientTools = clientTools(shareScreenWithAgents)
     LaunchedEffect(store, clientTools) {
         store.send(AppFeature.Action.ClientTools(ClientToolsFeature.Action.ToolsChanged(clientTools)))
+    }
+    val runtime = remember { dependency(LocalRuntimeClient) }
+    val runtimeState by runtime.state.collectAsState()
+    val permissionActions = LocalRuntimePermissionActions.current
+    LaunchedEffect(localRuntimeMode) {
+        if (localRuntimeMode == AppFeature.State.LocalRuntimeMode.Setup) {
+            LaunchBloomController.completeColdLaunch()
+            if (!runtimeState.permissionsPrompted) {
+                runtime.markPermissionsPrompted()
+                permissionActions.requestStandardPermissions()
+            }
+        }
     }
     OpenCodeAppTheme {
         // Media's file viewer renders Markdown files with the transcript's renderer.
@@ -186,6 +203,16 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                 )
                 // The app's one media root: the fullscreen viewer covers the whole Home.
                 MediaView { HomeView(home, welcomeMark = painterResource(R.drawable.opencode_app_mark)) }
+            } else if (localRuntimeMode == AppFeature.State.LocalRuntimeMode.Setup) {
+                RuntimeSetupView(
+                    state = runtimeState,
+                    hasStorageAccess = permissionActions.hasStorageAccess(),
+                    onRequestPermissions = permissionActions.requestRuntimePermissions,
+                    onRetry = { store.send(AppFeature.Action.LocalRuntimeRetryTapped) },
+                    onUseRemoteServer = { store.send(AppFeature.Action.LocalRuntimeUseRemoteTapped) },
+                )
+            } else if (localRuntimeMode == AppFeature.State.LocalRuntimeMode.Starting) {
+                LocalRuntimeStartingView()
             } else if (showsWelcome) {
                 val welcome = store.rememberScope<AppFeature.State, AppFeature.Action, WelcomeFeature.State, WelcomeFeature.Action>(
                     state = { it.welcome },
@@ -202,6 +229,37 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
             if (isScanning) PairingScannerPresenter(store)
             AppAlerts(store)
         }
+        }
+    }
+}
+
+@Composable
+private fun LocalRuntimeStartingView() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(OpenCodeTheme.colors.canvas)
+            .safeDrawingPadding(),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(OpenCodeSpacing.s12),
+        ) {
+            Image(
+                painter = painterResource(R.drawable.opencode_app_mark),
+                contentDescription = null,
+                modifier = Modifier.size(44.dp),
+            )
+            CircularProgressIndicator(
+                modifier = Modifier.size(24.dp),
+                strokeWidth = 2.2.dp,
+            )
+            Text(
+                text = "Starting local Redcode server...",
+                style = OpenCodeTextStyles.subheadline,
+                color = OpenCodeTheme.colors.secondaryText,
+            )
         }
     }
 }

@@ -111,8 +111,7 @@ internal class TranscriptListSelection(
                     if (velocity != 0f) {
                         val step = TranscriptSelectionAutoscroller.step(0f, velocity, dt, scrollBounds())
                         if (step != 0f) {
-                            // Reversed list: later rows are a backward scroll.
-                            scrollBy(-step)
+                            scrollBy(step)
                             scroller.selectionScrolled()
                         }
                     }
@@ -133,13 +132,13 @@ internal class TranscriptListSelection(
         val lastKey = rows.messageItemKey(itemIDs.last())
         val info = state.layoutInfo
         val room = ROOM * density.density
-        // Reversed list: an item's offset counts up from the composer's edge.
-        val contentBottom = info.viewportSize.height - bottomPadding
+        val contentTop = info.beforeContentPadding.toFloat()
+        val contentBottom = (info.viewportSize.height - info.afterContentPadding).toFloat()
         var lower = Float.NEGATIVE_INFINITY
         var upper = Float.POSITIVE_INFINITY
         for (item in info.visibleItemsInfo) {
-            val itemBottom = contentBottom - item.offset
-            val itemTop = itemBottom - item.size
+            val itemTop = contentTop + item.offset
+            val itemBottom = itemTop + item.size
             if (item.key == firstKey) lower = minOf(0f, itemTop - topPadding - room)
             if (item.key == lastKey) upper = maxOf(0f, itemBottom - contentBottom + room)
         }

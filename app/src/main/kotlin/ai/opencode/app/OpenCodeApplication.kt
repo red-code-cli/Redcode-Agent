@@ -1,5 +1,7 @@
 package ai.opencode.app
 
+import ai.opencode.app.runtime.LocalRuntimeClient
+import ai.opencode.app.runtime.LocalServerService
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.haptics.AudioSessionHaptics
@@ -75,6 +77,12 @@ class OpenCodeApplication : Application(), Configuration.Provider {
         AppDependencies.install(this)
         // Open in New Window (tablet multi-instance windows).
         SceneWindows.install()
+        // Silently resume the local Ubuntu OpenCode server when setup has already completed.
+        val localRuntime = dependency(LocalRuntimeClient)
+        if (localRuntime.isManagedRuntimeEnabled && localRuntime.isSetupComplete()) {
+            LocalServerService.startSafely(this)
+            launchScope.launch(Dispatchers.IO) { localRuntime.startServerIfReady() }
+        }
         // The haptics diagnostics trace's `dictating=`/`call=`.
         AudioSessionHaptics.isCallActive = { SceneWindows.all.any { it.isResolved && it.store.state.hasLiveCall } }
         AudioSessionHaptics.isDictating = { SceneWindows.all.any { it.isResolved && it.store.state.home?.dictationActivity != null } }

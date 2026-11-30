@@ -1,5 +1,7 @@
 package ai.opencode.app
 
+import ai.opencode.app.runtime.LOCAL_SERVER_URL
+import ai.opencode.app.runtime.LocalRuntimeClient
 import ai.opencode.core.dependencies.PasteboardClient
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.haptics.Haptic
@@ -129,7 +131,10 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val savedServers: Shared<List<OpenCodeServer>>,
         val cachedHomeSnapshots: Shared<Map<String, CachedHomeSnapshot>>,
         val lastViewedSessionIDs: Shared<Map<String, String>>,
+        val localRuntimeMode: LocalRuntimeMode = LocalRuntimeMode.None,
     ) {
+        enum class LocalRuntimeMode { None, Setup, Starting }
+
         sealed interface Connection {
             data object Idle : Connection
             /** Redeeming a one-time `opencode pair` link for a session token. */
@@ -507,9 +512,12 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data class HomeResponse(val attemptID: Int, val result: Result<OpenCodeHomeSnapshot>, val archived: List<OpenCodeSession> = emptyList()) : Action
         /** Server Flow: the switch's server didn't answer in time. */
         data class ServerSwitchTimedOut(val attemptID: Int) : Action
+        data object LocalRuntimeRetryTapped : Action
+        data object LocalRuntimeUseRemoteTapped : Action
+        data class LocalRuntimeFinished(val result: Result<OpenCodeServer>) : Action
     }
 
-    internal enum class CancelID { Health, Home, Notification, SystemActions, SystemSession, SwitchTimeout }
+    internal enum class CancelID { Health, Home, Notification, SystemActions, SystemSession, SwitchTimeout, LocalRuntime }
 
     private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
 
@@ -593,8 +601,28 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         Action.Task -> {
             migrateSettingsIfNeeded(state.knownServers)
             if (dependency(ExperimentalFeatures).isEnabled(ExperimentalFeature.soundEffects)) dependency(SoundEffectsClient).prepare()
-            // Restored home owns revalidation; never replace its cached list with setup.
+            val runtime = dependency(LocalRuntimeClient)
             val saved = state.savedServer.value
+            if (runtime.isManagedRuntimeEnabled) {
+                if (!runtime.isSetupComplete() && saved == null && state.home == null && state.connection == State.Connection.Idle) {
+                    return startLocalRuntimeSetup(state, runtime)
+                }
+                if (runtime.isSetupComplete()) {
+                    val autoEffect = startLocalRuntimeBackgroundEffect(runtime)
+                    val shouldAutoConnectLocal = (saved == null || saved.url == LOCAL_SERVER_URL) &&
+                        state.connection == State.Connection.Idle && state.home == null
+                    if (shouldAutoConnectLocal) {
+                        return Reduced(state.copy(localRuntimeMode = State.LocalRuntimeMode.Starting), autoEffect)
+                    }
+                    val existing = when {
+                        state.connection != State.Connection.Idle || state.home != null -> Reduced(state)
+                        saved != null -> connect(state.load(saved))
+                        else -> Reduced(state)
+                    }
+                    return Reduced(existing.state, Effect.merge(existing.effect, autoEffect))
+                }
+            }
+            // Restored home owns revalidation; never replace its cached list with setup.
             if (state.connection != State.Connection.Idle || state.home != null) Reduced(state)
             else if (saved != null) connect(state.load(saved))
             // With no last-used server, wait for a scan or an explicit selection.
@@ -690,8 +718,46 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         is Action.HealthResponse -> healthResponse(state, action)
         is Action.HomeResponse -> homeResponse(state, action)
         is Action.ServerSwitchTimedOut -> serverSwitchTimedOut(action.attemptID, state)
+        Action.LocalRuntimeRetryTapped -> startLocalRuntimeSetup(state, dependency(LocalRuntimeClient))
+        Action.LocalRuntimeUseRemoteTapped -> Reduced(
+            state.copy(localRuntimeMode = State.LocalRuntimeMode.None),
+            Effect.cancel(CancelID.LocalRuntime),
+        )
+        is Action.LocalRuntimeFinished -> localRuntimeFinished(state, action.result)
         is Action.Home -> home(state, action.action)
         is Action.Welcome, is Action.ClientTools, is Action.DelegatorClientTools, is Action.VoiceDelegatorLocated, is Action.VoiceOpenSession -> Reduced(state)
+    }
+
+    private fun startLocalRuntimeSetup(state: State, runtime: LocalRuntimeClient): Reduced<State, Action> = Reduced(
+        state.copy(localRuntimeMode = State.LocalRuntimeMode.Setup, errorMessage = null),
+        Effect.run<Action> { send ->
+            send(Action.LocalRuntimeFinished(runtime.ensureSetupAndStart()))
+        }.cancellable(CancelID.LocalRuntime, cancelInFlight = true),
+    )
+
+    private fun startLocalRuntimeBackgroundEffect(runtime: LocalRuntimeClient): Effect<Action> = Effect.run<Action> { send ->
+        send(Action.LocalRuntimeFinished(runtime.startServerIfReady()))
+    }.cancellable(CancelID.LocalRuntime, cancelInFlight = true)
+
+    private fun localRuntimeFinished(state: State, result: Result<OpenCodeServer>): Reduced<State, Action> {
+        val wasWaitingForUi = state.localRuntimeMode != State.LocalRuntimeMode.None
+        val server = result.getOrNull()
+        if (server == null) {
+            if (!wasWaitingForUi) return Reduced(state)
+            return Reduced(state.copy(localRuntimeMode = State.LocalRuntimeMode.Setup))
+        }
+        server.remember()
+        if (state.home == null && (wasWaitingForUi || state.connection == State.Connection.Idle)) {
+            return connect(state.copy(localRuntimeMode = State.LocalRuntimeMode.None).load(server))
+        }
+        val cleared = state.copy(localRuntimeMode = State.LocalRuntimeMode.None)
+        val home = cleared.home
+        if (home != null && home.server.url == LOCAL_SERVER_URL &&
+            home.connection.connectionStatus != HomeConnectionFeature.State.ConnectionStatus.connected
+        ) {
+            return Reduced(cleared, Effect.send(Action.Home(HomeFeature.Action.RetryConnectionTapped)))
+        }
+        return Reduced(cleared)
     }
 
     /**

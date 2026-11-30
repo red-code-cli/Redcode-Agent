@@ -187,15 +187,16 @@ private val transcriptListPositionSaver = listSaver<TranscriptListPosition, Any>
     save = { position ->
         val state = position.state
         // A row not reached yet (its history still loading) stays the one to go back to.
-        position.anchor?.let { (key, offset) -> return@listSaver listOf(state.firstVisibleItemIndex, offset, key) }
+        position.anchor?.let { (key, offset) -> return@listSaver listOf(state.firstVisibleItemIndex, offset, key, false) }
         val key = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == state.firstVisibleItemIndex }?.key as? String
-        listOfNotNull(state.firstVisibleItemIndex, state.firstVisibleItemScrollOffset, key)
+        listOf(state.firstVisibleItemIndex, state.firstVisibleItemScrollOffset, key.orEmpty(), !state.canScrollForward)
     },
     restore = { saved ->
         val index = saved[0] as Int
         val offset = saved[1] as Int
-        val atEnd = index == 0 && offset == 0
-        val anchor = if (atEnd) null else (saved.getOrNull(2) as? String)?.let { it to offset }
+        val atEnd = (saved.getOrNull(3) as? Boolean) ?: false
+        val savedKey = (saved.getOrNull(2) as? String)?.takeIf { it.isNotEmpty() }
+        val anchor = if (atEnd) null else savedKey?.let { it to offset }
         TranscriptListPosition(transcriptListState(index, offset), anchor)
     },
 )
@@ -285,7 +286,7 @@ private fun TranscriptListContent(
     val builder = remember { TranscriptSnapshotBuilder() }
     val dividerDecision = if (mark != null && newDivider.decidedGeneration != mark.generation) mark.entryID to false else null
     val snapshot = builder.build(configuration, newDivider.fitGeneration, dividerDecision)
-    val items = snapshot.items.asReversed()
+    val items = snapshot.items
 
     val agentReveal = remember { TranscriptAgentMessageReveal() }
     val seenKeys = remember { HashSet<Any>() }
@@ -304,8 +305,11 @@ private fun TranscriptListContent(
     previousBuild.showedWorking = showsWorking
     // Rows under an undecided New mark appear at full height, so the decision measures them.
     val marksArrivals = mark != null && newDivider.decidedGeneration != mark.generation
-    if (!firstBuild && newKeys.isNotEmpty() && scroller.isFollowing) {
-        listState.requestScrollToItem(0)
+    if (firstBuild && position.anchor == null && items.isNotEmpty() && items.none { it == TranscriptItemID.Empty }) {
+        listState.requestScrollToItem(items.lastIndex, TranscriptListScroller.END_SCROLL_OFFSET)
+    }
+    if (!firstBuild && newKeys.isNotEmpty() && scroller.isFollowing && items.isNotEmpty()) {
+        listState.requestScrollToItem(items.lastIndex, TranscriptListScroller.END_SCROLL_OFFSET)
         val animates = newKeys.size <= MAX_ARRIVING_ROWS && !marksArrivals && !workingLeft && !reduceMotion
         if (animates) arrivingKeys.addAll(newKeys)
         for (item in items) {
@@ -319,7 +323,7 @@ private fun TranscriptListContent(
         }
     }
 
-    // Not following: the top row holds still (the reversed list would hold the bottom one). Read without observing.
+    // Not following: keep the top visible row pinned when earlier history prepends above it.
     scroller.keys = { currentItems(builder).map { it.key } }
     scroller.reduceMotion = reduceMotion
     if (!scroller.isFollowing && !listState.isScrollInProgress && position.anchor == null) {
@@ -333,7 +337,9 @@ private fun TranscriptListContent(
         lastSendGeneration = configuration.sendGeneration
         if (replySelection.isSelected) replySelection.clear()
         if (scroller.isAtEnd) {
-            listState.requestScrollToItem(0)
+            if (items.isNotEmpty()) {
+                listState.requestScrollToItem(items.lastIndex, TranscriptListScroller.END_SCROLL_OFFSET)
+            }
         } else {
             sentWhileBrowsing = configuration.sendGeneration
         }
@@ -492,12 +498,11 @@ private fun TranscriptListContent(
             val dividerIndex = currentItems(builder).indexOf(TranscriptItemID.NewDivider)
             if (dividerIndex < 0) return@collect
             val divider = info.visibleItemsInfo.firstOrNull { it.key == TranscriptItemID.NewDivider.key }
-            val visibleHeight = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
-            val lastVisible = info.visibleItemsInfo.lastOrNull()?.index ?: return@collect
+            val firstVisible = info.visibleItemsInfo.firstOrNull()?.index ?: return@collect
             val passed = if (divider != null) {
-                NewMessagesPlacement.isPassed(dividerMaxY = (visibleHeight - divider.offset).toFloat(), offsetY = 0f, topInset = 0f)
+                NewMessagesPlacement.isPassed(dividerMaxY = (divider.offset + divider.size).toFloat(), offsetY = 0f, topInset = 0f)
             } else {
-                dividerIndex > lastVisible
+                dividerIndex < firstVisible
             }
             if (passed) {
                 newDivider.passedGeneration = current.generation
@@ -513,9 +518,25 @@ private fun TranscriptListContent(
     val jumpThreshold = with(density) { JUMP_BUTTON_DISTANCE.dp.toPx() }
     LaunchedEffect(listState) {
         snapshotFlow {
-            val awayFromEnd = listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > jumpThreshold
-            awayFromEnd && !scroller.glidingToEnd
+            scroller.distanceToEnd() > jumpThreshold && !scroller.glidingToEnd
         }.collect { currentShowsJump(it) }
+    }
+    LaunchedEffect(listState) {
+        var lastVisibleHeight = 0
+        var wasFollowingAtBottom = true
+        snapshotFlow {
+            val info = listState.layoutInfo
+            val visibleHeight = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
+            Triple(visibleHeight, info.totalItemsCount, !listState.canScrollForward)
+        }.collect { (visibleHeight, totalCount, atEndNow) ->
+            if (lastVisibleHeight > 0 && visibleHeight < lastVisibleHeight && wasFollowingAtBottom && totalCount > 0) {
+                listState.scrollToItem(totalCount - 1, TranscriptListScroller.END_SCROLL_OFFSET)
+                wasFollowingAtBottom = true
+            } else {
+                wasFollowingAtBottom = atEndNow
+            }
+            lastVisibleHeight = visibleHeight
+        }
     }
     LaunchedEffect(listState) {
         snapshotFlow { scroller.isAtEnd }.collect { currentSend(TranscriptAction.TranscriptBrowsingChanged(!it)) }
@@ -526,14 +547,13 @@ private fun TranscriptListContent(
     val currentScrolledUnderHeader by rememberUpdatedState(onScrolledUnderHeader)
     val scrolledUnderHeader = {
         val info = listState.layoutInfo
-        val oldest = info.visibleItemsInfo.lastOrNull()
+        val oldest = info.visibleItemsInfo.firstOrNull()
         if (oldest == null) {
             if (currentConfiguration.entries.isEmpty()) 0f else Float.MAX_VALUE
-        } else if (oldest.index < info.totalItemsCount - 1) {
+        } else if (oldest.index > 0) {
             Float.MAX_VALUE
         } else {
-            val visibleHeight = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
-            maxOf(0f, (oldest.offset + oldest.size - visibleHeight) / density.density)
+            maxOf(0f, -oldest.offset / density.density)
         }
     }
     // Also before the first frame, so the header's bar draws with the rows.
@@ -548,8 +568,8 @@ private fun TranscriptListContent(
     LaunchedEffect(listState) {
         snapshotFlow {
             val info = listState.layoutInfo
-            val last = info.visibleItemsInfo.lastOrNull()?.index ?: -1
-            val nearTop = info.totalItemsCount > 0 && last >= info.totalItemsCount - EARLIER_HISTORY_ROWS
+            val first = info.visibleItemsInfo.firstOrNull()?.index ?: Int.MAX_VALUE
+            val nearTop = info.totalItemsCount > 0 && first < EARLIER_HISTORY_ROWS
             val c = currentConfiguration
             val anchorKey = position.anchor?.first
             val restoring = anchorKey != null && c.entries.isNotEmpty() && currentItems(builder).none { it.key == anchorKey }
@@ -634,7 +654,7 @@ private fun TranscriptListContent(
                 )
                 LazyColumn(
                     state = listState,
-                    reverseLayout = true,
+                    reverseLayout = false,
                     modifier = Modifier.fillMaxSize().testTag("transcript-list")
                         .semantics { customActions = listOf(CustomAccessibilityAction(scrollToTopLabel, scroller::scrollToTop)) }
                         .graphicsLayer { alpha = if (restoreHide.hides) 0f else 1f }
@@ -746,7 +766,7 @@ private fun TranscriptListContent(
     }
 }
 
-private fun currentItems(builder: TranscriptSnapshotBuilder): List<TranscriptItemID> = builder.snapshot.items.asReversed()
+private fun currentItems(builder: TranscriptSnapshotBuilder): List<TranscriptItemID> = builder.snapshot.items
 
 private fun decideNewMessages(
     entryID: String,
@@ -764,8 +784,7 @@ private fun decideNewMessages(
     val markRow = info.visibleItemsInfo.firstOrNull { it.key == markKey }
     // A layout from before the rows changed: decide on the next one.
     if (markRow == null && info.totalItemsCount != items.size) return
-    val visibleHeight = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
-    val fits = scroller.isAtEnd && markRow != null && markRow.offset + markRow.size <= visibleHeight
+    val fits = scroller.isAtEnd && markRow != null && markRow.offset >= 0
     state.decidedGeneration = generation
     if (fits) {
         state.fitGeneration = generation
@@ -774,7 +793,9 @@ private fun decideNewMessages(
         return
     }
     if (!scroller.isAtEnd) return
-    state.landing = scroller.showRowTop(markIndex + 1)
+    val dividerIndex = items.indexOf(TranscriptItemID.NewDivider)
+    val landingIndex = if (dividerIndex >= 0) dividerIndex else markIndex
+    state.landing = scroller.showRowTop(landingIndex)
 }
 
 @Composable

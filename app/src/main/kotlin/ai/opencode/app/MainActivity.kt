@@ -1,5 +1,11 @@
 package ai.opencode.app
 
+import ai.opencode.app.runtime.LocalRuntimeClient
+import ai.opencode.app.runtime.LocalRuntimePermissionActions
+import ai.opencode.app.runtime.LocalServerService
+import ai.opencode.app.runtime.RuntimePermissionActions
+import ai.opencode.app.runtime.hasRuntimeStoragePermission
+import ai.opencode.app.runtime.runtimeInitialPermissions
 import ai.opencode.feature.system.LeftToRight
 import ai.opencode.feature.system.NotificationDestination
 import ai.opencode.feature.system.SystemAction
@@ -23,8 +29,16 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.CompletableDeferred
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.os.SystemClock
+import android.provider.Settings
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import android.view.KeyEvent
 import android.view.ViewGroup
 import android.view.Window
@@ -63,6 +77,10 @@ class MainActivity : ComponentActivity() {
     private val localNetworkLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         localNetworkRequest?.complete(granted)
         localNetworkRequest = null
+    }
+    private var runtimeStorageGranted by mutableStateOf(false)
+    private val runtimePermissionsLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        runtimeStorageGranted = hasRuntimeStoragePermission(this)
     }
     private var removeRequesters: List<() -> Unit> = emptyList()
 
@@ -110,9 +128,16 @@ class MainActivity : ComponentActivity() {
         lifecycle.addObserver(
             LifecycleEventObserver { _, event ->
                 when (event) {
-                    Lifecycle.Event.ON_START -> store.send(AppFeature.Action.ForegroundChanged(true))
+                    Lifecycle.Event.ON_START -> {
+                        store.send(AppFeature.Action.ForegroundChanged(true))
+                        val runtime = runCatching { dependency(LocalRuntimeClient) }.getOrNull()
+                        if (runtime != null && runtime.isManagedRuntimeEnabled && runtime.isSetupComplete()) {
+                            LocalServerService.startSafely(this)
+                        }
+                    }
                     // Take what the share sheet left.
                     Lifecycle.Event.ON_RESUME -> {
+                        runtimeStorageGranted = hasRuntimeStoragePermission(this)
                         SceneWindows.resumed(root)
                         store.send(AppFeature.Action.PendingSharesRequested)
                         registerPermissionRequesters()
@@ -133,7 +158,20 @@ class MainActivity : ComponentActivity() {
             PerfFrameSampler.startIfRequested()
         }
         keepCallOnBack()
-        setContent { DevToolsOverlay { AppView(store) } }
+        runtimeStorageGranted = hasRuntimeStoragePermission(this)
+        setContent {
+            DevToolsOverlay {
+                CompositionLocalProvider(
+                    LocalRuntimePermissionActions provides RuntimePermissionActions(
+                        hasStorageAccess = { runtimeStorageGranted },
+                        requestStandardPermissions = { requestRuntimePermissions(allowAllFilesSettings = false) },
+                        requestRuntimePermissions = { requestRuntimePermissions(allowAllFilesSettings = true) },
+                    ),
+                ) {
+                    AppView(store)
+                }
+            }
+        }
         window.decorView.viewTreeObserver.addOnTouchModeChangeListener { inTouchMode ->
             touchModeLeft = if (inTouchMode) null else TouchModeExit(SystemClock.uptimeMillis(), currentFocus != null)
         }
@@ -196,6 +234,28 @@ class MainActivity : ComponentActivity() {
             microphoneLauncher.launch(Manifest.permission.RECORD_AUDIO)
         }
         return pending.await()
+    }
+
+    private fun requestRuntimePermissions(allowAllFilesSettings: Boolean) {
+        val missing = runtimeInitialPermissions().filter {
+            checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
+        }
+        if (missing.isNotEmpty()) {
+            runtimePermissionsLauncher.launch(missing.toTypedArray())
+            return
+        }
+        if (allowAllFilesSettings && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !Environment.isExternalStorageManager()) {
+            runCatching {
+                startActivity(
+                    Intent(
+                        Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                        Uri.parse("package:$packageName"),
+                    ),
+                )
+            }.onFailure {
+                runCatching { startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
+            }
+        }
     }
 
     /** The splash's day/night colour follows the app's night mode, so that mirrors Appearance. */

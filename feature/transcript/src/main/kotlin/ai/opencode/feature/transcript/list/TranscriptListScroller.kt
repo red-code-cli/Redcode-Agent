@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-/** The scrolls the transcript list makes itself. The list is reversed: index 0 is the newest row. */
+/** The scrolls the transcript list makes itself. Index 0 is the oldest row; lastIndex is the newest row. */
 internal class TranscriptListScroller(
     val state: LazyListState,
     private val scope: CoroutineScope,
@@ -45,21 +45,28 @@ internal class TranscriptListScroller(
 
     private var glide: Job? = null
 
-    val isAtEnd: Boolean get() = !state.canScrollBackward
+    val isAtEnd: Boolean get() = !state.canScrollForward
 
     val isFollowing: Boolean get() = isAtEnd && !selectionHoldsEnd
 
     val isCoasting: Boolean get() = state.isScrollInProgress || glidingToEnd || borrowed != null
+
+    fun snapToEnd() {
+        val last = state.layoutInfo.totalItemsCount - 1
+        if (last >= 0) state.requestScrollToItem(last, END_SCROLL_OFFSET)
+    }
 
     fun scrollToEnd() {
         if (selection.isSelected) selection.clear()
         selectionHoldsEnd = false
         cancelBorrowedDrag()
         glide?.cancel()
+        val last = state.layoutInfo.totalItemsCount - 1
+        if (last < 0) return
         glidingToEnd = true
         val job = scope.launch {
             if (reduceMotion) {
-                state.scrollToItem(0)
+                state.scrollToItem(last, END_SCROLL_OFFSET)
                 return@launch
             }
             val screen = visibleHeight()
@@ -67,7 +74,8 @@ internal class TranscriptListScroller(
             val measured = distanceToEnd()
             val far = if (measured != null) measured > screen * CUT_SCREENS else estimatedDistanceToEnd() > screen * ESTIMATE_CUT_SCREENS
             if (far) {
-                state.scrollToItem(0, cutTo)
+                state.scrollToItem(last, END_SCROLL_OFFSET)
+                state.scrollBy(-cutTo.toFloat())
             }
             glideToEnd(if (far) cutTo else measured ?: estimatedDistanceToEnd(), exact = far || measured != null)
         }
@@ -80,16 +88,25 @@ internal class TranscriptListScroller(
         return info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
     }
 
+    fun distanceToEndOrNull(): Int? = distanceToEnd()
+
     private fun distanceToEnd(): Int? {
-        val newest = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 } ?: return null
-        return maxOf(0, -newest.offset)
+        val info = state.layoutInfo
+        val lastIndex = info.totalItemsCount - 1
+        if (lastIndex < 0) return 0
+        val newest = info.visibleItemsInfo.firstOrNull { it.index == lastIndex } ?: return null
+        val viewportBottom = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
+        return maxOf(0, newest.offset + newest.size - viewportBottom)
     }
 
     private fun estimatedDistanceToEnd(): Int {
-        val rows = state.layoutInfo.visibleItemsInfo
-        val newestShown = rows.minByOrNull { it.index } ?: return Int.MAX_VALUE
+        val info = state.layoutInfo
+        val rows = info.visibleItemsInfo
+        val newestShown = rows.maxByOrNull { it.index } ?: return Int.MAX_VALUE
+        val remaining = (info.totalItemsCount - 1 - newestShown.index).coerceAtLeast(0)
         val averageHeight = rows.sumOf { it.size } / rows.size
-        return maxOf(0, -newestShown.offset) + newestShown.index * averageHeight
+        val viewportBottom = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
+        return maxOf(0, newestShown.offset + newestShown.size - viewportBottom) + remaining * averageHeight
     }
 
     private suspend fun glideToEnd(start: Int, exact: Boolean) {
@@ -106,10 +123,10 @@ internal class TranscriptListScroller(
                 val target = distanceToEnd()?.let { travelled + it } ?: if (exact) start.toFloat() else travelled + estimatedDistanceToEnd()
                 val fraction = ((now - begin).toFloat() / duration).coerceIn(0f, 1f)
                 val position = target * JUMP_EASING.transform(fraction)
-                travelled -= scrollBy(-(position - travelled))
+                travelled += scrollBy(position - travelled)
                 if (fraction >= 1f || distanceToEnd() == 0 || now - begin > limit) break
             }
-            distanceToEnd()?.let { if (it > 0) scrollBy(-it.toFloat()) }
+            distanceToEnd()?.let { if (it > 0) scrollBy(it.toFloat()) }
         }
     }
 
@@ -127,7 +144,7 @@ internal class TranscriptListScroller(
             toggle = null
             return
         }
-        val toggled = Toggle(key, rowTop(row.offset, row.size), row.size, isAtEnd)
+        val toggled = Toggle(key, row.offset, row.size, isAtEnd)
         toggle = toggled
         resizeHold?.cancel()
         if (!toggled.atEnd) hold { holdToggledRow(toggled) }
@@ -138,13 +155,17 @@ internal class TranscriptListScroller(
         val toggled = toggle
         if (toggled != null && toggled.key == key) {
             toggled.target = target
-            if (toggled.atEnd && target - toggled.height > maxOf(toggled.top, 0) && resizeHold?.isActive != true) {
-                hold { holdToggledRow(toggled) }
+            if (toggled.atEnd) {
+                snapToEnd()
+                return
             }
-            if (toggled.atEnd || resizeHold?.isActive == true) return
+            if (resizeHold?.isActive == true) return
         }
-        val nearEnd = state.firstVisibleItemIndex == 0 && state.firstVisibleItemScrollOffset <= nearEndDistance
-        if (nearEnd && !selectionHoldsEnd) return
+        val nearEnd = !state.canScrollForward || (distanceToEnd()?.let { it <= nearEndDistance } == true)
+        if (nearEnd && !selectionHoldsEnd) {
+            snapToEnd()
+            return
+        }
         hold { holdTopRow(keys()) }
     }
 
@@ -170,72 +191,41 @@ internal class TranscriptListScroller(
     private fun visibleSizes(): List<Int> = state.layoutInfo.visibleItemsInfo.map { it.size }
 
     private fun holdToggledRow(toggled: Toggle) {
-        val row = state.layoutInfo.visibleItemsInfo.firstOrNull { it.key == toggled.key } ?: return
         val index = keys().indexOf(toggled.key)
         if (index < 0) return
-        val height = visibleHeight()
-        var top = toggled.top
         if (toggled.atEnd) {
-            // Decided from the target height: the current one is a frame old.
-            val room = maxOf(toggled.top, 0)
-            val growth = toggled.target - toggled.height
-            if (growth <= room) {
-                state.requestScrollToItem(0)
-                return
-            }
-            val grown = (row.size - toggled.height).coerceIn(0, growth)
-            top = toggled.top - room * grown / growth
+            snapToEnd()
+            return
         }
-        if (index + 1 < keys().size) {
-            // Pinned by the row above: pinning its own bottom trails the growth by a frame.
-            state.requestScrollToItem(index + 1, -(height - top))
-        } else {
-            state.requestScrollToItem(index, -(height - top - row.size))
-        }
+        state.requestScrollToItem(index, -toggled.top)
     }
-
-    private fun rowTop(offset: Int, size: Int): Int = visibleHeight() - offset - size
 
     var keys: () -> List<Any> = { emptyList() }
 
     fun scrollToTop(): Boolean {
         cancelBorrowedDrag()
-        val last = state.layoutInfo.totalItemsCount - 1
-        if (last < 0) return false
-        scope.launch { state.animateScrollToItem(last) }
+        if (state.layoutInfo.totalItemsCount <= 0) return false
+        scope.launch { state.animateScrollToItem(0) }
         return true
     }
 
     private fun holdRowTop(key: Any, keys: List<Any>) {
         val row = state.layoutInfo.visibleItemsInfo.firstOrNull { it.key == key } ?: return
-        // Looked up in this composition's rows: new rows shift every index.
         val index = keys.indexOf(key)
         if (index < 0) return
-        if (index + 1 < keys.size) {
-            state.requestScrollToItem(index + 1, -(row.offset + row.size))
-        } else {
-            state.requestScrollToItem(index, -row.offset)
-        }
+        state.requestScrollToItem(index, -row.offset)
     }
 
     fun holdTopRow(keys: List<Any>) {
-        val top = state.layoutInfo.visibleItemsInfo.lastOrNull() ?: return
+        val top = state.layoutInfo.visibleItemsInfo.firstOrNull() ?: return
         holdRowTop(top.key, keys)
     }
 
     fun showRowTop(index: Int): Job = scope.launch {
         holdsEarlierHistory = true
         snapshotFlow { state.layoutInfo }.drop(1).first()
-        if (state.layoutInfo.visibleItemsInfo.none { it.index == index }) {
-            if (index >= state.layoutInfo.totalItemsCount) return@launch
-            state.scrollToItem(index)
-        }
-        val info = state.layoutInfo
-        val row = info.visibleItemsInfo.firstOrNull { it.index == index } ?: return@launch
-        val visibleHeight = info.viewportSize.height - info.beforeContentPadding - info.afterContentPadding
-        // Offsets count up from the bottom.
-        val distance = (row.offset + row.size - visibleHeight).toFloat()
-        if (reduceMotion) state.scrollBy(distance) else state.animateScrollBy(distance)
+        if (index !in 0 until state.layoutInfo.totalItemsCount) return@launch
+        if (reduceMotion) state.scrollToItem(index) else state.animateScrollToItem(index)
     }
 
     fun selectionActiveChanged(active: Boolean, byReader: Boolean) {
@@ -293,14 +283,14 @@ internal class TranscriptListScroller(
                     run = startBorrowedDrag()
                     if (run == null) return
                 }
-                // Reversed list: a finger moving down scrolls forward.
-                run.steps.trySend(BorrowedStep.Move(event.dy))
+                // Non-reversed list: a finger moving down scrolls backward.
+                run.steps.trySend(BorrowedStep.Move(-event.dy))
             }
             is TranscriptBorrowedDrag.Event.Ended -> {
                 borrowedHeld = false
                 val run = borrowed ?: return
                 run.released = true
-                run.steps.trySend(BorrowedStep.Fling(event.velocity))
+                run.steps.trySend(BorrowedStep.Fling(-event.velocity))
                 run.steps.close()
             }
         }
@@ -361,6 +351,8 @@ internal class TranscriptListScroller(
         val JUMP_EASING = CubicBezierEasing(0.2f, 0f, 0f, 1f)
 
         const val JUMP_LIMIT_SECONDS = 1.5
+
+        const val END_SCROLL_OFFSET = 1_000_000
 
         const val RESIZE_START_MILLIS = 100L
         const val SETTLED_FRAMES = 3
