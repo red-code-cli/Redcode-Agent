@@ -1,7 +1,6 @@
 package ai.opencode.app.update
 
 import ai.opencode.app.AppTestShared
-import ai.opencode.app.eventually
 import ai.opencode.app.runtime.LOCAL_SERVER_DEFAULT_PASSWORD
 import ai.opencode.app.runtime.LOCAL_SERVER_DISPLAY_NAME
 import ai.opencode.app.runtime.LOCAL_SERVER_URL
@@ -15,6 +14,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import com.sun.net.httpserver.HttpServer
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import okhttp3.OkHttpClient
 import org.junit.After
@@ -84,6 +85,16 @@ class AppUpdateTests {
             throw UnsupportedOperationException("Unexpected Context call in unit test: ${method.name}")
         } as Context
 
+    private suspend fun waitUntil(timeoutMs: Long = 8_000L, condition: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (!condition()) {
+            if (System.currentTimeMillis() >= deadline) {
+                throw AssertionError("Timed out after ${timeoutMs}ms waiting for condition")
+            }
+            delay(20L)
+        }
+    }
+
     @Test
     fun versionComparisonHandlesSemverAndCiBuilds() {
         val ciRelease = UpdateReleaseMetadata(
@@ -143,7 +154,7 @@ class AppUpdateTests {
     }
 
     @Test
-    fun launchCheckDetectsNewReleaseAndLaterRemindsOnNextLaunch() = runTest {
+    fun launchCheckDetectsNewReleaseAndLaterRemindsOnNextLaunch() = runBlocking {
         val tempDir = newTempDir()
         val shared = AppTestShared()
         val apkBytes = dummyApkBytes("release-0.2.0")
@@ -237,7 +248,7 @@ class AppUpdateTests {
         val firstLaunchManager = buildManager(installedV1)
         firstLaunchManager.checkOnAppLaunch()
 
-        eventually { firstLaunchManager.state.value.isDialogVisible }
+        waitUntil { firstLaunchManager.state.value.isDialogVisible }
         assertEquals("0.2.0", firstLaunchManager.state.value.availableRelease?.versionName)
         assertEquals(UpdatePhase.Available, firstLaunchManager.state.value.phase)
         assertFalse(firstLaunchManager.state.value.isMandatory)
@@ -303,7 +314,7 @@ class AppUpdateTests {
     }
 
     @Test
-    fun downloaderResumesPartialTransferAndVerifiesSignatureAndInstallsAndPreservesRuntimeData() = runTest {
+    fun downloaderResumesPartialTransferAndVerifiesSignatureAndInstallsAndPreservesRuntimeData() = runBlocking {
         val baseDir = newTempDir()
         val shared = AppTestShared()
 
@@ -433,11 +444,11 @@ class AppUpdateTests {
         )
 
         manager.checkOnAppLaunch()
-        eventually { manager.state.value.availableRelease != null }
+        waitUntil { manager.state.value.availableRelease != null }
 
         manager.startUpdate()
         // Without Unknown App Sources permission, transitions cleanly to PermissionRequired after verifying APK.
-        eventually { manager.state.value.phase == UpdatePhase.PermissionRequired }
+        waitUntil { manager.state.value.phase == UpdatePhase.PermissionRequired }
         assertEquals("bytes=$partialPrefixLen-", sawRangeHeader)
         assertNotNull(manager.state.value.downloadedApkPath)
         assertEquals(fullApk.size.toLong(), manager.state.value.downloadedBytes)
@@ -448,7 +459,7 @@ class AppUpdateTests {
         fakeInstallPlatform.canInstall = true
         manager.onHostResumed(canInstallPackages = true)
 
-        eventually { fakeInstallPlatform.installCalls == 1 }
+        waitUntil { fakeInstallPlatform.installCalls == 1 }
         assertEquals(UpdatePhase.Installing, manager.state.value.phase)
 
         // Simulate installer success + relaunch under new version 0.2.0 (25).
@@ -478,7 +489,7 @@ class AppUpdateTests {
             connectivityMonitorEnabled = false,
         )
         postUpdateManager.checkOnAppLaunch()
-        eventually { postUpdateManager.state.value.phase == UpdatePhase.Idle }
+        waitUntil { postUpdateManager.state.value.phase == UpdatePhase.Idle }
         assertEquals("0.2.0", postUpdateManager.state.value.currentVersionName)
         assertFalse(postUpdateManager.state.value.isDialogVisible)
 
