@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · पुन: प्रयास गर्दै</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode सर्भरमा जडान गर्न सकिएन</string>
+    <string name="server_error_unreachable">Redcode सर्भरमा जडान गर्न सकिएन</string>
     <string name="server_error_folder_gone">फोल्डर अब छैन</string>
-    <string name="server_error_uploads_unsupported">यो सर्भरले फाइल संलग्नकहरू समर्थन गर्दैन। कम्प्युटरमा OpenCode अपडेट गर्नुहोस्।</string>
-    <string name="server_error_archiving_unsupported">यो सर्भरले अभिलेख राख्न समर्थन गर्दैन। आफ्नो कम्प्युटरमा OpenCode अपडेट गर्नुहोस्।</string>
+    <string name="server_error_uploads_unsupported">यो सर्भरले फाइल संलग्नकहरू समर्थन गर्दैन। कम्प्युटरमा Redcode अपडेट गर्नुहोस्।</string>
+    <string name="server_error_archiving_unsupported">यो सर्भरले अभिलेख राख्न समर्थन गर्दैन। आफ्नो कम्प्युटरमा Redcode अपडेट गर्नुहोस्।</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode लाई तपाईंको स्थानीय नेटवर्कका उपकरणहरूसँग जडान गर्ने अनुमति छैन। सेटिङहरूमा OpenCode का लागि नजिकका उपकरणहरूको अनुमति दिनुहोस्, अनि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="server_local_network_denied">Redcode लाई तपाईंको स्थानीय नेटवर्कका उपकरणहरूसँग जडान गर्ने अनुमति छैन। सेटिङहरूमा Redcode का लागि नजिकका उपकरणहरूको अनुमति दिनुहोस्, अनि फेरि प्रयास गर्नुहोस्।</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">शीर्षक नभएको सत्र</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">यो जोडा बनाउने कोडको म्याद सकियो वा पहिले नै प्रयोग भयो। `opencode pair --remote` फेरि चलाउनुहोस्।</string>
-    <string name="server_error_pairing_unsupported">यो सर्भरले जोडा बनाउने लिङ्कहरू समर्थन गर्दैन। कम्प्युटरमा OpenCode अपडेट गर्नुहोस् वा सर्भर आफैँ प्रविष्ट गर्नुहोस्।</string>
+    <string name="server_error_pairing_unsupported">यो सर्भरले जोडा बनाउने लिङ्कहरू समर्थन गर्दैन। कम्प्युटरमा Redcode अपडेट गर्नुहोस् वा सर्भर आफैँ प्रविष्ट गर्नुहोस्।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">मान्य HTTP वा HTTPS सर्भर URL प्रविष्ट गर्नुहोस्।</string>

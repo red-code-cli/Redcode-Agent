@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Tiks parādīts skenējams kods vai ielīmējama saite. Darbojas jebkurā tīklā.</string>
     <string name="settings_onboarding_other_ways_paste_link">Ielīmēt pāra savienošanas saiti</string>
     <string name="settings_onboarding_other_ways_enter_address">Ievadīt servera adresi</string>
-    <string name="settings_onboarding_other_ways_install_header">Vēl nav OpenCode?</string>
+    <string name="settings_onboarding_other_ways_install_header">Vēl nav Redcode?</string>
     <string name="settings_onboarding_other_ways_install">Citi instalēšanas veidi</string>
     <string name="settings_onboarding_command_copy_description">Kopēt %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">OpenCode pāra savienošanas kods klēpjdatorā un tālruņa kamera, kas to skenē</string>
-    <string name="settings_onboarding_scene_story_description">Cilvēks diktē uzdevumu tālrunī, OpenCode to izpilda klēpjdatorā un uzņem ekrānuzņēmumu, kas tiek nosūtīts uz tālruni</string>
+    <string name="settings_onboarding_scene_pairing_description">Redcode pāra savienošanas kods klēpjdatorā un tālruņa kamera, kas to skenē</string>
+    <string name="settings_onboarding_scene_story_description">Cilvēks diktē uzdevumu tālrunī, Redcode to izpilda klēpjdatorā un uzņem ekrānuzņēmumu, kas tiek nosūtīts uz tālruni</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Dokumentācija</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Papildini, / komandām, @ kontekstam…</string>
     <string name="settings_onboarding_desktop_back_to_app">Atpakaļ uz lietotni</string>
     <string name="settings_onboarding_desktop_pairing_title">Savieno pārī</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Pievieno citu ierīci šī datora OpenCode serverim.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Pievieno citu ierīci šī datora Redcode serverim.</string>
     <string name="settings_onboarding_desktop_pair_device">Savienot ierīci pārī</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Skenē kodu ar OpenCode lietotni citā ierīcē vai kopē saiti.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Skenē kodu ar Redcode lietotni citā ierīcē vai kopē saiti.</string>
     <string name="settings_onboarding_desktop_copy_link">Kopēt saiti</string>
     <string name="settings_onboarding_desktop_pair_expires">Derīgs vēl 4:52 · Jauns kods</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Jauns</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\njebkur.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode jebkur.</string>
+    <string name="settings_onboarding_headline">Redcode\njebkur.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode jebkur.</string>
     <string name="settings_onboarding_subhead">Sāc uzdevumus, atbildi uz jautājumiem un pārskati izmaiņas, neesot pie datora.</string>
-    <string name="settings_onboarding_instruction">Datorā atver OpenCode un dodies uz Iestatījumi → Savieno pārī.</string>
+    <string name="settings_onboarding_instruction">Datorā atver Redcode un dodies uz Iestatījumi → Savieno pārī.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Pievieno Android lejupielādes pogu un parādi man</string>

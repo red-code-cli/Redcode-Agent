@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">कॉल</string>
-    <string name="voice_notification_channel_description">जारी OpenCode कॉल</string>
+    <string name="voice_notification_channel_description">जारी Redcode कॉल</string>
     <string name="voice_notification_connecting">कनेक्ट हो रहा है…</string>
     <string name="voice_notification_reconnecting">फिर से कनेक्ट हो रहा है…</string>
     <string name="voice_notification_call_ended">कॉल खत्म हुई</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">तैयार</string>
     <string name="voice_provider_state_no_key">कुंजी नहीं है</string>
-    <string name="voice_provider_state_needs_update">OpenCode अपडेट करें</string>
+    <string name="voice_provider_state_needs_update">Redcode अपडेट करें</string>
     <string name="voice_provider_state_offline">ऑफ़लाइन</string>
     <string name="voice_provider_place_phone">यह फ़ोन</string>
     <string name="voice_provider_brand_openai_account">आपका OpenAI खाता</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">आपके सर्वर पर कुंजी</string>
     <string name="voice_key_source_phone_footer">कॉल में आपकी अपनी OpenAI या xAI कुंजी का उपयोग होता है।</string>
     <string name="voice_key_source_server_footer">कॉल में आपके सर्वर की %1$s कुंजी का उपयोग होता है।</string>
-    <string name="voice_key_source_opencode_footer">कॉल का शुल्क आपके OpenCode Console वर्कस्पेस से लिया जाता है।</string>
+    <string name="voice_key_source_opencode_footer">कॉल का शुल्क आपके Redcode Console वर्कस्पेस से लिया जाता है।</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">इस फ़ोन पर सेट अप करें</string>
     <string name="voice_fix_choose_provider">प्रोवाइडर चुनें</string>
-    <string name="voice_fix_update_opencode">OpenCode अपडेट करें</string>
-    <string name="voice_diagnosis_needs_update">वॉइस कॉल के लिए %1$s पर OpenCode का नया संस्करण चाहिए।</string>
-    <string name="voice_diagnosis_your_server_needs_update">वॉइस कॉल के लिए आपके सर्वर पर OpenCode का नया संस्करण चाहिए।</string>
+    <string name="voice_fix_update_opencode">Redcode अपडेट करें</string>
+    <string name="voice_diagnosis_needs_update">वॉइस कॉल के लिए %1$s पर Redcode का नया संस्करण चाहिए।</string>
+    <string name="voice_diagnosis_your_server_needs_update">वॉइस कॉल के लिए आपके सर्वर पर Redcode का नया संस्करण चाहिए।</string>
     <string name="voice_diagnosis_no_key">%1$s पर वॉइस कॉल के लिए कुंजी नहीं है।</string>
     <string name="voice_diagnosis_your_server_no_key">आपके सर्वर पर वॉइस कॉल के लिए कुंजी नहीं है।</string>
     <string name="voice_diagnosis_unreachable">%1$s से कनेक्ट नहीं हो सके।</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">अपने सेशन से बात करने के लिए सेटिंग्स में माइक्रोफ़ोन की अनुमति दें।</string>
     <string name="voice_error_audio_format_unavailable">ऑडियो हार्डवेयर का फ़ॉर्मैट समर्थित नहीं है।</string>
     <string name="voice_error_audio_engine_rejected">कॉल का ऑडियो शुरू नहीं हो सका। थोड़ी देर में फिर से कोशिश करें।</string>
-    <string name="voice_error_server_unsupported">वॉइस कॉल के लिए इस सर्वर पर OpenCode का नया संस्करण चाहिए</string>
+    <string name="voice_error_server_unsupported">वॉइस कॉल के लिए इस सर्वर पर Redcode का नया संस्करण चाहिए</string>
     <string name="voice_error_invalid_server_url">वॉइस शुरू नहीं हो सकी: मान्य HTTP या HTTPS सर्वर URL दर्ज करें।</string>
     <string name="voice_error_invalid_response">वॉइस शुरू नहीं हो सकी: सर्वर से अमान्य प्रतिक्रिया मिली।</string>
     <string name="voice_error_start_voice_detail">वॉइस शुरू नहीं हो सकी: %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">सेशन</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live सीधे स्क्रीन पर खुले सेशन को काम सौंपता है। OpenCode सेशन का उपयोग करने के लिए OpenAI वॉइस प्रोवाइडर चुनें।</string>
-    <string name="voice_delegator_unavailable_engine">%1$s सीधे स्क्रीन पर खुले सेशन को काम सौंपता है। OpenCode सेशन का उपयोग करने के लिए वॉइस मॉडल को GPT-Live पर बदलें।</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live सीधे स्क्रीन पर खुले सेशन को काम सौंपता है। Redcode सेशन का उपयोग करने के लिए OpenAI वॉइस प्रोवाइडर चुनें।</string>
+    <string name="voice_delegator_unavailable_engine">%1$s सीधे स्क्रीन पर खुले सेशन को काम सौंपता है। Redcode सेशन का उपयोग करने के लिए वॉइस मॉडल को GPT-Live पर बदलें।</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d सेकंड</string>

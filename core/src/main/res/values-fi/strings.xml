@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Agentin valinta</string>
     <string name="core_experiment_hide_models_title">Piilota käyttämättömät mallit</string>
     <string name="core_experiment_background_call_intent_title">Taustapuhelun pikavalinta</string>
-    <string name="core_experiment_voice_session_delegator_title">OpenCode-istuntojen delegointi</string>
+    <string name="core_experiment_voice_session_delegator_title">Redcode-istuntojen delegointi</string>
     <string name="core_experiment_share_screen_with_agents_title">Jaa näyttö agenteille</string>
     <string name="core_experiment_inbox_sidebar_title">Saapuneiden sivupalkki</string>
     <string name="core_experiment_session_live_activity_title">Istunnon reaaliaikaiset päivitykset</string>

@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">ตรวจสอบตัวสะกดหรือลองค้นหาใหม่</string>
     <string name="composer_model_load_failed_title">โหลดโมเดลไม่ได้</string>
     <string name="composer_model_empty_title">ไม่มีโมเดล</string>
-    <string name="composer_model_empty_message">เชื่อมต่อผู้ให้บริการใน OpenCode บนคอมพิวเตอร์ แล้วลองอีกครั้ง</string>
+    <string name="composer_model_empty_message">เชื่อมต่อผู้ให้บริการใน Redcode บนคอมพิวเตอร์ แล้วลองอีกครั้ง</string>
     <string name="composer_model_unfavorite">เลิกชื่นชอบ</string>
     <string name="composer_model_favorite">ชื่นชอบ</string>
     <string name="composer_model_choose_description">เลือกโมเดล</string>
@@ -176,7 +176,7 @@
     <string name="composer_photo_viewer_image_label">รูปภาพแนบ %1$d จาก %2$d</string>
     <string name="composer_photo_viewer_image_format">รูปภาพ</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">ปิดการเข้าถึงไมโครโฟนของ OpenCode อยู่ เปิดได้ในการตั้งค่า</string>
+    <string name="composer_dictation_microphone_denied">ปิดการเข้าถึงไมโครโฟนของ Redcode อยู่ เปิดได้ในการตั้งค่า</string>
     <string name="composer_dictation_locale_unsupported">ยังไม่รองรับการพิมพ์ด้วยเสียงในภาษาของคุณ</string>
     <string name="composer_dictation_audio_unavailable">การพิมพ์ด้วยเสียงเริ่มเซสชันเสียงไม่ได้</string>
     <string name="composer_dictation_recognizer_failed">ถอดเสียงเป็นข้อความไม่ได้ (ข้อผิดพลาด %1$d)</string>
@@ -195,7 +195,7 @@
     <string name="composer_request_reason_description">เหตุผล</string>
     <string name="composer_request_failed">คำขอล้มเหลว</string>
     <!-- Location -->
-    <string name="composer_location_denied">ปิดการเข้าถึงตำแหน่งของ OpenCode อยู่ เปิดได้ในการตั้งค่า</string>
+    <string name="composer_location_denied">ปิดการเข้าถึงตำแหน่งของ Redcode อยู่ เปิดได้ในการตั้งค่า</string>
     <string name="composer_location_unavailable">ค้นหาตำแหน่งของคุณไม่ได้</string>
     <string name="composer_request_yes">ใช่</string>
     <string name="composer_request_no">ไม่</string>

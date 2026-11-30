@@ -195,8 +195,8 @@ class VoiceServerPickerTests {
         shared.read {
             assertEquals(VoiceKeySource.OpenCode, settings.keySource)
             assertEquals("Key on Your Server", settings.keyRowTitle)
-            assertEquals("OpenCode", settings.keyBadgeTitle)
-            assertEquals("Calls are billed to your OpenCode Console workspace.", settings.keySource.footer)
+            assertEquals("Redcode", settings.keyBadgeTitle)
+            assertEquals("Calls are billed to your Redcode Console workspace.", settings.keySource.footer)
 
         }
         shared.set(

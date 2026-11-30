@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · পুনরায় চেষ্টা করা হচ্ছে</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode সার্ভারে সংযোগ করা যায়নি</string>
+    <string name="server_error_unreachable">Redcode সার্ভারে সংযোগ করা যায়নি</string>
     <string name="server_error_folder_gone">ফোল্ডারটি আর নেই</string>
-    <string name="server_error_uploads_unsupported">এই সার্ভার ফাইল সংযুক্তি সমর্থন করে না। কম্পিউটারে OpenCode আপডেট করুন।</string>
-    <string name="server_error_archiving_unsupported">এই সার্ভারে সংরক্ষণাগারে রাখা যায় না। আপনার কম্পিউটারে OpenCode আপডেট করুন।</string>
+    <string name="server_error_uploads_unsupported">এই সার্ভার ফাইল সংযুক্তি সমর্থন করে না। কম্পিউটারে Redcode আপডেট করুন।</string>
+    <string name="server_error_archiving_unsupported">এই সার্ভারে সংরক্ষণাগারে রাখা যায় না। আপনার কম্পিউটারে Redcode আপডেট করুন।</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode-এর আপনার স্থানীয় নেটওয়ার্কের ডিভাইসে সংযোগ করার অনুমতি নেই। সেটিংসে OpenCode-এর জন্য কাছাকাছি ডিভাইসের অনুমতি চালু করে আবার চেষ্টা করুন।</string>
+    <string name="server_local_network_denied">Redcode-এর আপনার স্থানীয় নেটওয়ার্কের ডিভাইসে সংযোগ করার অনুমতি নেই। সেটিংসে Redcode-এর জন্য কাছাকাছি ডিভাইসের অনুমতি চালু করে আবার চেষ্টা করুন।</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">নামহীন সেশন</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">এই পেয়ারিং কোডের মেয়াদ শেষ হয়েছে বা এটি আগেই ব্যবহার করা হয়েছে। আবার `opencode pair --remote` চালান।</string>
-    <string name="server_error_pairing_unsupported">এই সার্ভার পেয়ারিং লিঙ্ক সমর্থন করে না। কম্পিউটারে OpenCode আপডেট করুন, অথবা সার্ভারের তথ্য নিজে লিখুন।</string>
+    <string name="server_error_pairing_unsupported">এই সার্ভার পেয়ারিং লিঙ্ক সমর্থন করে না। কম্পিউটারে Redcode আপডেট করুন, অথবা সার্ভারের তথ্য নিজে লিখুন।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">একটি বৈধ HTTP বা HTTPS সার্ভার URL লিখুন।</string>

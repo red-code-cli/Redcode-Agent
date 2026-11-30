@@ -306,7 +306,7 @@ object VoiceSessionDelegator {
                     "tools.slack" in code -> "Checking Slack"
                     "tools.browser" in code -> "Using browser"
                     "tools.rooms" in code -> "Checking Rooms"
-                    "tools.opencode" in code -> "Managing OpenCode"
+                    "tools.opencode" in code -> "Managing Redcode"
                     else -> "Running script"
                 }
             }

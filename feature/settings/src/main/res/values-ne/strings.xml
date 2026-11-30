@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">सबै कुरा</string>
     <string name="settings_notifications_level_attention">मेरो ध्यान चाहिँदा मात्र</string>
     <string name="settings_notifications_off_footer">सत्र सकिँदा, प्रश्न सोध्दा वा अनुमति चाहिँदा सूचना पाउनुहोस्।</string>
-    <string name="settings_notifications_blocked_footer">Android सेटिङहरूमा OpenCode का लागि सूचनाहरू बन्द गरिएका छन्।</string>
-    <string name="settings_notifications_unsupported_footer">यो सर्भरले सूचनाहरू समर्थन गर्दैन। आफ्नो कम्प्युटरमा OpenCode अपडेट गर्नुहोस्।</string>
+    <string name="settings_notifications_blocked_footer">Android सेटिङहरूमा Redcode का लागि सूचनाहरू बन्द गरिएका छन्।</string>
+    <string name="settings_notifications_unsupported_footer">यो सर्भरले सूचनाहरू समर्थन गर्दैन। आफ्नो कम्प्युटरमा Redcode अपडेट गर्नुहोस्।</string>
     <string name="settings_notifications_open_android_settings">Android सेटिङहरू खोल्नुहोस्</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">काम सुम्पने एजेन्ट</string>
     <string name="settings_delegator_other_server_note">“%1$s” अर्को सर्भरमा छ। यही सर्भरको कुनै एक छान्नुहोस् वा सर्भर बदल्नुहोस्।</string>
-    <string name="settings_delegator_mode_footer">अन्तर्निर्मित विकल्प सत्रबिना OpenAI मा चल्छ। OpenCode सत्र तपाईंको सर्भरको सत्रमा चल्छ।</string>
+    <string name="settings_delegator_mode_footer">अन्तर्निर्मित विकल्प सत्रबिना OpenAI मा चल्छ। Redcode सत्र तपाईंको सर्भरको सत्रमा चल्छ।</string>
     <string name="settings_delegator_built_in">अन्तर्निर्मित</string>
-    <string name="settings_delegator_opencode_session">OpenCode सत्र</string>
+    <string name="settings_delegator_opencode_session">Redcode सत्र</string>
     <string name="settings_delegator_target_header">लक्षित सत्र</string>
     <string name="settings_delegator_target_footer">स्वचालितले यो सर्भरको “Voice” सत्र प्रयोग गर्छ। हेरिरहेको सत्रले स्क्रिनमा भएको सत्र प्रयोग गर्छ।</string>
     <string name="settings_delegator_automatic">स्वचालित</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">क्लिपबोर्डमा जोड्ने लिङ्क छैन। opencode pair ले देखाएको लिङ्क प्रतिलिपि गरेर फेरि प्रयास गर्नुहोस्।</string>
     <string name="settings_pairing_point_camera">क्यामेरा QR कोडतिर फर्काउनुहोस्</string>
     <string name="settings_pairing_paste_link">जोड्ने लिङ्क टाँस्नुहोस्</string>
-    <string name="settings_pairing_computer_hint">कम्प्युटरमा OpenCode को सेटिङहरू → जोड्दै खोल्नुहोस्, वा टर्मिनलमा %1$s चलाउनुहोस्।</string>
+    <string name="settings_pairing_computer_hint">कम्प्युटरमा Redcode को सेटिङहरू → जोड्दै खोल्नुहोस्, वा टर्मिनलमा %1$s चलाउनुहोस्।</string>
 </resources>

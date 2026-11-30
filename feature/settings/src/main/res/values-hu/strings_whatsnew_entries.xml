@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Alkalmazásműveletek és parancsikonok</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Indítson hívást vagy munkamenetet, illetve küldjön üzenetet a Google Asszisztens alkalmazásműveleteivel, parancsikonokkal vagy a gyorsbeállításokból.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Tartsa nyomva az alkalmazás ikonját a legutóbbi munkamenetekhez.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Mondja: „Hey Google, indíts hanghívást az OpenCode-ban”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Mondja: „Hey Google, indíts hanghívást az Redcode-ban”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Állapotjelző gömb</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Küldés a megosztási panelről</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Osszon meg bármit az OpenCode-dal, válasszon munkamenetet, írjon üzenetet, és küldje el az alkalmazás megnyitása nélkül.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Osszon meg bármit az Redcode-dal, válasszon munkamenetet, írjon üzenetet, és küldje el az alkalmazás megnyitása nélkül.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">A legutóbbi munkamenetek a megosztási panel felső sorában jelennek meg.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">A JSON-fájlok és exportok fájlként, változatlan névvel csatolódnak.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">A Folytatás az OpenCode-ban megnyitja a munkamenetet, a megosztott tartalommal az üzenetmezőben.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">A Folytatás az Redcode-ban megnyitja a munkamenetet, a megosztott tartalommal az üzenetmezőben.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Ha a küldés nem sikerül, a Küldés később az alkalmazás következő megnyitásakor küldi el.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Osszon meg egy képernyőképet az OpenCode-dal, írjon hozzá kérdést, majd koppintson a Küldés gombra</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Osszon meg egy képernyőképet az Redcode-dal, írjon hozzá kérdést, majd koppintson a Küldés gombra</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Az oldalmenüvel csúszó billentyűzet</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">A Hívás indítása egy kiválasztott vagy új munkamenetben indíthat hívást. Alapértelmezés szerint a legutóbb megtekintett munkamenetet hívja.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Válasszon a rögzített és legutóbbi munkamenetek közül; a csempén a munkamenet aktuális címe látható.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">A csempék csak az alkalmazást nyitják meg: semmit sem küldenek el, amíg nem beszél vagy gépel.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Nyissa meg a gyorsbeállításokat, koppintson a Szerkesztés gombra, és húzza a helyére az OpenCode Munkamenet megnyitása csempéjét</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Nyissa meg a gyorsbeállításokat, koppintson a Szerkesztés gombra, és húzza a helyére az Redcode Munkamenet megnyitása csempéjét</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">A billentyűzet nem takarja a beállításokat</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Kibomló indítóanimáció</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Az alkalmazás teljes indításakor az OpenCode emblémája összehúzódik, majd a munkamenetté bomlik ki.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Az alkalmazás teljes indításakor az Redcode emblémája összehúzódik, majd a munkamenetté bomlik ki.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Munkamenet rögzítése húzással</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Ha beillesztéskor üres a vágólap, ezt jelzi a Beillesztés mellett, és a beállítás már nem ígér fél percen belüli távoli hozzáférést.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Párosítás az OpenCode alkalmazásból</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Az üdvözlőképernyő a számítógépes OpenCode Beállítások → Párosítás menüpontjához vagy a terminál /pair parancsához irányít, és a telepítési parancsot is mutatja, ha még nincs OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Párosítás az Redcode alkalmazásból</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Az üdvözlőképernyő a számítógépes Redcode Beállítások → Párosítás menüpontjához vagy a terminál /pair parancsához irányít, és a telepítési parancsot is mutatja, ha még nincs Redcode.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Munkamenetlinkek</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Tartsa nyomva az azonosító másolásához.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">A kiszolgáló számára ismeretlen azonosító rövidítve jelenik meg.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Kérje meg az ügynököt, hogy említsen meg egy másik munkamenetet az azonosítójával, majd koppintson a címre.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Sorolja fel az öt legutóbbi OpenCode-munkamenetemet a munkamenet-azonosítójukkal együtt.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Sorolja fel az öt legutóbbi Redcode-munkamenetemet a munkamenet-azonosítójukkal együtt.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Több ablak táblagépen</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Egyszerű indítás</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">Az OpenCode egyszerű képernyővel indul, majd amint a munkamenet készen áll, betöltési animáció nélkül rögtön átvált rá.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Az Redcode egyszerű képernyővel indul, majd amint a munkamenet készen áll, betöltési animáció nélkül rögtön átvált rá.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Lágyabb híváshangok</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live-kulcsok</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">A GPT-Live-hívásokhoz használhatja saját OpenAI-kulcsát, a kiszolgáló OpenAI-kulcsát vagy annak OpenCode Console-kapcsolatát.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">A GPT-Live-hívásokhoz használhatja saját OpenAI-kulcsát, a kiszolgáló OpenAI-kulcsát vagy annak Redcode Console-kapcsolatát.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Folytassa, ahol abbahagyta</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Az üdvözlőképernyő előnézete</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Az új üdvözlőképernyőn az OpenCode egy laptopon dolgozik, miközben telefonról irányítják, majd egy lépésben párosítható. Kapcsolja be az Üdvözlőképernyő előnézetét a Beállítások › Kísérleti › Oldalmenü alatt, majd koppintson az Üdvözlőképernyő megjelenítése lehetőségre. Bezáráskor ide tér vissza.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Az új üdvözlőképernyőn az Redcode egy laptopon dolgozik, miközben telefonról irányítják, majd egy lépésben párosítható. Kapcsolja be az Üdvözlőképernyő előnézetét a Beállítások › Kísérleti › Oldalmenü alatt, majd koppintson az Üdvözlőképernyő megjelenítése lehetőségre. Bezáráskor ide tér vissza.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Szövegkijelölés az üzenetszerkesztőben</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Stabilabb kiszolgálókapcsolat</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">Az OpenCode egyszerre próbálja a kiszolgáló összes címét, és az elsőként válaszolót használja. Így otthonról elindulva a VPN ki-be kapcsolása nélkül is újracsatlakozik.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Az Redcode egyszerre próbálja a kiszolgáló összes címét, és az elsőként válaszolót használja. Így otthonról elindulva a VPN ki-be kapcsolása nélkül is újracsatlakozik.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Az otthoni hálózaton működő címet máshol már nem próbálja elsőként.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Rövid megszakadás, a telefon feloldása vagy a gyorsbeállítások lehúzása már nem villant fel értesítési sávot. Az Újracsatlakozás néhány másodperc után jelenik meg, a Nincs kapcsolat pedig körülbelül 12, hálózat nélkül 4 másodperc után.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Egy Tailscale-lel párosított kiszolgáló nyitott munkamenetében kapcsolja ki a Wi-Fi-t, és dolgozzon tovább</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Hívások a kiszolgáló kulcsaival</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">A kiszolgálón keresztüli hanghívás már mindenkinél elérhető, külön kapcsoló nélkül. A hívások az OpenCode-kiszolgáló kulcsait is használhatják, így ezen a telefonon nem kell külön OpenAI-kulcs.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">A kiszolgálón keresztüli hanghívás már mindenkinél elérhető, külön kapcsoló nélkül. A hívások az Redcode-kiszolgáló kulcsait is használhatják, így ezen a telefonon nem kell külön OpenAI-kulcs.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Automatikus választásnál a hívások először az aktuális kiszolgálót, majd a telefonon tárolt OpenAI-kulcsot, végül egy másik, elérhető mentett kiszolgálót használják.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Ha a telefonon és a kiszolgálón is van OpenAI-kulcs, a hívások mostantól a kiszolgálóét használják. A sajátjához nyissa meg a Hangszolgáltató alatt a Saját OpenAI-fiók oldalt, majd koppintson a Használat hívásokhoz lehetőségre.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">A Gemini Live is választható szolgáltató azokon a kiszolgálókon, amelyeken van Gemini-kulcs.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Új munkamenetek az alapértelmezett modellel</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Az új munkamenetek az OpenCode-ban alapértelmezettként beállított modellel indulnak, a hozzá legutóbb választott gondolkodási szinten, nem pedig az előző munkamenet modelljével.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Az új munkamenetek az Redcode-ban alapértelmezettként beállított modellel indulnak, a hozzá legutóbb választott gondolkodási szinten, nem pedig az előző munkamenet modelljével.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Válasz megnyitása írás közben</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Állítsa meg a bemutatót a módosítandó képernyőnél, karikázza be a részletet, és adja hozzá a piszkozatához.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Elnevezett szerverek az OpenCode Console-ból</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Az OpenCode Console-ból párosított kiszolgáló a nevével együtt jelenik meg, például „Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Elnevezett szerverek az Redcode Console-ból</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Az Redcode Console-ból párosított kiszolgáló a nevével együtt jelenik meg, például „Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Munkamenet médiája</string>

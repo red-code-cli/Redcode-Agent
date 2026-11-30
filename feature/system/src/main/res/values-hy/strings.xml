@@ -5,7 +5,7 @@
     <string name="system_open_session">Բացել նիստը</string>
     <string name="widget_start_call_description">Սկսում է ձայնային զանգ ձեր ընտրած կամ վերջին դիտած նիստում։</string>
     <string name="widget_open_session_description">Բացում է ձեր ընտրած նիստը։</string>
-    <string name="widget_new_session_description">Բացում է նոր OpenCode նիստ։</string>
+    <string name="widget_new_session_description">Բացում է նոր Redcode նիստ։</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Ընտրված է</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Նիստ</string>
     <string name="system_project_type_name">Նախագիծ</string>
-    <string name="system_intent_open_session_description">Բացում է նիստ OpenCode-ում։</string>
-    <string name="system_intent_new_session_description">Սկսում է նոր նիստ OpenCode-ում։</string>
+    <string name="system_intent_open_session_description">Բացում է նիստ Redcode-ում։</string>
+    <string name="system_intent_new_session_description">Սկսում է նոր նիստ Redcode-ում։</string>
     <string name="system_intent_start_voice_call_title">Սկսել ձայնային զանգ</string>
-    <string name="system_intent_start_voice_call_description">Սկսում է ձայնային զանգ OpenCode-ի հետ նիստում։ Եթե նիստը նշված չէ, զանգը սկսվում է վերջին դիտած նիստում։</string>
+    <string name="system_intent_start_voice_call_description">Սկսում է ձայնային զանգ Redcode-ի հետ նիստում։ Եթե նիստը նշված չէ, զանգը սկսվում է վերջին դիտած նիստում։</string>
     <string name="system_intent_background_call_title">Սկսել ձայնային զանգ հետին պլանում</string>
-    <string name="system_intent_background_call_description">Սկսում է ձայնային զանգ OpenCode-ի հետ՝ առանց հավելվածը բացելու։ Զանգը ցուցադրվում է կարգավիճակի տողում և կողպէկրանին։</string>
+    <string name="system_intent_background_call_description">Սկսում է ձայնային զանգ Redcode-ի հետ՝ առանց հավելվածը բացելու։ Զանգը ցուցադրվում է կարգավիճակի տողում և կողպէկրանին։</string>
     <string name="system_delivery_type_name">Ուղարկման եղանակ</string>
     <string name="system_delivery_steer">Ուղղորդել</string>
     <string name="system_delivery_queue">Հերթագրել</string>
-    <string name="system_ask_title">Հարցնել OpenCode-ին</string>
-    <string name="system_ask_description">Հաղորդագրություն է ուղարկում OpenCode-ի նիստին՝ առանց հավելվածը բացելու։</string>
+    <string name="system_ask_title">Հարցնել Redcode-ին</string>
+    <string name="system_ask_description">Հաղորդագրություն է ուղարկում Redcode-ի նիստին՝ առանց հավելվածը բացելու։</string>
     <string name="system_ask_message_title">Հաղորդագրություն</string>
-    <string name="system_ask_message_placeholder">Ի՞նչ պետք է անի OpenCode-ը։</string>
+    <string name="system_ask_message_placeholder">Ի՞նչ պետք է անի Redcode-ը։</string>
     <string name="system_ask_session_title">Նիստ</string>
     <string name="system_ask_started_new_session">Նոր նիստ է սկսվել %1$s-ում</string>
     <string name="system_ask_queued_for">Հերթագրվել է «%1$s»-ի համար</string>
     <string name="system_ask_sent_to">Ուղարկվել է «%1$s»-ին</string>
     <string name="system_ask_your_session">ձեր նիստը</string>
-    <string name="system_ask_no_server">Նախ բացեք OpenCode-ը և կապվեք սերվերին։</string>
-    <string name="system_ask_no_project">Նախ բացեք OpenCode-ը և սկսեք նիստ։</string>
+    <string name="system_ask_no_server">Նախ բացեք Redcode-ը և կապվեք սերվերին։</string>
+    <string name="system_ask_no_project">Նախ բացեք Redcode-ը և սկսեք նիստ։</string>
     <string name="system_ask_empty_message">Ուղարկելու բան չկա։</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Չհաջողվեց ուղարկել OpenCode-ին։ %1$s</string>
+    <string name="system_ask_send_failed">Չհաջողվեց ուղարկել Redcode-ին։ %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Լռեցված</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">Պատասխանել</string>
     <string name="system_push_action_open">Բացել</string>
     <string name="system_push_hint_answer">Գրեք ձեր պատասխանը</string>
-    <string name="system_push_hint_reply">Պատասխանել OpenCode-ին</string>
+    <string name="system_push_hint_reply">Պատասխանել Redcode-ին</string>
     <string name="system_push_send_failed">Չհաջողվեց ուղարկել։ Հպեք՝ նիստը բացելու համար։</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Հպեք՝ OpenCode-ում շարունակելու համար</string>
+    <string name="system_share_continue_notification_body">Հպեք՝ Redcode-ում շարունակելու համար</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">ձեր սերվերը</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">Չհաջողվեց ֆայլեր վերբեռնել %1$s-ում</string>
     <string name="system_share_problem_sign_in">Չհաջողվեց մուտք գործել %1$s</string>
     <string name="system_share_problem_send">Չհաջողվեց ուղարկել %1$s-ին</string>
-    <string name="system_share_problem_no_credentials">Մեկ անգամ բացեք OpenCode-ը՝ այստեղից ուղարկելու համար</string>
+    <string name="system_share_problem_no_credentials">Մեկ անգամ բացեք Redcode-ը՝ այստեղից ուղարկելու համար</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d պատկեր</item>
         <item quantity="other">%d պատկեր</item>
@@ -176,12 +176,12 @@
         <item quantity="one">Չհաջողվեց ավելացնել %d ֆայլ</item>
         <item quantity="other">Չհաջողվեց ավելացնել %d ֆայլ</item>
     </plurals>
-    <string name="system_share_save_failed_title">Չհաջողվեց պահել OpenCode-ի համար</string>
-    <string name="system_share_continue_description">Շարունակել OpenCode-ում</string>
+    <string name="system_share_save_failed_title">Չհաջողվեց պահել Redcode-ի համար</string>
+    <string name="system_share_continue_description">Շարունակել Redcode-ում</string>
     <string name="system_share_no_server_title">Նախ կապվեք սերվերին</string>
-    <string name="system_share_no_server_message">Բացեք OpenCode-ը և կապվեք ձեր համակարգչին, ապա կրկին կիսվեք։</string>
+    <string name="system_share_no_server_message">Բացեք Redcode-ը և կապվեք ձեր համակարգչին, ապա կրկին կիսվեք։</string>
     <string name="system_share_send_later">Ուղարկել ավելի ուշ</string>
-    <string name="system_share_saved_continue">Պահված է։ Բացեք OpenCode-ը՝ շարունակելու համար</string>
+    <string name="system_share_saved_continue">Պահված է։ Բացեք Redcode-ը՝ շարունակելու համար</string>
     <string name="system_share_loading_description">Կիսված տարրերը բեռնվում են</string>
     <string name="system_share_image_description">Պատկեր</string>
     <string name="system_share_image_position_description">Պատկեր %1$d՝ %2$d-ից</string>

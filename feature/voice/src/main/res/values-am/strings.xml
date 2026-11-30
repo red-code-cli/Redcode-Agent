@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">ጥሪዎች</string>
-    <string name="voice_notification_channel_description">በሂደት ላይ ያሉ የOpenCode ጥሪዎች</string>
+    <string name="voice_notification_channel_description">በሂደት ላይ ያሉ የRedcode ጥሪዎች</string>
     <string name="voice_notification_connecting">በመገናኘት ላይ…</string>
     <string name="voice_notification_reconnecting">እንደገና በመገናኘት ላይ…</string>
     <string name="voice_notification_call_ended">ጥሪው ተጠናቋል</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">ዝግጁ</string>
     <string name="voice_provider_state_no_key">ቁልፍ የለም</string>
-    <string name="voice_provider_state_needs_update">OpenCodeን አዘምን</string>
+    <string name="voice_provider_state_needs_update">Redcodeን አዘምን</string>
     <string name="voice_provider_state_offline">ከመስመር ውጭ</string>
     <string name="voice_provider_place_phone">ይህ ስልክ</string>
     <string name="voice_provider_brand_openai_account">የእርስዎ OpenAI መለያ</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">በእርስዎ አገልጋይ ላይ ያለ ቁልፍ</string>
     <string name="voice_key_source_phone_footer">ጥሪዎች የራስዎን OpenAI ወይም xAI ቁልፍ ይጠቀማሉ።</string>
     <string name="voice_key_source_server_footer">ጥሪዎች በአገልጋይዎ ላይ ያለውን የ%1$s ቁልፍ ይጠቀማሉ።</string>
-    <string name="voice_key_source_opencode_footer">የጥሪ ክፍያዎች በእርስዎ OpenCode Console የሥራ ቦታ ሂሳብ ላይ ይጨመራሉ።</string>
+    <string name="voice_key_source_opencode_footer">የጥሪ ክፍያዎች በእርስዎ Redcode Console የሥራ ቦታ ሂሳብ ላይ ይጨመራሉ።</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">በዚህ ስልክ ላይ አዋቅር</string>
     <string name="voice_fix_choose_provider">አቅራቢ ምረጥ</string>
-    <string name="voice_fix_update_opencode">OpenCodeን አዘምን</string>
-    <string name="voice_diagnosis_needs_update">%1$s ለድምፅ ጥሪዎች አዲስ የOpenCode ስሪት ያስፈልገዋል።</string>
-    <string name="voice_diagnosis_your_server_needs_update">የእርስዎ አገልጋይ ለድምፅ ጥሪዎች አዲስ የOpenCode ስሪት ያስፈልገዋል።</string>
+    <string name="voice_fix_update_opencode">Redcodeን አዘምን</string>
+    <string name="voice_diagnosis_needs_update">%1$s ለድምፅ ጥሪዎች አዲስ የRedcode ስሪት ያስፈልገዋል።</string>
+    <string name="voice_diagnosis_your_server_needs_update">የእርስዎ አገልጋይ ለድምፅ ጥሪዎች አዲስ የRedcode ስሪት ያስፈልገዋል።</string>
     <string name="voice_diagnosis_no_key">%1$s ለድምፅ ጥሪዎች የሚያገለግል ቁልፍ የለውም።</string>
     <string name="voice_diagnosis_your_server_no_key">የእርስዎ አገልጋይ ለድምፅ ጥሪዎች የሚያገለግል ቁልፍ የለውም።</string>
     <string name="voice_diagnosis_unreachable">%1$sን ማግኘት አልተቻለም።</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">ከክፍለ ጊዜዎ ጋር ለመነጋገር በቅንብሮች ውስጥ የማይክሮፎን ፈቃድ ይስጡ።</string>
     <string name="voice_error_audio_format_unavailable">የድምጽ መሣሪያው ቅርጸት አይደገፍም።</string>
     <string name="voice_error_audio_engine_rejected">የጥሪ ድምጽ መጀመር አልተቻለም። ከትንሽ ጊዜ በኋላ እንደገና ይሞክሩ።</string>
-    <string name="voice_error_server_unsupported">ይህ አገልጋይ ለድምፅ ጥሪዎች አዲስ የOpenCode ስሪት ያስፈልገዋል</string>
+    <string name="voice_error_server_unsupported">ይህ አገልጋይ ለድምፅ ጥሪዎች አዲስ የRedcode ስሪት ያስፈልገዋል</string>
     <string name="voice_error_invalid_server_url">ድምፅ መጀመር አልተቻለም፦ ትክክለኛ የHTTP ወይም HTTPS አገልጋይ URL ያስገቡ።</string>
     <string name="voice_error_invalid_response">ድምፅ መጀመር አልተቻለም፦ አገልጋዩ ልክ ያልሆነ ምላሽ ሰጥቷል።</string>
     <string name="voice_error_start_voice_detail">ድምፅ መጀመር አልተቻለም፦ %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">ክፍለ ጊዜ</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live ሥራን በቀጥታ በማያው ላይ ወዳለው ክፍለ ጊዜ ያስተላልፋል። የOpenCode ክፍለ ጊዜ ለመጠቀም OpenAIን እንደ ድምፅ አቅራቢ ምረጥ።</string>
-    <string name="voice_delegator_unavailable_engine">%1$s ሥራን በቀጥታ በማያው ላይ ወዳለው ክፍለ ጊዜ ያስተላልፋል። የOpenCode ክፍለ ጊዜ ለመጠቀም የድምፅ ሞዴሉን ወደ GPT-Live ቀይር።</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live ሥራን በቀጥታ በማያው ላይ ወዳለው ክፍለ ጊዜ ያስተላልፋል። የRedcode ክፍለ ጊዜ ለመጠቀም OpenAIን እንደ ድምፅ አቅራቢ ምረጥ።</string>
+    <string name="voice_delegator_unavailable_engine">%1$s ሥራን በቀጥታ በማያው ላይ ወዳለው ክፍለ ጊዜ ያስተላልፋል። የRedcode ክፍለ ጊዜ ለመጠቀም የድምፅ ሞዴሉን ወደ GPT-Live ቀይር።</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d ሰከ</string>

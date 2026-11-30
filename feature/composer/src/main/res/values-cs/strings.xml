@@ -112,7 +112,7 @@
     <string name="composer_model_no_results_message">Zkontrolujte překlepy nebo zkuste hledat jinak.</string>
     <string name="composer_model_load_failed_title">Nepodařilo se načíst modely</string>
     <string name="composer_model_empty_title">Žádné modely</string>
-    <string name="composer_model_empty_message">Připojte poskytovatele v OpenCode na počítači a zkuste to znovu.</string>
+    <string name="composer_model_empty_message">Připojte poskytovatele v Redcode na počítači a zkuste to znovu.</string>
     <string name="composer_model_unfavorite">Odebrat z oblíbených</string>
     <string name="composer_model_favorite">Přidat do oblíbených</string>
     <string name="composer_model_choose_description">Vyberte model</string>
@@ -185,7 +185,7 @@
     <string name="composer_photo_viewer_image_label">Obrázková příloha %1$d z %2$d</string>
     <string name="composer_photo_viewer_image_format">Obrázek</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCode nemá přístup k mikrofonu. Povolte ho v nastavení.</string>
+    <string name="composer_dictation_microphone_denied">Redcode nemá přístup k mikrofonu. Povolte ho v nastavení.</string>
     <string name="composer_dictation_locale_unsupported">Diktování zatím není dostupné pro váš jazyk.</string>
     <string name="composer_dictation_audio_unavailable">Nepodařilo se spustit nahrávání pro diktování.</string>
     <string name="composer_dictation_recognizer_failed">Nepodařilo se přepsat diktování (chyba %1$d)</string>
@@ -204,7 +204,7 @@
     <string name="composer_request_reason_description">Důvod</string>
     <string name="composer_request_failed">Požadavek se nezdařil</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCode nemá přístup k poloze. Povolte ho v nastavení.</string>
+    <string name="composer_location_denied">Redcode nemá přístup k poloze. Povolte ho v nastavení.</string>
     <string name="composer_location_unavailable">Nepodařilo se zjistit vaši polohu.</string>
     <string name="composer_request_yes">Ano</string>
     <string name="composer_request_no">Ne</string>

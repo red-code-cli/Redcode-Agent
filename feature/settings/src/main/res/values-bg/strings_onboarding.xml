@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Показва код за сканиране или връзка за поставяне и работи от всяка мрежа.</string>
     <string name="settings_onboarding_other_ways_paste_link">Поставете връзка за сдвояване</string>
     <string name="settings_onboarding_other_ways_enter_address">Въведете адрес на сървър</string>
-    <string name="settings_onboarding_other_ways_install_header">Още нямате OpenCode?</string>
+    <string name="settings_onboarding_other_ways_install_header">Още нямате Redcode?</string>
     <string name="settings_onboarding_other_ways_install">Други начини за инсталиране</string>
     <string name="settings_onboarding_command_copy_description">Копиране на %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Код за сдвояване на OpenCode на лаптоп и камера на телефон, която го сканира</string>
-    <string name="settings_onboarding_scene_story_description">Човек диктува задача на телефон, OpenCode я изпълнява на лаптоп, прави екранна снимка и я изпраща обратно на телефона</string>
+    <string name="settings_onboarding_scene_pairing_description">Код за сдвояване на Redcode на лаптоп и камера на телефон, която го сканира</string>
+    <string name="settings_onboarding_scene_story_description">Човек диктува задача на телефон, Redcode я изпълнява на лаптоп, прави екранна снимка и я изпраща обратно на телефона</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Документация</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Добавете уточнение, / за команди, @ за контекст…</string>
     <string name="settings_onboarding_desktop_back_to_app">Назад към приложението</string>
     <string name="settings_onboarding_desktop_pairing_title">Сдвояване</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Свържете друго устройство към OpenCode сървъра на този компютър.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Свържете друго устройство към Redcode сървъра на този компютър.</string>
     <string name="settings_onboarding_desktop_pair_device">Сдвояване на устройство</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Сканирайте кода с приложението OpenCode на друго устройство или копирайте връзката.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Сканирайте кода с приложението Redcode на друго устройство или копирайте връзката.</string>
     <string name="settings_onboarding_desktop_copy_link">Копиране на връзката</string>
     <string name="settings_onboarding_desktop_pair_expires">Изтича след 4:52 · Нов код</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Ново</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nнавсякъде.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode навсякъде.</string>
+    <string name="settings_onboarding_headline">Redcode\nнавсякъде.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode навсякъде.</string>
     <string name="settings_onboarding_subhead">Стартирайте задачи, отговаряйте на въпроси и преглеждайте промени, дори далеч от компютъра.</string>
-    <string name="settings_onboarding_instruction">На компютъра си отворете OpenCode и отидете в Настройки → Сдвояване.</string>
+    <string name="settings_onboarding_instruction">На компютъра си отворете Redcode и отидете в Настройки → Сдвояване.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Добави бутон за изтегляне за Android и ми покажи</string>

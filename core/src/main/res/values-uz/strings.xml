@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Agent tanlash</string>
     <string name="core_experiment_hide_models_title">Ishlatilmaydigan modellarni yashirish</string>
     <string name="core_experiment_background_call_intent_title">Fondagi qo‘ng‘iroq yorlig‘i</string>
-    <string name="core_experiment_voice_session_delegator_title">OpenCode sessiya topshiruvchisi</string>
+    <string name="core_experiment_voice_session_delegator_title">Redcode sessiya topshiruvchisi</string>
     <string name="core_experiment_share_screen_with_agents_title">Ekranni agentlar bilan ulashish</string>
     <string name="core_experiment_inbox_sidebar_title">Kiruvchi xabarlar yon paneli</string>
     <string name="core_experiment_session_live_activity_title">Sessiyaning jonli yangilanishlari</string>

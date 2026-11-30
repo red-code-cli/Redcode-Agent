@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Apphandlinger og snarveier</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Start en samtale eller sesjon, eller send en melding, via Google-assistentens apphandlinger, appsnarveier eller hurtiginnstillinger.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Hold inne appikonet for å se de siste sesjonene dine.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Si «Hey Google, start en talesamtale i OpenCode»</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Si «Hey Google, start en talesamtale i Redcode»</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Statuskule</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Send fra delingsmenyen</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Del hva som helst til OpenCode, velg en sesjon, legg til en melding og send uten å åpne appen.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Del hva som helst til Redcode, velg en sesjon, legg til en melding og send uten å åpne appen.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">De nylige sesjonene dine vises i øverste rad i delingsmenyen.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON-filer og eksporter legges ved som filer og beholder navnene sine.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Fortsett i OpenCode åpner sesjonen med det du delte, i meldingsfeltet.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Fortsett i Redcode åpner sesjonen med det du delte, i meldingsfeltet.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Hvis det ikke kan sendes, sender Send senere det neste gang du åpner appen.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Del et skjermbilde til OpenCode, skriv et spørsmål og trykk Send</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Del et skjermbilde til Redcode, skriv et spørsmål og trykk Send</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Tastaturet glir med sidepanelet</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Start samtale kan starte en samtale i en valgt eller ny sesjon. Som standard brukes sesjonen du så på sist.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Velg blant festede og nylige sesjoner. Knappen viser sesjonens gjeldende tittel.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Knappene åpner bare appen: Ingenting sendes før du snakker eller skriver.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Åpne hurtiginnstillingene, trykk på Rediger, og dra OpenCode-knappen Åpne sesjon på plass</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Åpne hurtiginnstillingene, trykk på Rediger, og dra Redcode-knappen Åpne sesjon på plass</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Innstillinger uten tastatur</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Ny oppstartsanimasjon</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Når appen starter fra bunnen av, trekkes OpenCode-logoen sammen før den folder seg ut til sesjonen din.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Når appen starter fra bunnen av, trekkes Redcode-logoen sammen før den folder seg ut til sesjonen din.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Dra en sesjon for å feste den</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Hvis du limer inn fra en tom utklippstavle, vises en beskjed ved Lim inn. Oppsettet lover ikke lenger fjerntilgang på et halvt minutt.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Koble sammen fra OpenCode-appen</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Velkomstskjermen viser deg til Innstillinger → Sammenkobling i OpenCode på datamaskinen, eller /pair i terminalen, med installasjonskommandoen for deg som ikke har OpenCode ennå.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Koble sammen fra Redcode-appen</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Velkomstskjermen viser deg til Innstillinger → Sammenkobling i Redcode på datamaskinen, eller /pair i terminalen, med installasjonskommandoen for deg som ikke har Redcode ennå.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Sesjonslenker</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Trykk og hold for å kopiere ID-en.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">En ID som serveren ikke kjenner, vises forkortet.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Be agenten omtale en annen sesjon med ID-en, og trykk deretter på tittelen.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">List opp de fem nyeste OpenCode-sesjonene mine med sesjons-ID-ene deres.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">List opp de fem nyeste Redcode-sesjonene mine med sesjons-ID-ene deres.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Flere vinduer på nettbrett</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Enkel oppstart</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode åpnes med en enkel skjerm og går rett til sesjonen så snart den er klar, uten lasteanimasjon.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode åpnes med en enkel skjerm og går rett til sesjonen så snart den er klar, uten lasteanimasjon.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Mykere samtalelyder</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live-nøkler</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live-samtaler kan bruke din egen OpenAI-nøkkel, serverens OpenAI-nøkkel eller serverens tilkobling til OpenCode Console.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live-samtaler kan bruke din egen OpenAI-nøkkel, serverens OpenAI-nøkkel eller serverens tilkobling til Redcode Console.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Fortsett der du slapp</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Forhåndsvis velkomst</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">En ny velkomst ved første oppstart viser OpenCode som arbeider på en bærbar PC mens en telefon styrer det, og kobler deretter sammen i ett trinn. Slå på Forhåndsvis velkomst under Innstillinger › Eksperimentell › Sidepanel og trykk på Vis velkomst for å se den. Lukk den for å gå tilbake.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">En ny velkomst ved første oppstart viser Redcode som arbeider på en bærbar PC mens en telefon styrer det, og kobler deretter sammen i ett trinn. Slå på Forhåndsvis velkomst under Innstillinger › Eksperimentell › Sidepanel og trykk på Vis velkomst for å se den. Lukk den for å gå tilbake.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Marker tekst i skrivefeltet</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Mer stabile servertilkoblinger</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode prøver alle serveradressene samtidig og bruker den som svarer først. Dermed kobles appen til igjen når du drar hjemmefra, uten at du må slå VPN av og på.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode prøver alle serveradressene samtidig og bruker den som svarer først. Dermed kobles appen til igjen når du drar hjemmefra, uten at du må slå VPN av og på.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">En adresse som fungerte på hjemmenettverket, prøves ikke lenger først alle andre steder.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Et kort brudd, opplåsing av telefonen eller åpning av hurtiginnstillingene får ikke lenger et varsel til å blinke. Kobler til på nytt vises etter noen sekunder, og Frakoblet etter omtrent 12, eller 4 når telefonen ikke har nettverk.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Ha en sesjon åpen på en server koblet sammen via Tailscale, slå av Wi-Fi og fortsett å jobbe</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Samtaler med serverens nøkler</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Stemme via server er nå på for alle, uten bryter. Samtaler kan bruke nøklene på OpenCode-serveren din, så telefonen ikke trenger en egen OpenAI-nøkkel.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Stemme via server er nå på for alle, uten bryter. Samtaler kan bruke nøklene på Redcode-serveren din, så telefonen ikke trenger en egen OpenAI-nøkkel.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Med Velg automatisk på bruker samtaler først serveren du er tilkoblet, deretter OpenAI-nøkkelen på telefonen, og så en annen lagret server som er klar.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Hvis både telefonen og serveren har en OpenAI-nøkkel, bruker samtaler nå serverens nøkkel. Vil du fortsette å bruke din egen, åpner du Din OpenAI-konto under Stemmeleverandør og trykker på Bruk til samtaler.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live er nå også en leverandør på servere med en Gemini-nøkkel.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Nye sesjoner bruker standardmodellen din</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Nye sesjoner starter med standardmodellen du har valgt i OpenCode og tenkenivået du sist valgte for den, i stedet for modellen fra forrige sesjon.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Nye sesjoner starter med standardmodellen du har valgt i Redcode og tenkenivået du sist valgte for den, i stedet for modellen fra forrige sesjon.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Åpne et svar underveis</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Sett en demo på pause ved skjermbildet som må endres, sett en ring rundt detaljen og legg bildet til i utkastet.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Navngitte servere fra OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">En server du kobler sammen fra OpenCode Console, får med seg navnet sitt, for eksempel «Anomaly Box».</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Navngitte servere fra Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">En server du kobler sammen fra Redcode Console, får med seg navnet sitt, for eksempel «Anomaly Box».</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Medier i sesjonen</string>

@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Quét mã ghép cặp</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Trên máy tính, mở OpenCode rồi vào Cài đặt → Ghép cặp, hoặc chạy opencode pair --remote trong terminal. Sau đó dùng %1$s này để quét mã.</string>
-    <string name="app_setup_install_title">Bạn chưa có OpenCode?</string>
+    <string name="app_setup_instructions">Trên máy tính, mở Redcode rồi vào Cài đặt → Ghép cặp, hoặc chạy opencode pair --remote trong terminal. Sau đó dùng %1$s này để quét mã.</string>
+    <string name="app_setup_install_title">Bạn chưa có Redcode?</string>
     <string name="app_setup_other_ways_to_install">Cách cài đặt khác</string>
     <string name="app_setup_terminal_title">Hoặc chạy lệnh này trong terminal</string>
     <string name="app_setup_terminal_detail">Dùng được trên mọi mạng.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Ghép cặp với %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode sẽ thử %1$s và chuyển sang địa chỉ phản hồi đầu tiên.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode sẽ ghép cặp với %1$s và chuyển sang đó.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode sẽ thử %1$s và %2$s rồi chuyển sang địa chỉ phản hồi đầu tiên.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode sẽ thử %1$s và %2$s rồi chuyển sang địa chỉ phản hồi đầu tiên.</string>
+    <string name="app_pairing_confirm_try_one">Redcode sẽ thử %1$s và chuyển sang địa chỉ phản hồi đầu tiên.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode sẽ ghép cặp với %1$s và chuyển sang đó.</string>
+    <string name="app_pairing_confirm_try_two">Redcode sẽ thử %1$s và %2$s rồi chuyển sang địa chỉ phản hồi đầu tiên.</string>
+    <string name="app_pairing_confirm_try_many">Redcode sẽ thử %1$s và %2$s rồi chuyển sang địa chỉ phản hồi đầu tiên.</string>
     <string name="app_pairing_confirm_replaces">%1$s Thông tin đăng nhập đã lưu cho %2$s có thể bị thay thế.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Đã kết nối với %1$s</string>
-    <string name="app_pairing_invalid_code">Đó không phải mã ghép cặp OpenCode. Chạy opencode pair --remote trên máy tính, rồi quét mã QR hoặc dán liên kết được in ra.</string>
+    <string name="app_pairing_invalid_code">Đó không phải mã ghép cặp Redcode. Chạy opencode pair --remote trên máy tính, rồi quét mã QR hoặc dán liên kết được in ra.</string>
     <string name="app_pairing_unusable_address">Không thể dùng “%1$s” từ mã ghép cặp này vì địa chỉ này %2$s.</string>
     <string name="app_pairing_loopback">Máy chủ đó chỉ lắng nghe trên localhost nên %1$s này không thể kết nối. Hãy chạy opencode pair --remote trên máy tính để kết nối từ bất kỳ mạng nào.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">dùng lần cuối</string>
-    <string name="app_server_form_hint_new">Dán liên kết do `opencode pair --remote` in ra để ghép cặp, hoặc dùng địa chỉ và mật khẩu của máy chủ OpenCode. Tên người dùng thường là opencode.</string>
+    <string name="app_server_form_hint_new">Dán liên kết do `opencode pair --remote` in ra để ghép cặp, hoặc dùng địa chỉ và mật khẩu của máy chủ Redcode. Tên người dùng thường là opencode.</string>
     <string name="app_server_form_hint_edit_paired">Thay đổi sẽ được lưu khi kết nối với máy chủ này. Máy chủ đã được ghép cặp nên mật khẩu là mã thông báo phiên; hãy quét mã ghép cặp mới thay vì đổi mật khẩu.</string>
     <string name="app_server_form_hint_edit">Thay đổi sẽ được lưu khi kết nối với máy chủ này.</string>
 </resources>

@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">დაწყვილების კოდის სკანირება</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">კომპიუტერზე გახსენით OpenCode და გადადით პარამეტრები → დაწყვილება, ან ტერმინალში გაუშვით opencode pair --remote. შემდეგ დაასკანირეთ კოდი ამ %1$s-ით.</string>
-    <string name="app_setup_install_title">ჯერ არ გაქვთ OpenCode?</string>
+    <string name="app_setup_instructions">კომპიუტერზე გახსენით Redcode და გადადით პარამეტრები → დაწყვილება, ან ტერმინალში გაუშვით opencode pair --remote. შემდეგ დაასკანირეთ კოდი ამ %1$s-ით.</string>
+    <string name="app_setup_install_title">ჯერ არ გაქვთ Redcode?</string>
     <string name="app_setup_other_ways_to_install">დაყენების სხვა გზები</string>
     <string name="app_setup_terminal_title">ან გაუშვით ეს ტერმინალში</string>
     <string name="app_setup_terminal_detail">მუშაობს ნებისმიერი ქსელიდან.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">დაწყვილდეს %1$s-თან?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode მოსინჯავს %1$s-ს და გადაერთვება პირველ მისამართზე, რომელიც უპასუხებს.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode დაწყვილდება %1$s-თან და მასზე გადაერთვება.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode მოსინჯავს %1$s-ს და %2$s-ს და გადაერთვება პირველზე, რომელიც უპასუხებს.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode მოსინჯავს %1$s-ს და %2$s-ს და გადაერთვება პირველზე, რომელიც უპასუხებს.</string>
+    <string name="app_pairing_confirm_try_one">Redcode მოსინჯავს %1$s-ს და გადაერთვება პირველ მისამართზე, რომელიც უპასუხებს.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode დაწყვილდება %1$s-თან და მასზე გადაერთვება.</string>
+    <string name="app_pairing_confirm_try_two">Redcode მოსინჯავს %1$s-ს და %2$s-ს და გადაერთვება პირველზე, რომელიც უპასუხებს.</string>
+    <string name="app_pairing_confirm_try_many">Redcode მოსინჯავს %1$s-ს და %2$s-ს და გადაერთვება პირველზე, რომელიც უპასუხებს.</string>
     <string name="app_pairing_confirm_replaces">%1$s %2$s-ისთვის შენახული ავტორიზაციის მონაცემები შეიძლება ჩანაცვლდეს.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s-თან კავშირი დამყარებულია</string>
-    <string name="app_pairing_invalid_code">ეს OpenCode-ის დაწყვილების კოდი არ არის. კომპიუტერზე გაუშვით opencode pair --remote, შემდეგ დაასკანირეთ მისი QR კოდი ან ჩასვით მიღებული ბმული.</string>
+    <string name="app_pairing_invalid_code">ეს Redcode-ის დაწყვილების კოდი არ არის. კომპიუტერზე გაუშვით opencode pair --remote, შემდეგ დაასკანირეთ მისი QR კოდი ან ჩასვით მიღებული ბმული.</string>
     <string name="app_pairing_unusable_address">დაწყვილების კოდიდან „%1$s“ ვერ გამოვიყენეთ: ის %2$s.</string>
     <string name="app_pairing_loopback">ეს სერვერი მხოლოდ localhost-ზე იღებს კავშირებს, ამიტომ ეს %1$s მას ვერ უკავშირდება. კომპიუტერზე გაუშვით opencode pair --remote — ის ნებისმიერი ქსელიდან მუშაობს.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ბოლოს გამოყენებული</string>
-    <string name="app_server_form_hint_new">დასაწყვილებლად ჩასვით `opencode pair --remote` ბრძანებით მიღებული ბმული, ან გამოიყენეთ თქვენი OpenCode სერვერის მისამართი და პაროლი. მომხმარებლის სახელი, ჩვეულებრივ, არის opencode.</string>
+    <string name="app_server_form_hint_new">დასაწყვილებლად ჩასვით `opencode pair --remote` ბრძანებით მიღებული ბმული, ან გამოიყენეთ თქვენი Redcode სერვერის მისამართი და პაროლი. მომხმარებლის სახელი, ჩვეულებრივ, არის opencode.</string>
     <string name="app_server_form_hint_edit_paired">ცვლილებები სერვერთან დაკავშირებისას შეინახება. ეს სერვერი დაწყვილებულია, ამიტომ მისი პაროლი სესიის ტოკენია; შეცვლის ნაცვლად დაასკანირეთ დაწყვილების ახალი კოდი.</string>
     <string name="app_server_form_hint_edit">ცვლილებები სერვერთან დაკავშირებისას შეინახება.</string>
 </resources>

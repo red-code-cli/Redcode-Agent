@@ -87,7 +87,7 @@ sealed interface CallAudioFailure {
 
     val message: String
         get() = when (this) {
-            NoCall -> "Audio plays only during a live voice call in the OpenCode Android app."
+            NoCall -> "Audio plays only during a live voice call in the Redcode Android app."
             is Download -> "The phone couldn’t download the audio ($reason)."
             TooLarge -> "The audio is larger than ${CallAudioPlayer.MAX_BYTES / 1_000_000} MB."
             Unsupported -> "The phone couldn’t read that audio. Use an MP3, M4A/AAC, WAV, OGG or FLAC file."

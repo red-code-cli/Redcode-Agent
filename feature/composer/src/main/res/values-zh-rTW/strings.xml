@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">請檢查拼字或換個關鍵字搜尋。</string>
     <string name="composer_model_load_failed_title">無法載入模型</string>
     <string name="composer_model_empty_title">沒有模型</string>
-    <string name="composer_model_empty_message">請在電腦上的 OpenCode 連線提供者後再試一次。</string>
+    <string name="composer_model_empty_message">請在電腦上的 Redcode 連線提供者後再試一次。</string>
     <string name="composer_model_unfavorite">取消收藏</string>
     <string name="composer_model_favorite">收藏</string>
     <string name="composer_model_choose_description">選擇模型</string>
@@ -176,7 +176,7 @@
     <string name="composer_photo_viewer_image_label">圖片附件，第 %1$d 張，共 %2$d 張</string>
     <string name="composer_photo_viewer_image_format">圖片</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCode 的麥克風存取權已關閉。請到設定中開啟。</string>
+    <string name="composer_dictation_microphone_denied">Redcode 的麥克風存取權已關閉。請到設定中開啟。</string>
     <string name="composer_dictation_locale_unsupported">聽寫尚不支援你的語言。</string>
     <string name="composer_dictation_audio_unavailable">聽寫無法啟動音訊工作階段。</string>
     <string name="composer_dictation_recognizer_failed">無法將聽寫轉為文字（錯誤 %1$d）</string>
@@ -195,7 +195,7 @@
     <string name="composer_request_reason_description">原因</string>
     <string name="composer_request_failed">要求失敗</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCode 的位置存取權已關閉。請到設定中開啟。</string>
+    <string name="composer_location_denied">Redcode 的位置存取權已關閉。請到設定中開啟。</string>
     <string name="composer_location_unavailable">無法取得你的位置。</string>
     <string name="composer_request_yes">是</string>
     <string name="composer_request_no">否</string>

@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Det viser en kode, du kan scanne, eller et link, du kan indsætte, og virker på alle netværk.</string>
     <string name="settings_onboarding_other_ways_paste_link">Indsæt et parringslink</string>
     <string name="settings_onboarding_other_ways_enter_address">Indtast en serveradresse</string>
-    <string name="settings_onboarding_other_ways_install_header">Har du ikke OpenCode endnu?</string>
+    <string name="settings_onboarding_other_ways_install_header">Har du ikke Redcode endnu?</string>
     <string name="settings_onboarding_other_ways_install">Andre måder at installere på</string>
     <string name="settings_onboarding_command_copy_description">Kopier %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">OpenCodes parringskode på en bærbar computer og en telefons kamera, der scanner den</string>
-    <string name="settings_onboarding_scene_story_description">En person dikterer en opgave på en telefon. OpenCode udfører den på en bærbar computer og tager et skærmbillede, som sendes tilbage til telefonen</string>
+    <string name="settings_onboarding_scene_pairing_description">Redcodes parringskode på en bærbar computer og en telefons kamera, der scanner den</string>
+    <string name="settings_onboarding_scene_story_description">En person dikterer en opgave på en telefon. Redcode udfører den på en bærbar computer og tager et skærmbillede, som sendes tilbage til telefonen</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Dokumentation</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Følg op, / for kommandoer, @ for kontekst…</string>
     <string name="settings_onboarding_desktop_back_to_app">Tilbage til appen</string>
     <string name="settings_onboarding_desktop_pairing_title">Parring</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Forbind en anden enhed til denne computers OpenCode-server.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Forbind en anden enhed til denne computers Redcode-server.</string>
     <string name="settings_onboarding_desktop_pair_device">Par en enhed</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Scan koden med OpenCode-appen på en anden enhed, eller kopiér linket.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Scan koden med Redcode-appen på en anden enhed, eller kopiér linket.</string>
     <string name="settings_onboarding_desktop_copy_link">Kopier link</string>
     <string name="settings_onboarding_desktop_pair_expires">Udløber om 4:52 · Ny kode</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Ny</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\noveralt.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode overalt.</string>
+    <string name="settings_onboarding_headline">Redcode\noveralt.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode overalt.</string>
     <string name="settings_onboarding_subhead">Start opgaver, besvar spørgsmål og gennemgå ændringer, når du er væk fra skrivebordet.</string>
-    <string name="settings_onboarding_instruction">Åbn OpenCode på din computer, og gå til Indstillinger → Parring.</string>
+    <string name="settings_onboarding_instruction">Åbn Redcode på din computer, og gå til Indstillinger → Parring.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Tilføj en downloadknap til Android, og vis mig resultatet</string>

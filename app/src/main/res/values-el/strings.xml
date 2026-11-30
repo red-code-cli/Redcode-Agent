@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Σάρωση κωδικού ζευγοποίησης</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Στον υπολογιστή σας, ανοίξτε το OpenCode και πηγαίνετε στις Ρυθμίσεις → Ζευγοποίηση ή εκτελέστε opencode pair --remote σε ένα τερματικό. Έπειτα σαρώστε τον κωδικό με αυτό το %1$s.</string>
-    <string name="app_setup_install_title">Δεν έχετε ακόμη το OpenCode;</string>
+    <string name="app_setup_instructions">Στον υπολογιστή σας, ανοίξτε το Redcode και πηγαίνετε στις Ρυθμίσεις → Ζευγοποίηση ή εκτελέστε opencode pair --remote σε ένα τερματικό. Έπειτα σαρώστε τον κωδικό με αυτό το %1$s.</string>
+    <string name="app_setup_install_title">Δεν έχετε ακόμη το Redcode;</string>
     <string name="app_setup_other_ways_to_install">Άλλοι τρόποι εγκατάστασης</string>
     <string name="app_setup_terminal_title">Ή εκτελέστε αυτό σε ένα τερματικό</string>
     <string name="app_setup_terminal_detail">Λειτουργεί από οποιοδήποτε δίκτυο.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Ζευγοποίηση με %1$s;</string>
-    <string name="app_pairing_confirm_try_one">Το OpenCode θα δοκιμάσει %1$s και θα συνδεθεί στην πρώτη διεύθυνση που θα απαντήσει.</string>
-    <string name="app_pairing_confirm_pair_one">Το OpenCode θα κάνει ζευγοποίηση με %1$s και θα συνδεθεί εκεί.</string>
-    <string name="app_pairing_confirm_try_two">Το OpenCode θα δοκιμάσει %1$s και %2$s και θα συνδεθεί στην πρώτη διεύθυνση που θα απαντήσει.</string>
-    <string name="app_pairing_confirm_try_many">Το OpenCode θα δοκιμάσει %1$s και %2$s και θα συνδεθεί στην πρώτη διεύθυνση που θα απαντήσει.</string>
+    <string name="app_pairing_confirm_try_one">Το Redcode θα δοκιμάσει %1$s και θα συνδεθεί στην πρώτη διεύθυνση που θα απαντήσει.</string>
+    <string name="app_pairing_confirm_pair_one">Το Redcode θα κάνει ζευγοποίηση με %1$s και θα συνδεθεί εκεί.</string>
+    <string name="app_pairing_confirm_try_two">Το Redcode θα δοκιμάσει %1$s και %2$s και θα συνδεθεί στην πρώτη διεύθυνση που θα απαντήσει.</string>
+    <string name="app_pairing_confirm_try_many">Το Redcode θα δοκιμάσει %1$s και %2$s και θα συνδεθεί στην πρώτη διεύθυνση που θα απαντήσει.</string>
     <string name="app_pairing_confirm_replaces">%1$s Τα αποθηκευμένα διαπιστευτήρια για %2$s ενδέχεται να αντικατασταθούν.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Έγινε σύνδεση με %1$s</string>
-    <string name="app_pairing_invalid_code">Αυτός δεν είναι κωδικός ζευγοποίησης OpenCode. Εκτελέστε opencode pair --remote στον υπολογιστή σας και σαρώστε τον κωδικό QR ή επικολλήστε τον σύνδεσμο που εμφανίζεται.</string>
+    <string name="app_pairing_invalid_code">Αυτός δεν είναι κωδικός ζευγοποίησης Redcode. Εκτελέστε opencode pair --remote στον υπολογιστή σας και σαρώστε τον κωδικό QR ή επικολλήστε τον σύνδεσμο που εμφανίζεται.</string>
     <string name="app_pairing_unusable_address">Αδυναμία χρήσης του «%1$s» από αυτόν τον κωδικό ζευγοποίησης: %2$s.</string>
     <string name="app_pairing_loopback">Αυτός ο διακομιστής δέχεται συνδέσεις μόνο στο localhost, οπότε αυτό το %1$s δεν μπορεί να συνδεθεί. Εκτελέστε αντί γι’ αυτό opencode pair --remote στον υπολογιστή σας, για σύνδεση από οποιοδήποτε δίκτυο.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">τελευταία χρήση</string>
-    <string name="app_server_form_hint_new">Για ζευγοποίηση, επικολλήστε τον σύνδεσμο που εμφανίζει η εντολή `opencode pair --remote` ή χρησιμοποιήστε τη διεύθυνση και τον κωδικό πρόσβασης του διακομιστή OpenCode. Το όνομα χρήστη είναι συνήθως opencode.</string>
+    <string name="app_server_form_hint_new">Για ζευγοποίηση, επικολλήστε τον σύνδεσμο που εμφανίζει η εντολή `opencode pair --remote` ή χρησιμοποιήστε τη διεύθυνση και τον κωδικό πρόσβασης του διακομιστή Redcode. Το όνομα χρήστη είναι συνήθως opencode.</string>
     <string name="app_server_form_hint_edit_paired">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής. Έχει γίνει ζευγοποίηση, οπότε ο κωδικός πρόσβασής του είναι διακριτικό συνεδρίας. Σαρώστε νέο κωδικό ζευγοποίησης αντί να τον αλλάξετε.</string>
     <string name="app_server_form_hint_edit">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής.</string>
 </resources>

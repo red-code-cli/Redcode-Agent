@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · yeniden deneniyor</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode sunucusuna ulaşılamadı</string>
+    <string name="server_error_unreachable">Redcode sunucusuna ulaşılamadı</string>
     <string name="server_error_folder_gone">Klasör artık mevcut değil</string>
-    <string name="server_error_uploads_unsupported">Bu sunucu dosya eklerini desteklemiyor. Bilgisayarınızdaki OpenCode\'u güncelleyin.</string>
-    <string name="server_error_archiving_unsupported">Bu sunucu arşivlemeyi desteklemiyor. Bilgisayarınızdaki OpenCode\'u güncelleyin.</string>
+    <string name="server_error_uploads_unsupported">Bu sunucu dosya eklerini desteklemiyor. Bilgisayarınızdaki Redcode\'u güncelleyin.</string>
+    <string name="server_error_archiving_unsupported">Bu sunucu arşivlemeyi desteklemiyor. Bilgisayarınızdaki Redcode\'u güncelleyin.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode\'un yerel ağınızdaki cihazlara erişim izni yok. Ayarlar\'da OpenCode için Yakındaki cihazlar iznini açıp tekrar deneyin.</string>
+    <string name="server_local_network_denied">Redcode\'un yerel ağınızdaki cihazlara erişim izni yok. Ayarlar\'da Redcode için Yakındaki cihazlar iznini açıp tekrar deneyin.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Adsız oturum</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Bu eşleştirme kodunun süresi doldu veya kod zaten kullanıldı. `opencode pair --remote` komutunu yeniden çalıştırın.</string>
-    <string name="server_error_pairing_unsupported">Bu sunucu eşleştirme bağlantılarını desteklemiyor. Bilgisayarınızdaki OpenCode\'u güncelleyin veya sunucuyu elle girin.</string>
+    <string name="server_error_pairing_unsupported">Bu sunucu eşleştirme bağlantılarını desteklemiyor. Bilgisayarınızdaki Redcode\'u güncelleyin veya sunucuyu elle girin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Geçerli bir HTTP veya HTTPS sunucu URL\'si girin.</string>

@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Seleção de agente</string>
     <string name="core_experiment_hide_models_title">Esconder modelos não usados</string>
     <string name="core_experiment_background_call_intent_title">Atalho de chamada em segundo plano</string>
-    <string name="core_experiment_voice_session_delegator_title">Delegador de sessões do OpenCode</string>
+    <string name="core_experiment_voice_session_delegator_title">Delegador de sessões do Redcode</string>
     <string name="core_experiment_share_screen_with_agents_title">Compartilhar tela com agentes</string>
     <string name="core_experiment_inbox_sidebar_title">Caixa de entrada na barra lateral</string>
     <string name="core_experiment_session_live_activity_title">Atualizações da sessão em tempo real</string>

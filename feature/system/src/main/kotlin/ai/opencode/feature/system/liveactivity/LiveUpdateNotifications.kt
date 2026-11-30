@@ -68,7 +68,7 @@ object LiveUpdateNotifications {
             .setShowWhen(call.timerStart != null)
             .setOngoing(!ended)
             .setRequestPromotedOngoing(!ended)
-            .setContentTitle(if (call.timerStart != null) "OpenCode" else call.status)
+            .setContentTitle(if (call.timerStart != null) "Redcode" else call.status)
             .setContentIntent(openApp(context))
             .setDeleteIntent(LiveActivityActionReceiver.dismissed(context, LiveActivityActionReceiver.Kind.VoiceCall, activityID))
             .setTimeoutAfter(timeout.inWholeMilliseconds)

@@ -56,8 +56,8 @@
     <string name="settings_notifications_level_all">Усе</string>
     <string name="settings_notifications_level_attention">Лише коли потрібна моя увага</string>
     <string name="settings_notifications_off_footer">Отримуйте сповіщення, коли сесія завершується, ставить запитання або потребує дозволу.</string>
-    <string name="settings_notifications_blocked_footer">Сповіщення для OpenCode вимкнено в налаштуваннях Android.</string>
-    <string name="settings_notifications_unsupported_footer">Цей сервер не підтримує сповіщення. Оновіть OpenCode на комп’ютері.</string>
+    <string name="settings_notifications_blocked_footer">Сповіщення для Redcode вимкнено в налаштуваннях Android.</string>
+    <string name="settings_notifications_unsupported_footer">Цей сервер не підтримує сповіщення. Оновіть Redcode на комп’ютері.</string>
     <string name="settings_notifications_open_android_settings">Відкрити налаштування Android</string>
 
     <!-- Sessions -->
@@ -80,9 +80,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Делегатор</string>
     <string name="settings_delegator_other_server_note">«%1$s» на іншому сервері. Виберіть сесію на цьому сервері або змініть сервер.</string>
-    <string name="settings_delegator_mode_footer">Вбудований режим працює через OpenAI без сесії. Режим сесії OpenCode працює в сесії на вашому сервері.</string>
+    <string name="settings_delegator_mode_footer">Вбудований режим працює через OpenAI без сесії. Режим сесії Redcode працює в сесії на вашому сервері.</string>
     <string name="settings_delegator_built_in">Вбудований</string>
-    <string name="settings_delegator_opencode_session">Сесія OpenCode</string>
+    <string name="settings_delegator_opencode_session">Сесія Redcode</string>
     <string name="settings_delegator_target_header">Цільова сесія</string>
     <string name="settings_delegator_target_footer">Автоматичний вибір використовує сесію «Voice» на цьому сервері. Поточна сесія — ту, що на екрані.</string>
     <string name="settings_delegator_automatic">Автоматично</string>
@@ -218,5 +218,5 @@
     <string name="settings_pairing_nothing_to_paste_message">У буфері обміну немає посилання для сполучення. Скопіюйте посилання, яке виводить opencode pair, і спробуйте ще раз.</string>
     <string name="settings_pairing_point_camera">Наведіть камеру на QR-код</string>
     <string name="settings_pairing_paste_link">Вставити посилання для сполучення</string>
-    <string name="settings_pairing_computer_hint">На комп’ютері відкрийте в OpenCode Налаштування → Сполучення або виконайте %1$s у терміналі.</string>
+    <string name="settings_pairing_computer_hint">На комп’ютері відкрийте в Redcode Налаштування → Сполучення або виконайте %1$s у терміналі.</string>
 </resources>

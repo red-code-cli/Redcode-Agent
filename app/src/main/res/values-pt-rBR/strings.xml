@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Digitalizar código de emparelhamento</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">No computador, abra o OpenCode e vá a Configurações → Emparelhamento, ou execute opencode pair --remote em um terminal. Depois, digitalize o código com este %1$s.</string>
-    <string name="app_setup_install_title">Ainda não tem o OpenCode?</string>
+    <string name="app_setup_instructions">No computador, abra o Redcode e vá a Configurações → Emparelhamento, ou execute opencode pair --remote em um terminal. Depois, digitalize o código com este %1$s.</string>
+    <string name="app_setup_install_title">Ainda não tem o Redcode?</string>
     <string name="app_setup_other_ways_to_install">Outras formas de instalar</string>
     <string name="app_setup_terminal_title">Ou execute isto em um terminal</string>
     <string name="app_setup_terminal_detail">Funciona em qualquer rede.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Emparelhar com %1$s?</string>
-    <string name="app_pairing_confirm_try_one">O OpenCode vai tentar %1$s e usar o primeiro endereço que responder.</string>
-    <string name="app_pairing_confirm_pair_one">O OpenCode vai emparelhar com %1$s e passar a usá-lo.</string>
-    <string name="app_pairing_confirm_try_two">O OpenCode vai tentar %1$s e %2$s e usar o primeiro que responder.</string>
-    <string name="app_pairing_confirm_try_many">O OpenCode vai tentar %1$s e %2$s e usar o primeiro que responder.</string>
+    <string name="app_pairing_confirm_try_one">O Redcode vai tentar %1$s e usar o primeiro endereço que responder.</string>
+    <string name="app_pairing_confirm_pair_one">O Redcode vai emparelhar com %1$s e passar a usá-lo.</string>
+    <string name="app_pairing_confirm_try_two">O Redcode vai tentar %1$s e %2$s e usar o primeiro que responder.</string>
+    <string name="app_pairing_confirm_try_many">O Redcode vai tentar %1$s e %2$s e usar o primeiro que responder.</string>
     <string name="app_pairing_confirm_replaces">%1$s As credenciais salvas para %2$s podem ser substituídas.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Conectado a %1$s</string>
-    <string name="app_pairing_invalid_code">Isso não é um código de emparelhamento do OpenCode. Execute opencode pair --remote no computador e digitalize o código QR ou cole o link exibido.</string>
+    <string name="app_pairing_invalid_code">Isso não é um código de emparelhamento do Redcode. Execute opencode pair --remote no computador e digitalize o código QR ou cole o link exibido.</string>
     <string name="app_pairing_unusable_address">Não foi possível usar “%1$s” deste código de emparelhamento: ele %2$s.</string>
     <string name="app_pairing_loopback">Esse servidor só aceita conexões em localhost, então este %1$s não consegue acessá-lo. Execute opencode pair --remote no computador para conectar de qualquer rede.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">último uso</string>
-    <string name="app_server_form_hint_new">Cole o link exibido por `opencode pair --remote` para emparelhar ou use o endereço e a senha do seu servidor OpenCode. O nome de usuário geralmente é opencode.</string>
+    <string name="app_server_form_hint_new">Cole o link exibido por `opencode pair --remote` para emparelhar ou use o endereço e a senha do seu servidor Redcode. O nome de usuário geralmente é opencode.</string>
     <string name="app_server_form_hint_edit_paired">As alterações são salvas quando este servidor se conecta. Como ele foi emparelhado, a senha é um token de sessão; digitalize um novo código de emparelhamento em vez de alterá-la.</string>
     <string name="app_server_form_hint_edit">As alterações são salvas quando este servidor se conecta.</string>
 </resources>

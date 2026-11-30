@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Apeluri</string>
-    <string name="voice_notification_channel_description">Apeluri OpenCode în desfășurare</string>
+    <string name="voice_notification_channel_description">Apeluri Redcode în desfășurare</string>
     <string name="voice_notification_connecting">Se conectează…</string>
     <string name="voice_notification_reconnecting">Se reconectează…</string>
     <string name="voice_notification_call_ended">Apel încheiat</string>
@@ -99,7 +99,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Pregătit</string>
     <string name="voice_provider_state_no_key">Fără cheie</string>
-    <string name="voice_provider_state_needs_update">Actualizează OpenCode</string>
+    <string name="voice_provider_state_needs_update">Actualizează Redcode</string>
     <string name="voice_provider_state_offline">Offline</string>
     <string name="voice_provider_place_phone">Acest telefon</string>
     <string name="voice_provider_brand_openai_account">Contul tău OpenAI</string>
@@ -112,14 +112,14 @@
     <string name="voice_key_source_server_row_title">Cheie pe serverul tău</string>
     <string name="voice_key_source_phone_footer">Apelurile folosesc cheia ta OpenAI sau xAI.</string>
     <string name="voice_key_source_server_footer">Apelurile folosesc cheia %1$s de pe serverul tău.</string>
-    <string name="voice_key_source_opencode_footer">Apelurile sunt facturate în spațiul tău de lucru OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Apelurile sunt facturate în spațiul tău de lucru Redcode Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Configurează pe acest telefon</string>
     <string name="voice_fix_choose_provider">Alege furnizorul</string>
-    <string name="voice_fix_update_opencode">Actualizează OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s are nevoie de o versiune mai nouă de OpenCode pentru apeluri vocale.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Serverul tău are nevoie de o versiune mai nouă de OpenCode pentru apeluri vocale.</string>
+    <string name="voice_fix_update_opencode">Actualizează Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s are nevoie de o versiune mai nouă de Redcode pentru apeluri vocale.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Serverul tău are nevoie de o versiune mai nouă de Redcode pentru apeluri vocale.</string>
     <string name="voice_diagnosis_no_key">%1$s nu are o cheie pentru apeluri vocale.</string>
     <string name="voice_diagnosis_your_server_no_key">Serverul tău nu are o cheie pentru apeluri vocale.</string>
     <string name="voice_diagnosis_unreachable">Conectarea la %1$s nu a reușit.</string>
@@ -133,7 +133,7 @@
     <string name="voice_error_microphone_denied">Permite accesul la microfon în Setări pentru a vorbi cu sesiunea ta.</string>
     <string name="voice_error_audio_format_unavailable">Formatul audio al dispozitivului nu este acceptat.</string>
     <string name="voice_error_audio_engine_rejected">Sunetul apelului nu a putut fi pornit. Încearcă din nou în câteva clipe.</string>
-    <string name="voice_error_server_unsupported">Acest server are nevoie de o versiune mai nouă de OpenCode pentru apeluri vocale</string>
+    <string name="voice_error_server_unsupported">Acest server are nevoie de o versiune mai nouă de Redcode pentru apeluri vocale</string>
     <string name="voice_error_invalid_server_url">Apelul vocal nu a putut fi pornit: introdu un URL de server HTTP sau HTTPS valid.</string>
     <string name="voice_error_invalid_response">Apelul vocal nu a putut fi pornit: serverul a returnat un răspuns invalid.</string>
     <string name="voice_error_start_voice_detail">Apelul vocal nu a putut fi pornit: %1$s</string>
@@ -179,8 +179,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Sesiune</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live deleagă direct sesiunii de pe ecran. Alege OpenAI ca furnizor de voce pentru a folosi o sesiune OpenCode.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s deleagă direct sesiunii de pe ecran. Schimbă modelul vocal la GPT-Live pentru a folosi o sesiune OpenCode.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live deleagă direct sesiunii de pe ecran. Alege OpenAI ca furnizor de voce pentru a folosi o sesiune Redcode.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s deleagă direct sesiunii de pe ecran. Schimbă modelul vocal la GPT-Live pentru a folosi o sesiune Redcode.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>

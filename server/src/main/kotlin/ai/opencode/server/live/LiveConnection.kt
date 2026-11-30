@@ -28,7 +28,7 @@ internal suspend fun requestHealth(server: OpenCodeServer) {
         "/api/info", timeout = ServerLinkStore.probeTimeout, retry = RetryPolicy.once,
         followsRedirects = false, isConnectionProbe = true, server = server,
     )
-    if (!info.identifies(server)) throw OpenCodeClientError("A different OpenCode server answered at this address.")
+    if (!info.identifies(server)) throw OpenCodeClientError("A different Redcode server answered at this address.")
 }
 
 internal suspend fun requestRedeemPairing(link: OpenCodePairingLink): OpenCodeServer {

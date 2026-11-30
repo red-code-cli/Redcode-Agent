@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · እንደገና በመሞከር ላይ</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">የOpenCode አገልጋይን ማግኘት አልተቻለም</string>
+    <string name="server_error_unreachable">የRedcode አገልጋይን ማግኘት አልተቻለም</string>
     <string name="server_error_folder_gone">አቃፊው ከእንግዲህ የለም</string>
-    <string name="server_error_uploads_unsupported">ይህ አገልጋይ ፋይሎችን ማያያዝ አይደግፍም። በኮምፒውተርዎ ላይ OpenCodeን ያዘምኑ።</string>
-    <string name="server_error_archiving_unsupported">ይህ አገልጋይ በማህደር ማስቀመጥን አይደግፍም። በኮምፒውተርዎ ላይ OpenCodeን ያዘምኑ።</string>
+    <string name="server_error_uploads_unsupported">ይህ አገልጋይ ፋይሎችን ማያያዝ አይደግፍም። በኮምፒውተርዎ ላይ Redcodeን ያዘምኑ።</string>
+    <string name="server_error_archiving_unsupported">ይህ አገልጋይ በማህደር ማስቀመጥን አይደግፍም። በኮምፒውተርዎ ላይ Redcodeን ያዘምኑ።</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode በአካባቢዎ አውታረ መረብ ያሉ መሣሪያዎችን እንዲያገኝ አልተፈቀደለትም። በቅንብሮች ውስጥ ለOpenCode በአቅራቢያ ያሉ መሣሪያዎችን ፈቃድ ያብሩ፣ ከዚያ እንደገና ይሞክሩ።</string>
+    <string name="server_local_network_denied">Redcode በአካባቢዎ አውታረ መረብ ያሉ መሣሪያዎችን እንዲያገኝ አልተፈቀደለትም። በቅንብሮች ውስጥ ለRedcode በአቅራቢያ ያሉ መሣሪያዎችን ፈቃድ ያብሩ፣ ከዚያ እንደገና ይሞክሩ።</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">ርዕስ የሌለው ክፍለ ጊዜ</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">ይህ የማጣመሪያ ኮድ ጊዜው አልፏል ወይም አስቀድሞ ጥቅም ላይ ውሏል። `opencode pair --remote` እንደገና አሂድ።</string>
-    <string name="server_error_pairing_unsupported">ይህ አገልጋይ የማጣመሪያ አገናኞችን አይደግፍም። በኮምፒውተርህ ላይ OpenCodeን አዘምን ወይም አገልጋዩን በእጅ አስገባ።</string>
+    <string name="server_error_pairing_unsupported">ይህ አገልጋይ የማጣመሪያ አገናኞችን አይደግፍም። በኮምፒውተርህ ላይ Redcodeን አዘምን ወይም አገልጋዩን በእጅ አስገባ።</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ትክክለኛ የHTTP ወይም HTTPS አገልጋይ URL አስገባ።</string>

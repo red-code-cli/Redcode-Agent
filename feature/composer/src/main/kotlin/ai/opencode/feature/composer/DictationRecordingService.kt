@@ -78,7 +78,7 @@ class DictationRecordingService : Service() {
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setOnlyAlertOnce(true)
             .setOngoing(true)
-            .setContentTitle("OpenCode")
+            .setContentTitle("Redcode")
             .setContentText(getString(R.string.composer_dictation_notification_text))
             .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_DEFERRED)
         packageManager.getLaunchIntentForPackage(packageName)?.let { launch ->

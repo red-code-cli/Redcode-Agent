@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">გამოჩნდება კოდი სკანირებისთვის ან ბმული ჩასასმელად. მუშაობს ნებისმიერი ქსელიდან.</string>
     <string name="settings_onboarding_other_ways_paste_link">დაწყვილების ბმულის ჩასმა</string>
     <string name="settings_onboarding_other_ways_enter_address">სერვერის მისამართის შეყვანა</string>
-    <string name="settings_onboarding_other_ways_install_header">ჯერ არ გაქვთ OpenCode?</string>
+    <string name="settings_onboarding_other_ways_install_header">ჯერ არ გაქვთ Redcode?</string>
     <string name="settings_onboarding_other_ways_install">დაყენების სხვა გზები</string>
     <string name="settings_onboarding_command_copy_description">%1$s-ის კოპირება</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">OpenCode-ის დაწყვილების კოდი ლეპტოპზე და ტელეფონის კამერა, რომელიც მას ასკანერებს</string>
-    <string name="settings_onboarding_scene_story_description">მომხმარებელი ტელეფონში კარნახობს ამოცანას, OpenCode მას ლეპტოპზე ასრულებს, ეკრანის სურათს იღებს და ტელეფონში აგზავნის</string>
+    <string name="settings_onboarding_scene_pairing_description">Redcode-ის დაწყვილების კოდი ლეპტოპზე და ტელეფონის კამერა, რომელიც მას ასკანერებს</string>
+    <string name="settings_onboarding_scene_story_description">მომხმარებელი ტელეფონში კარნახობს ამოცანას, Redcode მას ლეპტოპზე ასრულებს, ეკრანის სურათს იღებს და ტელეფონში აგზავნის</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">დოკუმენტაცია</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">დაამატეთ მოთხოვნა, / ბრძანებებისთვის, @ კონტექსტისთვის…</string>
     <string name="settings_onboarding_desktop_back_to_app">აპში დაბრუნება</string>
     <string name="settings_onboarding_desktop_pairing_title">დაწყვილება</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">დააკავშირეთ სხვა მოწყობილობა ამ კომპიუტერის OpenCode სერვერთან.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">დააკავშირეთ სხვა მოწყობილობა ამ კომპიუტერის Redcode სერვერთან.</string>
     <string name="settings_onboarding_desktop_pair_device">მოწყობილობის დაწყვილება</string>
-    <string name="settings_onboarding_desktop_pair_device_message">დაასკანერეთ კოდი სხვა მოწყობილობის OpenCode აპით ან დააკოპირეთ ბმული.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">დაასკანერეთ კოდი სხვა მოწყობილობის Redcode აპით ან დააკოპირეთ ბმული.</string>
     <string name="settings_onboarding_desktop_copy_link">ბმულის კოპირება</string>
     <string name="settings_onboarding_desktop_pair_expires">ვადა იწურება 4:52-ში · ახალი კოდი</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">ახალი</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nყველგან.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode ყველგან.</string>
+    <string name="settings_onboarding_headline">Redcode\nყველგან.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode ყველგან.</string>
     <string name="settings_onboarding_subhead">დაიწყეთ ამოცანები, უპასუხეთ კითხვებს და გადახედეთ ცვლილებებს კომპიუტერთან მიუჯდომლად.</string>
-    <string name="settings_onboarding_instruction">კომპიუტერზე გახსენით OpenCode და გადადით: პარამეტრები → დაწყვილება.</string>
+    <string name="settings_onboarding_instruction">კომპიუტერზე გახსენით Redcode და გადადით: პარამეტრები → დაწყვილება.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">დაამატე Android-ის ჩამოტვირთვის ღილაკი და მაჩვენე</string>

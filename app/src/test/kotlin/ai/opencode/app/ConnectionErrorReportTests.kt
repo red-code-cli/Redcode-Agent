@@ -83,8 +83,8 @@ class ConnectionErrorReportTests {
         )
         assertEquals(
             """
-            OpenCode connection error
-            App: OpenCode 1.2.3 (45)
+            Redcode connection error
+            App: Redcode 1.2.3 (45)
             Report generated at: 1970-01-01T00:00:00Z
             Phase: Load sessions
             Server: box.example:4096
@@ -198,7 +198,7 @@ class ConnectionErrorReportTests {
         store.send(AppFeature.Action.PairingCodeScanned("invalid QR containing a private password"))
         assertNull(store.state.errorContext)
         val report = store.state.errorReport(appVersion = "1", build = "2", generatedAt = Instant.EPOCH)
-        assertTrue(report?.contains("That isn’t an OpenCode pairing code.") == true)
+        assertTrue(report?.contains("That isn’t an Redcode pairing code.") == true)
         assertFalse(report?.contains("private password") == true)
         assertFalse(report?.contains("Server:") == true)
         assertFalse(report?.contains("Attempt:") == true)

@@ -156,7 +156,7 @@ class ShareActivity : ComponentActivity() {
     private fun continueInApp() {
         val model = holder.model ?: return
         if (holder.completed || !model.saveToContinue()) return
-        val title = model.current.destination?.title ?: "OpenCode"
+        val title = model.current.destination?.title ?: "Redcode"
         val opened = packageManager.getLaunchIntentForPackage(packageName) != null &&
             runCatching { SystemActionActivity.openApp(this) }.isSuccess
         if (opened) {

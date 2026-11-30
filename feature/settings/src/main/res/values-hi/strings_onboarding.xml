@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">यह स्कैन करने के लिए कोड या पेस्ट करने के लिए लिंक दिखाता है और किसी भी नेटवर्क से काम करता है।</string>
     <string name="settings_onboarding_other_ways_paste_link">पेयरिंग लिंक पेस्ट करें</string>
     <string name="settings_onboarding_other_ways_enter_address">सर्वर का पता दर्ज करें</string>
-    <string name="settings_onboarding_other_ways_install_header">अभी OpenCode नहीं है?</string>
+    <string name="settings_onboarding_other_ways_install_header">अभी Redcode नहीं है?</string>
     <string name="settings_onboarding_other_ways_install">इंस्टॉल करने के अन्य तरीके</string>
     <string name="settings_onboarding_command_copy_description">%1$s कॉपी करें</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">लैपटॉप पर OpenCode का पेयरिंग कोड और उसे स्कैन करता फ़ोन का कैमरा</string>
-    <string name="settings_onboarding_scene_story_description">कोई फ़ोन पर बोलकर काम बताता है, OpenCode उसे लैपटॉप पर करता है और स्क्रीनशॉट लेता है, फिर स्क्रीनशॉट फ़ोन पर आ जाता है</string>
+    <string name="settings_onboarding_scene_pairing_description">लैपटॉप पर Redcode का पेयरिंग कोड और उसे स्कैन करता फ़ोन का कैमरा</string>
+    <string name="settings_onboarding_scene_story_description">कोई फ़ोन पर बोलकर काम बताता है, Redcode उसे लैपटॉप पर करता है और स्क्रीनशॉट लेता है, फिर स्क्रीनशॉट फ़ोन पर आ जाता है</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">दस्तावेज़</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">आगे कुछ कहें, कमांड के लिए /, कॉन्टेक्स्ट के लिए @…</string>
     <string name="settings_onboarding_desktop_back_to_app">ऐप पर वापस जाएँ</string>
     <string name="settings_onboarding_desktop_pairing_title">पेयरिंग</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">दूसरे डिवाइस को इस कंप्यूटर के OpenCode सर्वर से कनेक्ट करें।</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">दूसरे डिवाइस को इस कंप्यूटर के Redcode सर्वर से कनेक्ट करें।</string>
     <string name="settings_onboarding_desktop_pair_device">डिवाइस पेयर करें</string>
-    <string name="settings_onboarding_desktop_pair_device_message">दूसरे डिवाइस पर OpenCode ऐप से कोड स्कैन करें या लिंक कॉपी करें।</string>
+    <string name="settings_onboarding_desktop_pair_device_message">दूसरे डिवाइस पर Redcode ऐप से कोड स्कैन करें या लिंक कॉपी करें।</string>
     <string name="settings_onboarding_desktop_copy_link">लिंक की प्रतिलिपि करें</string>
     <string name="settings_onboarding_desktop_pair_expires">4:52 में समाप्त होगा · नया कोड</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">नया</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nकहीं भी।</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode कहीं भी।</string>
+    <string name="settings_onboarding_headline">Redcode\nकहीं भी।</string>
+    <string name="settings_onboarding_headline_spoken">Redcode कहीं भी।</string>
     <string name="settings_onboarding_subhead">अपनी डेस्क से दूर रहकर भी काम शुरू करें, सवालों के जवाब दें और बदलावों की समीक्षा करें।</string>
-    <string name="settings_onboarding_instruction">अपने कंप्यूटर पर OpenCode खोलें और सेटिंग्स → पेयरिंग पर जाएँ।</string>
+    <string name="settings_onboarding_instruction">अपने कंप्यूटर पर Redcode खोलें और सेटिंग्स → पेयरिंग पर जाएँ।</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Android का डाउनलोड बटन जोड़कर मुझे दिखाओ</string>

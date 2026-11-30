@@ -55,8 +55,8 @@
     <string name="settings_notifications_level_all">Tout</string>
     <string name="settings_notifications_level_attention">Seulement quand on a besoin de moi</string>
     <string name="settings_notifications_off_footer">Recevez une notification quand une session se termine, pose une question ou demande une autorisation.</string>
-    <string name="settings_notifications_blocked_footer">Les notifications sont désactivées pour OpenCode dans les paramètres Android.</string>
-    <string name="settings_notifications_unsupported_footer">Ce serveur ne prend pas en charge les notifications. Mettez à jour OpenCode sur votre ordinateur.</string>
+    <string name="settings_notifications_blocked_footer">Les notifications sont désactivées pour Redcode dans les paramètres Android.</string>
+    <string name="settings_notifications_unsupported_footer">Ce serveur ne prend pas en charge les notifications. Mettez à jour Redcode sur votre ordinateur.</string>
     <string name="settings_notifications_open_android_settings">Ouvrir les paramètres Android</string>
 
     <!-- Sessions -->
@@ -79,9 +79,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Délégateur</string>
     <string name="settings_delegator_other_server_note">« %1$s » est sur un autre serveur. Choisissez un agent sur ce serveur ou changez de serveur.</string>
-    <string name="settings_delegator_mode_footer">Le mode intégré utilise OpenAI, sans session. Le mode Session OpenCode utilise une session sur votre serveur.</string>
+    <string name="settings_delegator_mode_footer">Le mode intégré utilise OpenAI, sans session. Le mode Session Redcode utilise une session sur votre serveur.</string>
     <string name="settings_delegator_built_in">Intégré</string>
-    <string name="settings_delegator_opencode_session">Session OpenCode</string>
+    <string name="settings_delegator_opencode_session">Session Redcode</string>
     <string name="settings_delegator_target_header">Session cible</string>
     <string name="settings_delegator_target_footer">Automatique utilise une session « Voix » sur ce serveur. Session affichée utilise celle à l’écran.</string>
     <string name="settings_delegator_automatic">Automatique</string>
@@ -215,5 +215,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Le presse-papiers ne contient pas de lien de couplage. Copiez le lien affiché par opencode pair, puis réessayez.</string>
     <string name="settings_pairing_point_camera">Pointez la caméra vers le code QR</string>
     <string name="settings_pairing_paste_link">Coller le lien de couplage</string>
-    <string name="settings_pairing_computer_hint">Sur votre ordinateur, ouvrez les paramètres d’OpenCode → Couplage, ou exécutez %1$s dans un terminal.</string>
+    <string name="settings_pairing_computer_hint">Sur votre ordinateur, ouvrez les paramètres d’Redcode → Couplage, ou exécutez %1$s dans un terminal.</string>
 </resources>

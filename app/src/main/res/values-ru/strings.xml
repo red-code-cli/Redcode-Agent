@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Сканировать код сопряжения</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">На компьютере откройте OpenCode и перейдите в Настройки → Сопряжение или выполните opencode pair --remote в терминале. Затем отсканируйте код с помощью %1$s.</string>
-    <string name="app_setup_install_title">Ещё нет OpenCode?</string>
+    <string name="app_setup_instructions">На компьютере откройте Redcode и перейдите в Настройки → Сопряжение или выполните opencode pair --remote в терминале. Затем отсканируйте код с помощью %1$s.</string>
+    <string name="app_setup_install_title">Ещё нет Redcode?</string>
     <string name="app_setup_other_ways_to_install">Другие способы установки</string>
     <string name="app_setup_terminal_title">Или выполните в терминале</string>
     <string name="app_setup_terminal_detail">Работает в любой сети.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Создать пару с %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode проверит %1$s и переключится на первый ответивший адрес.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode создаст пару с %1$s и переключится на него.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode проверит %1$s и %2$s и переключится на первый ответивший адрес.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode проверит %1$s и %2$s и переключится на первый ответивший адрес.</string>
+    <string name="app_pairing_confirm_try_one">Redcode проверит %1$s и переключится на первый ответивший адрес.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode создаст пару с %1$s и переключится на него.</string>
+    <string name="app_pairing_confirm_try_two">Redcode проверит %1$s и %2$s и переключится на первый ответивший адрес.</string>
+    <string name="app_pairing_confirm_try_many">Redcode проверит %1$s и %2$s и переключится на первый ответивший адрес.</string>
     <string name="app_pairing_confirm_replaces">%1$s Сохранённые учётные данные для %2$s могут быть заменены.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Подключено к %1$s</string>
-    <string name="app_pairing_invalid_code">Это не код сопряжения OpenCode. Запустите opencode pair --remote на компьютере, затем отсканируйте QR-код или вставьте ссылку из вывода команды.</string>
+    <string name="app_pairing_invalid_code">Это не код сопряжения Redcode. Запустите opencode pair --remote на компьютере, затем отсканируйте QR-код или вставьте ссылку из вывода команды.</string>
     <string name="app_pairing_unusable_address">Не удалось использовать «%1$s» из этого кода сопряжения: адрес %2$s.</string>
     <string name="app_pairing_loopback">Сервер принимает подключения только на localhost, поэтому с устройства %1$s к нему не подключиться. Вместо этого запустите opencode pair --remote на компьютере — так можно подключиться из любой сети.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">последнее использование</string>
-    <string name="app_server_form_hint_new">Для сопряжения вставьте ссылку из вывода `opencode pair --remote` или укажите адрес и пароль вашего сервера OpenCode. Имя пользователя обычно opencode.</string>
+    <string name="app_server_form_hint_new">Для сопряжения вставьте ссылку из вывода `opencode pair --remote` или укажите адрес и пароль вашего сервера Redcode. Имя пользователя обычно opencode.</string>
     <string name="app_server_form_hint_edit_paired">Изменения сохранятся после подключения к серверу. Этот сервер добавлен через сопряжение, поэтому его пароль — токен сессии. Не меняйте его, а отсканируйте новый код сопряжения.</string>
     <string name="app_server_form_hint_edit">Изменения сохранятся после подключения к серверу.</string>
 </resources>

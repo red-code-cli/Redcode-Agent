@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Skaneeri sidumiskood</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Ava arvutis OpenCode ja vali Seaded → Sidumine või käivita terminalis opencode pair --remote. Seejärel skaneeri kood seadmega %1$s.</string>
-    <string name="app_setup_install_title">Sul pole veel OpenCode\'i?</string>
+    <string name="app_setup_instructions">Ava arvutis Redcode ja vali Seaded → Sidumine või käivita terminalis opencode pair --remote. Seejärel skaneeri kood seadmega %1$s.</string>
+    <string name="app_setup_install_title">Sul pole veel Redcode\'i?</string>
     <string name="app_setup_other_ways_to_install">Muud paigaldusviisid</string>
     <string name="app_setup_terminal_title">Või käivita see terminalis</string>
     <string name="app_setup_terminal_detail">See töötab igas võrgus.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Kas siduda serveriga %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode proovib aadressi %1$s ja lülitub esimesele vastavale aadressile.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode seob end serveriga %1$s ja lülitub sellele.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode proovib aadresse %1$s ja %2$s ning lülitub esimesele, mis vastab.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode proovib aadresse %1$s ja %2$s ning lülitub esimesele, mis vastab.</string>
+    <string name="app_pairing_confirm_try_one">Redcode proovib aadressi %1$s ja lülitub esimesele vastavale aadressile.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode seob end serveriga %1$s ja lülitub sellele.</string>
+    <string name="app_pairing_confirm_try_two">Redcode proovib aadresse %1$s ja %2$s ning lülitub esimesele, mis vastab.</string>
+    <string name="app_pairing_confirm_try_many">Redcode proovib aadresse %1$s ja %2$s ning lülitub esimesele, mis vastab.</string>
     <string name="app_pairing_confirm_replaces">%1$s Serveri %2$s salvestatud sisselogimisandmed võidakse asendada.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Ühendatud serveriga %1$s</string>
-    <string name="app_pairing_invalid_code">See pole OpenCode\'i sidumiskood. Käivita arvutis opencode pair --remote, seejärel skaneeri selle QR-kood või kleebi väljastatud link.</string>
+    <string name="app_pairing_invalid_code">See pole Redcode\'i sidumiskood. Käivita arvutis opencode pair --remote, seejärel skaneeri selle QR-kood või kleebi väljastatud link.</string>
     <string name="app_pairing_unusable_address">Selle sidumiskoodi aadressi „%1$s” ei saanud kasutada: see %2$s.</string>
     <string name="app_pairing_loopback">See server kuulab ainult localhost-aadressil, seega ei pääse see seade (%1$s) sellele ligi. Käivita arvutis hoopis opencode pair --remote, mis töötab igast võrgust.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">viimati kasutatud</string>
-    <string name="app_server_form_hint_new">Sidumiseks kleebi käsu `opencode pair --remote` väljastatud link või kasuta oma OpenCode\'i serveri aadressi ja parooli. Kasutajanimi on tavaliselt opencode.</string>
+    <string name="app_server_form_hint_new">Sidumiseks kleebi käsu `opencode pair --remote` väljastatud link või kasuta oma Redcode\'i serveri aadressi ja parooli. Kasutajanimi on tavaliselt opencode.</string>
     <string name="app_server_form_hint_edit_paired">Muudatused salvestatakse, kui serveriga on ühendus loodud. See server on seotud, seega on selle parool seansitõend; parooli muutmise asemel skaneeri uus sidumiskood.</string>
     <string name="app_server_form_hint_edit">Muudatused salvestatakse, kui serveriga on ühendus loodud.</string>
 </resources>

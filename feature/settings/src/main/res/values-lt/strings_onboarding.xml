@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Bus parodytas kodas nuskaityti arba nuoroda įklijuoti. Veikia bet kuriame tinkle.</string>
     <string name="settings_onboarding_other_ways_paste_link">Įklijuoti susiejimo nuorodą</string>
     <string name="settings_onboarding_other_ways_enter_address">Įvesti serverio adresą</string>
-    <string name="settings_onboarding_other_ways_install_header">Dar neturite OpenCode?</string>
+    <string name="settings_onboarding_other_ways_install_header">Dar neturite Redcode?</string>
     <string name="settings_onboarding_other_ways_install">Kiti diegimo būdai</string>
     <string name="settings_onboarding_command_copy_description">Kopijuoti %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">OpenCode susiejimo kodas nešiojamajame kompiuteryje ir jį nuskaitanti telefono kamera</string>
-    <string name="settings_onboarding_scene_story_description">Žmogus telefonu diktuoja užduotį, OpenCode ją atlieka nešiojamajame kompiuteryje ir padaro ekrano kopiją, kuri grįžta į telefoną</string>
+    <string name="settings_onboarding_scene_pairing_description">Redcode susiejimo kodas nešiojamajame kompiuteryje ir jį nuskaitanti telefono kamera</string>
+    <string name="settings_onboarding_scene_story_description">Žmogus telefonu diktuoja užduotį, Redcode ją atlieka nešiojamajame kompiuteryje ir padaro ekrano kopiją, kuri grįžta į telefoną</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Dokumentacija</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Papildykite, / — komandos, @ — kontekstas…</string>
     <string name="settings_onboarding_desktop_back_to_app">Grįžti į programą</string>
     <string name="settings_onboarding_desktop_pairing_title">Susiejimas</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Prijunkite kitą įrenginį prie šio kompiuterio OpenCode serverio.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Prijunkite kitą įrenginį prie šio kompiuterio Redcode serverio.</string>
     <string name="settings_onboarding_desktop_pair_device">Susieti įrenginį</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Nuskaitykite kodą OpenCode programa kitame įrenginyje arba nukopijuokite nuorodą.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Nuskaitykite kodą Redcode programa kitame įrenginyje arba nukopijuokite nuorodą.</string>
     <string name="settings_onboarding_desktop_copy_link">Nukopijuoti nuorodą</string>
     <string name="settings_onboarding_desktop_pair_expires">Galioja dar 4:52 · Naujas kodas</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Nauja</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nbet kur.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode bet kur.</string>
+    <string name="settings_onboarding_headline">Redcode\nbet kur.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode bet kur.</string>
     <string name="settings_onboarding_subhead">Pradėkite užduotis, atsakykite į klausimus ir peržiūrėkite pakeitimus nebūdami prie kompiuterio.</string>
-    <string name="settings_onboarding_instruction">Kompiuteryje atidarykite OpenCode ir eikite į Nustatymai → Susiejimas.</string>
+    <string name="settings_onboarding_instruction">Kompiuteryje atidarykite Redcode ir eikite į Nustatymai → Susiejimas.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Pridėk Android versijos atsisiuntimo mygtuką ir parodyk</string>

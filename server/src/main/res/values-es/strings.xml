@@ -61,13 +61,13 @@
     <string name="server_run_retry_now">%1$s · reintentando</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">No se pudo conectar con el servidor de OpenCode</string>
+    <string name="server_error_unreachable">No se pudo conectar con el servidor de Redcode</string>
     <string name="server_error_folder_gone">La carpeta ya no existe</string>
-    <string name="server_error_uploads_unsupported">Este servidor no admite archivos adjuntos. Actualiza OpenCode en tu ordenador.</string>
-    <string name="server_error_archiving_unsupported">Este servidor no permite archivar. Actualiza OpenCode en tu equipo.</string>
+    <string name="server_error_uploads_unsupported">Este servidor no admite archivos adjuntos. Actualiza Redcode en tu ordenador.</string>
+    <string name="server_error_archiving_unsupported">Este servidor no permite archivar. Actualiza Redcode en tu equipo.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode no tiene permiso para acceder a dispositivos de tu red local. Activa Dispositivos cercanos para OpenCode en Ajustes y vuelve a intentarlo.</string>
+    <string name="server_local_network_denied">Redcode no tiene permiso para acceder a dispositivos de tu red local. Activa Dispositivos cercanos para Redcode en Ajustes y vuelve a intentarlo.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesión sin título</string>
@@ -112,7 +112,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Este código de emparejamiento ha caducado o ya se ha usado. Ejecuta `opencode pair --remote` de nuevo.</string>
-    <string name="server_error_pairing_unsupported">Este servidor no admite enlaces de emparejamiento. Actualiza OpenCode en tu ordenador o añade el servidor manualmente.</string>
+    <string name="server_error_pairing_unsupported">Este servidor no admite enlaces de emparejamiento. Actualiza Redcode en tu ordenador o añade el servidor manualmente.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introduce una URL de servidor HTTP o HTTPS válida.</string>

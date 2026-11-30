@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">App Actions og snarvegir</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Byrja eina samrøðu ella setu, ella send boð, við App Actions hjá Google Assistant, forritssnarvegum ella skundinnstillingum.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Halt forritsikonið inni fyri at síggja tínar nýligu setur.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Sig “Hey Google, byrja eina raddsamrøðu í OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Sig “Hey Google, byrja eina raddsamrøðu í Redcode”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Støðukúla</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Send úr deilivalmyndini</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Deil okkurt við OpenCode, vel eina setu, legg boð afturat og send uttan at opna appina.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Deil okkurt við Redcode, vel eina setu, legg boð afturat og send uttan at opna appina.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Tínar nýliga brúktu setur síggjast í ovastu rað í deilivalmyndini.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON-fílur og útflutningar verða viðheft sum fílur við óbroyttum nøvnum.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Halt fram í OpenCode opnar setuna við tí, tú deildi, í boðareitinum.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Halt fram í Redcode opnar setuna við tí, tú deildi, í boðareitinum.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Ber ikki til at senda, sendir Send seinni tað næstu ferð, tú opnar forritið.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Deil eina skíggjamynd við OpenCode, skriva ein spurning og trýst á Send</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Deil eina skíggjamynd við Redcode, skriva ein spurning og trýst á Send</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Knappaborðið fylgir síðukarminum</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Byrja samrøðu kann ringja í eina valda ella nýggja setu. Broytir tú einki, ringir hon í setuna, tú hugdi at seinast.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Vel millum festar og nýliga brúktar setur; flísin vísir núverandi heitið á setuni.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Flísarnar opna bert forritið: einki verður sent, fyrr enn tú tosar ella skrivar.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Opna skjótinnstillingarnar, trýst á Rætta og drag OpenCode-flísina Opna setu upp á pláss</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Opna skjótinnstillingarnar, trýst á Rætta og drag Redcode-flísina Opna setu upp á pláss</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Einki knappaborð yvir innstillingum</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Bleyt byrjan</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Tá ið forritið verður opnað frá grundini, dregst OpenCode-merkið saman og breiðir seg síðani út í setuna.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Tá ið forritið verður opnað frá grundini, dregst Redcode-merkið saman og breiðir seg síðani út í setuna.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Drag eina setu fyri at festa hana</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Er klippiborðið tómt, stendur tað við Set inn, tá tú roynir at seta inn. Uppsetingin lovar heldur ikki longur fjaratgongd eftir hálvan minutt.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Para úr OpenCode-forritinum</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Vælkomstskíggin vísir tær á Innstillingar → Paring í OpenCode á telduni ella /pair í farstøðini og vísir innleggingarskipanina til tey, sum ikki hava OpenCode enn.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Para úr Redcode-forritinum</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Vælkomstskíggin vísir tær á Innstillingar → Paring í Redcode á telduni ella /pair í farstøðini og vísir innleggingarskipanina til tey, sum ikki hava Redcode enn.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Setuleinkjur</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Halt á einari leinkju fyri at avrita ID hennara.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Eitt ID, sum hesin ambætarin ikki kennir, verður víst stytt.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Bið agentin nevna eina aðra setu við hennara ID og trýst síðani á heitið.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Vís mínar fimm seinastu OpenCode-setur við teirra setu-ID.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Vís mínar fimm seinastu Redcode-setur við teirra setu-ID.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Fleiri gluggar á teldlum</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Einføld byrjan</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode byrjar við einum einføldum skíggja og fer beint til setuna, so skjótt hon er klár, uttan innlesingarrørslur.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode byrjar við einum einføldum skíggja og fer beint til setuna, so skjótt hon er klár, uttan innlesingarrørslur.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Mildari samrøðuljóð</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live-lyklar</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live-samrøður kunnu brúka tín egna OpenAI-lykil, OpenAI-lykilin hjá ambætaranum ella sambandið hjá honum við OpenCode Console.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live-samrøður kunnu brúka tín egna OpenAI-lykil, OpenAI-lykilin hjá ambætaranum ella sambandið hjá honum við Redcode Console.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Halt fram har tú slepti</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Forskoðan av vælkomuheilsan</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Ein nýggj vælkomuheilsan við fyrstu byrjan vísir OpenCode arbeiða á einari farteldu, meðan ein telefon stýrir, og parar síðani í einum stigi. Tendra Forskoðan av vælkomuheilsan í Innstillingar › Royndar › Síðukarmur og trýst á Vís vælkomuheilsan fyri at síggja hana. Tá tú letur hana aftur, kemur tú aftur har, tú vart.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Ein nýggj vælkomuheilsan við fyrstu byrjan vísir Redcode arbeiða á einari farteldu, meðan ein telefon stýrir, og parar síðani í einum stigi. Tendra Forskoðan av vælkomuheilsan í Innstillingar › Royndar › Síðukarmur og trýst á Vís vælkomuheilsan fyri at síggja hana. Tá tú letur hana aftur, kemur tú aftur har, tú vart.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Vel tekst í skriviteiginum</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Støðugari ambætarasambond</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode roynir allar adressurnar hjá einum ambætara í senn og brúkar ta, sum svarar fyrst. So fæst samband aftur, tá tú fert heimanífrá, uttan at tú sløkkir og tendrar VPN.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode roynir allar adressurnar hjá einum ambætara í senn og brúkar ta, sum svarar fyrst. So fæst samband aftur, tá tú fert heimanífrá, uttan at tú sløkkir og tendrar VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Ein adressa, sum riggaði á heimanetinum, verður ikki longur roynd fyrst allastaðni aðrastaðni.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Eitt stutt sambandsbrot, at læsa telefonina upp ella draga skundstillingarnar niður fær ikki longur ein boðbjálka at blunka. Endurstovnar samband sæst eftir fá sekund, og Uttan samband eftir umleið 12, ella 4, um telefonin einki net hevur.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Hav eina setu opna á einum ambætara paraðum við Tailscale, sløkk Wi-Fi og halt fram at arbeiða</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Samrøður við ambætaralyklum</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Rødd á ambætara er nú virkin hjá øllum, uttan til/frá-knøtt. Samrøður kunnu brúka lyklarnar hjá tínum OpenCode-ambætara, so henda telefonin ikki tørvar sín egna OpenAI-lykil.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Rødd á ambætara er nú virkin hjá øllum, uttan til/frá-knøtt. Samrøður kunnu brúka lyklarnar hjá tínum Redcode-ambætara, so henda telefonin ikki tørvar sín egna OpenAI-lykil.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Tá Vel sjálvvirkandi er virkið, brúka samrøður fyrst ambætaran, tú ert á, síðani OpenAI-lykilin á hesi telefonini og at enda ein annan goymdan ambætara, sum er klárur.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Hava bæði telefonin og ambætarin ein OpenAI-lykil, brúka samrøður nú lykilin hjá ambætaranum. Vilt tú framvegis brúka tín egna, opna Tín OpenAI-konta undir Røddarveitari og trýst á Brúka til samrøður.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live er nú eisini veitari á ambætarum við einum lykli til Gemini.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Nýggjar setur brúka títt forsetta modell</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Nýggjar setur byrja við tínum forsetta modelli í OpenCode og hugsanarstiginum, tú seinast valdi til tað, heldur enn modellinum frá seinastu setu.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Nýggjar setur byrja við tínum forsetta modelli í Redcode og hugsanarstiginum, tú seinast valdi til tað, heldur enn modellinum frá seinastu setu.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Opna svar, meðan tað kemur</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Steðga einari framvísing fyribils við skíggjan, sum skal broytast, tekna ein ring um smálutin og legg myndina afturat uppkastinum.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Navngivnir ambætarar frá OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Ein ambætari, tú parar frá OpenCode Console, fær navnið við, til dømis “Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Navngivnir ambætarar frá Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Ein ambætari, tú parar frá Redcode Console, fær navnið við, til dømis “Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Setumiðlar</string>

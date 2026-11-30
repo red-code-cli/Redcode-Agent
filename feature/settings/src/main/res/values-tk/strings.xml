@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Ählisi</string>
     <string name="settings_notifications_level_attention">Diňe ünsüm gerek bolanda</string>
     <string name="settings_notifications_off_footer">Sessiýa tamamlananda, sorag berende ýa-da rugsat gerek bolanda bildiriş alyň.</string>
-    <string name="settings_notifications_blocked_footer">Android sazlamalarynda OpenCode üçin bildirişler öçürilen.</string>
-    <string name="settings_notifications_unsupported_footer">Bu serwer bildirişleri goldamaýar. Kompýuteriňizde OpenCode-y täzeläň.</string>
+    <string name="settings_notifications_blocked_footer">Android sazlamalarynda Redcode üçin bildirişler öçürilen.</string>
+    <string name="settings_notifications_unsupported_footer">Bu serwer bildirişleri goldamaýar. Kompýuteriňizde Redcode-y täzeläň.</string>
     <string name="settings_notifications_open_android_settings">Android sazlamalaryny açyň</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Iş tabşyryjy</string>
     <string name="settings_delegator_other_server_note">“%1$s” başga serwerde. Bu serwerden birini saýlaň ýa-da serweri çalşyň.</string>
-    <string name="settings_delegator_mode_footer">Içerki görnüş OpenAI arkaly sessiýasyz işleýär. OpenCode sessiýasy serweriňizdäki sessiýada işleýär.</string>
+    <string name="settings_delegator_mode_footer">Içerki görnüş OpenAI arkaly sessiýasyz işleýär. Redcode sessiýasy serweriňizdäki sessiýada işleýär.</string>
     <string name="settings_delegator_built_in">Içerki</string>
-    <string name="settings_delegator_opencode_session">OpenCode sessiýasy</string>
+    <string name="settings_delegator_opencode_session">Redcode sessiýasy</string>
     <string name="settings_delegator_target_header">Ulanyljak sessiýa</string>
     <string name="settings_delegator_target_footer">Awtomatik saýlaw bu serwerdäki “Ses” sessiýasyny ulanýar. Görülýän sessiýa ekrandaky sessiýany ulanýar.</string>
     <string name="settings_delegator_automatic">Awtomatik</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Göçürme paneliňizde jübütleşdiriş baglanyşygy ýok. opencode pair buýrugynyň görkezýän baglanyşygyny göçüriň we täzeden synanyşyň.</string>
     <string name="settings_pairing_point_camera">Kamerany QR koduna gönükdiriň</string>
     <string name="settings_pairing_paste_link">Jübütleşdiriş baglanyşygyny goý</string>
-    <string name="settings_pairing_computer_hint">Kompýuteriňizde OpenCode programmasynyň Sazlamalar → Jübütleşdiriş bölümini açyň ýa-da terminalda %1$s işlediň.</string>
+    <string name="settings_pairing_computer_hint">Kompýuteriňizde Redcode programmasynyň Sazlamalar → Jübütleşdiriş bölümini açyň ýa-da terminalda %1$s işlediň.</string>
 </resources>

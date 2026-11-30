@@ -165,7 +165,7 @@ class DevToolsFeature : Reducer<DevToolsFeature.State, DevToolsFeature.Action> {
         Action.ShareLogTapped -> {
             val text = filteredLog(state).joinToString("\n")
             val client = dependency(DevToolsClient)
-            Reduced(state, Effect.run { client.shareText("OpenCode app log", text) })
+            Reduced(state, Effect.run { client.shareText("Redcode app log", text) })
         }
         Action.CopyLogTapped -> {
             val text = filteredLog(state).joinToString("\n")
@@ -178,7 +178,7 @@ class DevToolsFeature : Reducer<DevToolsFeature.State, DevToolsFeature.Action> {
             val events = state.events
             val text = if (action.json) DiagnosticsRecorder.exportJSON(events) else DiagnosticsRecorder.exportText(events)
             val client = dependency(DevToolsClient)
-            Reduced(state, Effect.run { client.shareText("OpenCode diagnostics", text) })
+            Reduced(state, Effect.run { client.shareText("Redcode diagnostics", text) })
         }
         Action.ClearTapped -> {
             dependency(DiagnosticsRecorder).clear()

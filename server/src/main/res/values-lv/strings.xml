@@ -61,13 +61,13 @@
     <string name="server_run_retry_now">%1$s · atkārto</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Neizdevās sasniegt OpenCode serveri</string>
+    <string name="server_error_unreachable">Neizdevās sasniegt Redcode serveri</string>
     <string name="server_error_folder_gone">Mape vairs nepastāv</string>
-    <string name="server_error_uploads_unsupported">Šis serveris neatbalsta failu pielikumus. Atjaunini OpenCode savā datorā.</string>
-    <string name="server_error_archiving_unsupported">Šis serveris neatbalsta arhivēšanu. Atjaunini OpenCode savā datorā.</string>
+    <string name="server_error_uploads_unsupported">Šis serveris neatbalsta failu pielikumus. Atjaunini Redcode savā datorā.</string>
+    <string name="server_error_archiving_unsupported">Šis serveris neatbalsta arhivēšanu. Atjaunini Redcode savā datorā.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode nav atļauts piekļūt ierīcēm tavā lokālajā tīklā. Iestatījumos atļauj OpenCode piekļūt tuvumā esošajām ierīcēm un mēģini vēlreiz.</string>
+    <string name="server_local_network_denied">Redcode nav atļauts piekļūt ierīcēm tavā lokālajā tīklā. Iestatījumos atļauj Redcode piekļūt tuvumā esošajām ierīcēm un mēģini vēlreiz.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesija bez nosaukuma</string>
@@ -112,7 +112,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Šis savienošanas kods ir beidzies vai jau izmantots. Palaid `opencode pair --remote` vēlreiz.</string>
-    <string name="server_error_pairing_unsupported">Šis serveris neatbalsta savienošanas saites. Atjaunini OpenCode datorā vai ievadi serveri manuāli.</string>
+    <string name="server_error_pairing_unsupported">Šis serveris neatbalsta savienošanas saites. Atjaunini Redcode datorā vai ievadi serveri manuāli.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Ievadi derīgu servera HTTP vai HTTPS URL.</string>

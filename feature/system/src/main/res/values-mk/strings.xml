@@ -5,7 +5,7 @@
     <string name="system_open_session">Отвори сесија</string>
     <string name="widget_start_call_description">Започнува гласовен повик во избрана сесија или во последната што ја прегледа.</string>
     <string name="widget_open_session_description">Отвора сесија по твој избор.</string>
-    <string name="widget_new_session_description">Отвора нова сесија во OpenCode.</string>
+    <string name="widget_new_session_description">Отвора нова сесија во Redcode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Избрана</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Сесија</string>
     <string name="system_project_type_name">Проект</string>
-    <string name="system_intent_open_session_description">Отвора сесија во OpenCode.</string>
-    <string name="system_intent_new_session_description">Започнува нова сесија во OpenCode.</string>
+    <string name="system_intent_open_session_description">Отвора сесија во Redcode.</string>
+    <string name="system_intent_new_session_description">Започнува нова сесија во Redcode.</string>
     <string name="system_intent_start_voice_call_title">Започни гласовен повик</string>
-    <string name="system_intent_start_voice_call_description">Започнува гласовен повик со OpenCode во сесија. Ако не избереш сесија, повикот започнува во последната што ја прегледа.</string>
+    <string name="system_intent_start_voice_call_description">Започнува гласовен повик со Redcode во сесија. Ако не избереш сесија, повикот започнува во последната што ја прегледа.</string>
     <string name="system_intent_background_call_title">Започни гласовен повик во позадина</string>
-    <string name="system_intent_background_call_description">Започнува гласовен повик со OpenCode без отворање на апликацијата. Повикот се прикажува во статусната лента и на заклучениот екран.</string>
+    <string name="system_intent_background_call_description">Започнува гласовен повик со Redcode без отворање на апликацијата. Повикот се прикажува во статусната лента и на заклучениот екран.</string>
     <string name="system_delivery_type_name">Испраќање</string>
     <string name="system_delivery_steer">Насочи</string>
     <string name="system_delivery_queue">Стави во ред</string>
-    <string name="system_ask_title">Прашај го OpenCode</string>
-    <string name="system_ask_description">Испраќа порака до сесија во OpenCode без отворање на апликацијата.</string>
+    <string name="system_ask_title">Прашај го Redcode</string>
+    <string name="system_ask_description">Испраќа порака до сесија во Redcode без отворање на апликацијата.</string>
     <string name="system_ask_message_title">Порака</string>
-    <string name="system_ask_message_placeholder">Што треба да направи OpenCode?</string>
+    <string name="system_ask_message_placeholder">Што треба да направи Redcode?</string>
     <string name="system_ask_session_title">Сесија</string>
     <string name="system_ask_started_new_session">Започната е нова сесија во %1$s</string>
     <string name="system_ask_queued_for">Ставено во ред за „%1$s“</string>
     <string name="system_ask_sent_to">Испратено до „%1$s“</string>
     <string name="system_ask_your_session">твојата сесија</string>
-    <string name="system_ask_no_server">Прво отвори го OpenCode и поврзи се со сервер.</string>
-    <string name="system_ask_no_project">Прво отвори го OpenCode и започни сесија.</string>
+    <string name="system_ask_no_server">Прво отвори го Redcode и поврзи се со сервер.</string>
+    <string name="system_ask_no_project">Прво отвори го Redcode и започни сесија.</string>
     <string name="system_ask_empty_message">Нема што да се испрати.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Испраќањето до OpenCode не успеа. %1$s</string>
+    <string name="system_ask_send_failed">Испраќањето до Redcode не успеа. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Микрофонот е исклучен</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">Одговори</string>
     <string name="system_push_action_open">Отвори</string>
     <string name="system_push_hint_answer">Внеси свој одговор</string>
-    <string name="system_push_hint_reply">Одговори му на OpenCode</string>
+    <string name="system_push_hint_reply">Одговори му на Redcode</string>
     <string name="system_push_send_failed">Не успеа испраќањето. Допри за да ја отвориш сесијата.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Допрете за да продолжите во OpenCode</string>
+    <string name="system_share_continue_notification_body">Допрете за да продолжите во Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">твојот сервер</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">Не успеа поставувањето датотеки на %1$s</string>
     <string name="system_share_problem_sign_in">Не успеа најавувањето на %1$s</string>
     <string name="system_share_problem_send">Не успеа испраќањето до %1$s</string>
-    <string name="system_share_problem_no_credentials">Отвори го OpenCode еднаш за да испраќаш од тука</string>
+    <string name="system_share_problem_no_credentials">Отвори го Redcode еднаш за да испраќаш од тука</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d слика</item>
         <item quantity="other">%d слики</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d датотека не можеше да се додаде</item>
         <item quantity="other">%d датотеки не можеа да се додадат</item>
     </plurals>
-    <string name="system_share_save_failed_title">Не успеа зачувувањето за OpenCode</string>
-    <string name="system_share_continue_description">Продолжи во OpenCode</string>
+    <string name="system_share_save_failed_title">Не успеа зачувувањето за Redcode</string>
+    <string name="system_share_continue_description">Продолжи во Redcode</string>
     <string name="system_share_no_server_title">Прво поврзи се со сервер</string>
-    <string name="system_share_no_server_message">Отвори го OpenCode и поврзи се со компјутерот, па сподели повторно.</string>
+    <string name="system_share_no_server_message">Отвори го Redcode и поврзи се со компјутерот, па сподели повторно.</string>
     <string name="system_share_send_later">Испрати подоцна</string>
-    <string name="system_share_saved_continue">Зачувано. Отвори го OpenCode за да продолжиш</string>
+    <string name="system_share_saved_continue">Зачувано. Отвори го Redcode за да продолжиш</string>
     <string name="system_share_loading_description">Се вчитуваат споделените ставки</string>
     <string name="system_share_image_description">Слика</string>
     <string name="system_share_image_position_description">Слика %1$d од %2$d</string>

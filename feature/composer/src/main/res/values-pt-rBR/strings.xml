@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Confira a digitação ou tente outra busca.</string>
     <string name="composer_model_load_failed_title">Não foi possível carregar os modelos</string>
     <string name="composer_model_empty_title">Nenhum modelo</string>
-    <string name="composer_model_empty_message">Conecte um provedor no OpenCode no computador e tente novamente.</string>
+    <string name="composer_model_empty_message">Conecte um provedor no Redcode no computador e tente novamente.</string>
     <string name="composer_model_unfavorite">Remover dos favoritos</string>
     <string name="composer_model_favorite">Favoritar</string>
     <string name="composer_model_choose_description">Escolher modelo</string>
@@ -182,7 +182,7 @@
     <string name="composer_photo_viewer_image_label">Imagem anexada %1$d de %2$d</string>
     <string name="composer_photo_viewer_image_format">Imagem</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">O acesso ao microfone está desativado para o OpenCode. Ative nas configurações.</string>
+    <string name="composer_dictation_microphone_denied">O acesso ao microfone está desativado para o Redcode. Ative nas configurações.</string>
     <string name="composer_dictation_locale_unsupported">O ditado ainda não está disponível no seu idioma.</string>
     <string name="composer_dictation_audio_unavailable">O ditado não conseguiu iniciar uma sessão de áudio.</string>
     <string name="composer_dictation_recognizer_failed">Não foi possível transcrever o ditado (erro %1$d)</string>
@@ -201,7 +201,7 @@
     <string name="composer_request_reason_description">Motivo</string>
     <string name="composer_request_failed">A solicitação falhou</string>
     <!-- Location -->
-    <string name="composer_location_denied">O acesso à localização está desativado para o OpenCode. Ative nas configurações.</string>
+    <string name="composer_location_denied">O acesso à localização está desativado para o Redcode. Ative nas configurações.</string>
     <string name="composer_location_unavailable">Não foi possível encontrar sua localização.</string>
     <string name="composer_request_yes">Sim</string>
     <string name="composer_request_no">Não</string>

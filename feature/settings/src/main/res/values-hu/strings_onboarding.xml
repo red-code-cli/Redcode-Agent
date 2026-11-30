@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Beolvasható kódot vagy beilleszthető linket ad, és bármilyen hálózatról működik.</string>
     <string name="settings_onboarding_other_ways_paste_link">Párosítási link beillesztése</string>
     <string name="settings_onboarding_other_ways_enter_address">Szerver címének megadása</string>
-    <string name="settings_onboarding_other_ways_install_header">Még nincs OpenCode?</string>
+    <string name="settings_onboarding_other_ways_install_header">Még nincs Redcode?</string>
     <string name="settings_onboarding_other_ways_install">Más telepítési módok</string>
     <string name="settings_onboarding_command_copy_description">Másolás: %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Az OpenCode párosítási kódja egy laptopon, amelyet egy telefon kamerája olvas be</string>
-    <string name="settings_onboarding_scene_story_description">Valaki feladatot diktál a telefonján, az OpenCode elvégzi egy laptopon, képernyőképet készít, majd elküldi a telefonra</string>
+    <string name="settings_onboarding_scene_pairing_description">Az Redcode párosítási kódja egy laptopon, amelyet egy telefon kamerája olvas be</string>
+    <string name="settings_onboarding_scene_story_description">Valaki feladatot diktál a telefonján, az Redcode elvégzi egy laptopon, képernyőképet készít, majd elküldi a telefonra</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Dokumentáció</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Írjon folytatást, / parancsokhoz, @ kontextushoz…</string>
     <string name="settings_onboarding_desktop_back_to_app">Vissza az alkalmazáshoz</string>
     <string name="settings_onboarding_desktop_pairing_title">Párosítás</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Csatlakoztasson másik eszközt a gép OpenCode-kiszolgálójához.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Csatlakoztasson másik eszközt a gép Redcode-kiszolgálójához.</string>
     <string name="settings_onboarding_desktop_pair_device">Eszköz párosítása</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Olvassa be a kódot az OpenCode alkalmazással egy másik eszközön, vagy másolja ki a linket.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Olvassa be a kódot az Redcode alkalmazással egy másik eszközön, vagy másolja ki a linket.</string>
     <string name="settings_onboarding_desktop_copy_link">Link másolása</string>
     <string name="settings_onboarding_desktop_pair_expires">Lejár: 4:52 múlva · Új kód</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Új</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nbárhol.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode bárhol.</string>
+    <string name="settings_onboarding_headline">Redcode\nbárhol.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode bárhol.</string>
     <string name="settings_onboarding_subhead">Indítson feladatokat, válaszoljon kérdésekre és tekintse át a változásokat az íróasztalától távol is.</string>
-    <string name="settings_onboarding_instruction">Nyissa meg az OpenCode-ot a számítógépén, majd válassza a Beállítások → Párosítás menüpontot.</string>
+    <string name="settings_onboarding_instruction">Nyissa meg az Redcode-ot a számítógépén, majd válassza a Beállítások → Párosítás menüpontot.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Adj hozzá egy Android-letöltési gombot, és mutasd meg</string>

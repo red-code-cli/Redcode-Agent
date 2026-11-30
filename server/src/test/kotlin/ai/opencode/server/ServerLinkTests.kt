@@ -174,9 +174,9 @@ class ServerLinkTests {
     @Test fun aForeignAnswerOnTheLANNeverBeatsTheRealServer() = runTest {
         val foreignAnswers = listOf(
             OpenCodeClientError("The server returned HTTP 302.", statusCode = 302),
-            OpenCodeClientError("The server response does not match the current OpenCode V2 contract."),
+            OpenCodeClientError("The server response does not match the current Redcode V2 contract."),
             OpenCodeClientError("The server rejected these credentials.", statusCode = 401),
-            OpenCodeClientError("A different OpenCode server answered at this address."),
+            OpenCodeClientError("A different Redcode server answered at this address."),
         )
         for (foreign in foreignAnswers) {
             val store = ServerLinkStore(health = { server ->

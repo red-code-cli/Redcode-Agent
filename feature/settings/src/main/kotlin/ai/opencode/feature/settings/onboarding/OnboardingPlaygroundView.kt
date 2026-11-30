@@ -358,9 +358,9 @@ private fun Welcome(on: Boolean, send: (Action) -> Unit) {
         top = {
             Entrance(on, 0) {
                 Text(
-                    "opencode",
+                    "redcode",
                     style = TextStyle(fontFamily = OpenCodeFonts.monospace, fontWeight = FontWeight.Bold, fontSize = 44.sp),
-                    modifier = Modifier.semantics { contentDescription = "OpenCode" },
+                    modifier = Modifier.semantics { contentDescription = "Redcode" },
                 )
             }
         },
@@ -393,7 +393,7 @@ private fun Story(on: Boolean, send: (Action) -> Unit) {
     OnboardingPageLayout(
         isActive = on,
         id = "story",
-        title = "OpenCode on Android",
+        title = "Redcode on Android",
         onBack = { send(Action.BackTapped) },
         top = { Entrance(on, 0) { Text("Take the work\nwith you.", style = largeTitleBold) } },
         centre = { Spacer(Modifier.height(120.dp)) },
@@ -522,7 +522,7 @@ private fun Failed(on: Boolean, failedWith: Failure, send: (Action) -> Unit) {
                             if (wrongCode) {
                                 "Run opencode pair --remote again, then scan the new code."
                             } else {
-                                "Check that OpenCode is running on your computer, then try again."
+                                "Check that Redcode is running on your computer, then try again."
                             },
                             color = secondary(),
                         )

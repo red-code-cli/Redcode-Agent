@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Проверите правопис или покушајте другу претрагу.</string>
     <string name="composer_model_load_failed_title">Није могуће учитати моделе</string>
     <string name="composer_model_empty_title">Нема модела</string>
-    <string name="composer_model_empty_message">Повежите добављача у OpenCode на рачунару, па покушајте поново.</string>
+    <string name="composer_model_empty_message">Повежите добављача у Redcode на рачунару, па покушајте поново.</string>
     <string name="composer_model_unfavorite">Уклони из омиљених</string>
     <string name="composer_model_favorite">Додај у омиљене</string>
     <string name="composer_model_choose_description">Изаберите модел</string>
@@ -182,7 +182,7 @@
     <string name="composer_photo_viewer_image_label">Приложена слика %1$d од %2$d</string>
     <string name="composer_photo_viewer_image_format">Слика</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Приступ микрофону је искључен за OpenCode. Омогућите га у подешавањима.</string>
+    <string name="composer_dictation_microphone_denied">Приступ микрофону је искључен за Redcode. Омогућите га у подешавањима.</string>
     <string name="composer_dictation_locale_unsupported">Диктирање још није доступно за ваш језик.</string>
     <string name="composer_dictation_audio_unavailable">Није могуће покренути аудио сесију за диктирање.</string>
     <string name="composer_dictation_recognizer_failed">Није могуће претворити диктат у текст (грешка %1$d)</string>
@@ -201,7 +201,7 @@
     <string name="composer_request_reason_description">Разлог</string>
     <string name="composer_request_failed">Захтев није успео</string>
     <!-- Location -->
-    <string name="composer_location_denied">Приступ локацији је искључен за OpenCode. Укључите га у подешавањима.</string>
+    <string name="composer_location_denied">Приступ локацији је искључен за Redcode. Укључите га у подешавањима.</string>
     <string name="composer_location_unavailable">Није могуће пронаћи вашу локацију.</string>
     <string name="composer_request_yes">Да</string>
     <string name="composer_request_no">Не</string>

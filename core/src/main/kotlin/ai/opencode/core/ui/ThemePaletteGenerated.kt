@@ -7,7 +7,7 @@ package ai.opencode.core.ui
 internal object GeneratedThemePalettes {
     val opencode = ThemeDefinition(
         id = AppTheme.OpenCode,
-        title = "OpenCode",
+        title = "Redcode",
         light = ThemeVariant(
             canvas = ThemeRGBA(0.9725, 0.9725, 0.9725), /* #f8f8f8 · oklch(0.9791 0 0deg) */
             canvasWeak = ThemeRGBA(0.9294, 0.9294, 0.9294), /* #ededed · oklch(0.9461 0 0deg) */

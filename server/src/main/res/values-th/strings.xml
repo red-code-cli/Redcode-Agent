@@ -49,13 +49,13 @@
     <string name="server_run_retry_now">%1$s · กำลังลองใหม่</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">เชื่อมต่อเซิร์ฟเวอร์ OpenCode ไม่ได้</string>
+    <string name="server_error_unreachable">เชื่อมต่อเซิร์ฟเวอร์ Redcode ไม่ได้</string>
     <string name="server_error_folder_gone">ไม่มีโฟลเดอร์นี้แล้ว</string>
-    <string name="server_error_uploads_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับไฟล์แนบ โปรดอัปเดต OpenCode บนคอมพิวเตอร์</string>
-    <string name="server_error_archiving_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับการจัดเก็บ โปรดอัปเดต OpenCode บนคอมพิวเตอร์ของคุณ</string>
+    <string name="server_error_uploads_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับไฟล์แนบ โปรดอัปเดต Redcode บนคอมพิวเตอร์</string>
+    <string name="server_error_archiving_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับการจัดเก็บ โปรดอัปเดต Redcode บนคอมพิวเตอร์ของคุณ</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode ไม่ได้รับอนุญาตให้เชื่อมต่ออุปกรณ์ในเครือข่ายภายในของคุณ เปิดสิทธิ์อุปกรณ์ใกล้เคียงให้ OpenCode ในการตั้งค่า แล้วลองอีกครั้ง</string>
+    <string name="server_local_network_denied">Redcode ไม่ได้รับอนุญาตให้เชื่อมต่ออุปกรณ์ในเครือข่ายภายในของคุณ เปิดสิทธิ์อุปกรณ์ใกล้เคียงให้ Redcode ในการตั้งค่า แล้วลองอีกครั้ง</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">เซสชันไม่มีชื่อ</string>
@@ -100,7 +100,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">รหัสจับคู่นี้หมดอายุหรือใช้ไปแล้ว เรียกใช้ `opencode pair --remote` อีกครั้ง</string>
-    <string name="server_error_pairing_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับลิงก์จับคู่ อัปเดต OpenCode บนคอมพิวเตอร์ หรือป้อนข้อมูลเซิร์ฟเวอร์เอง</string>
+    <string name="server_error_pairing_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับลิงก์จับคู่ อัปเดต Redcode บนคอมพิวเตอร์ หรือป้อนข้อมูลเซิร์ฟเวอร์เอง</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ป้อน URL เซิร์ฟเวอร์แบบ HTTP หรือ HTTPS ที่ถูกต้อง</string>

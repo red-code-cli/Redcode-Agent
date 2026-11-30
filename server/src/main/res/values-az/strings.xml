@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · yenidən cəhd edilir</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode serverinə qoşulmaq alınmadı</string>
+    <string name="server_error_unreachable">Redcode serverinə qoşulmaq alınmadı</string>
     <string name="server_error_folder_gone">Qovluq artıq mövcud deyil</string>
-    <string name="server_error_uploads_unsupported">Bu server fayl əlavələrini dəstəkləmir. Kompüterinizdə OpenCode-u yeniləyin.</string>
-    <string name="server_error_archiving_unsupported">Bu server arxivləməni dəstəkləmir. Kompüterinizdə OpenCode-u yeniləyin.</string>
+    <string name="server_error_uploads_unsupported">Bu server fayl əlavələrini dəstəkləmir. Kompüterinizdə Redcode-u yeniləyin.</string>
+    <string name="server_error_archiving_unsupported">Bu server arxivləməni dəstəkləmir. Kompüterinizdə Redcode-u yeniləyin.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode-un yerli şəbəkənizdəki cihazlara qoşulmasına icazə verilməyib. Tənzimləmələrdə OpenCode üçün Yaxınlıqdakı cihazlar icazəsini aktivləşdirin və yenidən cəhd edin.</string>
+    <string name="server_local_network_denied">Redcode-un yerli şəbəkənizdəki cihazlara qoşulmasına icazə verilməyib. Tənzimləmələrdə Redcode üçün Yaxınlıqdakı cihazlar icazəsini aktivləşdirin və yenidən cəhd edin.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Adsız sessiya</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Bu cütləşdirmə kodunun vaxtı bitib və ya artıq istifadə olunub. `opencode pair --remote` əmrini yenidən işlədin.</string>
-    <string name="server_error_pairing_unsupported">Bu server cütləşdirmə linklərini dəstəkləmir. Kompüterinizdə OpenCode-u yeniləyin və ya serveri əl ilə daxil edin.</string>
+    <string name="server_error_pairing_unsupported">Bu server cütləşdirmə linklərini dəstəkləmir. Kompüterinizdə Redcode-u yeniləyin və ya serveri əl ilə daxil edin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Düzgün HTTP və ya HTTPS server URL-i daxil edin.</string>

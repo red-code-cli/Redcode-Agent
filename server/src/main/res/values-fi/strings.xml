@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · yritetään uudelleen</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode-palvelimeen ei saatu yhteyttä</string>
+    <string name="server_error_unreachable">Redcode-palvelimeen ei saatu yhteyttä</string>
     <string name="server_error_folder_gone">Kansiota ei enää ole</string>
-    <string name="server_error_uploads_unsupported">Tämä palvelin ei tue tiedostoliitteitä. Päivitä OpenCode tietokoneellasi.</string>
-    <string name="server_error_archiving_unsupported">Tämä palvelin ei tue arkistointia. Päivitä OpenCode tietokoneellasi.</string>
+    <string name="server_error_uploads_unsupported">Tämä palvelin ei tue tiedostoliitteitä. Päivitä Redcode tietokoneellasi.</string>
+    <string name="server_error_archiving_unsupported">Tämä palvelin ei tue arkistointia. Päivitä Redcode tietokoneellasi.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode ei saa muodostaa yhteyttä lähiverkon laitteisiin. Salli OpenCodelle lähellä olevien laitteiden käyttö asetuksissa ja yritä uudelleen.</string>
+    <string name="server_local_network_denied">Redcode ei saa muodostaa yhteyttä lähiverkon laitteisiin. Salli Redcodelle lähellä olevien laitteiden käyttö asetuksissa ja yritä uudelleen.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Nimetön istunto</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Tämä pariliitoskoodi on vanhentunut tai jo käytetty. Suorita `opencode pair --remote` uudelleen.</string>
-    <string name="server_error_pairing_unsupported">Tämä palvelin ei tue pariliitoslinkkejä. Päivitä OpenCode tietokoneellasi tai lisää palvelin käsin.</string>
+    <string name="server_error_pairing_unsupported">Tämä palvelin ei tue pariliitoslinkkejä. Päivitä Redcode tietokoneellasi tai lisää palvelin käsin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Anna kelvollinen palvelimen HTTP- tai HTTPS-URL-osoite.</string>

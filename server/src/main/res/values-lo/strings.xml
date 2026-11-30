@@ -49,13 +49,13 @@
     <string name="server_run_retry_now">%1$s · ກຳລັງລອງໃໝ່</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">ເຊື່ອມຕໍ່ກັບເຊີບເວີ OpenCode ບໍ່ໄດ້</string>
+    <string name="server_error_unreachable">ເຊື່ອມຕໍ່ກັບເຊີບເວີ Redcode ບໍ່ໄດ້</string>
     <string name="server_error_folder_gone">ໂຟນເດີບໍ່ຢູ່ແລ້ວ</string>
-    <string name="server_error_uploads_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບໄຟລ໌ແນບ. ອັບເດດ OpenCode ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
-    <string name="server_error_archiving_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການຮວບຮວມ. ອັບເດດ OpenCode ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="server_error_uploads_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບໄຟລ໌ແນບ. ອັບເດດ Redcode ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="server_error_archiving_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການຮວບຮວມ. ອັບເດດ Redcode ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode ບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ເຂົ້າເຖິງອຸປະກອນໃນເຄືອຂ່າຍທ້ອງຖິ່ນຂອງເຈົ້າ. ເປີດສິດອຸປະກອນໃກ້ຄຽງໃຫ້ OpenCode ໃນການຕັ້ງຄ່າ ແລ້ວລອງໃໝ່.</string>
+    <string name="server_local_network_denied">Redcode ບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ເຂົ້າເຖິງອຸປະກອນໃນເຄືອຂ່າຍທ້ອງຖິ່ນຂອງເຈົ້າ. ເປີດສິດອຸປະກອນໃກ້ຄຽງໃຫ້ Redcode ໃນການຕັ້ງຄ່າ ແລ້ວລອງໃໝ່.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">ເຊດຊັນບໍ່ມີຊື່</string>
@@ -100,7 +100,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">ລະຫັດຈັບຄູ່ນີ້ໝົດອາຍຸ ຫຼືຖືກໃຊ້ແລ້ວ. ແລ່ນ `opencode pair --remote` ອີກຄັ້ງ.</string>
-    <string name="server_error_pairing_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບລິ້ງຈັບຄູ່. ອັບເດດ OpenCode ໃນຄອມພິວເຕີ ຫຼືປ້ອນເຊີບເວີເອງ.</string>
+    <string name="server_error_pairing_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບລິ້ງຈັບຄູ່. ອັບເດດ Redcode ໃນຄອມພິວເຕີ ຫຼືປ້ອນເຊີບເວີເອງ.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ປ້ອນ URL ເຊີບເວີ HTTP ຫຼື HTTPS ທີ່ຖືກຕ້ອງ.</string>

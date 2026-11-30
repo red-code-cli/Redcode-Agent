@@ -180,7 +180,7 @@ class VoiceFeatureTestsCallLog {
                     reply = null,
                     failure = OpenCodeClientError(message = "Couldn’t reach the OpenCode server"),
                     expectsFailedSpan = true,
-                    expectedNoticeSubstring = "Couldn’t reach the OpenCode server while waiting for “Blog game”",
+                    expectedNoticeSubstring = "Couldn’t reach the Redcode server while waiting for “Blog game”",
                 ),
             )
         }
@@ -347,7 +347,7 @@ class VoiceFeatureTestsCallLog {
             store.receive(Action.DelegatorFinished::class)
 
             val output = toolOutputs.value.firstOrNull() ?: throw AssertionError("No tool output")
-            assertEquals("""{"error":"Couldn’t reach the OpenCode server"}""", output)
+            assertEquals("""{"error":"Couldn’t reach the Redcode server"}""", output)
             assertFalse(output.contains(""""working":false"""))
 
             store.send(Action.EndTapped)

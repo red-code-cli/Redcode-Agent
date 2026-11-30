@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">ពិនិត្យអក្ខរាវិរុទ្ធ ឬសាកល្បងស្វែងរកថ្មី។</string>
     <string name="composer_model_load_failed_title">មិនអាចផ្ទុកម៉ូដែលបាន</string>
     <string name="composer_model_empty_title">គ្មានម៉ូដែល</string>
-    <string name="composer_model_empty_message">ភ្ជាប់អ្នកផ្តល់សេវាក្នុង OpenCode លើកុំព្យូទ័ររបស់អ្នក រួចព្យាយាមម្តងទៀត។</string>
+    <string name="composer_model_empty_message">ភ្ជាប់អ្នកផ្តល់សេវាក្នុង Redcode លើកុំព្យូទ័ររបស់អ្នក រួចព្យាយាមម្តងទៀត។</string>
     <string name="composer_model_unfavorite">ដកពីចំណូលចិត្ត</string>
     <string name="composer_model_favorite">ដាក់ជាចំណូលចិត្ត</string>
     <string name="composer_model_choose_description">ជ្រើសរើសម៉ូដែល</string>
@@ -176,7 +176,7 @@
     <string name="composer_photo_viewer_image_label">រូបភាពភ្ជាប់ទី %1$d ក្នុងចំណោម %2$d</string>
     <string name="composer_photo_viewer_image_format">រូបភាព</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">ការចូលប្រើមីក្រូហ្វូនសម្រាប់ OpenCode ត្រូវបានបិទ។ សូមបើកវាក្នុងការកំណត់។</string>
+    <string name="composer_dictation_microphone_denied">ការចូលប្រើមីក្រូហ្វូនសម្រាប់ Redcode ត្រូវបានបិទ។ សូមបើកវាក្នុងការកំណត់។</string>
     <string name="composer_dictation_locale_unsupported">មិនទាន់អាចបញ្ចូលអត្ថបទដោយសំឡេងជាភាសារបស់អ្នកបានទេ។</string>
     <string name="composer_dictation_audio_unavailable">ការបញ្ចូលអត្ថបទដោយសំឡេងមិនអាចចាប់ផ្តើមសម័យសំឡេងបានទេ។</string>
     <string name="composer_dictation_recognizer_failed">មិនអាចបម្លែងសំឡេងទៅជាអត្ថបទបាន (កំហុស %1$d)</string>
@@ -195,7 +195,7 @@
     <string name="composer_request_reason_description">មូលហេតុ</string>
     <string name="composer_request_failed">សំណើបានបរាជ័យ</string>
     <!-- Location -->
-    <string name="composer_location_denied">ការចូលប្រើទីតាំងសម្រាប់ OpenCode ត្រូវបានបិទ។ សូមបើកវាក្នុងការកំណត់។</string>
+    <string name="composer_location_denied">ការចូលប្រើទីតាំងសម្រាប់ Redcode ត្រូវបានបិទ។ សូមបើកវាក្នុងការកំណត់។</string>
     <string name="composer_location_unavailable">មិនអាចរកទីតាំងរបស់អ្នកបាន។</string>
     <string name="composer_request_yes">បាទ/ចាស</string>
     <string name="composer_request_no">ទេ</string>

@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Menampilkan kode untuk dipindai atau tautan untuk ditempel, dan bisa digunakan dari jaringan apa pun.</string>
     <string name="settings_onboarding_other_ways_paste_link">Tempel tautan pemasangan</string>
     <string name="settings_onboarding_other_ways_enter_address">Masukkan alamat server</string>
-    <string name="settings_onboarding_other_ways_install_header">Belum punya OpenCode?</string>
+    <string name="settings_onboarding_other_ways_install_header">Belum punya Redcode?</string>
     <string name="settings_onboarding_other_ways_install">Cara lain untuk menginstal</string>
     <string name="settings_onboarding_command_copy_description">Salin %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Kode pemasangan OpenCode di laptop, dan kamera ponsel yang memindainya</string>
-    <string name="settings_onboarding_scene_story_description">Seseorang mendiktekan tugas lewat ponsel, OpenCode mengerjakannya di laptop dan mengambil tangkapan layar, lalu mengirimkannya ke ponsel</string>
+    <string name="settings_onboarding_scene_pairing_description">Kode pemasangan Redcode di laptop, dan kamera ponsel yang memindainya</string>
+    <string name="settings_onboarding_scene_story_description">Seseorang mendiktekan tugas lewat ponsel, Redcode mengerjakannya di laptop dan mengambil tangkapan layar, lalu mengirimkannya ke ponsel</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Dokumentasi</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Tambah tindak lanjut, / untuk perintah, @ untuk konteks…</string>
     <string name="settings_onboarding_desktop_back_to_app">Kembali ke aplikasi</string>
     <string name="settings_onboarding_desktop_pairing_title">Memasangkan</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Hubungkan perangkat lain ke server OpenCode di komputer ini.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Hubungkan perangkat lain ke server Redcode di komputer ini.</string>
     <string name="settings_onboarding_desktop_pair_device">Pasangkan perangkat</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Pindai kode dengan aplikasi OpenCode di perangkat lain, atau salin tautannya.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Pindai kode dengan aplikasi Redcode di perangkat lain, atau salin tautannya.</string>
     <string name="settings_onboarding_desktop_copy_link">Salin tautan</string>
     <string name="settings_onboarding_desktop_pair_expires">Kedaluwarsa dalam 4:52 · Kode baru</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Baru</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\ndi mana saja.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode di mana saja.</string>
+    <string name="settings_onboarding_headline">Redcode\ndi mana saja.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode di mana saja.</string>
     <string name="settings_onboarding_subhead">Mulai tugas, jawab pertanyaan, dan tinjau perubahan tanpa harus di depan komputer.</string>
-    <string name="settings_onboarding_instruction">Di komputer, buka OpenCode lalu pilih Pengaturan → Memasangkan.</string>
+    <string name="settings_onboarding_instruction">Di komputer, buka Redcode lalu pilih Pengaturan → Memasangkan.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Tambahkan tombol unduh untuk Android dan tunjukkan hasilnya</string>

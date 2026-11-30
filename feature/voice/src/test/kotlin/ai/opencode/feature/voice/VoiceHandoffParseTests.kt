@@ -313,7 +313,7 @@ class VoiceSteeringInstructionsTests {
      */
     @Test fun theVoiceIsARelaxedPeerWithoutLectures() {
         val live = VoiceInstructions.build(context, engine = VoiceEngine.gptLive)
-        assertTrue(live.contains("You are OpenCode, a relaxed, friendly voice coding assistant."))
+        assertTrue(live.contains("You are Redcode, a relaxed, friendly voice coding assistant."))
         assertTrue(live.contains("Talk like a sharp friend on the phone: relaxed, direct, a little dry, at a natural pace. Keep your own replies to one or two short sentences, then stop; relayed session results keep their full facts."))
         assertTrue(live.contains("Relay the session's replies faithfully, in order: keep every fact, drop only code, IDs, paths and URLs, add nothing. Anything beyond what a result says (the next item, a detail, a number) and any decision on it goes to `delegate`; if you were interrupted, answer what the user just said, and give the rest only if asked."))
         assertTrue(live.contains("goes to `delegate` unless a completed result on this call directly answers it"))
@@ -358,19 +358,19 @@ class VoiceSteeringInstructionsTests {
     @Test fun modelIdentityNamesTheActiveVoiceEngineAndAvoidsGuessing() {
         val live = VoiceInstructions.build(context, engine = VoiceEngine.gptLive)
         assertTrue(live.contains("You are GPT-Live (gpt-live-1.1)"))
-        assertTrue(live.contains("that is your voice layer, inside OpenCode, whose sessions do the coding"))
+        assertTrue(live.contains("that is your voice layer, inside Redcode, whose sessions do the coding"))
         assertTrue(live.contains("Questions about GPT-Live, Realtime, or which voice model or provider you are refer to this voice engine: answer directly that you are GPT-Live (gpt-live-1.1)"))
         assertTrue(live.contains("say unknown rather than guessing"))
 
         val realtime = VoiceInstructions.build(context, engine = VoiceEngine.realtime)
         assertTrue(realtime.contains("the Realtime model (gpt-realtime-2.1)"))
-        assertTrue(realtime.contains("(gpt-realtime-2.1), inside OpenCode, whose sessions do the coding"))
+        assertTrue(realtime.contains("(gpt-realtime-2.1), inside Redcode, whose sessions do the coding"))
         assertTrue(realtime.contains("Questions about GPT-Live, Realtime, Grok, or which voice model or provider you are refer to this voice engine: answer directly that you are the Realtime model (gpt-realtime-2.1)"))
         assertTrue(realtime.contains("say unknown rather than guessing"))
 
         // Grok Voice shares Realtime's instructions but names itself.
         val grok = VoiceInstructions.build(context, engine = VoiceEngine.grok)
-        assertTrue(grok.contains("Your voice layer is Grok Voice (grok-voice-3.0) from xAI, inside OpenCode, whose sessions do the coding."))
+        assertTrue(grok.contains("Your voice layer is Grok Voice (grok-voice-3.0) from xAI, inside Redcode, whose sessions do the coding."))
         assertTrue(grok.contains("answer directly that you are Grok Voice (grok-voice-3.0) from xAI."))
         assertFalse(grok.contains("gpt-realtime"))
         assertEquals("A move replaces the whole instructions, as on Realtime", grok, VoiceInstructions.buildRetarget(context, engine = VoiceEngine.grok))

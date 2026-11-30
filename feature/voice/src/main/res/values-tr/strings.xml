@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Aramalar</string>
-    <string name="voice_notification_channel_description">Devam eden OpenCode aramaları</string>
+    <string name="voice_notification_channel_description">Devam eden Redcode aramaları</string>
     <string name="voice_notification_connecting">Bağlanılıyor…</string>
     <string name="voice_notification_reconnecting">Yeniden bağlanılıyor…</string>
     <string name="voice_notification_call_ended">Arama sona erdi</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Hazır</string>
     <string name="voice_provider_state_no_key">Anahtar yok</string>
-    <string name="voice_provider_state_needs_update">OpenCode\'u güncelle</string>
+    <string name="voice_provider_state_needs_update">Redcode\'u güncelle</string>
     <string name="voice_provider_state_offline">Çevrimdışı</string>
     <string name="voice_provider_place_phone">Bu telefon</string>
     <string name="voice_provider_brand_openai_account">OpenAI hesabınız</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">Sunucunuzdaki anahtar</string>
     <string name="voice_key_source_phone_footer">Aramalarda kendi OpenAI veya xAI anahtarınız kullanılır.</string>
     <string name="voice_key_source_server_footer">Aramalarda sunucunuzdaki %1$s anahtarı kullanılır.</string>
-    <string name="voice_key_source_opencode_footer">Aramalar OpenCode Console çalışma alanınıza faturalandırılır.</string>
+    <string name="voice_key_source_opencode_footer">Aramalar Redcode Console çalışma alanınıza faturalandırılır.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Bu telefonda kur</string>
     <string name="voice_fix_choose_provider">Sağlayıcı seç</string>
-    <string name="voice_fix_update_opencode">OpenCode\'u güncelle</string>
-    <string name="voice_diagnosis_needs_update">%1$s, sesli aramalar için daha yeni bir OpenCode sürümüne ihtiyaç duyuyor.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Sunucunuz, sesli aramalar için daha yeni bir OpenCode sürümüne ihtiyaç duyuyor.</string>
+    <string name="voice_fix_update_opencode">Redcode\'u güncelle</string>
+    <string name="voice_diagnosis_needs_update">%1$s, sesli aramalar için daha yeni bir Redcode sürümüne ihtiyaç duyuyor.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Sunucunuz, sesli aramalar için daha yeni bir Redcode sürümüne ihtiyaç duyuyor.</string>
     <string name="voice_diagnosis_no_key">%1$s üzerinde sesli arama anahtarı yok.</string>
     <string name="voice_diagnosis_your_server_no_key">Sunucunuzda sesli arama anahtarı yok.</string>
     <string name="voice_diagnosis_unreachable">%1$s ile bağlantı kurulamadı.</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">Oturumunuzla konuşmak için Ayarlar\'dan mikrofon erişimine izin verin.</string>
     <string name="voice_error_audio_format_unavailable">Ses donanımının biçimi desteklenmiyor.</string>
     <string name="voice_error_audio_engine_rejected">Arama sesi başlatılamadı. Biraz sonra tekrar deneyin.</string>
-    <string name="voice_error_server_unsupported">Bu sunucu, sesli aramalar için daha yeni bir OpenCode sürümüne ihtiyaç duyuyor</string>
+    <string name="voice_error_server_unsupported">Bu sunucu, sesli aramalar için daha yeni bir Redcode sürümüne ihtiyaç duyuyor</string>
     <string name="voice_error_invalid_server_url">Ses başlatılamadı: Geçerli bir HTTP veya HTTPS sunucu URL\'si girin.</string>
     <string name="voice_error_invalid_response">Ses başlatılamadı: Sunucu geçersiz bir yanıt döndürdü.</string>
     <string name="voice_error_start_voice_detail">Ses başlatılamadı: %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Oturum</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live görevleri doğrudan ekrandaki oturuma devreder. Bir OpenCode oturumu kullanmak için OpenAI ses sağlayıcısını seçin.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s görevleri doğrudan ekrandaki oturuma devreder. Bir OpenCode oturumu kullanmak için ses modelini GPT-Live olarak değiştirin.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live görevleri doğrudan ekrandaki oturuma devreder. Bir Redcode oturumu kullanmak için OpenAI ses sağlayıcısını seçin.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s görevleri doğrudan ekrandaki oturuma devreder. Bir Redcode oturumu kullanmak için ses modelini GPT-Live olarak değiştirin.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d sn</string>

@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Yazılışı yoxlayın və ya başqa cür axtarın.</string>
     <string name="composer_model_load_failed_title">Modellər yüklənə bilmədi</string>
     <string name="composer_model_empty_title">Model yoxdur</string>
-    <string name="composer_model_empty_message">Kompüterinizdə OpenCode-da provayder qoşun, sonra yenidən cəhd edin.</string>
+    <string name="composer_model_empty_message">Kompüterinizdə Redcode-da provayder qoşun, sonra yenidən cəhd edin.</string>
     <string name="composer_model_unfavorite">Sevimlilərdən sil</string>
     <string name="composer_model_favorite">Sevimlilərə əlavə et</string>
     <string name="composer_model_choose_description">Model seçin</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">Şəkil əlavəsi: %1$d / %2$d</string>
     <string name="composer_photo_viewer_image_format">Şəkil</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCode üçün mikrofona giriş bağlıdır. Tənzimləmələrdə aktivləşdirin.</string>
+    <string name="composer_dictation_microphone_denied">Redcode üçün mikrofona giriş bağlıdır. Tənzimləmələrdə aktivləşdirin.</string>
     <string name="composer_dictation_locale_unsupported">Diliniz üçün diktə hələ əlçatan deyil.</string>
     <string name="composer_dictation_audio_unavailable">Diktə üçün səs sessiyası başladıla bilmədi.</string>
     <string name="composer_dictation_recognizer_failed">Diktəni mətnə çevirmək mümkün olmadı (xəta %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Səbəb</string>
     <string name="composer_request_failed">Sorğu uğursuz oldu</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCode üçün yer məlumatına giriş bağlıdır. Tənzimləmələrdə aktivləşdirin.</string>
+    <string name="composer_location_denied">Redcode üçün yer məlumatına giriş bağlıdır. Tənzimləmələrdə aktivləşdirin.</string>
     <string name="composer_location_unavailable">Yeriniz müəyyən edilə bilmədi.</string>
     <string name="composer_request_yes">Bəli</string>
     <string name="composer_request_no">Xeyr</string>

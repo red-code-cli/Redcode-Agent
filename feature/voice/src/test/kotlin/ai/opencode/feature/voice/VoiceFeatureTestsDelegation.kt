@@ -368,7 +368,7 @@ class VoiceFeatureTestsDelegation {
 
         assertTrue(abandoned.value.isEmpty())
         assertEquals(listOf("call_2", "call_1"), completed.value.map { it.first })
-        assertEquals("[COMPLETE] OpenCode finished without a text reply.", completed.value.lastOrNull()?.second)
+        assertEquals("[COMPLETE] Redcode finished without a text reply.", completed.value.lastOrNull()?.second)
         store.finish()
     }
 

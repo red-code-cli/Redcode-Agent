@@ -56,8 +56,8 @@
     <string name="settings_notifications_level_all">Всё</string>
     <string name="settings_notifications_level_attention">Только когда требуется внимание</string>
     <string name="settings_notifications_off_footer">Получайте уведомления, когда сессия завершится, задаст вопрос или запросит разрешение.</string>
-    <string name="settings_notifications_blocked_footer">Уведомления для OpenCode отключены в настройках Android.</string>
-    <string name="settings_notifications_unsupported_footer">Этот сервер не поддерживает уведомления. Обновите OpenCode на компьютере.</string>
+    <string name="settings_notifications_blocked_footer">Уведомления для Redcode отключены в настройках Android.</string>
+    <string name="settings_notifications_unsupported_footer">Этот сервер не поддерживает уведомления. Обновите Redcode на компьютере.</string>
     <string name="settings_notifications_open_android_settings">Открыть настройки Android</string>
 
     <!-- Sessions -->
@@ -80,9 +80,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Делегатор</string>
     <string name="settings_delegator_other_server_note">«%1$s» находится на другом сервере. Выберите вариант на этом сервере или смените сервер.</string>
-    <string name="settings_delegator_mode_footer">Встроенный режим работает через OpenAI без сессии. Режим «Сессия OpenCode» работает в сессии на вашем сервере.</string>
+    <string name="settings_delegator_mode_footer">Встроенный режим работает через OpenAI без сессии. Режим «Сессия Redcode» работает в сессии на вашем сервере.</string>
     <string name="settings_delegator_built_in">Встроенный</string>
-    <string name="settings_delegator_opencode_session">Сессия OpenCode</string>
+    <string name="settings_delegator_opencode_session">Сессия Redcode</string>
     <string name="settings_delegator_target_header">Целевая сессия</string>
     <string name="settings_delegator_target_footer">В режиме «Автоматически» используется сессия «Voice» на этом сервере. В режиме «Открытая сессия» — сессия на экране.</string>
     <string name="settings_delegator_automatic">Автоматически</string>
@@ -218,5 +218,5 @@
     <string name="settings_pairing_nothing_to_paste_message">В буфере обмена нет ссылки для сопряжения. Скопируйте ссылку, которую выводит opencode pair, и попробуйте снова.</string>
     <string name="settings_pairing_point_camera">Наведите камеру на QR-код</string>
     <string name="settings_pairing_paste_link">Вставить ссылку сопряжения</string>
-    <string name="settings_pairing_computer_hint">На компьютере откройте настройки OpenCode → Сопряжение или выполните %1$s в терминале.</string>
+    <string name="settings_pairing_computer_hint">На компьютере откройте настройки Redcode → Сопряжение или выполните %1$s в терминале.</string>
 </resources>

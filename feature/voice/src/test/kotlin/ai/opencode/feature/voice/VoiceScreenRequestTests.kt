@@ -121,7 +121,7 @@ class VoiceScreenRequestTests {
             listOf(
                 ClientToolResult(
                     listOf(
-                        ClientToolResult.Content.Text("The user shared the OpenCode Android app's screen; screen: Session; dark mode."),
+                        ClientToolResult.Content.Text("The user shared the Redcode Android app's screen; screen: Session; dark mode."),
                         ClientToolResult.Content.Jpeg(byteArrayOf(0xFF.toByte(), 0xD8.toByte())),
                     ),
                 ),

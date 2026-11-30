@@ -256,7 +256,7 @@ class OpenCodeClientFamilyTests {
             overrides = mapOf("a" to FamilyHTTPFixture.Response(body = """{"data":[{"id":"broken"}]}""")),
         )
         try {
-            expectFailure("The server response does not match the current OpenCode V2 contract.") {
+            expectFailure("The server response does not match the current Redcode V2 contract.") {
                 OpenCodeClient.liveValue.sessionFamily(fixture.server, fixture.root)
             }
         } finally {

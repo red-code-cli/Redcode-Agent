@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Скенирај код за упаривање</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">На рачунару отворите OpenCode и идите на Подешавања → Упаривање или покрените opencode pair --remote у терминалу. Затим скенирајте код уређајем %1$s.</string>
-    <string name="app_setup_install_title">Још немате OpenCode?</string>
+    <string name="app_setup_instructions">На рачунару отворите Redcode и идите на Подешавања → Упаривање или покрените opencode pair --remote у терминалу. Затим скенирајте код уређајем %1$s.</string>
+    <string name="app_setup_install_title">Још немате Redcode?</string>
     <string name="app_setup_other_ways_to_install">Други начини инсталације</string>
     <string name="app_setup_terminal_title">Или покрените ово у терминалу</string>
     <string name="app_setup_terminal_detail">Ради са било које мреже.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Упарити са %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode ће испробати %1$s и прећи на прву адресу која одговори.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode ће се упарити са %1$s и прећи на њега.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode ће испробати %1$s и %2$s и прећи на прву адресу која одговори.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode ће испробати %1$s и %2$s и прећи на прву адресу која одговори.</string>
+    <string name="app_pairing_confirm_try_one">Redcode ће испробати %1$s и прећи на прву адресу која одговори.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode ће се упарити са %1$s и прећи на њега.</string>
+    <string name="app_pairing_confirm_try_two">Redcode ће испробати %1$s и %2$s и прећи на прву адресу која одговори.</string>
+    <string name="app_pairing_confirm_try_many">Redcode ће испробати %1$s и %2$s и прећи на прву адресу која одговори.</string>
     <string name="app_pairing_confirm_replaces">%1$s Сачувани подаци за пријаву за %2$s могу бити замењени.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Повезано са %1$s</string>
-    <string name="app_pairing_invalid_code">То није OpenCode код за упаривање. Покрените opencode pair --remote на рачунару, па скенирајте QR код или налепите исписану везу.</string>
+    <string name="app_pairing_invalid_code">То није Redcode код за упаривање. Покрените opencode pair --remote на рачунару, па скенирајте QR код или налепите исписану везу.</string>
     <string name="app_pairing_unusable_address">Није могуће користити „%1$s“ из овог кода за упаривање јер %2$s.</string>
     <string name="app_pairing_loopback">Тај сервер прихвата везе само преко localhost, па му овај уређај (%1$s) не може приступити. Уместо тога, покрените opencode pair --remote на рачунару за приступ са било које мреже.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">последњи пут коришћен</string>
-    <string name="app_server_form_hint_new">За упаривање налепите везу коју испише `opencode pair --remote` или унесите адресу и лозинку које користи ваш OpenCode сервер. Корисничко име је обично opencode.</string>
+    <string name="app_server_form_hint_new">За упаривање налепите везу коју испише `opencode pair --remote` или унесите адресу и лозинку које користи ваш Redcode сервер. Корисничко име је обично opencode.</string>
     <string name="app_server_form_hint_edit_paired">Промене се чувају када се сервер повеже. Овај сервер је упарен, па је његова лозинка токен сесије; уместо измене лозинке скенирајте нови код за упаривање.</string>
     <string name="app_server_form_hint_edit">Промене се чувају када се сервер повеже.</string>
 </resources>

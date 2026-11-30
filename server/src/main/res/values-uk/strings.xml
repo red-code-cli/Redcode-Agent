@@ -67,13 +67,13 @@
     <string name="server_run_retry_now">%1$s · повторна спроба</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Не вдалося з’єднатися із сервером OpenCode</string>
+    <string name="server_error_unreachable">Не вдалося з’єднатися із сервером Redcode</string>
     <string name="server_error_folder_gone">Папки більше немає</string>
-    <string name="server_error_uploads_unsupported">Цей сервер не підтримує вкладення файлів. Оновіть OpenCode на комп’ютері.</string>
-    <string name="server_error_archiving_unsupported">Цей сервер не підтримує архівування. Оновіть OpenCode на комп’ютері.</string>
+    <string name="server_error_uploads_unsupported">Цей сервер не підтримує вкладення файлів. Оновіть Redcode на комп’ютері.</string>
+    <string name="server_error_archiving_unsupported">Цей сервер не підтримує архівування. Оновіть Redcode на комп’ютері.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode не має дозволу на доступ до пристроїв у локальній мережі. У налаштуваннях увімкніть для OpenCode дозвіл «Пристрої поблизу» й повторіть спробу.</string>
+    <string name="server_local_network_denied">Redcode не має дозволу на доступ до пристроїв у локальній мережі. У налаштуваннях увімкніть для Redcode дозвіл «Пристрої поблизу» й повторіть спробу.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Сесія без назви</string>
@@ -118,7 +118,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Цей код сполучення прострочений або вже використаний. Запустіть `opencode pair --remote` ще раз.</string>
-    <string name="server_error_pairing_unsupported">Цей сервер не підтримує посилання для сполучення. Оновіть OpenCode на комп’ютері або додайте сервер вручну.</string>
+    <string name="server_error_pairing_unsupported">Цей сервер не підтримує посилання для сполучення. Оновіть Redcode на комп’ютері або додайте сервер вручну.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Введіть коректний URL сервера з HTTP або HTTPS.</string>

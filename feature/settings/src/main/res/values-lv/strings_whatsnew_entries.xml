@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Lietotnes darbības un saīsnes</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Sāc zvanu vai sesiju vai nosūti ziņu, izmantojot Google Assistant App Actions, lietotnes saīsnes vai ātros iestatījumus.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Turi nospiestu lietotnes ikonu, lai redzētu nesenās sesijas.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Saki: “Hey Google, sāc balss zvanu lietotnē OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Saki: “Hey Google, sāc balss zvanu lietotnē Redcode”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Statusa lodīte</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Sūti no kopīgošanas paneļa</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Kopīgo jebko uz OpenCode, izvēlies sesiju, pievieno ziņu un nosūti to, neatverot lietotni.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Kopīgo jebko uz Redcode, izvēlies sesiju, pievieno ziņu un nosūti to, neatverot lietotni.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Nesen lietotās sesijas parādās kopīgošanas paneļa augšējā rindā.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON faili un eksporti tiek pievienoti kā faili, saglabājot to nosaukumus.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">“Turpināt OpenCode” atver sesiju ar kopīgoto saturu ziņas laukā.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">“Turpināt Redcode” atver sesiju ar kopīgoto saturu ziņas laukā.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Ja neizdodas nosūtīt, “Sūtīt vēlāk” nosūtīs nākamreiz, kad atvērsi lietotni.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Kopīgo ekrānuzņēmumu ar OpenCode, ieraksti jautājumu un pieskaries “Sūtīt”</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Kopīgo ekrānuzņēmumu ar Redcode, ieraksti jautājumu un pieskaries “Sūtīt”</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Tastatūra slīd līdzi sānu panelim</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">“Sākt zvanu” ļauj zvanīt izvēlētā vai jaunā sesijā. Ja nemaini izvēli, zvans sākas pēdējā skatītajā sesijā.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Izvēlies kādu no piespraustajām vai nesen lietotajām sesijām; elements rāda sesijas pašreizējo nosaukumu.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Elementi tikai atver lietotni: nekas netiek nosūtīts, līdz sāc runāt vai rakstīt.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Atver ātros iestatījumus, pieskaries “Rediģēt” un ievelc OpenCode elementu “Atvērt sesiju” vajadzīgajā vietā</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Atver ātros iestatījumus, pieskaries “Rediģēt” un ievelc Redcode elementu “Atvērt sesiju” vajadzīgajā vietā</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Tastatūra neaizsedz iestatījumus</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Atvēršanās animācija</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Palaižot lietotni no jauna, OpenCode zīme savelkas un tad izplešas, atklājot tavu sesiju.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Palaižot lietotni no jauna, Redcode zīme savelkas un tad izplešas, atklājot tavu sesiju.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Velc sesiju, lai piespraustu</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Ja starpliktuve ir tukša, mēģinot ielīmēt, pie pogas “Ielīmēt” parādās paziņojums, un iestatīšana vairs nesola attālo piekļuvi pusminūtes laikā.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Savieno pārī no OpenCode lietotnes</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Sākuma ekrāns norāda uz sadaļu Iestatījumi → Savieno pārī datora OpenCode lietotnē vai /pair terminālī un rāda instalēšanas komandu tiem, kam vēl nav OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Savieno pārī no Redcode lietotnes</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Sākuma ekrāns norāda uz sadaļu Iestatījumi → Savieno pārī datora Redcode lietotnē vai /pair terminālī un rāda instalēšanas komandu tiem, kam vēl nav Redcode.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Sesiju saites</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Paturi saiti nospiestu, lai kopētu tās ID.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Šim serverim nezināms ID tiek rādīts saīsināti.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Palūdz aģentam norādīt citu sesiju pēc tās ID, tad pieskaries nosaukumam.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Uzskaiti manas piecas nesenākās OpenCode sesijas un to sesiju ID.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Uzskaiti manas piecas nesenākās Redcode sesijas un to sesiju ID.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Vairāki logi planšetdatorā</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Vienkārša palaišana</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode atveras ar vienkāršu ekrānu un uzreiz pārslēdzas uz tavu sesiju, tiklīdz tā ir gatava, bez ielādes animācijas.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode atveras ar vienkāršu ekrānu un uzreiz pārslēdzas uz tavu sesiju, tiklīdz tā ir gatava, bez ielādes animācijas.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Maigākas zvanu skaņas</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live atslēgas</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live zvaniem vari izmantot savu OpenAI atslēgu, servera OpenAI atslēgu vai tā savienojumu ar OpenCode Console.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live zvaniem vari izmantot savu OpenAI atslēgu, servera OpenAI atslēgu vai tā savienojumu ar Redcode Console.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Turpini no vietas, kur apstājies</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Ievada priekšskatījums</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Jaunais pirmās palaišanas ievads rāda, kā OpenCode strādā klēpjdatorā un tiek vadīts no tālruņa, pēc tam savieno ierīces pārī vienā solī. Ieslēdz ievada priekšskatījumu sadaļā Iestatījumi › Eksperimentāls › Sānu panelis un pieskaries Rādīt ievadu. Aizverot to, atgriezīsies iepriekšējā skatā.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Jaunais pirmās palaišanas ievads rāda, kā Redcode strādā klēpjdatorā un tiek vadīts no tālruņa, pēc tam savieno ierīces pārī vienā solī. Ieslēdz ievada priekšskatījumu sadaļā Iestatījumi › Eksperimentāls › Sānu panelis un pieskaries Rādīt ievadu. Aizverot to, atgriezīsies iepriekšējā skatā.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Teksta atlase ziņas ievadē</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Stabilāki servera savienojumi</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode izmēģina visas servera adreses reizē un izmanto pirmo, kas atbild, tāpēc, izejot no mājām, savienojums atjaunojas bez VPN izslēgšanas un ieslēgšanas.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode izmēģina visas servera adreses reizē un izmanto pirmo, kas atbild, tāpēc, izejot no mājām, savienojums atjaunojas bez VPN izslēgšanas un ieslēgšanas.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Adrese, kas darbojās mājas tīklā, vairs netiek izmēģināta pirmā visos citos tīklos.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Īss pārtraukums, tālruņa atbloķēšana vai ātro iestatījumu atvēršana vairs neliek uzplaiksnīt paziņojumam. “Atjauno savienojumu” parādās pēc dažām sekundēm, bet “Bezsaistē” — pēc aptuveni 12 sekundēm vai 4 sekundēm, ja tālrunim nav tīkla.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Kad atvērta sesija serverī, kas savienots pārī ar Tailscale, izslēdz Wi-Fi un turpini darbu</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Zvani ar servera atslēgām</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Servera balss tagad ir ieslēgta visiem, bez slēdža. Zvaniem var izmantot tava OpenCode servera atslēgas, tāpēc šajā tālrunī nav vajadzīga atsevišķa OpenAI atslēga.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Servera balss tagad ir ieslēgta visiem, bez slēdža. Zvaniem var izmantot tava Redcode servera atslēgas, tāpēc šajā tālrunī nav vajadzīga atsevišķa OpenAI atslēga.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Ja ieslēgta automātiskā izvēle, zvaniem vispirms izmanto pašreizējo serveri, tad OpenAI atslēgu šajā tālrunī un pēc tam citu saglabātu serveri, kas ir gatavs darbam.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Ja gan šajā tālrunī, gan serverī ir OpenAI atslēga, zvaniem tagad izmanto servera atslēgu. Lai turpinātu izmantot tālruņa atslēgu, sadaļā “Balss pakalpojumu sniedzējs” atver “Tavs OpenAI konts” un pieskaries “Izmantot zvaniem”.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Serveros ar Gemini atslēgu tagad pieejams arī Gemini Live pakalpojumu sniedzējs.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Jaunas sesijas izmanto tavu noklusējuma modeli</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Jaunas sesijas sākas ar OpenCode iestatīto noklusējuma modeli un tam pēdējoreiz izvēlēto domāšanas līmeni, nevis ar pēdējās sesijas modeli.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Jaunas sesijas sākas ar Redcode iestatīto noklusējuma modeli un tam pēdējoreiz izvēlēto domāšanas līmeni, nevis ar pēdējās sesijas modeli.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Atvērt atbildi saņemšanas laikā</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Apturi demonstrāciju pie maināmā ekrāna, apvelc detaļu un pievieno kadru melnrakstam.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Serveru nosaukumi no OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Serveris, ko savieno pārī no OpenCode Console, tiek pievienots ar savu nosaukumu, piemēram, “Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Serveru nosaukumi no Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Serveris, ko savieno pārī no Redcode Console, tiek pievienots ar savu nosaukumu, piemēram, “Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Sesijas multivide</string>

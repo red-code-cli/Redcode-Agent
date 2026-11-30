@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Alt</string>
     <string name="settings_notifications_level_attention">Bare når den trenger meg</string>
     <string name="settings_notifications_off_footer">Få varsel når en sesjon er ferdig, stiller et spørsmål eller trenger tillatelse.</string>
-    <string name="settings_notifications_blocked_footer">Varsler er slått av for OpenCode i Android-innstillingene.</string>
-    <string name="settings_notifications_unsupported_footer">Denne serveren støtter ikke varsler. Oppdater OpenCode på datamaskinen din.</string>
+    <string name="settings_notifications_blocked_footer">Varsler er slått av for Redcode i Android-innstillingene.</string>
+    <string name="settings_notifications_unsupported_footer">Denne serveren støtter ikke varsler. Oppdater Redcode på datamaskinen din.</string>
     <string name="settings_notifications_open_android_settings">Åpne Android-innstillinger</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegering</string>
     <string name="settings_delegator_other_server_note">«%1$s» er på en annen server. Velg en på denne serveren, eller bytt server.</string>
-    <string name="settings_delegator_mode_footer">Innebygd kjører på OpenAI, uten en sesjon. OpenCode-sesjon bruker en sesjon på serveren din.</string>
+    <string name="settings_delegator_mode_footer">Innebygd kjører på OpenAI, uten en sesjon. Redcode-sesjon bruker en sesjon på serveren din.</string>
     <string name="settings_delegator_built_in">Innebygd</string>
-    <string name="settings_delegator_opencode_session">OpenCode-sesjon</string>
+    <string name="settings_delegator_opencode_session">Redcode-sesjon</string>
     <string name="settings_delegator_target_header">Målsesjon</string>
     <string name="settings_delegator_target_footer">Automatisk bruker en «Voice»-sesjon på denne serveren. Vist sesjon bruker den på skjermen.</string>
     <string name="settings_delegator_automatic">Automatisk</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Utklippstavlen har ingen sammenkoblingslenke. Kopier lenken som opencode pair skriver ut, og prøv igjen.</string>
     <string name="settings_pairing_point_camera">Rett kameraet mot QR-koden</string>
     <string name="settings_pairing_paste_link">Lim inn sammenkoblingslenke</string>
-    <string name="settings_pairing_computer_hint">Åpne Innstillinger → Sammenkobling i OpenCode på datamaskinen, eller kjør %1$s i en terminal.</string>
+    <string name="settings_pairing_computer_hint">Åpne Innstillinger → Sammenkobling i Redcode på datamaskinen, eller kjør %1$s i en terminal.</string>
 </resources>

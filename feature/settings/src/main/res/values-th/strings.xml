@@ -53,8 +53,8 @@
     <string name="settings_notifications_level_all">ทุกอย่าง</string>
     <string name="settings_notifications_level_attention">เฉพาะเมื่อรอคุณดำเนินการ</string>
     <string name="settings_notifications_off_footer">รับการแจ้งเตือนเมื่อเซสชันทำงานเสร็จ มีคำถาม หรือต้องการการอนุญาต</string>
-    <string name="settings_notifications_blocked_footer">การแจ้งเตือนของ OpenCode ปิดอยู่ในการตั้งค่า Android</string>
-    <string name="settings_notifications_unsupported_footer">เซิร์ฟเวอร์นี้ไม่รองรับการแจ้งเตือน อัปเดต OpenCode บนคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_notifications_blocked_footer">การแจ้งเตือนของ Redcode ปิดอยู่ในการตั้งค่า Android</string>
+    <string name="settings_notifications_unsupported_footer">เซิร์ฟเวอร์นี้ไม่รองรับการแจ้งเตือน อัปเดต Redcode บนคอมพิวเตอร์ของคุณ</string>
     <string name="settings_notifications_open_android_settings">เปิดการตั้งค่า Android</string>
 
     <!-- Sessions -->
@@ -77,9 +77,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">ผู้มอบหมายงาน</string>
     <string name="settings_delegator_other_server_note">“%1$s” อยู่บนเซิร์ฟเวอร์อื่น เลือกจากเซิร์ฟเวอร์นี้หรือเปลี่ยนเซิร์ฟเวอร์</string>
-    <string name="settings_delegator_mode_footer">แบบในตัวทำงานผ่าน OpenAI โดยไม่ใช้เซสชัน ส่วนเซสชัน OpenCode ทำงานในเซสชันบนเซิร์ฟเวอร์ของคุณ</string>
+    <string name="settings_delegator_mode_footer">แบบในตัวทำงานผ่าน OpenAI โดยไม่ใช้เซสชัน ส่วนเซสชัน Redcode ทำงานในเซสชันบนเซิร์ฟเวอร์ของคุณ</string>
     <string name="settings_delegator_built_in">ในตัว</string>
-    <string name="settings_delegator_opencode_session">เซสชัน OpenCode</string>
+    <string name="settings_delegator_opencode_session">เซสชัน Redcode</string>
     <string name="settings_delegator_target_header">เซสชันเป้าหมาย</string>
     <string name="settings_delegator_target_footer">อัตโนมัติใช้เซสชัน “Voice” บนเซิร์ฟเวอร์นี้ ส่วนเซสชันที่กำลังดูใช้เซสชันบนหน้าจอ</string>
     <string name="settings_delegator_automatic">อัตโนมัติ</string>
@@ -209,5 +209,5 @@
     <string name="settings_pairing_nothing_to_paste_message">ไม่มีลิงก์จับคู่ในคลิปบอร์ด คัดลอกลิงก์ที่ opencode pair แสดง แล้วลองอีกครั้ง</string>
     <string name="settings_pairing_point_camera">หันกล้องไปที่รหัส QR</string>
     <string name="settings_pairing_paste_link">วางลิงก์จับคู่</string>
-    <string name="settings_pairing_computer_hint">บนคอมพิวเตอร์ เปิดการตั้งค่า → การจับคู่ใน OpenCode หรือเรียกใช้ %1$s ในเทอร์มินัล</string>
+    <string name="settings_pairing_computer_hint">บนคอมพิวเตอร์ เปิดการตั้งค่า → การจับคู่ใน Redcode หรือเรียกใช้ %1$s ในเทอร์มินัล</string>
 </resources>

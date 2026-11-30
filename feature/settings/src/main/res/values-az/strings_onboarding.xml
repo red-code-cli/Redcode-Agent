@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Skan etmək üçün kod və ya yapışdırmaq üçün link göstərir, istənilən şəbəkədə işləyir.</string>
     <string name="settings_onboarding_other_ways_paste_link">Cütləşdirmə linkini yapışdır</string>
     <string name="settings_onboarding_other_ways_enter_address">Server ünvanını daxil et</string>
-    <string name="settings_onboarding_other_ways_install_header">Hələ OpenCode yoxdur?</string>
+    <string name="settings_onboarding_other_ways_install_header">Hələ Redcode yoxdur?</string>
     <string name="settings_onboarding_other_ways_install">Digər quraşdırma yolları</string>
     <string name="settings_onboarding_command_copy_description">%1$s kopyala</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Noutbukda OpenCode cütləşdirmə kodu və onu skan edən telefon kamerası</string>
-    <string name="settings_onboarding_scene_story_description">Kimsə telefona səslə tapşırıq verir, OpenCode onu noutbukda yerinə yetirib ekran görüntüsü çəkir və görüntü telefona qayıdır</string>
+    <string name="settings_onboarding_scene_pairing_description">Noutbukda Redcode cütləşdirmə kodu və onu skan edən telefon kamerası</string>
+    <string name="settings_onboarding_scene_story_description">Kimsə telefona səslə tapşırıq verir, Redcode onu noutbukda yerinə yetirib ekran görüntüsü çəkir və görüntü telefona qayıdır</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Sənədlər</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Əlavə yaz, əmrlər üçün /, kontekst üçün @…</string>
     <string name="settings_onboarding_desktop_back_to_app">Tətbiqə qayıt</string>
     <string name="settings_onboarding_desktop_pairing_title">Cütləşdirilir</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Başqa cihazı bu kompüterdəki OpenCode serverinə qoş.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Başqa cihazı bu kompüterdəki Redcode serverinə qoş.</string>
     <string name="settings_onboarding_desktop_pair_device">Cihazı cütləşdir</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Kodu başqa cihazdakı OpenCode tətbiqi ilə skan et və ya linki kopyala.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Kodu başqa cihazdakı Redcode tətbiqi ilə skan et və ya linki kopyala.</string>
     <string name="settings_onboarding_desktop_copy_link">Linki kopyala</string>
     <string name="settings_onboarding_desktop_pair_expires">4:52 sonra bitir · Yeni kod</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Yeni</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nhər yerdə.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode hər yerdə.</string>
+    <string name="settings_onboarding_headline">Redcode\nhər yerdə.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode hər yerdə.</string>
     <string name="settings_onboarding_subhead">Kompüterdən uzaqda da tapşırıqlara başla, sualları cavablandır və dəyişiklikləri nəzərdən keçir.</string>
-    <string name="settings_onboarding_instruction">Kompüterində OpenCode tətbiqini aç və Tənzimləmələr → Cütləşdirilir bölməsinə keç.</string>
+    <string name="settings_onboarding_instruction">Kompüterində Redcode tətbiqini aç və Tənzimləmələr → Cütləşdirilir bölməsinə keç.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Android üçün endirmə düyməsi əlavə et və mənə göstər</string>

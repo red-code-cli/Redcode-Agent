@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Զանգեր</string>
-    <string name="voice_notification_channel_description">OpenCode-ի ընթացիկ զանգերը</string>
+    <string name="voice_notification_channel_description">Redcode-ի ընթացիկ զանգերը</string>
     <string name="voice_notification_connecting">Կապ է հաստատվում…</string>
     <string name="voice_notification_reconnecting">Կապը վերահաստատվում է…</string>
     <string name="voice_notification_call_ended">Զանգն ավարտվել է</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Պատրաստ է</string>
     <string name="voice_provider_state_no_key">Բանալի չկա</string>
-    <string name="voice_provider_state_needs_update">Թարմացնել OpenCode-ը</string>
+    <string name="voice_provider_state_needs_update">Թարմացնել Redcode-ը</string>
     <string name="voice_provider_state_offline">Անցանց</string>
     <string name="voice_provider_place_phone">Այս հեռախոսը</string>
     <string name="voice_provider_brand_openai_account">Ձեր OpenAI հաշիվը</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">Բանալի՝ ձեր սերվերում</string>
     <string name="voice_key_source_phone_footer">Զանգերն օգտագործում են ձեր OpenAI կամ xAI բանալին։</string>
     <string name="voice_key_source_server_footer">Զանգերն օգտագործում են ձեր սերվերի %1$s բանալին։</string>
-    <string name="voice_key_source_opencode_footer">Զանգերի վճարը գանձվում է ձեր OpenCode Console աշխատանքային տարածքից։</string>
+    <string name="voice_key_source_opencode_footer">Զանգերի վճարը գանձվում է ձեր Redcode Console աշխատանքային տարածքից։</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Կարգավորել այս հեռախոսում</string>
     <string name="voice_fix_choose_provider">Ընտրել մատակարար</string>
-    <string name="voice_fix_update_opencode">Թարմացնել OpenCode-ը</string>
-    <string name="voice_diagnosis_needs_update">%1$s-ին ձայնային զանգերի համար պետք է OpenCode-ի ավելի նոր տարբերակ։</string>
-    <string name="voice_diagnosis_your_server_needs_update">Ձեր սերվերին ձայնային զանգերի համար պետք է OpenCode-ի ավելի նոր տարբերակ։</string>
+    <string name="voice_fix_update_opencode">Թարմացնել Redcode-ը</string>
+    <string name="voice_diagnosis_needs_update">%1$s-ին ձայնային զանգերի համար պետք է Redcode-ի ավելի նոր տարբերակ։</string>
+    <string name="voice_diagnosis_your_server_needs_update">Ձեր սերվերին ձայնային զանգերի համար պետք է Redcode-ի ավելի նոր տարբերակ։</string>
     <string name="voice_diagnosis_no_key">%1$s-ը ձայնային զանգերի բանալի չունի։</string>
     <string name="voice_diagnosis_your_server_no_key">Ձեր սերվերը ձայնային զանգերի բանալի չունի։</string>
     <string name="voice_diagnosis_unreachable">Չհաջողվեց կապվել %1$s-ի հետ։</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">Կարգավորումներում թույլատրեք խոսափողի հասանելիությունը՝ ձեր նիստի հետ խոսելու համար։</string>
     <string name="voice_error_audio_format_unavailable">Ձայնային սարքավորման ձևաչափը չի աջակցվում։</string>
     <string name="voice_error_audio_engine_rejected">Չհաջողվեց միացնել զանգի ձայնը։ Քիչ անց կրկին փորձեք։</string>
-    <string name="voice_error_server_unsupported">Այս սերվերին ձայնային զանգերի համար պետք է OpenCode-ի ավելի նոր տարբերակ</string>
+    <string name="voice_error_server_unsupported">Այս սերվերին ձայնային զանգերի համար պետք է Redcode-ի ավելի նոր տարբերակ</string>
     <string name="voice_error_invalid_server_url">Չհաջողվեց միացնել ձայնային կապը․ մուտքագրեք սերվերի վավեր HTTP կամ HTTPS URL։</string>
     <string name="voice_error_invalid_response">Չհաջողվեց միացնել ձայնային կապը․ սերվերն անվավեր պատասխան վերադարձրեց։</string>
     <string name="voice_error_start_voice_detail">Չհաջողվեց միացնել ձայնային կապը․ %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Նիստ</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live-ը հանձնարարում է անմիջապես էկրանին ցուցադրված նիստին։ OpenCode նիստ օգտագործելու համար ընտրեք OpenAI ձայնի մատակարար։</string>
-    <string name="voice_delegator_unavailable_engine">%1$s-ը հանձնարարում է անմիջապես էկրանին ցուցադրված նիստին։ OpenCode նիստ օգտագործելու համար ձայնային մոդելը փոխեք GPT-Live-ի։</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live-ը հանձնարարում է անմիջապես էկրանին ցուցադրված նիստին։ Redcode նիստ օգտագործելու համար ընտրեք OpenAI ձայնի մատակարար։</string>
+    <string name="voice_delegator_unavailable_engine">%1$s-ը հանձնարարում է անմիջապես էկրանին ցուցադրված նիստին։ Redcode նիստ օգտագործելու համար ձայնային մոդելը փոխեք GPT-Live-ի։</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d վ</string>

@@ -49,13 +49,13 @@
     <string name="server_run_retry_now">%1$s · 재시도 중</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode 서버에 연결할 수 없어요</string>
+    <string name="server_error_unreachable">Redcode 서버에 연결할 수 없어요</string>
     <string name="server_error_folder_gone">폴더가 더 이상 없어요</string>
-    <string name="server_error_uploads_unsupported">이 서버는 파일 첨부를 지원하지 않아요. 컴퓨터에서 OpenCode를 업데이트해 주세요.</string>
-    <string name="server_error_archiving_unsupported">이 서버는 보관 기능을 지원하지 않아요. 컴퓨터에서 OpenCode를 업데이트해 주세요.</string>
+    <string name="server_error_uploads_unsupported">이 서버는 파일 첨부를 지원하지 않아요. 컴퓨터에서 Redcode를 업데이트해 주세요.</string>
+    <string name="server_error_archiving_unsupported">이 서버는 보관 기능을 지원하지 않아요. 컴퓨터에서 Redcode를 업데이트해 주세요.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode에 로컬 네트워크 기기 접근 권한이 없어요. 설정에서 OpenCode의 주변 기기 권한을 켠 후 다시 시도해 주세요.</string>
+    <string name="server_local_network_denied">Redcode에 로컬 네트워크 기기 접근 권한이 없어요. 설정에서 Redcode의 주변 기기 권한을 켠 후 다시 시도해 주세요.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">제목 없는 세션</string>
@@ -100,7 +100,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">이 페어링 코드는 만료됐거나 이미 사용됐어요. `opencode pair --remote`를 다시 실행해 주세요.</string>
-    <string name="server_error_pairing_unsupported">이 서버는 페어링 링크를 지원하지 않아요. 컴퓨터의 OpenCode를 업데이트하거나 서버를 직접 입력해 주세요.</string>
+    <string name="server_error_pairing_unsupported">이 서버는 페어링 링크를 지원하지 않아요. 컴퓨터의 Redcode를 업데이트하거나 서버를 직접 입력해 주세요.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">올바른 HTTP 또는 HTTPS 서버 URL을 입력해 주세요.</string>

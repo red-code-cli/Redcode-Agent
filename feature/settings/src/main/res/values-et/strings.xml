@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Kõik</string>
     <string name="settings_notifications_level_attention">Ainult siis, kui mind on vaja</string>
     <string name="settings_notifications_off_footer">Saad teavituse, kui seanss lõpeb, esitab küsimuse või vajab luba.</string>
-    <string name="settings_notifications_blocked_footer">OpenCode\'i teavitused on Androidi seadetes välja lülitatud.</string>
-    <string name="settings_notifications_unsupported_footer">See server ei toeta teavitusi. Uuenda OpenCode\'i oma arvutis.</string>
+    <string name="settings_notifications_blocked_footer">Redcode\'i teavitused on Androidi seadetes välja lülitatud.</string>
+    <string name="settings_notifications_unsupported_footer">See server ei toeta teavitusi. Uuenda Redcode\'i oma arvutis.</string>
     <string name="settings_notifications_open_android_settings">Ava Androidi seaded</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegeerija</string>
     <string name="settings_delegator_other_server_note">„%1$s” on teises serveris. Vali mõni sellest serverist või vaheta serverit.</string>
-    <string name="settings_delegator_mode_footer">Sisseehitatud variant kasutab OpenAI teenust ilma seansita. OpenCode\'i seanss töötab sinu serveris olevas seansis.</string>
+    <string name="settings_delegator_mode_footer">Sisseehitatud variant kasutab OpenAI teenust ilma seansita. Redcode\'i seanss töötab sinu serveris olevas seansis.</string>
     <string name="settings_delegator_built_in">Sisseehitatud</string>
-    <string name="settings_delegator_opencode_session">OpenCode seanss</string>
+    <string name="settings_delegator_opencode_session">Redcode seanss</string>
     <string name="settings_delegator_target_header">Sihtseanss</string>
     <string name="settings_delegator_target_footer">Automaatne valik kasutab selle serveri seanssi „Voice“. Kuvatav seanss kasutab ekraanil olevat seanssi.</string>
     <string name="settings_delegator_automatic">Automaatne</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Lõikelaual pole sidumislinki. Kopeeri link, mille opencode pair väljastab, ja proovi uuesti.</string>
     <string name="settings_pairing_point_camera">Suuna kaamera QR-koodile</string>
     <string name="settings_pairing_paste_link">Kleebi sidumislink</string>
-    <string name="settings_pairing_computer_hint">Ava arvutis OpenCode’i Seaded → Sidumine või käivita terminalis %1$s.</string>
+    <string name="settings_pairing_computer_hint">Ava arvutis Redcode’i Seaded → Sidumine või käivita terminalis %1$s.</string>
 </resources>

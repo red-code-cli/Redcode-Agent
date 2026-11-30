@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Хослуулах кодыг сканнердах</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Компьютер дээрээ OpenCode нээгээд Тохиргоо → Хослуулах руу орох эсвэл терминалд opencode pair --remote ажиллуулна уу. Дараа нь энэ %1$s ашиглан кодыг сканнердаарай.</string>
-    <string name="app_setup_install_title">OpenCode хараахан суулгаагүй юу?</string>
+    <string name="app_setup_instructions">Компьютер дээрээ Redcode нээгээд Тохиргоо → Хослуулах руу орох эсвэл терминалд opencode pair --remote ажиллуулна уу. Дараа нь энэ %1$s ашиглан кодыг сканнердаарай.</string>
+    <string name="app_setup_install_title">Redcode хараахан суулгаагүй юу?</string>
     <string name="app_setup_other_ways_to_install">Суулгах бусад арга</string>
     <string name="app_setup_terminal_title">Эсвэл үүнийг терминалд ажиллуулаарай</string>
     <string name="app_setup_terminal_detail">Аль ч сүлжээнээс ажиллана.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">%1$s хослуулах уу?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode нь %1$s хаягийг шалгаад эхэлж хариу өгсөн хаяг руу шилжинэ.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode нь %1$s хослуулаад түүн рүү шилжинэ.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode нь %1$s болон %2$s хаягийг шалгаад эхэлж хариу өгсөн хаяг руу шилжинэ.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode нь %1$s, мөн %2$s хаягийг шалгаад эхэлж хариу өгсөн хаяг руу шилжинэ.</string>
+    <string name="app_pairing_confirm_try_one">Redcode нь %1$s хаягийг шалгаад эхэлж хариу өгсөн хаяг руу шилжинэ.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode нь %1$s хослуулаад түүн рүү шилжинэ.</string>
+    <string name="app_pairing_confirm_try_two">Redcode нь %1$s болон %2$s хаягийг шалгаад эхэлж хариу өгсөн хаяг руу шилжинэ.</string>
+    <string name="app_pairing_confirm_try_many">Redcode нь %1$s, мөн %2$s хаягийг шалгаад эхэлж хариу өгсөн хаяг руу шилжинэ.</string>
     <string name="app_pairing_confirm_replaces">%1$s %2$s серверт хадгалсан нэвтрэх мэдээлэл солигдож болзошгүй.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s рүү холбогдлоо</string>
-    <string name="app_pairing_invalid_code">Энэ OpenCode хослуулах код биш байна. Компьютер дээрээ opencode pair --remote ажиллуулаад, гарч ирэх QR кодыг сканнердах эсвэл холбоосыг нь буулгана уу.</string>
+    <string name="app_pairing_invalid_code">Энэ Redcode хослуулах код биш байна. Компьютер дээрээ opencode pair --remote ажиллуулаад, гарч ирэх QR кодыг сканнердах эсвэл холбоосыг нь буулгана уу.</string>
     <string name="app_pairing_unusable_address">Энэ хослуулах кодын “%1$s” хаягийг ашиглаж чадсангүй: %2$s.</string>
     <string name="app_pairing_loopback">Энэ сервер зөвхөн localhost дээр холболт хүлээн авдаг тул энэ %1$s төхөөрөмжөөс холбогдох боломжгүй. Компьютер дээрээ opencode pair --remote ажиллуулбал аль ч сүлжээнээс холбогдоно.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">сүүлд ашигласан</string>
-    <string name="app_server_form_hint_new">Хослуулахын тулд `opencode pair --remote` ажиллуулахад гарах холбоосыг буулгана уу. Эсвэл OpenCode серверийнхээ хаяг, нууц үгийг ашиглана уу. Хэрэглэгчийн нэр нь ихэвчлэн opencode байдаг.</string>
+    <string name="app_server_form_hint_new">Хослуулахын тулд `opencode pair --remote` ажиллуулахад гарах холбоосыг буулгана уу. Эсвэл Redcode серверийнхээ хаяг, нууц үгийг ашиглана уу. Хэрэглэгчийн нэр нь ихэвчлэн opencode байдаг.</string>
     <string name="app_server_form_hint_edit_paired">Энэ серверт холбогдоход өөрчлөлтүүд хадгалагдана. Энэ серверийг хослуулсан тул нууц үг нь сессийн токен юм. Үүнийг солихын оронд шинэ хослуулах код сканнердана уу.</string>
     <string name="app_server_form_hint_edit">Энэ серверт холбогдоход өөрчлөлтүүд хадгалагдана.</string>
 </resources>

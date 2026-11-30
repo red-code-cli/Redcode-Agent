@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">Periksa ejaan atau coba pencarian lain.</string>
     <string name="composer_model_load_failed_title">Gagal memuat model</string>
     <string name="composer_model_empty_title">Tidak ada model</string>
-    <string name="composer_model_empty_message">Hubungkan penyedia di OpenCode pada komputer Anda, lalu coba lagi.</string>
+    <string name="composer_model_empty_message">Hubungkan penyedia di Redcode pada komputer Anda, lalu coba lagi.</string>
     <string name="composer_model_unfavorite">Hapus dari favorit</string>
     <string name="composer_model_favorite">Jadikan favorit</string>
     <string name="composer_model_choose_description">Pilih model</string>
@@ -176,7 +176,7 @@
     <string name="composer_photo_viewer_image_label">Lampiran gambar %1$d dari %2$d</string>
     <string name="composer_photo_viewer_image_format">Gambar</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Akses mikrofon untuk OpenCode nonaktif. Aktifkan di Pengaturan.</string>
+    <string name="composer_dictation_microphone_denied">Akses mikrofon untuk Redcode nonaktif. Aktifkan di Pengaturan.</string>
     <string name="composer_dictation_locale_unsupported">Dikte belum tersedia untuk bahasa Anda.</string>
     <string name="composer_dictation_audio_unavailable">Dikte gagal memulai sesi audio.</string>
     <string name="composer_dictation_recognizer_failed">Gagal mentranskripsikan dikte (kesalahan %1$d)</string>
@@ -195,7 +195,7 @@
     <string name="composer_request_reason_description">Alasan</string>
     <string name="composer_request_failed">Permintaan gagal</string>
     <!-- Location -->
-    <string name="composer_location_denied">Akses lokasi untuk OpenCode nonaktif. Aktifkan di Pengaturan.</string>
+    <string name="composer_location_denied">Akses lokasi untuk Redcode nonaktif. Aktifkan di Pengaturan.</string>
     <string name="composer_location_unavailable">Gagal menemukan lokasi Anda.</string>
     <string name="composer_request_yes">Ya</string>
     <string name="composer_request_no">Tidak</string>

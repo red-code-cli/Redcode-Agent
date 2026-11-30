@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · opnieuw proberen</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">De OpenCode-server kon niet worden bereikt</string>
+    <string name="server_error_unreachable">De Redcode-server kon niet worden bereikt</string>
     <string name="server_error_folder_gone">De map bestaat niet meer</string>
-    <string name="server_error_uploads_unsupported">Deze server ondersteunt geen bestandsbijlagen. Werk OpenCode bij op je computer.</string>
-    <string name="server_error_archiving_unsupported">Deze server ondersteunt archiveren niet. Werk OpenCode bij op je computer.</string>
+    <string name="server_error_uploads_unsupported">Deze server ondersteunt geen bestandsbijlagen. Werk Redcode bij op je computer.</string>
+    <string name="server_error_archiving_unsupported">Deze server ondersteunt archiveren niet. Werk Redcode bij op je computer.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode mag geen verbinding maken met apparaten op je lokale netwerk. Schakel Apparaten in de buurt in voor OpenCode in Instellingen en probeer het opnieuw.</string>
+    <string name="server_local_network_denied">Redcode mag geen verbinding maken met apparaten op je lokale netwerk. Schakel Apparaten in de buurt in voor Redcode in Instellingen en probeer het opnieuw.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Naamloze sessie</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Deze koppelcode is verlopen of al gebruikt. Voer `opencode pair --remote` opnieuw uit.</string>
-    <string name="server_error_pairing_unsupported">Deze server ondersteunt geen koppellinks. Werk OpenCode op je computer bij of voer de server handmatig in.</string>
+    <string name="server_error_pairing_unsupported">Deze server ondersteunt geen koppellinks. Werk Redcode op je computer bij of voer de server handmatig in.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Voer een geldige HTTP- of HTTPS-server-URL in.</string>

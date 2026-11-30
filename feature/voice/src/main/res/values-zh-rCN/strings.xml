@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">通话</string>
-    <string name="voice_notification_channel_description">正在进行的 OpenCode 通话</string>
+    <string name="voice_notification_channel_description">正在进行的 Redcode 通话</string>
     <string name="voice_notification_connecting">正在连接…</string>
     <string name="voice_notification_reconnecting">正在重新连接…</string>
     <string name="voice_notification_call_ended">通话已结束</string>
@@ -95,7 +95,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">已就绪</string>
     <string name="voice_provider_state_no_key">无密钥</string>
-    <string name="voice_provider_state_needs_update">更新 OpenCode</string>
+    <string name="voice_provider_state_needs_update">更新 Redcode</string>
     <string name="voice_provider_state_offline">离线</string>
     <string name="voice_provider_place_phone">此手机</string>
     <string name="voice_provider_brand_openai_account">你的 OpenAI 账户</string>
@@ -108,14 +108,14 @@
     <string name="voice_key_source_server_row_title">服务器上的密钥</string>
     <string name="voice_key_source_phone_footer">通话使用你自己的 OpenAI 或 xAI 密钥。</string>
     <string name="voice_key_source_server_footer">通话使用你服务器上的 %1$s 密钥。</string>
-    <string name="voice_key_source_opencode_footer">通话费用计入你的 OpenCode Console 工作区。</string>
+    <string name="voice_key_source_opencode_footer">通话费用计入你的 Redcode Console 工作区。</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">在此手机上设置</string>
     <string name="voice_fix_choose_provider">选择提供商</string>
-    <string name="voice_fix_update_opencode">更新 OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s 需要更新 OpenCode 才能进行语音通话。</string>
-    <string name="voice_diagnosis_your_server_needs_update">你的服务器需要更新 OpenCode 才能进行语音通话。</string>
+    <string name="voice_fix_update_opencode">更新 Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s 需要更新 Redcode 才能进行语音通话。</string>
+    <string name="voice_diagnosis_your_server_needs_update">你的服务器需要更新 Redcode 才能进行语音通话。</string>
     <string name="voice_diagnosis_no_key">%1$s 未配置语音通话密钥。</string>
     <string name="voice_diagnosis_your_server_no_key">你的服务器未配置语音通话密钥。</string>
     <string name="voice_diagnosis_unreachable">无法连接到 %1$s。</string>
@@ -129,7 +129,7 @@
     <string name="voice_error_microphone_denied">请在设置中允许访问麦克风，即可与会话进行语音交流。</string>
     <string name="voice_error_audio_format_unavailable">不支持此音频硬件格式。</string>
     <string name="voice_error_audio_engine_rejected">无法启动通话音频，请稍后再试。</string>
-    <string name="voice_error_server_unsupported">此服务器需要更新 OpenCode 才能进行语音通话</string>
+    <string name="voice_error_server_unsupported">此服务器需要更新 Redcode 才能进行语音通话</string>
     <string name="voice_error_invalid_server_url">无法启动语音：请输入有效的 HTTP 或 HTTPS 服务器 URL。</string>
     <string name="voice_error_invalid_response">无法启动语音：服务器返回了无效回复。</string>
     <string name="voice_error_start_voice_detail">无法启动语音：%1$s</string>
@@ -175,8 +175,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">会话</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live 会直接将任务委派给屏幕上的会话。选择 OpenAI 语音提供商即可使用 OpenCode 会话。</string>
-    <string name="voice_delegator_unavailable_engine">%1$s 会直接将任务委派给屏幕上的会话。将语音模型切换为 GPT-Live 即可使用 OpenCode 会话。</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live 会直接将任务委派给屏幕上的会话。选择 OpenAI 语音提供商即可使用 Redcode 会话。</string>
+    <string name="voice_delegator_unavailable_engine">%1$s 会直接将任务委派给屏幕上的会话。将语音模型切换为 GPT-Live 即可使用 Redcode 会话。</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d秒</string>

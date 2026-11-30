@@ -53,8 +53,8 @@
     <string name="settings_notifications_level_all">全部</string>
     <string name="settings_notifications_level_attention">仅在需要我时</string>
     <string name="settings_notifications_off_footer">会话完成、提出问题或需要权限时接收通知。</string>
-    <string name="settings_notifications_blocked_footer">已在 Android 设置中关闭 OpenCode 的通知。</string>
-    <string name="settings_notifications_unsupported_footer">此服务器不支持通知。请在电脑上更新 OpenCode。</string>
+    <string name="settings_notifications_blocked_footer">已在 Android 设置中关闭 Redcode 的通知。</string>
+    <string name="settings_notifications_unsupported_footer">此服务器不支持通知。请在电脑上更新 Redcode。</string>
     <string name="settings_notifications_open_android_settings">打开 Android 设置</string>
 
     <!-- Sessions -->
@@ -77,9 +77,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">委派器</string>
     <string name="settings_delegator_other_server_note">“%1$s”在另一台服务器上。请选择此服务器上的会话，或切换服务器。</string>
-    <string name="settings_delegator_mode_footer">内置模式通过 OpenAI 运行，无需会话。OpenCode 会话模式在你服务器上的会话中运行。</string>
+    <string name="settings_delegator_mode_footer">内置模式通过 OpenAI 运行，无需会话。Redcode 会话模式在你服务器上的会话中运行。</string>
     <string name="settings_delegator_built_in">内置</string>
-    <string name="settings_delegator_opencode_session">OpenCode 会话</string>
+    <string name="settings_delegator_opencode_session">Redcode 会话</string>
     <string name="settings_delegator_target_header">目标会话</string>
     <string name="settings_delegator_target_footer">“自动”使用此服务器上的“Voice”会话。“当前会话”使用屏幕上显示的会话。</string>
     <string name="settings_delegator_automatic">自动</string>
@@ -209,5 +209,5 @@
     <string name="settings_pairing_nothing_to_paste_message">剪贴板中没有配对链接。复制 opencode pair 输出的链接，然后再试一次。</string>
     <string name="settings_pairing_point_camera">将相机对准二维码</string>
     <string name="settings_pairing_paste_link">粘贴配对链接</string>
-    <string name="settings_pairing_computer_hint">在电脑上打开 OpenCode 的设置 → 配对，或在终端中运行 %1$s。</string>
+    <string name="settings_pairing_computer_hint">在电脑上打开 Redcode 的设置 → 配对，或在终端中运行 %1$s。</string>
 </resources>

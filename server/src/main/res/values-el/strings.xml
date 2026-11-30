@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · επαναπροσπαθώ</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Δεν ήταν δυνατή η σύνδεση στον διακομιστή OpenCode</string>
+    <string name="server_error_unreachable">Δεν ήταν δυνατή η σύνδεση στον διακομιστή Redcode</string>
     <string name="server_error_folder_gone">Ο φάκελος δεν υπάρχει πια</string>
-    <string name="server_error_uploads_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνημμένα αρχεία. Ενημερώστε το OpenCode στον υπολογιστή σας.</string>
-    <string name="server_error_archiving_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει αρχειοθέτηση. Ενημερώστε το OpenCode στον υπολογιστή σας.</string>
+    <string name="server_error_uploads_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνημμένα αρχεία. Ενημερώστε το Redcode στον υπολογιστή σας.</string>
+    <string name="server_error_archiving_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει αρχειοθέτηση. Ενημερώστε το Redcode στον υπολογιστή σας.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">Το OpenCode δεν έχει άδεια πρόσβασης σε συσκευές του τοπικού δικτύου σας. Ενεργοποιήστε την άδεια «Κοντινές συσκευές» για το OpenCode στις Ρυθμίσεις και δοκιμάστε ξανά.</string>
+    <string name="server_local_network_denied">Το Redcode δεν έχει άδεια πρόσβασης σε συσκευές του τοπικού δικτύου σας. Ενεργοποιήστε την άδεια «Κοντινές συσκευές» για το Redcode στις Ρυθμίσεις και δοκιμάστε ξανά.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Συνεδρία χωρίς τίτλο</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Αυτός ο κωδικός ζευγοποίησης έληξε ή έχει ήδη χρησιμοποιηθεί. Εκτελέστε ξανά `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνδέσμους ζευγοποίησης. Ενημερώστε το OpenCode στον υπολογιστή σας ή προσθέστε τον διακομιστή χειροκίνητα.</string>
+    <string name="server_error_pairing_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνδέσμους ζευγοποίησης. Ενημερώστε το Redcode στον υπολογιστή σας ή προσθέστε τον διακομιστή χειροκίνητα.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Εισαγάγετε έγκυρο URL διακομιστή HTTP ή HTTPS.</string>

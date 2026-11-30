@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">सब कुछ</string>
     <string name="settings_notifications_level_attention">केवल जब मेरी ज़रूरत हो</string>
     <string name="settings_notifications_off_footer">जब कोई सेशन पूरा हो, प्रश्न पूछे या अनुमति चाहिए हो, तो सूचना पाएँ।</string>
-    <string name="settings_notifications_blocked_footer">Android सेटिंग्स में OpenCode के लिए सूचनाएँ बंद हैं।</string>
-    <string name="settings_notifications_unsupported_footer">यह सर्वर सूचनाओं का समर्थन नहीं करता। अपने कंप्यूटर पर OpenCode अपडेट करें।</string>
+    <string name="settings_notifications_blocked_footer">Android सेटिंग्स में Redcode के लिए सूचनाएँ बंद हैं।</string>
+    <string name="settings_notifications_unsupported_footer">यह सर्वर सूचनाओं का समर्थन नहीं करता। अपने कंप्यूटर पर Redcode अपडेट करें।</string>
     <string name="settings_notifications_open_android_settings">Android सेटिंग्स खोलें</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">कार्य सौंपने वाला</string>
     <string name="settings_delegator_other_server_note">“%1$s” दूसरे सर्वर पर है। इस सर्वर से कोई चुनें या सर्वर बदलें।</string>
-    <string name="settings_delegator_mode_footer">बिल्ट-इन विकल्प बिना सेशन के OpenAI पर चलता है। OpenCode सेशन आपके सर्वर पर एक सेशन में काम करता है।</string>
+    <string name="settings_delegator_mode_footer">बिल्ट-इन विकल्प बिना सेशन के OpenAI पर चलता है। Redcode सेशन आपके सर्वर पर एक सेशन में काम करता है।</string>
     <string name="settings_delegator_built_in">बिल्ट-इन</string>
-    <string name="settings_delegator_opencode_session">OpenCode सेशन</string>
+    <string name="settings_delegator_opencode_session">Redcode सेशन</string>
     <string name="settings_delegator_target_header">लक्ष्य सेशन</string>
     <string name="settings_delegator_target_footer">स्वचालित विकल्प इस सर्वर पर “Voice” सेशन का उपयोग करता है। स्क्रीन पर खुला सेशन विकल्प उसी सेशन का उपयोग करता है।</string>
     <string name="settings_delegator_automatic">स्वचालित</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">क्लिपबोर्ड में पेयरिंग लिंक नहीं है। opencode pair से दिखने वाला लिंक कॉपी करें, फिर से कोशिश करें।</string>
     <string name="settings_pairing_point_camera">कैमरा QR कोड की ओर करें</string>
     <string name="settings_pairing_paste_link">पेयरिंग लिंक पेस्ट करें</string>
-    <string name="settings_pairing_computer_hint">कंप्यूटर पर OpenCode की सेटिंग्स → पेयरिंग खोलें, या टर्मिनल में %1$s चलाएँ।</string>
+    <string name="settings_pairing_computer_hint">कंप्यूटर पर Redcode की सेटिंग्स → पेयरिंग खोलें, या टर्मिनल में %1$s चलाएँ।</string>
 </resources>

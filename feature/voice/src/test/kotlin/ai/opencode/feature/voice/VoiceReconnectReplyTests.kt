@@ -96,7 +96,7 @@ class VoiceReconnectReplyTests {
         fun step(event: ReplyWatch.Event): List<ReplyWatch.Effect> = watch.transition(event).let { watch = it.first; it.second }
         step(ReplyWatch.Event.Sent(prompts))
         for (prompt in prompts) {
-            val retry = step(ReplyWatch.Event.WaitFailed(promptID = prompt.promptID, error = ReplyWatch.WaitError.Retryable("Couldn’t reach the OpenCode server")))
+            val retry = step(ReplyWatch.Event.WaitFailed(promptID = prompt.promptID, error = ReplyWatch.WaitError.Retryable("Couldn’t reach the Redcode server")))
             assertTrue(retry.any { it is ReplyWatch.Effect.RetryWait && it.prompt.promptID == prompt.promptID })
         }
         assertEquals(listOf(ReplyWatch.Effect.RefreshActiveSessions(source = ReplyWatch.SettlementSource.reconnect)), step(ReplyWatch.Event.Reconnected))

@@ -153,7 +153,7 @@ internal class SharedLocationSnapshots(private val context: Context) {
         /** “OpenCode/1.2 (Android; ai.opencode)”: the OSM tile policy wants the app named. */
         private fun userAgent(context: Context): String {
             val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "1"
-            return "OpenCode/$version (Android; ${context.packageName})"
+            return "Redcode/$version (Android; ${context.packageName})"
         }
 
         /** Inverted, then hue-turned 180° so water stays blue and parks green, and dimmed a little. */

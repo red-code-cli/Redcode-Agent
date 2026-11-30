@@ -5,7 +5,7 @@
     <string name="system_open_session">Oturumu aç</string>
     <string name="widget_start_call_description">Seçtiğiniz veya son görüntülediğiniz oturumda sesli arama başlatır.</string>
     <string name="widget_open_session_description">Seçtiğiniz oturumu açar.</string>
-    <string name="widget_new_session_description">Yeni bir OpenCode oturumu açar.</string>
+    <string name="widget_new_session_description">Yeni bir Redcode oturumu açar.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Seçili</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Oturum</string>
     <string name="system_project_type_name">Proje</string>
-    <string name="system_intent_open_session_description">OpenCode\'da bir oturum açar.</string>
-    <string name="system_intent_new_session_description">OpenCode\'da yeni bir oturum başlatır.</string>
+    <string name="system_intent_open_session_description">Redcode\'da bir oturum açar.</string>
+    <string name="system_intent_new_session_description">Redcode\'da yeni bir oturum başlatır.</string>
     <string name="system_intent_start_voice_call_title">Sesli arama başlat</string>
-    <string name="system_intent_start_voice_call_description">Bir oturumda OpenCode ile sesli arama başlatır. Oturum seçilmezse arama son görüntülediğiniz oturumda başlar.</string>
+    <string name="system_intent_start_voice_call_description">Bir oturumda Redcode ile sesli arama başlatır. Oturum seçilmezse arama son görüntülediğiniz oturumda başlar.</string>
     <string name="system_intent_background_call_title">Arka planda sesli arama başlat</string>
-    <string name="system_intent_background_call_description">Uygulamayı açmadan OpenCode ile sesli arama başlatır. Arama, durum çubuğunda ve kilit ekranında görünür.</string>
+    <string name="system_intent_background_call_description">Uygulamayı açmadan Redcode ile sesli arama başlatır. Arama, durum çubuğunda ve kilit ekranında görünür.</string>
     <string name="system_delivery_type_name">Gönderim</string>
     <string name="system_delivery_steer">Yönlendir</string>
     <string name="system_delivery_queue">Sıraya al</string>
-    <string name="system_ask_title">OpenCode\'a sor</string>
-    <string name="system_ask_description">Uygulamayı açmadan bir OpenCode oturumuna mesaj gönderir.</string>
+    <string name="system_ask_title">Redcode\'a sor</string>
+    <string name="system_ask_description">Uygulamayı açmadan bir Redcode oturumuna mesaj gönderir.</string>
     <string name="system_ask_message_title">Mesaj</string>
-    <string name="system_ask_message_placeholder">OpenCode ne yapsın?</string>
+    <string name="system_ask_message_placeholder">Redcode ne yapsın?</string>
     <string name="system_ask_session_title">Oturum</string>
     <string name="system_ask_started_new_session">%1$s projesinde yeni oturum başlatıldı</string>
     <string name="system_ask_queued_for">“%1$s” için sıraya alındı</string>
     <string name="system_ask_sent_to">“%1$s” oturumuna gönderildi</string>
     <string name="system_ask_your_session">oturumunuz</string>
-    <string name="system_ask_no_server">Önce OpenCode\'u açıp bir sunucuya bağlanın.</string>
-    <string name="system_ask_no_project">Önce OpenCode\'u açıp bir oturum başlatın.</string>
+    <string name="system_ask_no_server">Önce Redcode\'u açıp bir sunucuya bağlanın.</string>
+    <string name="system_ask_no_project">Önce Redcode\'u açıp bir oturum başlatın.</string>
     <string name="system_ask_empty_message">Gönderilecek bir şey yok.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">OpenCode\'a gönderilemedi. %1$s</string>
+    <string name="system_ask_send_failed">Redcode\'a gönderilemedi. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Sessize alındı</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">Yanıtla</string>
     <string name="system_push_action_open">Aç</string>
     <string name="system_push_hint_answer">Kendi yanıtınızı yazın</string>
-    <string name="system_push_hint_reply">OpenCode\'a yanıt verin</string>
+    <string name="system_push_hint_reply">Redcode\'a yanıt verin</string>
     <string name="system_push_send_failed">Gönderilemedi. Oturumu açmak için dokunun.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">OpenCode\'da devam etmek için dokunun</string>
+    <string name="system_share_continue_notification_body">Redcode\'da devam etmek için dokunun</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">sunucunuz</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">%1$s sunucusuna dosya yüklenemedi</string>
     <string name="system_share_problem_sign_in">%1$s sunucusunda oturum açılamadı</string>
     <string name="system_share_problem_send">%1$s hedefine gönderilemedi</string>
-    <string name="system_share_problem_no_credentials">Buradan göndermek için OpenCode\'u bir kez açın</string>
+    <string name="system_share_problem_no_credentials">Buradan göndermek için Redcode\'u bir kez açın</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d görsel</item>
         <item quantity="other">%d görsel</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d dosya eklenemedi</item>
         <item quantity="other">%d dosya eklenemedi</item>
     </plurals>
-    <string name="system_share_save_failed_title">OpenCode için kaydedilemedi</string>
-    <string name="system_share_continue_description">OpenCode\'da devam et</string>
+    <string name="system_share_save_failed_title">Redcode için kaydedilemedi</string>
+    <string name="system_share_continue_description">Redcode\'da devam et</string>
     <string name="system_share_no_server_title">Önce bir sunucuya bağlanın</string>
-    <string name="system_share_no_server_message">OpenCode\'u açıp bilgisayarınıza bağlanın, ardından tekrar paylaşın.</string>
+    <string name="system_share_no_server_message">Redcode\'u açıp bilgisayarınıza bağlanın, ardından tekrar paylaşın.</string>
     <string name="system_share_send_later">Daha sonra gönder</string>
-    <string name="system_share_saved_continue">Kaydedildi. Devam etmek için OpenCode\'u açın</string>
+    <string name="system_share_saved_continue">Kaydedildi. Devam etmek için Redcode\'u açın</string>
     <string name="system_share_loading_description">Paylaşılan öğeler yükleniyor</string>
     <string name="system_share_image_description">Görsel</string>
     <string name="system_share_image_position_description">%2$d görselden %1$d. görsel</string>

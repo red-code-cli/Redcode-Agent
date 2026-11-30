@@ -55,8 +55,8 @@
     <string name="settings_notifications_level_all">Tutto</string>
     <string name="settings_notifications_level_attention">Solo quando ha bisogno di me</string>
     <string name="settings_notifications_off_footer">Ricevi una notifica quando una sessione termina, fa una domanda o richiede un\'autorizzazione.</string>
-    <string name="settings_notifications_blocked_footer">Le notifiche per OpenCode sono disattivate nelle impostazioni di Android.</string>
-    <string name="settings_notifications_unsupported_footer">Questo server non supporta le notifiche. Aggiorna OpenCode sul tuo computer.</string>
+    <string name="settings_notifications_blocked_footer">Le notifiche per Redcode sono disattivate nelle impostazioni di Android.</string>
+    <string name="settings_notifications_unsupported_footer">Questo server non supporta le notifiche. Aggiorna Redcode sul tuo computer.</string>
     <string name="settings_notifications_open_android_settings">Apri le impostazioni Android</string>
 
     <!-- Sessions -->
@@ -79,9 +79,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegatore</string>
     <string name="settings_delegator_other_server_note">“%1$s” è su un altro server. Scegli una sessione su questo server o cambia server.</string>
-    <string name="settings_delegator_mode_footer">Integrato usa OpenAI, senza una sessione. Sessione OpenCode funziona in una sessione sul tuo server.</string>
+    <string name="settings_delegator_mode_footer">Integrato usa OpenAI, senza una sessione. Sessione Redcode funziona in una sessione sul tuo server.</string>
     <string name="settings_delegator_built_in">Integrato</string>
-    <string name="settings_delegator_opencode_session">Sessione OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sessione Redcode</string>
     <string name="settings_delegator_target_header">Sessione di destinazione</string>
     <string name="settings_delegator_target_footer">Automatico usa una sessione “Voce” su questo server. Sessione visualizzata usa quella sullo schermo.</string>
     <string name="settings_delegator_automatic">Automatico</string>
@@ -215,5 +215,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Negli appunti non c\'è un collegamento di associazione. Copia il collegamento mostrato da opencode pair, poi riprova.</string>
     <string name="settings_pairing_point_camera">Inquadra il codice QR con la fotocamera</string>
     <string name="settings_pairing_paste_link">Incolla collegamento di associazione</string>
-    <string name="settings_pairing_computer_hint">Sul computer, apri Impostazioni → Associazione di OpenCode, oppure esegui %1$s in un terminale.</string>
+    <string name="settings_pairing_computer_hint">Sul computer, apri Impostazioni → Associazione di Redcode, oppure esegui %1$s in un terminale.</string>
 </resources>

@@ -5,7 +5,7 @@
     <string name="system_open_session">Obre la sessió</string>
     <string name="widget_start_call_description">Inicia una trucada de veu a la sessió que triïs o a l\'última que has vist.</string>
     <string name="widget_open_session_description">Obre la sessió que triïs.</string>
-    <string name="widget_new_session_description">Obre una nova sessió d\'OpenCode.</string>
+    <string name="widget_new_session_description">Obre una nova sessió d\'Redcode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Seleccionada</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Sessió</string>
     <string name="system_project_type_name">Projecte</string>
-    <string name="system_intent_open_session_description">Obre una sessió a OpenCode.</string>
-    <string name="system_intent_new_session_description">Inicia una nova sessió a OpenCode.</string>
+    <string name="system_intent_open_session_description">Obre una sessió a Redcode.</string>
+    <string name="system_intent_new_session_description">Inicia una nova sessió a Redcode.</string>
     <string name="system_intent_start_voice_call_title">Inicia una trucada de veu</string>
-    <string name="system_intent_start_voice_call_description">Inicia una trucada de veu amb OpenCode en una sessió. Si no en tries cap, la trucada s\'inicia a l\'última que has vist.</string>
+    <string name="system_intent_start_voice_call_description">Inicia una trucada de veu amb Redcode en una sessió. Si no en tries cap, la trucada s\'inicia a l\'última que has vist.</string>
     <string name="system_intent_background_call_title">Inicia una trucada de veu en segon pla</string>
-    <string name="system_intent_background_call_description">Inicia una trucada de veu amb OpenCode sense obrir l\'aplicació. La trucada es mostra a la barra d\'estat i a la pantalla de bloqueig.</string>
+    <string name="system_intent_background_call_description">Inicia una trucada de veu amb Redcode sense obrir l\'aplicació. La trucada es mostra a la barra d\'estat i a la pantalla de bloqueig.</string>
     <string name="system_delivery_type_name">Enviament</string>
     <string name="system_delivery_steer">Redirigeix</string>
     <string name="system_delivery_queue">Posa a la cua</string>
-    <string name="system_ask_title">Pregunta a OpenCode</string>
-    <string name="system_ask_description">Envia un missatge a una sessió d\'OpenCode sense obrir l\'aplicació.</string>
+    <string name="system_ask_title">Pregunta a Redcode</string>
+    <string name="system_ask_description">Envia un missatge a una sessió d\'Redcode sense obrir l\'aplicació.</string>
     <string name="system_ask_message_title">Missatge</string>
-    <string name="system_ask_message_placeholder">Què vols que faci OpenCode?</string>
+    <string name="system_ask_message_placeholder">Què vols que faci Redcode?</string>
     <string name="system_ask_session_title">Sessió</string>
     <string name="system_ask_started_new_session">S\'ha iniciat una nova sessió a %1$s</string>
     <string name="system_ask_queued_for">En cua per a «%1$s»</string>
     <string name="system_ask_sent_to">Enviat a «%1$s»</string>
     <string name="system_ask_your_session">la teva sessió</string>
-    <string name="system_ask_no_server">Primer obre OpenCode i connecta\'t a un servidor.</string>
-    <string name="system_ask_no_project">Primer obre OpenCode i inicia una sessió.</string>
+    <string name="system_ask_no_server">Primer obre Redcode i connecta\'t a un servidor.</string>
+    <string name="system_ask_no_project">Primer obre Redcode i inicia una sessió.</string>
     <string name="system_ask_empty_message">No hi ha res per enviar.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">No s\'ha pogut enviar a OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">No s\'ha pogut enviar a Redcode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Silenciada</string>
@@ -151,11 +151,11 @@
     <string name="system_push_action_reply">Respon</string>
     <string name="system_push_action_open">Obre</string>
     <string name="system_push_hint_answer">Escriu la teva resposta</string>
-    <string name="system_push_hint_reply">Respon a OpenCode</string>
+    <string name="system_push_hint_reply">Respon a Redcode</string>
     <string name="system_push_send_failed">No s\'ha pogut enviar. Toca per obrir la sessió.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Toca per continuar a OpenCode</string>
+    <string name="system_share_continue_notification_body">Toca per continuar a Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">el teu servidor</string>
@@ -168,7 +168,7 @@
     <string name="system_share_problem_uploads_unsupported">No s\'han pogut pujar fitxers a %1$s</string>
     <string name="system_share_problem_sign_in">No s\'ha pogut iniciar la sessió a %1$s</string>
     <string name="system_share_problem_send">No s\'ha pogut enviar a %1$s</string>
-    <string name="system_share_problem_no_credentials">Obre OpenCode una vegada per enviar des d\'aquí</string>
+    <string name="system_share_problem_no_credentials">Obre Redcode una vegada per enviar des d\'aquí</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d imatge</item>
         <item quantity="many">%d imatges</item>
@@ -189,12 +189,12 @@
         <item quantity="many">No s\'han pogut afegir %d fitxers</item>
         <item quantity="other">No s\'han pogut afegir %d fitxers</item>
     </plurals>
-    <string name="system_share_save_failed_title">No s\'ha pogut desar per a OpenCode</string>
-    <string name="system_share_continue_description">Continua a OpenCode</string>
+    <string name="system_share_save_failed_title">No s\'ha pogut desar per a Redcode</string>
+    <string name="system_share_continue_description">Continua a Redcode</string>
     <string name="system_share_no_server_title">Connecta primer a un servidor</string>
-    <string name="system_share_no_server_message">Obre OpenCode i connecta amb el teu ordinador. Després, torna a compartir.</string>
+    <string name="system_share_no_server_message">Obre Redcode i connecta amb el teu ordinador. Després, torna a compartir.</string>
     <string name="system_share_send_later">Envia més tard</string>
-    <string name="system_share_saved_continue">Desat. Obre OpenCode per continuar</string>
+    <string name="system_share_saved_continue">Desat. Obre Redcode per continuar</string>
     <string name="system_share_loading_description">S\'estan carregant els elements compartits</string>
     <string name="system_share_image_description">Imatge</string>
     <string name="system_share_image_position_description">Imatge %1$d de %2$d</string>

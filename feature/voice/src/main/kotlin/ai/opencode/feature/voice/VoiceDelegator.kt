@@ -155,7 +155,7 @@ The voice agent has already acknowledged the request out loud, so lead with the 
 
     val tools: List<JsonObject>
         get() = listOf(
-            function("list_servers", "The user's saved OpenCode servers: server_id, name, and current (the one this call is on). Pass server_id to list_sessions, search_sessions, read_session, wait_for_session, list_requests or list_projects to look at another server; its results name their server.", emptyMap()),
+            function("list_servers", "The user's saved Redcode servers: server_id, name, and current (the one this call is on). Pass server_id to list_sessions, search_sessions, read_session, wait_for_session, list_requests or list_projects to look at another server; its results name their server.", emptyMap()),
             function("list_sessions", "Recent root sessions, newest first. Each has working, unread, needs_input (a pending permission or question), pinned (with pinned_order), and on_screen; \"unknown\" means the app couldn't tell.", linkedMapOf(
                 "limit" to prop("type" to s("integer"), "description" to s("Max sessions, default 15")),
                 "pinned_only" to prop("type" to s("boolean"), "description" to s("Only the sessions pinned in the drawer")),

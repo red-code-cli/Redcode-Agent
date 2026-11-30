@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Rakenduse toimingud ja otseteed</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Alusta kõnet või seanssi või saada sõnum Google Assistant App Actionsi, rakenduse otseteede või kiirseadete kaudu.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Hiljutiste seansside nägemiseks hoia rakenduse ikooni all.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Ütle „Hey Google, start a voice call in OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Ütle „Hey Google, start a voice call in Redcode”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Olekukera</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Saada jagamismenüüst</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Jaga midagi OpenCode\'iga, vali seanss, lisa sõnum ja saada see rakendust avamata.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Jaga midagi Redcode\'iga, vali seanss, lisa sõnum ja saada see rakendust avamata.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Sinu hiljutised seansid kuvatakse jagamismenüü ülemises reas.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON-failid ja eksporditud andmed lisatakse failidena ning nende nimed säilivad.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">„Jätka OpenCode’is“ avab seansi, kus jagatud sisu on sõnumikastis.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">„Jätka Redcode’is“ avab seansi, kus jagatud sisu on sõnumikastis.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Kui saatmine ei õnnestu, saadab „Saada hiljem“ selle järgmisel rakenduse avamisel.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Jaga kuvatõmmist OpenCode’i, kirjuta küsimus ja puuduta „Saada“</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Jaga kuvatõmmist Redcode’i, kirjuta küsimus ja puuduta „Saada“</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Klaviatuur liigub koos külgpaneeliga</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Nupuga „Alusta kõnet” saad helistada valitud või uude seanssi. Vaikimisi helistab see viimati vaadatud seanssi.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Vali kinnitatud ja hiljutiste seansside hulgast. Nupp näitab seansi praegust pealkirja.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Nupud avavad vaid rakenduse: midagi ei saadeta enne, kui räägid või kirjutad.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Ava kiirseaded, puuduta „Muuda” ja lohista OpenCode’i nupp „Ava seanss” paika</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Ava kiirseaded, puuduta „Muuda” ja lohista Redcode’i nupp „Ava seanss” paika</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Klaviatuur ei kata seadeid</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Avanemisanimatsioon</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Rakenduse külmkäivitusel tõmbub OpenCode’i logo kokku ja avaneb sujuvalt sinu seansiks.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Rakenduse külmkäivitusel tõmbub Redcode’i logo kokku ja avaneb sujuvalt sinu seansiks.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Kinnitamiseks lohista seanssi</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Kui lõikelaud on kleepimisel tühi, kuvatakse teade valiku „Kleebi“ kõrval. Seadistus ei luba enam kaugjuurdepääsu poole minutiga.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Seo OpenCode rakenduses</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Tervituskuva juhatab sind arvutis OpenCode jaotisse Seaded → Sidumine või terminalis käsuni /pair ning näitab paigalduskäsku, kui sul OpenCode veel pole.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Seo Redcode rakenduses</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Tervituskuva juhatab sind arvutis Redcode jaotisse Seaded → Sidumine või terminalis käsuni /pair ning näitab paigalduskäsku, kui sul Redcode veel pole.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Seansilingid</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">ID kopeerimiseks hoia linki all.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Sellele serverile tundmatu ID kuvatakse lühendatult.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Palu agendil viidata teisele seansile selle ID abil ja puuduta siis pealkirja.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Loetle minu viis viimast OpenCode seanssi koos nende ID-dega.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Loetle minu viis viimast Redcode seanssi koos nende ID-dega.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Mitu akent tahvelarvutis</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Lihtne käivitus</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode avaneb lihtsal kuval ja lülitub kohe sinu seansile, kui see on valmis, ilma laadimisanimatsioonita.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode avaneb lihtsal kuval ja lülitub kohe sinu seansile, kui see on valmis, ilma laadimisanimatsioonita.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Pehmemad kõnehelid</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live\'i võtmed</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live\'i kõned saavad kasutada sinu OpenAI võtit, serveri OpenAI võtit või selle OpenCode Console\'i ühendust.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live\'i kõned saavad kasutada sinu OpenAI võtit, serveri OpenAI võtit või selle Redcode Console\'i ühendust.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Jätka sealt, kus pooleli jäi</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Tervituse eelvaade</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Uus esmakäivituse tervitus näitab sülearvutis töötavat OpenCode’i, mida juhitakse telefonist, ja seejärel toimub sidumine ühe sammuga. Lülita jaotises Seaded › Eksperimentaalne › Külgpaneel sisse Tervituse eelvaade ning puuduta Näita tervitust. Sulgemisel naased eelmisse vaatesse.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Uus esmakäivituse tervitus näitab sülearvutis töötavat Redcode’i, mida juhitakse telefonist, ja seejärel toimub sidumine ühe sammuga. Lülita jaotises Seaded › Eksperimentaalne › Külgpaneel sisse Tervituse eelvaade ning puuduta Näita tervitust. Sulgemisel naased eelmisse vaatesse.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Teksti valimine sõnumiredaktoris</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Kindlamad serveriühendused</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode proovib korraga kõiki serveri aadresse ja kasutab esimesena vastanut, nii et kodust lahkudes taastub ühendus VPN-i välja ja sisse lülitamata.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode proovib korraga kõiki serveri aadresse ja kasutab esimesena vastanut, nii et kodust lahkudes taastub ühendus VPN-i välja ja sisse lülitamata.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Koduvõrgus töötanud aadressi ei proovita enam igal pool mujal esimesena.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Lühike katkestus, telefoni avamine või kiirseadete alla tõmbamine ei pane enam teadet vilksatama. „Ühenduse taastamine” ilmub mõne sekundi pärast ja „Võrguühenduseta” umbes 12 sekundi pärast või 4 sekundi pärast, kui telefonil pole võrku.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Ava seanss Tailscale’i kaudu seotud serveris, lülita Wi-Fi välja ja jätka tööd</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Kõned serveri API klahvidega</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Serveri hääl on nüüd kõigil sisse lülitatud, ilma lülitita. Kõned saavad kasutada OpenCode’i serveri API klahve, nii et telefon ei vaja oma OpenAI API klahvi.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Serveri hääl on nüüd kõigil sisse lülitatud, ilma lülitita. Kõned saavad kasutada Redcode’i serveri API klahve, nii et telefon ei vaja oma OpenAI API klahvi.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Kui „Vali automaatselt” on sees, kasutavad kõned esmalt praegust serverit, siis telefoni OpenAI API klahvi ja seejärel mõnda teist valmis salvestatud serverit.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Kui nii telefonis kui ka serveris on OpenAI API klahv, kasutavad kõned nüüd serveri oma. Enda oma kasutamiseks ava häälepakkuja alt „Sinu OpenAI konto” ja puuduta „Kasuta kõnedeks”.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini API klahviga serverites on nüüd pakkujaks ka Gemini Live.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Uued seansid kasutavad sinu vaikemudelit</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Uued seansid algavad OpenCode’is määratud vaikemudeliga ja sellele viimati valitud mõtlemistasemega, mitte eelmise seansi mudeliga.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Uued seansid algavad Redcode’is määratud vaikemudeliga ja sellele viimati valitud mõtlemistasemega, mitte eelmise seansi mudeliga.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Ava vastus juba saabumise ajal</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Peata demovideo muutmist vajaval kuval, tõmba detailile ring ümber ja lisa kaader mustandile.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Nimega serverid OpenCode Console’ist</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Console’i kaudu seotud server lisatakse koos nimega, näiteks „Anomaly Box“.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Nimega serverid Redcode Console’ist</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Redcode Console’i kaudu seotud server lisatakse koos nimega, näiteks „Anomaly Box“.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Seansi meedia</string>

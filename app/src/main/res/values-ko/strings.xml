@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">페어링 코드 스캔</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">컴퓨터에서 OpenCode를 열고 설정 → 페어링으로 이동하거나, 터미널에서 opencode pair --remote를 실행하세요. 그런 다음 이 %1$s 기기로 코드를 스캔하세요.</string>
-    <string name="app_setup_install_title">아직 OpenCode가 없나요?</string>
+    <string name="app_setup_instructions">컴퓨터에서 Redcode를 열고 설정 → 페어링으로 이동하거나, 터미널에서 opencode pair --remote를 실행하세요. 그런 다음 이 %1$s 기기로 코드를 스캔하세요.</string>
+    <string name="app_setup_install_title">아직 Redcode가 없나요?</string>
     <string name="app_setup_other_ways_to_install">다른 설치 방법</string>
     <string name="app_setup_terminal_title">또는 터미널에서 실행하세요</string>
     <string name="app_setup_terminal_detail">어떤 네트워크에서든 사용할 수 있어요.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">%1$s 서버와 페어링할까요?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode가 %1$s 주소로 연결을 시도하고 가장 먼저 응답하는 주소로 전환해요.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode가 %1$s 서버와 페어링하고 해당 서버로 전환해요.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode가 %1$s 및 %2$s 주소로 연결을 시도하고 가장 먼저 응답하는 주소로 전환해요.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode가 %1$s 및 %2$s 주소로 연결을 시도하고 가장 먼저 응답하는 주소로 전환해요.</string>
+    <string name="app_pairing_confirm_try_one">Redcode가 %1$s 주소로 연결을 시도하고 가장 먼저 응답하는 주소로 전환해요.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode가 %1$s 서버와 페어링하고 해당 서버로 전환해요.</string>
+    <string name="app_pairing_confirm_try_two">Redcode가 %1$s 및 %2$s 주소로 연결을 시도하고 가장 먼저 응답하는 주소로 전환해요.</string>
+    <string name="app_pairing_confirm_try_many">Redcode가 %1$s 및 %2$s 주소로 연결을 시도하고 가장 먼저 응답하는 주소로 전환해요.</string>
     <string name="app_pairing_confirm_replaces">%1$s %2$s 서버에 저장된 인증 정보가 바뀔 수 있어요.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s에 연결됐어요</string>
-    <string name="app_pairing_invalid_code">OpenCode 페어링 코드가 아니에요. 컴퓨터에서 opencode pair --remote를 실행한 다음, QR 코드를 스캔하거나 출력된 링크를 붙여넣어 주세요.</string>
+    <string name="app_pairing_invalid_code">Redcode 페어링 코드가 아니에요. 컴퓨터에서 opencode pair --remote를 실행한 다음, QR 코드를 스캔하거나 출력된 링크를 붙여넣어 주세요.</string>
     <string name="app_pairing_unusable_address">이 페어링 코드의 “%1$s” 주소를 사용할 수 없어요: %2$s.</string>
     <string name="app_pairing_loopback">이 서버는 localhost에서만 연결을 받아서 이 %1$s에서는 접속할 수 없어요. 대신 컴퓨터에서 opencode pair --remote를 실행해 주세요. 어느 네트워크에서나 연결할 수 있어요.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">마지막 사용</string>
-    <string name="app_server_form_hint_new">`opencode pair --remote`가 출력한 링크를 붙여넣어 페어링하거나, OpenCode 서버의 주소와 비밀번호를 입력해 주세요. 사용자 이름은 보통 opencode예요.</string>
+    <string name="app_server_form_hint_new">`opencode pair --remote`가 출력한 링크를 붙여넣어 페어링하거나, Redcode 서버의 주소와 비밀번호를 입력해 주세요. 사용자 이름은 보통 opencode예요.</string>
     <string name="app_server_form_hint_edit_paired">서버에 연결되면 변경 사항이 저장돼요. 페어링된 서버의 비밀번호는 세션 토큰이므로, 변경하지 말고 새 페어링 코드를 스캔해 주세요.</string>
     <string name="app_server_form_hint_edit">서버에 연결되면 변경 사항이 저장돼요.</string>
 </resources>

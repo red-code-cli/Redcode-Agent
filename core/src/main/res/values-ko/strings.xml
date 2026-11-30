@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">에이전트 선택</string>
     <string name="core_experiment_hide_models_title">사용하지 않는 모델 숨기기</string>
     <string name="core_experiment_background_call_intent_title">백그라운드 통화 단축키</string>
-    <string name="core_experiment_voice_session_delegator_title">OpenCode 세션 위임</string>
+    <string name="core_experiment_voice_session_delegator_title">Redcode 세션 위임</string>
     <string name="core_experiment_share_screen_with_agents_title">에이전트와 화면 공유</string>
     <string name="core_experiment_inbox_sidebar_title">받은 편지함 사이드바</string>
     <string name="core_experiment_session_live_activity_title">세션 실시간 업데이트</string>

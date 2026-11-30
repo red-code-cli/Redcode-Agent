@@ -5,7 +5,7 @@
     <string name="system_open_session">Atvērt sesiju</string>
     <string name="widget_start_call_description">Sāk balss zvanu izvēlētajā vai pēdējā skatītajā sesijā.</string>
     <string name="widget_open_session_description">Atver izvēlēto sesiju.</string>
-    <string name="widget_new_session_description">Atver jaunu OpenCode sesiju.</string>
+    <string name="widget_new_session_description">Atver jaunu Redcode sesiju.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Atlasīta</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Sesija</string>
     <string name="system_project_type_name">Projekts</string>
-    <string name="system_intent_open_session_description">Atver sesiju lietotnē OpenCode.</string>
-    <string name="system_intent_new_session_description">Sāk jaunu sesiju lietotnē OpenCode.</string>
+    <string name="system_intent_open_session_description">Atver sesiju lietotnē Redcode.</string>
+    <string name="system_intent_new_session_description">Sāk jaunu sesiju lietotnē Redcode.</string>
     <string name="system_intent_start_voice_call_title">Sākt balss zvanu</string>
-    <string name="system_intent_start_voice_call_description">Sāk balss zvanu ar OpenCode sesijā. Ja sesija nav norādīta, zvans sākas pēdējā skatītajā sesijā.</string>
+    <string name="system_intent_start_voice_call_description">Sāk balss zvanu ar Redcode sesijā. Ja sesija nav norādīta, zvans sākas pēdējā skatītajā sesijā.</string>
     <string name="system_intent_background_call_title">Sākt balss zvanu fonā</string>
-    <string name="system_intent_background_call_description">Sāk balss zvanu ar OpenCode, neatverot lietotni. Zvans ir redzams statusa joslā un bloķēšanas ekrānā.</string>
+    <string name="system_intent_background_call_description">Sāk balss zvanu ar Redcode, neatverot lietotni. Zvans ir redzams statusa joslā un bloķēšanas ekrānā.</string>
     <string name="system_delivery_type_name">Nosūtīšanas veids</string>
     <string name="system_delivery_steer">Virzīt</string>
     <string name="system_delivery_queue">Ievietot rindā</string>
-    <string name="system_ask_title">Jautāt OpenCode</string>
-    <string name="system_ask_description">Nosūta ziņu OpenCode sesijai, neatverot lietotni.</string>
+    <string name="system_ask_title">Jautāt Redcode</string>
+    <string name="system_ask_description">Nosūta ziņu Redcode sesijai, neatverot lietotni.</string>
     <string name="system_ask_message_title">Ziņa</string>
-    <string name="system_ask_message_placeholder">Kas OpenCode jādara?</string>
+    <string name="system_ask_message_placeholder">Kas Redcode jādara?</string>
     <string name="system_ask_session_title">Sesija</string>
     <string name="system_ask_started_new_session">Sākta jauna sesija projektā %1$s</string>
     <string name="system_ask_queued_for">Ievietots rindā sesijai “%1$s”</string>
     <string name="system_ask_sent_to">Nosūtīts sesijai “%1$s”</string>
     <string name="system_ask_your_session">tava sesija</string>
-    <string name="system_ask_no_server">Vispirms atver OpenCode un pievienojies serverim.</string>
-    <string name="system_ask_no_project">Vispirms atver OpenCode un sāc sesiju.</string>
+    <string name="system_ask_no_server">Vispirms atver Redcode un pievienojies serverim.</string>
+    <string name="system_ask_no_project">Vispirms atver Redcode un sāc sesiju.</string>
     <string name="system_ask_empty_message">Nav ko sūtīt.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Neizdevās nosūtīt uz OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Neizdevās nosūtīt uz Redcode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Apklusināts</string>
@@ -151,11 +151,11 @@
     <string name="system_push_action_reply">Atbildēt</string>
     <string name="system_push_action_open">Atvērt</string>
     <string name="system_push_hint_answer">Ieraksti savu atbildi</string>
-    <string name="system_push_hint_reply">Atbildēt OpenCode</string>
+    <string name="system_push_hint_reply">Atbildēt Redcode</string>
     <string name="system_push_send_failed">Neizdevās nosūtīt. Pieskaries, lai atvērtu sesiju.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Pieskaries, lai turpinātu OpenCode</string>
+    <string name="system_share_continue_notification_body">Pieskaries, lai turpinātu Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">tavs serveris</string>
@@ -168,7 +168,7 @@
     <string name="system_share_problem_uploads_unsupported">Neizdevās augšupielādēt failus uz %1$s</string>
     <string name="system_share_problem_sign_in">Neizdevās pierakstīties %1$s</string>
     <string name="system_share_problem_send">Neizdevās nosūtīt uz %1$s</string>
-    <string name="system_share_problem_no_credentials">Vienreiz atver OpenCode, lai varētu sūtīt no šejienes</string>
+    <string name="system_share_problem_no_credentials">Vienreiz atver Redcode, lai varētu sūtīt no šejienes</string>
     <plurals name="system_share_image_count">
         <item quantity="zero">%d attēlu</item>
         <item quantity="one">%d attēls</item>
@@ -189,12 +189,12 @@
         <item quantity="one">Neizdevās pievienot %d failu</item>
         <item quantity="other">Neizdevās pievienot %d failus</item>
     </plurals>
-    <string name="system_share_save_failed_title">Neizdevās saglabāt OpenCode</string>
-    <string name="system_share_continue_description">Turpināt OpenCode</string>
+    <string name="system_share_save_failed_title">Neizdevās saglabāt Redcode</string>
+    <string name="system_share_continue_description">Turpināt Redcode</string>
     <string name="system_share_no_server_title">Vispirms pievienojies serverim</string>
-    <string name="system_share_no_server_message">Atver OpenCode un pievienojies savam datoram, tad kopīgo vēlreiz.</string>
+    <string name="system_share_no_server_message">Atver Redcode un pievienojies savam datoram, tad kopīgo vēlreiz.</string>
     <string name="system_share_send_later">Sūtīt vēlāk</string>
-    <string name="system_share_saved_continue">Saglabāts. Atver OpenCode, lai turpinātu</string>
+    <string name="system_share_saved_continue">Saglabāts. Atver Redcode, lai turpinātu</string>
     <string name="system_share_loading_description">Ielādē kopīgotos vienumus</string>
     <string name="system_share_image_description">Attēls</string>
     <string name="system_share_image_position_description">Attēls %1$d no %2$d</string>

@@ -1134,7 +1134,7 @@ class VoiceTranscriptTests {
         assertEquals(JsonPrimitive("Inspect the failing test."), decoded["instruction"])
         assertEquals(JsonArray(listOf(JsonPrimitive("user: look at the failing test"))), decoded["transcript_delta"])
 
-        assertEquals("[COMPLETE] OpenCode finished without a text reply.", VoiceHandoff.completion("  "))
+        assertEquals("[COMPLETE] Redcode finished without a text reply.", VoiceHandoff.completion("  "))
         assertEquals("[COMPLETE] ".length + VoiceHandoff.replyLimit, VoiceHandoff.completion("x".repeat(VoiceHandoff.replyLimit + 400)).length)
 
         val codeBlock = "```swift\n" + "let value = 42\n".repeat(120) + "```"

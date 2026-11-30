@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Skano kodin e çiftimit</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Në kompjuter, hap OpenCode dhe shko te Cilësimet → Çiftimi, ose ekzekuto opencode pair --remote në një terminal. Pastaj skano kodin me këtë %1$s.</string>
-    <string name="app_setup_install_title">Nuk e ke ende OpenCode?</string>
+    <string name="app_setup_instructions">Në kompjuter, hap Redcode dhe shko te Cilësimet → Çiftimi, ose ekzekuto opencode pair --remote në një terminal. Pastaj skano kodin me këtë %1$s.</string>
+    <string name="app_setup_install_title">Nuk e ke ende Redcode?</string>
     <string name="app_setup_other_ways_to_install">Mënyra të tjera instalimi</string>
     <string name="app_setup_terminal_title">Ose ekzekuto këtë në një terminal</string>
     <string name="app_setup_terminal_detail">Funksionon nga çdo rrjet.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Të çiftohet me %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode do të provojë %1$s dhe do të kalojë tek adresa e parë që përgjigjet.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode do të çiftohet me %1$s dhe do të kalojë tek ai.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode do të provojë %1$s dhe %2$s dhe do të kalojë tek adresa e parë që përgjigjet.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode do të provojë %1$s dhe %2$s dhe do të kalojë tek adresa e parë që përgjigjet.</string>
+    <string name="app_pairing_confirm_try_one">Redcode do të provojë %1$s dhe do të kalojë tek adresa e parë që përgjigjet.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode do të çiftohet me %1$s dhe do të kalojë tek ai.</string>
+    <string name="app_pairing_confirm_try_two">Redcode do të provojë %1$s dhe %2$s dhe do të kalojë tek adresa e parë që përgjigjet.</string>
+    <string name="app_pairing_confirm_try_many">Redcode do të provojë %1$s dhe %2$s dhe do të kalojë tek adresa e parë që përgjigjet.</string>
     <string name="app_pairing_confirm_replaces">%1$s Të dhënat e ruajtura të hyrjes për %2$s mund të zëvendësohen.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">U lidh me %1$s</string>
-    <string name="app_pairing_invalid_code">Ky nuk është kod çiftimi i OpenCode. Ekzekuto opencode pair --remote në kompjuter, pastaj skano kodin QR ose ngjit lidhjen që shfaqet.</string>
+    <string name="app_pairing_invalid_code">Ky nuk është kod çiftimi i Redcode. Ekzekuto opencode pair --remote në kompjuter, pastaj skano kodin QR ose ngjit lidhjen që shfaqet.</string>
     <string name="app_pairing_unusable_address">Nuk u përdor dot adresa “%1$s” nga ky kod çiftimi: ajo %2$s.</string>
     <string name="app_pairing_loopback">Ky server pranon lidhje vetëm në localhost, ndaj ky %1$s nuk mund të lidhet me të. Ekzekuto opencode pair --remote në kompjuter, që të mund të lidhesh nga çdo rrjet.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">përdorur së fundi</string>
-    <string name="app_server_form_hint_new">Për çiftim, ngjit lidhjen që shfaq `opencode pair --remote`, ose përdor adresën dhe fjalëkalimin e serverit tënd OpenCode. Emri i përdoruesit zakonisht është opencode.</string>
+    <string name="app_server_form_hint_new">Për çiftim, ngjit lidhjen që shfaq `opencode pair --remote`, ose përdor adresën dhe fjalëkalimin e serverit tënd Redcode. Emri i përdoruesit zakonisht është opencode.</string>
     <string name="app_server_form_hint_edit_paired">Ndryshimet ruhen sapo të lidhet ky server. Ky server është çiftuar, ndaj fjalëkalimi i tij është një token sesioni; skano një kod të ri çiftimi në vend që ta ndryshosh.</string>
     <string name="app_server_form_hint_edit">Ndryshimet ruhen sapo të lidhet ky server.</string>
 </resources>

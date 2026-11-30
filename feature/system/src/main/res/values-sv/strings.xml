@@ -5,7 +5,7 @@
     <string name="system_open_session">Öppna sessionen</string>
     <string name="widget_start_call_description">Startar ett röstsamtal i en session du väljer, eller den du senast visade.</string>
     <string name="widget_open_session_description">Öppnar en session du väljer.</string>
-    <string name="widget_new_session_description">Öppnar en ny OpenCode-session.</string>
+    <string name="widget_new_session_description">Öppnar en ny Redcode-session.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Vald</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Session</string>
     <string name="system_project_type_name">Projekt</string>
-    <string name="system_intent_open_session_description">Öppnar en session i OpenCode.</string>
-    <string name="system_intent_new_session_description">Startar en ny session i OpenCode.</string>
+    <string name="system_intent_open_session_description">Öppnar en session i Redcode.</string>
+    <string name="system_intent_new_session_description">Startar en ny session i Redcode.</string>
     <string name="system_intent_start_voice_call_title">Starta röstsamtal</string>
-    <string name="system_intent_start_voice_call_description">Startar ett röstsamtal med OpenCode i en session. Om ingen session anges startar samtalet i den du senast visade.</string>
+    <string name="system_intent_start_voice_call_description">Startar ett röstsamtal med Redcode i en session. Om ingen session anges startar samtalet i den du senast visade.</string>
     <string name="system_intent_background_call_title">Starta röstsamtal i bakgrunden</string>
-    <string name="system_intent_background_call_description">Startar ett röstsamtal med OpenCode utan att öppna appen. Samtalet visas i statusfältet och på låsskärmen.</string>
+    <string name="system_intent_background_call_description">Startar ett röstsamtal med Redcode utan att öppna appen. Samtalet visas i statusfältet och på låsskärmen.</string>
     <string name="system_delivery_type_name">Leverans</string>
     <string name="system_delivery_steer">Styr</string>
     <string name="system_delivery_queue">Lägg i kö</string>
-    <string name="system_ask_title">Fråga OpenCode</string>
-    <string name="system_ask_description">Skickar ett meddelande till en OpenCode-session utan att öppna appen.</string>
+    <string name="system_ask_title">Fråga Redcode</string>
+    <string name="system_ask_description">Skickar ett meddelande till en Redcode-session utan att öppna appen.</string>
     <string name="system_ask_message_title">Meddelande</string>
-    <string name="system_ask_message_placeholder">Vad ska OpenCode göra?</string>
+    <string name="system_ask_message_placeholder">Vad ska Redcode göra?</string>
     <string name="system_ask_session_title">Session</string>
     <string name="system_ask_started_new_session">Startade en ny session i %1$s</string>
     <string name="system_ask_queued_for">Lades i kö för ”%1$s”</string>
     <string name="system_ask_sent_to">Skickat till ”%1$s”</string>
     <string name="system_ask_your_session">din session</string>
-    <string name="system_ask_no_server">Öppna OpenCode och anslut till en server först.</string>
-    <string name="system_ask_no_project">Öppna OpenCode och starta en session först.</string>
+    <string name="system_ask_no_server">Öppna Redcode och anslut till en server först.</string>
+    <string name="system_ask_no_project">Öppna Redcode och starta en session först.</string>
     <string name="system_ask_empty_message">Det finns inget att skicka.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Kunde inte skicka till OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Kunde inte skicka till Redcode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Tystad</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">Svara</string>
     <string name="system_push_action_open">Öppna</string>
     <string name="system_push_hint_answer">Skriv ditt eget svar</string>
-    <string name="system_push_hint_reply">Svara OpenCode</string>
+    <string name="system_push_hint_reply">Svara Redcode</string>
     <string name="system_push_send_failed">Kunde inte skicka. Tryck för att öppna sessionen.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Tryck för att fortsätta i OpenCode</string>
+    <string name="system_share_continue_notification_body">Tryck för att fortsätta i Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">din server</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">Kunde inte ladda upp filer till %1$s</string>
     <string name="system_share_problem_sign_in">Kunde inte logga in på %1$s</string>
     <string name="system_share_problem_send">Kunde inte skicka till %1$s</string>
-    <string name="system_share_problem_no_credentials">Öppna OpenCode en gång för att kunna skicka härifrån</string>
+    <string name="system_share_problem_no_credentials">Öppna Redcode en gång för att kunna skicka härifrån</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d bild</item>
         <item quantity="other">%d bilder</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d fil kunde inte läggas till</item>
         <item quantity="other">%d filer kunde inte läggas till</item>
     </plurals>
-    <string name="system_share_save_failed_title">Kunde inte spara för OpenCode</string>
-    <string name="system_share_continue_description">Fortsätt i OpenCode</string>
+    <string name="system_share_save_failed_title">Kunde inte spara för Redcode</string>
+    <string name="system_share_continue_description">Fortsätt i Redcode</string>
     <string name="system_share_no_server_title">Anslut till en server först</string>
-    <string name="system_share_no_server_message">Öppna OpenCode och anslut till din dator. Försök sedan dela igen.</string>
+    <string name="system_share_no_server_message">Öppna Redcode och anslut till din dator. Försök sedan dela igen.</string>
     <string name="system_share_send_later">Skicka senare</string>
-    <string name="system_share_saved_continue">Sparat. Öppna OpenCode för att fortsätta</string>
+    <string name="system_share_saved_continue">Sparat. Öppna Redcode för att fortsätta</string>
     <string name="system_share_loading_description">Laddar delade objekt</string>
     <string name="system_share_image_description">Bild</string>
     <string name="system_share_image_position_description">Bild %1$d av %2$d</string>

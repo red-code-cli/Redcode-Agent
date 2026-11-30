@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Prikazuje kod za skeniranje ili link za lijepljenje i radi s bilo koje mreže.</string>
     <string name="settings_onboarding_other_ways_paste_link">Zalijepi link za uparivanje</string>
     <string name="settings_onboarding_other_ways_enter_address">Unesi URL servera</string>
-    <string name="settings_onboarding_other_ways_install_header">Još nemaš OpenCode?</string>
+    <string name="settings_onboarding_other_ways_install_header">Još nemaš Redcode?</string>
     <string name="settings_onboarding_other_ways_install">Drugi načini instalacije</string>
     <string name="settings_onboarding_command_copy_description">Kopiraj %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">OpenCode kod za uparivanje na laptopu i kamera telefona koja ga skenira</string>
-    <string name="settings_onboarding_scene_story_description">Osoba diktira zadatak na telefonu, OpenCode ga obavlja na laptopu i pravi snimak ekrana, a snimak stiže na telefon</string>
+    <string name="settings_onboarding_scene_pairing_description">Redcode kod za uparivanje na laptopu i kamera telefona koja ga skenira</string>
+    <string name="settings_onboarding_scene_story_description">Osoba diktira zadatak na telefonu, Redcode ga obavlja na laptopu i pravi snimak ekrana, a snimak stiže na telefon</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Dokumentacija</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Dodaj nastavak, / za komande, @ za kontekst…</string>
     <string name="settings_onboarding_desktop_back_to_app">Nazad u aplikaciju</string>
     <string name="settings_onboarding_desktop_pairing_title">Uparivanje</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Poveži drugi uređaj s OpenCode serverom na ovom računaru.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Poveži drugi uređaj s Redcode serverom na ovom računaru.</string>
     <string name="settings_onboarding_desktop_pair_device">Upari uređaj</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Skeniraj kod aplikacijom OpenCode na drugom uređaju ili kopiraj link.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Skeniraj kod aplikacijom Redcode na drugom uređaju ili kopiraj link.</string>
     <string name="settings_onboarding_desktop_copy_link">Kopiraj link</string>
     <string name="settings_onboarding_desktop_pair_expires">Ističe za 4:52 · Novi kod</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Novo</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nbilo gdje.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode bilo gdje.</string>
+    <string name="settings_onboarding_headline">Redcode\nbilo gdje.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode bilo gdje.</string>
     <string name="settings_onboarding_subhead">Pokreći zadatke, odgovaraj na pitanja i pregledaj promjene i kad nisi za računarom.</string>
-    <string name="settings_onboarding_instruction">Na računaru otvori OpenCode i idi na Postavke → Uparivanje.</string>
+    <string name="settings_onboarding_instruction">Na računaru otvori Redcode i idi na Postavke → Uparivanje.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Dodaj dugme za preuzimanje za Android i pokaži mi</string>

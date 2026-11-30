@@ -53,8 +53,8 @@
     <string name="settings_notifications_level_all">모든 것</string>
     <string name="settings_notifications_level_attention">확인이 필요할 때만</string>
     <string name="settings_notifications_off_footer">세션이 완료되거나, 질문이 있거나, 권한이 필요할 때 알림을 받아요.</string>
-    <string name="settings_notifications_blocked_footer">Android 설정에서 OpenCode 알림이 꺼져 있어요.</string>
-    <string name="settings_notifications_unsupported_footer">이 서버는 알림을 지원하지 않아요. 컴퓨터에서 OpenCode를 업데이트해 주세요.</string>
+    <string name="settings_notifications_blocked_footer">Android 설정에서 Redcode 알림이 꺼져 있어요.</string>
+    <string name="settings_notifications_unsupported_footer">이 서버는 알림을 지원하지 않아요. 컴퓨터에서 Redcode를 업데이트해 주세요.</string>
     <string name="settings_notifications_open_android_settings">Android 설정 열기</string>
 
     <!-- Sessions -->
@@ -77,9 +77,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">위임 에이전트</string>
     <string name="settings_delegator_other_server_note">“%1$s” 항목은 다른 서버에 있어요. 이 서버의 항목을 선택하거나 서버를 전환해 주세요.</string>
-    <string name="settings_delegator_mode_footer">내장 기능은 세션 없이 OpenAI에서 실행돼요. OpenCode 세션은 내 서버의 세션에서 작동해요.</string>
+    <string name="settings_delegator_mode_footer">내장 기능은 세션 없이 OpenAI에서 실행돼요. Redcode 세션은 내 서버의 세션에서 작동해요.</string>
     <string name="settings_delegator_built_in">내장</string>
-    <string name="settings_delegator_opencode_session">OpenCode 세션</string>
+    <string name="settings_delegator_opencode_session">Redcode 세션</string>
     <string name="settings_delegator_target_header">대상 세션</string>
     <string name="settings_delegator_target_footer">자동은 이 서버의 “Voice” 세션을 사용해요. 현재 세션은 화면에 열린 세션을 사용해요.</string>
     <string name="settings_delegator_automatic">자동</string>
@@ -209,5 +209,5 @@
     <string name="settings_pairing_nothing_to_paste_message">클립보드에 페어링 링크가 없어요. opencode pair가 출력한 링크를 복사한 뒤 다시 시도하세요.</string>
     <string name="settings_pairing_point_camera">카메라로 QR 코드를 비추세요</string>
     <string name="settings_pairing_paste_link">페어링 링크 붙여넣기</string>
-    <string name="settings_pairing_computer_hint">컴퓨터에서 OpenCode의 설정 → 페어링을 열거나 터미널에서 %1$s 명령을 실행하세요.</string>
+    <string name="settings_pairing_computer_hint">컴퓨터에서 Redcode의 설정 → 페어링을 열거나 터미널에서 %1$s 명령을 실행하세요.</string>
 </resources>

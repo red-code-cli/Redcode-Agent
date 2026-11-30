@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Acțiuni și scurtături ale aplicației</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Pornește un apel sau o sesiune ori trimite un mesaj din acțiunile aplicației din Asistentul Google, scurtăturile aplicației sau setările rapide.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Ține apăsată pictograma aplicației ca să vezi sesiunile recente.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Spune „Hey Google, pornește un apel vocal în OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Spune „Hey Google, pornește un apel vocal în Redcode”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Sferă de stare</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Trimite din panoul de distribuire</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Distribuie orice către OpenCode, alege o sesiune, adaugă un mesaj și trimite fără să deschizi aplicația.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Distribuie orice către Redcode, alege o sesiune, adaugă un mesaj și trimite fără să deschizi aplicația.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Sesiunile recente apar pe primul rând al panoului de distribuire.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">Fișierele JSON și exporturile sunt atașate ca fișiere, păstrându-și numele.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Continuă în OpenCode deschide sesiunea cu conținutul distribuit în caseta de mesaj.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Continuă în Redcode deschide sesiunea cu conținutul distribuit în caseta de mesaj.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Dacă trimiterea nu reușește, Trimite mai târziu trimite mesajul data viitoare când deschizi aplicația.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Distribuie o captură de ecran în OpenCode, scrie o întrebare și atinge Trimite</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Distribuie o captură de ecran în Redcode, scrie o întrebare și atinge Trimite</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Tastatura glisează cu panoul lateral</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Pornește apelul poate începe un apel într-o sesiune aleasă sau într-una nouă. Implicit, folosește ultima sesiune vizualizată.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Alege dintre sesiunile fixate și recente; butonul afișează titlul actual al sesiunii.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Butoanele doar deschid aplicația: nu se trimite nimic până nu vorbești sau scrii.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Deschide Setări rapide, atinge Editează și trage butonul Deschide sesiunea din OpenCode în locul dorit</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Deschide Setări rapide, atinge Editează și trage butonul Deschide sesiunea din Redcode în locul dorit</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Setări fără tastatură deasupra</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Animație la pornire</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">La pornirea de la zero, sigla OpenCode se contractă, apoi se extinde și dezvăluie sesiunea.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">La pornirea de la zero, sigla Redcode se contractă, apoi se extinde și dezvăluie sesiunea.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Trage o sesiune pentru a o fixa</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Dacă încerci să lipești când clipboardul e gol, apare un mesaj lângă Lipește, iar configurarea nu mai promite acces la distanță în jumătate de minut.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Asociere din aplicația OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Ecranul de bun venit te îndrumă spre Setări → Asociere în OpenCode pe computer sau /pair în terminal și include comanda de instalare pentru cei care nu au încă OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Asociere din aplicația Redcode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Ecranul de bun venit te îndrumă spre Setări → Asociere în Redcode pe computer sau /pair în terminal și include comanda de instalare pentru cei care nu au încă Redcode.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Linkuri către sesiuni</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Ține apăsat pe un link pentru a-i copia ID-ul.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Un ID necunoscut acestui server apare prescurtat.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Cere-i agentului să menționeze o altă sesiune prin ID-ul ei, apoi atinge titlul.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Listează cele mai recente cinci sesiuni OpenCode ale mele, împreună cu ID-urile lor.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Listează cele mai recente cinci sesiuni Redcode ale mele, împreună cu ID-urile lor.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Mai multe ferestre pe tablete</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Pornire simplă</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode pornește cu un ecran simplu și trece direct la sesiunea ta imediat ce e gata, fără animație de încărcare.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode pornește cu un ecran simplu și trece direct la sesiunea ta imediat ce e gata, fără animație de încărcare.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Sunete de apel mai blânde</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">Chei GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Apelurile GPT-Live pot folosi cheia ta OpenAI, cheia OpenAI a serverului sau conexiunea lui la OpenCode Console.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Apelurile GPT-Live pot folosi cheia ta OpenAI, cheia OpenAI a serverului sau conexiunea lui la Redcode Console.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Continuă de unde ai rămas</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Previzualizarea ecranului de bun venit</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Noul ecran de bun venit arată OpenCode lucrând pe un laptop, ghidat de pe telefon, apoi face asocierea într-un singur pas. Activează Previzualizarea ecranului de bun venit în Setări › Experimental › Panou lateral și atinge Arată ecranul de bun venit pentru a-l vedea; la închidere revii unde erai.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Noul ecran de bun venit arată Redcode lucrând pe un laptop, ghidat de pe telefon, apoi face asocierea într-un singur pas. Activează Previzualizarea ecranului de bun venit în Setări › Experimental › Panou lateral și atinge Arată ecranul de bun venit pentru a-l vedea; la închidere revii unde erai.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Selectează text în editorul de mesaje</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Conexiuni la server mai stabile</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode încearcă simultan toate adresele unui server și o folosește pe prima care răspunde, ca să se reconecteze când pleci de acasă fără să oprești și să repornești VPN-ul.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode încearcă simultan toate adresele unui server și o folosește pe prima care răspunde, ca să se reconecteze când pleci de acasă fără să oprești și să repornești VPN-ul.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">O adresă care a funcționat în rețeaua de acasă nu mai este încercată prima în toate celelalte rețele.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">O scurtă întrerupere, deblocarea telefonului sau deschiderea setărilor rapide nu mai afișează un banner pentru o clipă. Se reconectează apare după câteva secunde, iar Offline după aproximativ 12, sau 4 dacă telefonul nu are rețea.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Cu o sesiune deschisă pe un server asociat prin Tailscale, oprește Wi-Fi și continuă să lucrezi</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Apeluri cu cheile serverului</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Vocea prin server este acum activă pentru toți, fără comutator. Apelurile pot folosi cheile serverului OpenCode, deci telefonul nu mai are nevoie de propria cheie OpenAI.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Vocea prin server este acum activă pentru toți, fără comutator. Apelurile pot folosi cheile serverului Redcode, deci telefonul nu mai are nevoie de propria cheie OpenAI.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Cu Alege automat activat, apelurile folosesc serverul curent, apoi cheia OpenAI de pe telefon, apoi un alt server salvat, gata de utilizare.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Dacă atât telefonul, cât și serverul au o cheie OpenAI, apelurile o folosesc acum pe cea a serverului. Pentru a o folosi în continuare pe a ta, deschide Contul tău OpenAI din Furnizor de voce și atinge Folosește pentru apeluri.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live este acum disponibil și ca furnizor, pe serverele cu o cheie pentru Gemini.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Sesiunile noi folosesc modelul tău implicit</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Sesiunile noi pornesc cu modelul implicit setat în OpenCode și cu ultimul nivel de gândire ales pentru el, nu cu modelul ultimei sesiuni.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Sesiunile noi pornesc cu modelul implicit setat în Redcode și cu ultimul nivel de gândire ales pentru el, nu cu modelul ultimei sesiuni.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Deschide un răspuns în curs</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Pune demonstrația pe pauză la ecranul care trebuie modificat, încercuiește detaliul și adaugă imaginea la ciornă.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Servere cu nume din OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Un server asociat din OpenCode Console este adăugat cu numele său, de exemplu „Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Servere cu nume din Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Un server asociat din Redcode Console este adăugat cu numele său, de exemplu „Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Conținut media al sesiunii</string>

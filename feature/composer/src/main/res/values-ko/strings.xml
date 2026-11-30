@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">철자를 확인하거나 다른 검색어를 입력해 주세요.</string>
     <string name="composer_model_load_failed_title">모델을 불러올 수 없어요</string>
     <string name="composer_model_empty_title">모델 없음</string>
-    <string name="composer_model_empty_message">컴퓨터의 OpenCode에서 공급자를 연결한 뒤 다시 시도해 주세요.</string>
+    <string name="composer_model_empty_message">컴퓨터의 Redcode에서 공급자를 연결한 뒤 다시 시도해 주세요.</string>
     <string name="composer_model_unfavorite">즐겨찾기 해제</string>
     <string name="composer_model_favorite">즐겨찾기</string>
     <string name="composer_model_choose_description">모델 선택</string>
@@ -176,7 +176,7 @@
     <string name="composer_photo_viewer_image_label">첨부 이미지 %2$d개 중 %1$d번째</string>
     <string name="composer_photo_viewer_image_format">이미지</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCode의 마이크 접근이 꺼져 있어요. 설정에서 켜 주세요.</string>
+    <string name="composer_dictation_microphone_denied">Redcode의 마이크 접근이 꺼져 있어요. 설정에서 켜 주세요.</string>
     <string name="composer_dictation_locale_unsupported">사용 중인 언어는 아직 음성 입력을 지원하지 않아요.</string>
     <string name="composer_dictation_audio_unavailable">음성 입력을 위한 오디오 세션을 시작할 수 없어요.</string>
     <string name="composer_dictation_recognizer_failed">음성을 텍스트로 변환할 수 없어요 (오류 %1$d)</string>
@@ -195,7 +195,7 @@
     <string name="composer_request_reason_description">이유</string>
     <string name="composer_request_failed">요청이 실패했어요</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCode의 위치 접근이 꺼져 있어요. 설정에서 켜 주세요.</string>
+    <string name="composer_location_denied">Redcode의 위치 접근이 꺼져 있어요. 설정에서 켜 주세요.</string>
     <string name="composer_location_unavailable">현재 위치를 찾을 수 없어요.</string>
     <string name="composer_request_yes">예</string>
     <string name="composer_request_no">아니요</string>

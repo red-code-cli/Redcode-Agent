@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Τα πάντα</string>
     <string name="settings_notifications_level_attention">Μόνο όταν με χρειάζεται</string>
     <string name="settings_notifications_off_footer">Λάβετε ειδοποίηση όταν μια συνεδρία ολοκληρωθεί, κάνει μια ερώτηση ή χρειαστεί άδεια.</string>
-    <string name="settings_notifications_blocked_footer">Οι ειδοποιήσεις για το OpenCode είναι απενεργοποιημένες στις ρυθμίσεις του Android.</string>
-    <string name="settings_notifications_unsupported_footer">Αυτός ο διακομιστής δεν υποστηρίζει ειδοποιήσεις. Ενημερώστε το OpenCode στον υπολογιστή σας.</string>
+    <string name="settings_notifications_blocked_footer">Οι ειδοποιήσεις για το Redcode είναι απενεργοποιημένες στις ρυθμίσεις του Android.</string>
+    <string name="settings_notifications_unsupported_footer">Αυτός ο διακομιστής δεν υποστηρίζει ειδοποιήσεις. Ενημερώστε το Redcode στον υπολογιστή σας.</string>
     <string name="settings_notifications_open_android_settings">Άνοιγμα ρυθμίσεων Android</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Αναθέτης</string>
     <string name="settings_delegator_other_server_note">Το «%1$s» βρίσκεται σε άλλον διακομιστή. Επιλέξτε ένα σε αυτόν τον διακομιστή ή αλλάξτε διακομιστή.</string>
-    <string name="settings_delegator_mode_footer">Η ενσωματωμένη λειτουργία εκτελείται στο OpenAI, χωρίς συνεδρία. Η συνεδρία OpenCode λειτουργεί σε μια συνεδρία στον διακομιστή σας.</string>
+    <string name="settings_delegator_mode_footer">Η ενσωματωμένη λειτουργία εκτελείται στο OpenAI, χωρίς συνεδρία. Η συνεδρία Redcode λειτουργεί σε μια συνεδρία στον διακομιστή σας.</string>
     <string name="settings_delegator_built_in">Ενσωματωμένο</string>
-    <string name="settings_delegator_opencode_session">Συνεδρία OpenCode</string>
+    <string name="settings_delegator_opencode_session">Συνεδρία Redcode</string>
     <string name="settings_delegator_target_header">Συνεδρία προορισμού</string>
     <string name="settings_delegator_target_footer">Η αυτόματη επιλογή χρησιμοποιεί μια συνεδρία «Φωνή» σε αυτόν τον διακομιστή. Η προβαλλόμενη συνεδρία είναι αυτή που βλέπετε στην οθόνη.</string>
     <string name="settings_delegator_automatic">Αυτόματα</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Το πρόχειρο δεν περιέχει σύνδεσμο ζευγοποίησης. Αντιγράψτε τον σύνδεσμο που εμφανίζει η εντολή opencode pair και δοκιμάστε ξανά.</string>
     <string name="settings_pairing_point_camera">Στρέψτε την κάμερα στον κωδικό QR</string>
     <string name="settings_pairing_paste_link">Επικόλληση συνδέσμου ζευγοποίησης</string>
-    <string name="settings_pairing_computer_hint">Στον υπολογιστή σας, ανοίξτε τις Ρυθμίσεις → Ζευγοποίηση του OpenCode ή εκτελέστε %1$s σε ένα τερματικό.</string>
+    <string name="settings_pairing_computer_hint">Στον υπολογιστή σας, ανοίξτε τις Ρυθμίσεις → Ζευγοποίηση του Redcode ή εκτελέστε %1$s σε ένα τερματικό.</string>
 </resources>

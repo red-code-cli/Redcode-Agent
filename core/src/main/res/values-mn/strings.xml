@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Агент сонгох</string>
     <string name="core_experiment_hide_models_title">Ашигладаггүй загваруудыг нуух</string>
     <string name="core_experiment_background_call_intent_title">Арын горимд дуудах товчлол</string>
-    <string name="core_experiment_voice_session_delegator_title">OpenCode сесс хуваарилагч</string>
+    <string name="core_experiment_voice_session_delegator_title">Redcode сесс хуваарилагч</string>
     <string name="core_experiment_share_screen_with_agents_title">Агентуудтай дэлгэцээ хуваалцах</string>
     <string name="core_experiment_inbox_sidebar_title">Ирсэн мэдээний хажуугийн самбар</string>
     <string name="core_experiment_session_live_activity_title">Сессийн шууд шинэчлэлтүүд</string>

@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">應用程式動作與捷徑</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">透過 Google 助理的應用程式動作、應用程式捷徑或快速設定，即可開始通話、建立工作階段或傳送訊息。</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">長按應用程式圖示，即可查看最近的工作階段。</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">說「Hey Google，在 OpenCode 中開始語音通話」</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">說「Hey Google，在 Redcode 中開始語音通話」</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">狀態光球</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">從分享面板傳送</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">將任何內容分享到 OpenCode，選擇工作階段、加上訊息即可傳送，不必開啟 App。</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">將任何內容分享到 Redcode，選擇工作階段、加上訊息即可傳送，不必開啟 App。</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">最近使用的工作階段會顯示在分享面板的最上列。</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON 檔案和匯出內容會以檔案形式附加，並保留原始檔名。</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">點選「在 OpenCode 中繼續」會開啟工作階段，並將分享的內容放入訊息輸入框。</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">點選「在 Redcode 中繼續」會開啟工作階段，並將分享的內容放入訊息輸入框。</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">若無法傳送，選擇「稍後傳送」就會在下次開啟應用程式時傳送。</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">將螢幕截圖分享到 OpenCode，輸入問題，再點選「傳送」</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">將螢幕截圖分享到 Redcode，輸入問題，再點選「傳送」</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">鍵盤隨側邊欄滑動</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">「開始通話」可在指定或新增的工作階段中通話。若未變更設定，會使用你上次檢視的工作階段。</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">可從已釘選和最近使用的工作階段中選擇；方塊會顯示工作階段目前的標題。</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">方塊只會開啟應用程式，在你說話或輸入前不會傳送任何內容。</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">開啟快速設定，點選「編輯」，再將 OpenCode 的「開啟工作階段」方塊拖到想要的位置</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">開啟快速設定，點選「編輯」，再將 Redcode 的「開啟工作階段」方塊拖到想要的位置</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">鍵盤不再擋住設定</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">啟動綻放動畫</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">從完全關閉的狀態開啟應用程式時，OpenCode 標誌會先收縮，再綻放展開你的工作階段。</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">從完全關閉的狀態開啟應用程式時，Redcode 標誌會先收縮，再綻放展開你的工作階段。</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">拖曳工作階段以釘選</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">剪貼簿空白時點選「貼上」，旁邊會顯示提示；設定流程也不再承諾半分鐘內就能遠端存取。</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">透過 OpenCode 應用程式配對</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">歡迎畫面會引導你前往電腦上 OpenCode 的「設定 → 配對」，或在終端機使用 /pair，並為尚未安裝 OpenCode 的使用者提供安裝命令。</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">透過 Redcode 應用程式配對</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">歡迎畫面會引導你前往電腦上 Redcode 的「設定 → 配對」，或在終端機使用 /pair，並為尚未安裝 Redcode 的使用者提供安裝命令。</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">工作階段連結</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">長按即可複製 ID。</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">此伺服器無法辨識的 ID 會縮短顯示。</string>
     <string name="settings_whatsnew_entry_session_id_links_example">請代理程式用 ID 指出另一個工作階段，再點選標題。</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">列出我最近的五個 OpenCode 工作階段及其工作階段 ID。</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">列出我最近的五個 Redcode 工作階段及其工作階段 ID。</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">平板多視窗</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">簡潔的啟動畫面</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode 啟動時會顯示簡潔畫面，工作階段一就緒便直接切換，不顯示載入動畫。</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode 啟動時會顯示簡潔畫面，工作階段一就緒便直接切換，不顯示載入動畫。</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">更柔和的通話音效</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live 金鑰</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live 通話可使用你自己的 OpenAI 金鑰、伺服器的 OpenAI 金鑰，或伺服器的 OpenCode Console 連線。</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live 通話可使用你自己的 OpenAI 金鑰、伺服器的 OpenAI 金鑰，或伺服器的 Redcode Console 連線。</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">接著上次的進度</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">歡迎畫面預覽</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">全新的首次啟動畫面會展示 OpenCode 在筆電上工作、由手機引導的情境，接著一步完成配對。在「設定 › 實驗性 › 側邊欄」開啟「歡迎畫面預覽」，再點「顯示歡迎畫面」即可查看；關閉後會回到原畫面。</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">全新的首次啟動畫面會展示 Redcode 在筆電上工作、由手機引導的情境，接著一步完成配對。在「設定 › 實驗性 › 側邊欄」開啟「歡迎畫面預覽」，再點「顯示歡迎畫面」即可查看；關閉後會回到原畫面。</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">在輸入區選取文字</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">伺服器連線更穩定</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode 會同時嘗試伺服器的所有位址，並使用最先回應的位址，讓你離家後也能重新連線，不必關閉再開啟 VPN。</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode 會同時嘗試伺服器的所有位址，並使用最先回應的位址，讓你離家後也能重新連線，不必關閉再開啟 VPN。</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">在家中網路可用的位址，不再於其他網路一律優先嘗試。</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">短暫斷線、解鎖手機或下拉快速設定時，不再閃現橫幅。幾秒後才會顯示「正在重新連線」，約 12 秒後顯示「離線」；若手機沒有網路，則約 4 秒後顯示。</string>
     <string name="settings_whatsnew_entry_server_addresses_example">在透過 Tailscale 配對的伺服器上開啟工作階段，關閉 Wi-Fi 後繼續工作</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">使用伺服器金鑰通話</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">伺服器語音現已全面開放，不再設有開關。通話可使用 OpenCode 伺服器的金鑰，這支手機不必另設 OpenAI 金鑰。</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">伺服器語音現已全面開放，不再設有開關。通話可使用 Redcode 伺服器的金鑰，這支手機不必另設 OpenAI 金鑰。</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">開啟「自動選擇」後，通話會依序使用目前連線的伺服器、這支手機上的 OpenAI 金鑰，最後是其他已儲存且可用的伺服器。</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">若手機和伺服器都有 OpenAI 金鑰，通話現在會使用伺服器的金鑰。若要繼續使用手機上的金鑰，請在「語音提供者」中開啟「你的 OpenAI 帳戶」，再點一下「用於通話」。</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">設有 Gemini 金鑰的伺服器，現在也能選用 Gemini Live 作為提供者。</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">新工作階段使用你的預設模型</string>
-    <string name="settings_whatsnew_entry_default_model_summary">新工作階段會使用你在 OpenCode 設定的預設模型，並沿用你上次為該模型選擇的思考強度，不再使用上一個工作階段的模型。</string>
+    <string name="settings_whatsnew_entry_default_model_summary">新工作階段會使用你在 Redcode 設定的預設模型，並沿用你上次為該模型選擇的思考強度，不再使用上一個工作階段的模型。</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">在回覆傳送途中開啟閱讀</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">將示範影片暫停在需要修改的畫面，圈出細節，再加入草稿。</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">從 OpenCode Console 配對時帶入伺服器名稱</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">從 OpenCode Console 配對的伺服器會自動帶入名稱，例如「Anomaly Box」。</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">從 Redcode Console 配對時帶入伺服器名稱</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">從 Redcode Console 配對的伺服器會自動帶入名稱，例如「Anomaly Box」。</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">工作階段媒體</string>

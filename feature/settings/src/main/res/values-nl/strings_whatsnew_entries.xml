@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">App-acties en snelkoppelingen</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Start een oproep of sessie, of verstuur een bericht, via app-acties van Google Assistent, app-snelkoppelingen of snelle instellingen.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Houd het app-pictogram ingedrukt voor je recente sessies.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Zeg “Hey Google, start een spraakoproep in OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Zeg “Hey Google, start een spraakoproep in Redcode”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Statusbol</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Verzenden vanuit het deelmenu</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Deel iets met OpenCode, kies een sessie, voeg een bericht toe en verstuur het zonder de app te openen.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Deel iets met Redcode, kies een sessie, voeg een bericht toe en verstuur het zonder de app te openen.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Je recente sessies staan op de bovenste rij van het deelmenu.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON-bestanden en exports worden als bestanden bijgevoegd, met behoud van hun naam.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Doorgaan in OpenCode opent de sessie met wat je hebt gedeeld in het berichtveld.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Doorgaan in Redcode opent de sessie met wat je hebt gedeeld in het berichtveld.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Lukt verzenden niet? Met Later verzenden wordt het verstuurd zodra je de app weer opent.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Deel een schermafbeelding met OpenCode, typ een vraag en tik op Verzenden</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Deel een schermafbeelding met Redcode, typ een vraag en tik op Verzenden</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Toetsenbord schuift mee met het zijmenu</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Oproep starten kan een oproep starten in een gekozen of nieuwe sessie. Standaard wordt de laatst bekeken sessie gebruikt.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Kies uit je vastgezette en recente sessies; de tegel toont de huidige titel van de sessie.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Tegels openen alleen de app: er wordt niets verzonden totdat je spreekt of typt.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Open Snelle instellingen, tik op Bewerken en sleep de tegel Sessie openen van OpenCode naar de gewenste plek</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Open Snelle instellingen, tik op Bewerken en sleep de tegel Sessie openen van Redcode naar de gewenste plek</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Geen toetsenbord over instellingen</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Openingsanimatie</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Als de app volledig opnieuw start, krimpt het OpenCode-logo even en ontvouwt het zich naar je sessie.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Als de app volledig opnieuw start, krimpt het Redcode-logo even en ontvouwt het zich naar je sessie.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Sleep een sessie om die vast te zetten</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Als je klembord leeg is, staat dat bij Plakken. De installatie belooft ook niet meer dat je binnen een halve minuut toegang op afstand hebt.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Koppelen vanuit de OpenCode-app</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Het welkomstscherm verwijst naar Instellingen → Koppelen in OpenCode op je computer, of /pair in de terminal, met de installatieopdracht voor wie OpenCode nog niet heeft.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Koppelen vanuit de Redcode-app</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Het welkomstscherm verwijst naar Instellingen → Koppelen in Redcode op je computer, of /pair in de terminal, met de installatieopdracht voor wie Redcode nog niet heeft.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Sessielinks</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Houd een link ingedrukt om de ID te kopiëren.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Een ID die deze server niet kent, wordt verkort weergegeven.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Vraag de agent een andere sessie met de ID te noemen en tik dan op de titel.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Toon mijn vijf meest recente OpenCode-sessies met hun sessie-ID\'s.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Toon mijn vijf meest recente Redcode-sessies met hun sessie-ID\'s.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Meerdere vensters op tablets</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Eenvoudig opstarten</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode opent met een eenvoudig scherm en gaat direct naar je sessie zodra die klaar is, zonder laadanimatie.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode opent met een eenvoudig scherm en gaat direct naar je sessie zodra die klaar is, zonder laadanimatie.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Zachtere oproepgeluiden</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live-sleutels</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live-oproepen kunnen je eigen OpenAI-sleutel, de OpenAI-sleutel van je server of de OpenCode Console-verbinding van je server gebruiken.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live-oproepen kunnen je eigen OpenAI-sleutel, de OpenAI-sleutel van je server of de Redcode Console-verbinding van je server gebruiken.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Verder waar je was gebleven</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Welkomstvoorbeeld</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Het nieuwe welkomstscherm laat zien hoe OpenCode op een laptop werkt en vanaf een telefoon wordt bijgestuurd. Daarna koppel je in één stap. Zet Welkomstvoorbeeld aan via Instellingen › Experimenteel › Zijmenu en tik op Welkomstscherm tonen om het te bekijken. Na sluiten keer je terug.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Het nieuwe welkomstscherm laat zien hoe Redcode op een laptop werkt en vanaf een telefoon wordt bijgestuurd. Daarna koppel je in één stap. Zet Welkomstvoorbeeld aan via Instellingen › Experimenteel › Zijmenu en tik op Welkomstscherm tonen om het te bekijken. Na sluiten keer je terug.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Tekst selecteren in de berichtinvoer</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Stabielere serververbindingen</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode probeert alle adressen van een server tegelijk en gebruikt het eerste dat reageert. Zo maakt de app opnieuw verbinding als je van huis gaat, zonder je VPN uit en aan te zetten.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode probeert alle adressen van een server tegelijk en gebruikt het eerste dat reageert. Zo maakt de app opnieuw verbinding als je van huis gaat, zonder je VPN uit en aan te zetten.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Een adres dat op je thuisnetwerk werkte, wordt elders niet meer als eerste geprobeerd.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Bij een korte onderbreking, het ontgrendelen van je telefoon of het openen van Snelle instellingen flitst er geen banner meer op. Opnieuw verbinden verschijnt na een paar seconden en Offline na ongeveer 12, of 4 als je telefoon geen netwerk heeft.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Open een sessie op een via Tailscale gekoppelde server, zet wifi uit en werk verder</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Bellen met je serversleutels</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Stem via server staat nu voor iedereen aan, zonder schakelaar. Oproepen kunnen de sleutels van je OpenCode-server gebruiken, zodat deze telefoon geen eigen OpenAI-sleutel nodig heeft.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Stem via server staat nu voor iedereen aan, zonder schakelaar. Oproepen kunnen de sleutels van je Redcode-server gebruiken, zodat deze telefoon geen eigen OpenAI-sleutel nodig heeft.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Met Automatisch kiezen aan gebruiken oproepen eerst je huidige server, dan je OpenAI-sleutel op deze telefoon en daarna een andere opgeslagen server die klaarstaat.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Als je telefoon en server allebei een OpenAI-sleutel hebben, gebruiken oproepen nu die van de server. Wil je die van je telefoon blijven gebruiken? Open Je OpenAI-account onder Aanbieder voor stem en tik op Gebruiken voor oproepen.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live is nu ook een aanbieder, op servers met een sleutel voor Gemini.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Nieuwe sessies gebruiken je standaardmodel</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Nieuwe sessies starten met je standaardmodel uit OpenCode en het laatst gekozen denkniveau voor dat model, in plaats van het model van de vorige sessie.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Nieuwe sessies starten met je standaardmodel uit Redcode en het laatst gekozen denkniveau voor dat model, in plaats van het model van de vorige sessie.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Reactie openen vóór die klaar is</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Pauzeer een demo bij het scherm dat aangepast moet worden, omcirkel het detail en voeg het toe aan je concept.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Servers met naam uit OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Een server die je via OpenCode Console koppelt, krijgt zijn naam mee, zoals “Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Servers met naam uit Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Een server die je via Redcode Console koppelt, krijgt zijn naam mee, zoals “Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Sessiemedia</string>

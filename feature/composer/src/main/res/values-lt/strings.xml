@@ -112,7 +112,7 @@
     <string name="composer_model_no_results_message">Patikrinkite rašybą arba ieškokite kitaip.</string>
     <string name="composer_model_load_failed_title">Nepavyko įkelti modelių</string>
     <string name="composer_model_empty_title">Modelių nėra</string>
-    <string name="composer_model_empty_message">Prijunkite teikėją kompiuterio OpenCode programoje ir bandykite dar kartą.</string>
+    <string name="composer_model_empty_message">Prijunkite teikėją kompiuterio Redcode programoje ir bandykite dar kartą.</string>
     <string name="composer_model_unfavorite">Pašalinti iš mėgstamiausių</string>
     <string name="composer_model_favorite">Pridėti prie mėgstamiausių</string>
     <string name="composer_model_choose_description">Pasirinkite modelį</string>
@@ -185,7 +185,7 @@
     <string name="composer_photo_viewer_image_label">Vaizdo priedas %1$d iš %2$d</string>
     <string name="composer_photo_viewer_image_format">Vaizdas</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCode prieiga prie mikrofono išjungta. Įjunkite ją nustatymuose.</string>
+    <string name="composer_dictation_microphone_denied">Redcode prieiga prie mikrofono išjungta. Įjunkite ją nustatymuose.</string>
     <string name="composer_dictation_locale_unsupported">Diktavimas jūsų kalba dar negalimas.</string>
     <string name="composer_dictation_audio_unavailable">Nepavyko pradėti diktavimo garso seanso.</string>
     <string name="composer_dictation_recognizer_failed">Nepavyko atpažinti diktuojamo teksto (klaida %1$d)</string>
@@ -204,7 +204,7 @@
     <string name="composer_request_reason_description">Priežastis</string>
     <string name="composer_request_failed">Užklausa nepavyko</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCode prieiga prie vietos išjungta. Įjunkite ją nustatymuose.</string>
+    <string name="composer_location_denied">Redcode prieiga prie vietos išjungta. Įjunkite ją nustatymuose.</string>
     <string name="composer_location_unavailable">Nepavyko nustatyti jūsų vietos.</string>
     <string name="composer_request_yes">Taip</string>
     <string name="composer_request_no">Ne</string>

@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · försöker igen</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Kunde inte nå OpenCode-servern</string>
+    <string name="server_error_unreachable">Kunde inte nå Redcode-servern</string>
     <string name="server_error_folder_gone">Mappen finns inte längre</string>
-    <string name="server_error_uploads_unsupported">Servern stöder inte filbilagor. Uppdatera OpenCode på datorn.</string>
-    <string name="server_error_archiving_unsupported">Servern stöder inte arkivering. Uppdatera OpenCode på din dator.</string>
+    <string name="server_error_uploads_unsupported">Servern stöder inte filbilagor. Uppdatera Redcode på datorn.</string>
+    <string name="server_error_archiving_unsupported">Servern stöder inte arkivering. Uppdatera Redcode på din dator.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode får inte nå enheter i ditt lokala nätverk. Aktivera Enheter i närheten för OpenCode i Inställningar och försök igen.</string>
+    <string name="server_local_network_denied">Redcode får inte nå enheter i ditt lokala nätverk. Aktivera Enheter i närheten för Redcode i Inställningar och försök igen.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Namnlös session</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Parkopplingskoden har gått ut eller har redan använts. Kör `opencode pair --remote` igen.</string>
-    <string name="server_error_pairing_unsupported">Servern stöder inte parkopplingslänkar. Uppdatera OpenCode på datorn eller ange servern manuellt.</string>
+    <string name="server_error_pairing_unsupported">Servern stöder inte parkopplingslänkar. Uppdatera Redcode på datorn eller ange servern manuellt.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Ange en giltig server-URL med HTTP eller HTTPS.</string>

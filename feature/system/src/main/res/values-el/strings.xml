@@ -5,7 +5,7 @@
     <string name="system_open_session">Άνοιγμα συνεδρίας</string>
     <string name="widget_start_call_description">Ξεκινά φωνητική κλήση σε συνεδρία που επιλέγετε ή σε αυτή που είδατε τελευταία.</string>
     <string name="widget_open_session_description">Ανοίγει μια συνεδρία που επιλέγετε.</string>
-    <string name="widget_new_session_description">Ανοίγει μια νέα συνεδρία OpenCode.</string>
+    <string name="widget_new_session_description">Ανοίγει μια νέα συνεδρία Redcode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Επιλεγμένη</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Συνεδρία</string>
     <string name="system_project_type_name">Έργο</string>
-    <string name="system_intent_open_session_description">Ανοίγει μια συνεδρία στο OpenCode.</string>
-    <string name="system_intent_new_session_description">Ξεκινά μια νέα συνεδρία στο OpenCode.</string>
+    <string name="system_intent_open_session_description">Ανοίγει μια συνεδρία στο Redcode.</string>
+    <string name="system_intent_new_session_description">Ξεκινά μια νέα συνεδρία στο Redcode.</string>
     <string name="system_intent_start_voice_call_title">Έναρξη φωνητικής κλήσης</string>
-    <string name="system_intent_start_voice_call_description">Ξεκινά φωνητική κλήση με το OpenCode σε μια συνεδρία. Αν δεν επιλέξετε συνεδρία, η κλήση ξεκινά σε αυτή που είδατε τελευταία.</string>
+    <string name="system_intent_start_voice_call_description">Ξεκινά φωνητική κλήση με το Redcode σε μια συνεδρία. Αν δεν επιλέξετε συνεδρία, η κλήση ξεκινά σε αυτή που είδατε τελευταία.</string>
     <string name="system_intent_background_call_title">Έναρξη φωνητικής κλήσης στο παρασκήνιο</string>
-    <string name="system_intent_background_call_description">Ξεκινά φωνητική κλήση με το OpenCode χωρίς να ανοίξει η εφαρμογή. Η κλήση εμφανίζεται στη γραμμή κατάστασης και στην οθόνη κλειδώματος.</string>
+    <string name="system_intent_background_call_description">Ξεκινά φωνητική κλήση με το Redcode χωρίς να ανοίξει η εφαρμογή. Η κλήση εμφανίζεται στη γραμμή κατάστασης και στην οθόνη κλειδώματος.</string>
     <string name="system_delivery_type_name">Τρόπος αποστολής</string>
     <string name="system_delivery_steer">Καθοδήγηση</string>
     <string name="system_delivery_queue">Ουρά</string>
-    <string name="system_ask_title">Ρωτήστε το OpenCode</string>
-    <string name="system_ask_description">Στέλνει μήνυμα σε μια συνεδρία OpenCode χωρίς να ανοίξει η εφαρμογή.</string>
+    <string name="system_ask_title">Ρωτήστε το Redcode</string>
+    <string name="system_ask_description">Στέλνει μήνυμα σε μια συνεδρία Redcode χωρίς να ανοίξει η εφαρμογή.</string>
     <string name="system_ask_message_title">Μήνυμα</string>
-    <string name="system_ask_message_placeholder">Τι θέλετε να κάνει το OpenCode;</string>
+    <string name="system_ask_message_placeholder">Τι θέλετε να κάνει το Redcode;</string>
     <string name="system_ask_session_title">Συνεδρία</string>
     <string name="system_ask_started_new_session">Ξεκίνησε νέα συνεδρία στο %1$s</string>
     <string name="system_ask_queued_for">Στην ουρά για «%1$s»</string>
     <string name="system_ask_sent_to">Στάλθηκε σε «%1$s»</string>
     <string name="system_ask_your_session">τη συνεδρία σας</string>
-    <string name="system_ask_no_server">Ανοίξτε πρώτα το OpenCode και συνδεθείτε σε έναν διακομιστή.</string>
-    <string name="system_ask_no_project">Ανοίξτε πρώτα το OpenCode και ξεκινήστε μια συνεδρία.</string>
+    <string name="system_ask_no_server">Ανοίξτε πρώτα το Redcode και συνδεθείτε σε έναν διακομιστή.</string>
+    <string name="system_ask_no_project">Ανοίξτε πρώτα το Redcode και ξεκινήστε μια συνεδρία.</string>
     <string name="system_ask_empty_message">Δεν υπάρχει τίποτα για αποστολή.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Δεν ήταν δυνατή η αποστολή στο OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Δεν ήταν δυνατή η αποστολή στο Redcode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Σε σίγαση</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">Απάντηση</string>
     <string name="system_push_action_open">Άνοιγμα</string>
     <string name="system_push_hint_answer">Γράψτε τη δική σας απάντηση</string>
-    <string name="system_push_hint_reply">Απάντηση στο OpenCode</string>
+    <string name="system_push_hint_reply">Απάντηση στο Redcode</string>
     <string name="system_push_send_failed">Αδυναμία αποστολής. Πατήστε για να ανοίξετε τη συνεδρία.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Πατήστε για συνέχεια στο OpenCode</string>
+    <string name="system_share_continue_notification_body">Πατήστε για συνέχεια στο Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">ο διακομιστής σας</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">Αδυναμία μεταφόρτωσης αρχείων σε %1$s</string>
     <string name="system_share_problem_sign_in">Αδυναμία εισόδου σε %1$s</string>
     <string name="system_share_problem_send">Αδυναμία αποστολής σε %1$s</string>
-    <string name="system_share_problem_no_credentials">Ανοίξτε το OpenCode μία φορά για αποστολή από εδώ</string>
+    <string name="system_share_problem_no_credentials">Ανοίξτε το Redcode μία φορά για αποστολή από εδώ</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d εικόνα</item>
         <item quantity="other">%d εικόνες</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d αρχείο δεν προστέθηκε</item>
         <item quantity="other">%d αρχεία δεν προστέθηκαν</item>
     </plurals>
-    <string name="system_share_save_failed_title">Αδυναμία αποθήκευσης για το OpenCode</string>
-    <string name="system_share_continue_description">Συνέχεια στο OpenCode</string>
+    <string name="system_share_save_failed_title">Αδυναμία αποθήκευσης για το Redcode</string>
+    <string name="system_share_continue_description">Συνέχεια στο Redcode</string>
     <string name="system_share_no_server_title">Συνδεθείτε πρώτα σε διακομιστή</string>
-    <string name="system_share_no_server_message">Ανοίξτε το OpenCode και συνδεθείτε στον υπολογιστή σας. Έπειτα κοινοποιήστε ξανά.</string>
+    <string name="system_share_no_server_message">Ανοίξτε το Redcode και συνδεθείτε στον υπολογιστή σας. Έπειτα κοινοποιήστε ξανά.</string>
     <string name="system_share_send_later">Αποστολή αργότερα</string>
-    <string name="system_share_saved_continue">Αποθηκεύτηκε. Ανοίξτε το OpenCode για συνέχεια</string>
+    <string name="system_share_saved_continue">Αποθηκεύτηκε. Ανοίξτε το Redcode για συνέχεια</string>
     <string name="system_share_loading_description">Φόρτωση κοινοποιημένων στοιχείων</string>
     <string name="system_share_image_description">Εικόνα</string>
     <string name="system_share_image_position_description">Εικόνα %1$d από %2$d</string>

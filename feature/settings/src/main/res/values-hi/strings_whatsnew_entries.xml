@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">ऐप ऐक्शन और शॉर्टकट</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Google Assistant के ऐप ऐक्शन, ऐप शॉर्टकट या क्विक सेटिंग्स से कॉल या सेशन शुरू करें या संदेश भेजें।</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">हाल के सेशन देखने के लिए ऐप आइकन दबाकर रखें।</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">कहें “Hey Google, OpenCode में वॉइस कॉल शुरू करो”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">कहें “Hey Google, Redcode में वॉइस कॉल शुरू करो”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">स्थिति का गोला</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">शेयर पैनल से भेजें</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">OpenCode पर कुछ भी शेयर करें, सेशन चुनें, संदेश जोड़ें और ऐप खोले बिना भेज दें।</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Redcode पर कुछ भी शेयर करें, सेशन चुनें, संदेश जोड़ें और ऐप खोले बिना भेज दें।</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">आपके हाल के सेशन शेयर पैनल की सबसे ऊपरी पंक्ति में दिखते हैं।</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON फ़ाइलें और निर्यात की गई सामग्री फ़ाइलों के रूप में जुड़ती हैं। उनके नाम नहीं बदलते।</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">“OpenCode में जारी रखें” से सेशन खुलता है और शेयर की गई सामग्री संदेश बॉक्स में दिखती है।</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">“Redcode में जारी रखें” से सेशन खुलता है और शेयर की गई सामग्री संदेश बॉक्स में दिखती है।</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">अगर संदेश न भेजा जा सके, तो “बाद में भेजें” उसे अगली बार ऐप खोलने पर भेज देता है।</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">OpenCode पर स्क्रीनशॉट शेयर करें, प्रश्न लिखें और “भेजें” पर टैप करें</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Redcode पर स्क्रीनशॉट शेयर करें, प्रश्न लिखें और “भेजें” पर टैप करें</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">ड्रॉअर के साथ खिसकता कीबोर्ड</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">कॉल शुरू करें से आप चुने हुए या नए सेशन में कॉल कर सकते हैं। इसे बदलने तक, यह आपके आखिरी बार देखे गए सेशन में कॉल करती है।</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">अपने पिन किए गए और हाल के सेशन में से चुनें; टाइल पर सेशन का मौजूदा शीर्षक दिखता है।</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">टाइलें सिर्फ़ ऐप खोलती हैं: जब तक आप बोलें या टाइप न करें, कुछ भी नहीं भेजा जाता।</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">क्विक सेटिंग्स खोलें, संपादित करें पर टैप करें और OpenCode की सेशन खोलें टाइल खींचकर सही जगह रखें</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">क्विक सेटिंग्स खोलें, संपादित करें पर टैप करें और Redcode की सेशन खोलें टाइल खींचकर सही जगह रखें</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">सेटिंग्स पर कीबोर्ड नहीं</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">खुलते ही खिलता ऐप</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">पूरी तरह बंद ऐप खोलने पर OpenCode का चिह्न सिमटता है, फिर खिलते हुए आपका सेशन खोलता है।</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">पूरी तरह बंद ऐप खोलने पर Redcode का चिह्न सिमटता है, फिर खिलते हुए आपका सेशन खोलता है।</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">सेशन खींचकर पिन करें</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">क्लिपबोर्ड खाली होने पर पेस्ट करने से यह बात पेस्ट करें के पास दिखती है, और सेटअप अब आधे मिनट में रिमोट ऐक्सेस मिलने का वादा नहीं करता।</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">OpenCode ऐप से पेयर करें</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">स्वागत स्क्रीन आपको कंप्यूटर पर OpenCode में सेटिंग्स → पेयरिंग या टर्मिनल में /pair पर जाने को कहती है। जिनके पास OpenCode नहीं है, उनके लिए इंस्टॉल कमांड भी है।</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Redcode ऐप से पेयर करें</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">स्वागत स्क्रीन आपको कंप्यूटर पर Redcode में सेटिंग्स → पेयरिंग या टर्मिनल में /pair पर जाने को कहती है। जिनके पास Redcode नहीं है, उनके लिए इंस्टॉल कमांड भी है।</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">सेशन लिंक</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">ID कॉपी करने के लिए उसे दबाकर रखें।</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">जिस ID को यह सर्वर नहीं पहचानता, वह छोटी करके दिखाई जाती है।</string>
     <string name="settings_whatsnew_entry_session_id_links_example">एजेंट से किसी दूसरे सेशन की ID के ज़रिए उसका नाम बताने को कहें, फिर शीर्षक पर टैप करें।</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">मेरे सबसे हाल के पाँच OpenCode सेशन उनकी सेशन ID के साथ सूची में दिखाएँ।</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">मेरे सबसे हाल के पाँच Redcode सेशन उनकी सेशन ID के साथ सूची में दिखाएँ।</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">टैबलेट पर कई विंडो</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">सादा शुरुआती स्क्रीन</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode एक सादी स्क्रीन पर खुलता है और सेशन तैयार होते ही सीधे उसे दिखाता है, बिना किसी लोडिंग ऐनिमेशन के।</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode एक सादी स्क्रीन पर खुलता है और सेशन तैयार होते ही सीधे उसे दिखाता है, बिना किसी लोडिंग ऐनिमेशन के।</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">कॉल की ध्वनियाँ अब हल्की</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live कुंजियाँ</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live कॉल के लिए अपनी OpenAI कुंजी, अपने सर्वर की OpenAI कुंजी या उसके OpenCode Console संबंध का उपयोग कर सकते हैं।</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live कॉल के लिए अपनी OpenAI कुंजी, अपने सर्वर की OpenAI कुंजी या उसके Redcode Console संबंध का उपयोग कर सकते हैं।</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">जहाँ छोड़ा था, वहीं से शुरू करें</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">स्वागत का पूर्वावलोकन</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">पहली बार खुलने वाला नया स्वागत दिखाता है कि लैपटॉप पर OpenCode कैसे काम करता है और फ़ोन से उसे कैसे दिशा दी जाती है। फिर एक चरण में पेयरिंग होती है। देखने के लिए सेटिंग्स › प्रायोगिक › ड्रॉअर में स्वागत का पूर्वावलोकन चालू करें और स्वागत दिखाएँ पर टैप करें। बंद करने पर आप वापस लौट आते हैं।</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">पहली बार खुलने वाला नया स्वागत दिखाता है कि लैपटॉप पर Redcode कैसे काम करता है और फ़ोन से उसे कैसे दिशा दी जाती है। फिर एक चरण में पेयरिंग होती है। देखने के लिए सेटिंग्स › प्रायोगिक › ड्रॉअर में स्वागत का पूर्वावलोकन चालू करें और स्वागत दिखाएँ पर टैप करें। बंद करने पर आप वापस लौट आते हैं।</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">संदेश लेखन में टेक्स्ट चुनें</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">सर्वर से ज़्यादा स्थिर संबंध</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode सर्वर के सभी पते एक साथ आज़माता है और जो पहले जवाब दे, उससे जुड़ता है। इसलिए घर से निकलने पर VPN बंद-चालू किए बिना फिर से कनेक्ट हो जाता है।</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode सर्वर के सभी पते एक साथ आज़माता है और जो पहले जवाब दे, उससे जुड़ता है। इसलिए घर से निकलने पर VPN बंद-चालू किए बिना फिर से कनेक्ट हो जाता है।</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">घर के नेटवर्क पर काम करने वाला पता अब हर दूसरी जगह सबसे पहले नहीं आज़माया जाता।</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">थोड़ी देर के लिए संबंध टूटने, फ़ोन अनलॉक करने या झटपट सेटिंग्स नीचे खींचने पर अब बैनर नहीं चमकता। फिर से कनेक्ट होने का संकेत कुछ सेकंड बाद और ऑफ़लाइन लगभग 12 सेकंड बाद दिखता है, या फ़ोन में नेटवर्क न हो तो 4 सेकंड बाद।</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale से पेयर किए गए सर्वर पर सेशन खोलें, वाई-फ़ाई बंद करें और काम जारी रखें</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">सर्वर की कुंजियों से कॉल</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">सर्वर वॉइस अब सभी के लिए चालू है, बिना किसी स्विच के। कॉल आपके OpenCode सर्वर की कुंजियाँ इस्तेमाल कर सकती हैं, इसलिए इस फ़ोन को अलग OpenAI कुंजी की ज़रूरत नहीं है।</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">सर्वर वॉइस अब सभी के लिए चालू है, बिना किसी स्विच के। कॉल आपके Redcode सर्वर की कुंजियाँ इस्तेमाल कर सकती हैं, इसलिए इस फ़ोन को अलग OpenAI कुंजी की ज़रूरत नहीं है।</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">अपने आप चुनें चालू होने पर कॉल पहले मौजूदा सर्वर, फिर इस फ़ोन की OpenAI कुंजी, और फिर किसी अन्य सहेजे गए तैयार सर्वर का उपयोग करती हैं।</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">अगर इस फ़ोन और सर्वर दोनों पर OpenAI कुंजी है, तो कॉल अब सर्वर की कुंजी इस्तेमाल करती हैं। फ़ोन वाली कुंजी इस्तेमाल करते रहने के लिए आवाज़ के प्रोवाइडर में आपका OpenAI खाता खोलें और कॉल के लिए उपयोग करें पर टैप करें।</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini की कुंजी वाले सर्वर पर Gemini Live भी अब एक प्रोवाइडर है।</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">नए सेशन में आपका डिफ़ॉल्ट मॉडल</string>
-    <string name="settings_whatsnew_entry_default_model_summary">नए सेशन अब पिछले सेशन के मॉडल के बजाय OpenCode में तय आपके डिफ़ॉल्ट मॉडल से शुरू होते हैं। सोचने का स्तर वही रहता है जो आपने उस मॉडल के लिए पिछली बार चुना था।</string>
+    <string name="settings_whatsnew_entry_default_model_summary">नए सेशन अब पिछले सेशन के मॉडल के बजाय Redcode में तय आपके डिफ़ॉल्ट मॉडल से शुरू होते हैं। सोचने का स्तर वही रहता है जो आपने उस मॉडल के लिए पिछली बार चुना था।</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">जवाब आते समय ही खोलें</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">डेमो को उस स्क्रीन पर रोकें जिसमें बदलाव चाहिए, ज़रूरी हिस्से पर गोला बनाएँ और उसे अपने ड्राफ़्ट में जोड़ें।</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">OpenCode Console से नाम वाले सर्वर</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Console से पेयर किया गया सर्वर अपने नाम के साथ जुड़ता है, जैसे “Anomaly Box”।</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Redcode Console से नाम वाले सर्वर</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Redcode Console से पेयर किया गया सर्वर अपने नाम के साथ जुड़ता है, जैसे “Anomaly Box”।</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">सेशन का मीडिया</string>

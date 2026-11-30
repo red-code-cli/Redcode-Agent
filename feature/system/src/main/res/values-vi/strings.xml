@@ -5,7 +5,7 @@
     <string name="system_open_session">Mở phiên</string>
     <string name="widget_start_call_description">Bắt đầu cuộc gọi thoại trong phiên bạn chọn hoặc phiên bạn xem gần nhất.</string>
     <string name="widget_open_session_description">Mở phiên bạn chọn.</string>
-    <string name="widget_new_session_description">Mở phiên OpenCode mới.</string>
+    <string name="widget_new_session_description">Mở phiên Redcode mới.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Đã chọn</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Phiên</string>
     <string name="system_project_type_name">Dự án</string>
-    <string name="system_intent_open_session_description">Mở một phiên trong OpenCode.</string>
-    <string name="system_intent_new_session_description">Bắt đầu phiên mới trong OpenCode.</string>
+    <string name="system_intent_open_session_description">Mở một phiên trong Redcode.</string>
+    <string name="system_intent_new_session_description">Bắt đầu phiên mới trong Redcode.</string>
     <string name="system_intent_start_voice_call_title">Bắt đầu cuộc gọi thoại</string>
-    <string name="system_intent_start_voice_call_description">Bắt đầu cuộc gọi thoại với OpenCode trong một phiên. Nếu không chọn phiên, cuộc gọi sẽ bắt đầu trong phiên bạn xem gần nhất.</string>
+    <string name="system_intent_start_voice_call_description">Bắt đầu cuộc gọi thoại với Redcode trong một phiên. Nếu không chọn phiên, cuộc gọi sẽ bắt đầu trong phiên bạn xem gần nhất.</string>
     <string name="system_intent_background_call_title">Bắt đầu cuộc gọi thoại dưới nền</string>
-    <string name="system_intent_background_call_description">Bắt đầu cuộc gọi thoại với OpenCode mà không mở ứng dụng. Cuộc gọi hiển thị trên thanh trạng thái và màn hình khóa.</string>
+    <string name="system_intent_background_call_description">Bắt đầu cuộc gọi thoại với Redcode mà không mở ứng dụng. Cuộc gọi hiển thị trên thanh trạng thái và màn hình khóa.</string>
     <string name="system_delivery_type_name">Cách gửi</string>
     <string name="system_delivery_steer">Điều hướng</string>
     <string name="system_delivery_queue">Xếp hàng</string>
-    <string name="system_ask_title">Hỏi OpenCode</string>
-    <string name="system_ask_description">Gửi tin nhắn đến một phiên OpenCode mà không mở ứng dụng.</string>
+    <string name="system_ask_title">Hỏi Redcode</string>
+    <string name="system_ask_description">Gửi tin nhắn đến một phiên Redcode mà không mở ứng dụng.</string>
     <string name="system_ask_message_title">Tin nhắn</string>
-    <string name="system_ask_message_placeholder">Bạn muốn OpenCode làm gì?</string>
+    <string name="system_ask_message_placeholder">Bạn muốn Redcode làm gì?</string>
     <string name="system_ask_session_title">Phiên</string>
     <string name="system_ask_started_new_session">Đã bắt đầu phiên mới trong %1$s</string>
     <string name="system_ask_queued_for">Đã xếp hàng cho “%1$s”</string>
     <string name="system_ask_sent_to">Đã gửi đến “%1$s”</string>
     <string name="system_ask_your_session">phiên của bạn</string>
-    <string name="system_ask_no_server">Hãy mở OpenCode và kết nối với máy chủ trước.</string>
-    <string name="system_ask_no_project">Hãy mở OpenCode và bắt đầu một phiên trước.</string>
+    <string name="system_ask_no_server">Hãy mở Redcode và kết nối với máy chủ trước.</string>
+    <string name="system_ask_no_project">Hãy mở Redcode và bắt đầu một phiên trước.</string>
     <string name="system_ask_empty_message">Không có gì để gửi.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Không thể gửi đến OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Không thể gửi đến Redcode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Đã tắt tiếng</string>
@@ -133,11 +133,11 @@
     <string name="system_push_action_reply">Trả lời</string>
     <string name="system_push_action_open">Mở</string>
     <string name="system_push_hint_answer">Nhập câu trả lời của bạn</string>
-    <string name="system_push_hint_reply">Trả lời OpenCode</string>
+    <string name="system_push_hint_reply">Trả lời Redcode</string>
     <string name="system_push_send_failed">Không thể gửi. Chạm để mở phiên.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Chạm để tiếp tục trong OpenCode</string>
+    <string name="system_share_continue_notification_body">Chạm để tiếp tục trong Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">máy chủ của bạn</string>
@@ -150,7 +150,7 @@
     <string name="system_share_problem_uploads_unsupported">Không thể tải tệp lên %1$s</string>
     <string name="system_share_problem_sign_in">Không thể đăng nhập vào %1$s</string>
     <string name="system_share_problem_send">Không thể gửi đến %1$s</string>
-    <string name="system_share_problem_no_credentials">Mở OpenCode một lần để gửi từ đây</string>
+    <string name="system_share_problem_no_credentials">Mở Redcode một lần để gửi từ đây</string>
     <plurals name="system_share_image_count">
         <item quantity="other">%d hình ảnh</item>
     </plurals>
@@ -163,12 +163,12 @@
     <plurals name="system_share_files_skipped">
         <item quantity="other">Không thể thêm %d tệp</item>
     </plurals>
-    <string name="system_share_save_failed_title">Không thể lưu cho OpenCode</string>
-    <string name="system_share_continue_description">Tiếp tục trong OpenCode</string>
+    <string name="system_share_save_failed_title">Không thể lưu cho Redcode</string>
+    <string name="system_share_continue_description">Tiếp tục trong Redcode</string>
     <string name="system_share_no_server_title">Kết nối với máy chủ trước</string>
-    <string name="system_share_no_server_message">Mở OpenCode và kết nối với máy tính của bạn, rồi chia sẻ lại.</string>
+    <string name="system_share_no_server_message">Mở Redcode và kết nối với máy tính của bạn, rồi chia sẻ lại.</string>
     <string name="system_share_send_later">Gửi sau</string>
-    <string name="system_share_saved_continue">Đã lưu. Mở OpenCode để tiếp tục</string>
+    <string name="system_share_saved_continue">Đã lưu. Mở Redcode để tiếp tục</string>
     <string name="system_share_loading_description">Đang tải các mục được chia sẻ</string>
     <string name="system_share_image_description">Hình ảnh</string>
     <string name="system_share_image_position_description">Hình ảnh %1$d trên %2$d</string>

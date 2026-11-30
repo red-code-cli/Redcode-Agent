@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Thao tác và phím tắt</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Bắt đầu cuộc gọi, mở phiên mới hoặc gửi tin nhắn từ App Actions của Google Assistant, phím tắt ứng dụng hoặc Cài đặt nhanh.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Nhấn giữ biểu tượng ứng dụng để xem các phiên gần đây.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Nói “Hey Google, bắt đầu cuộc gọi thoại trong OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Nói “Hey Google, bắt đầu cuộc gọi thoại trong Redcode”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Quả cầu trạng thái</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Gửi từ bảng chia sẻ</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Chia sẻ bất cứ nội dung gì đến OpenCode, chọn phiên, thêm tin nhắn rồi gửi mà không cần mở ứng dụng.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Chia sẻ bất cứ nội dung gì đến Redcode, chọn phiên, thêm tin nhắn rồi gửi mà không cần mở ứng dụng.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Các phiên gần đây xuất hiện ở hàng trên cùng của bảng chia sẻ.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">Tệp JSON và nội dung xuất được đính kèm dưới dạng tệp, giữ nguyên tên.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Tiếp tục trong OpenCode sẽ mở phiên với nội dung bạn chia sẻ trong ô tin nhắn.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Tiếp tục trong Redcode sẽ mở phiên với nội dung bạn chia sẻ trong ô tin nhắn.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Nếu chưa gửi được, Gửi sau sẽ gửi nội dung khi bạn mở ứng dụng lần tới.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Chia sẻ ảnh chụp màn hình tới OpenCode, nhập câu hỏi rồi chạm Gửi</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Chia sẻ ảnh chụp màn hình tới Redcode, nhập câu hỏi rồi chạm Gửi</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Bàn phím trượt cùng ngăn điều hướng</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Bắt đầu cuộc gọi cho phép gọi trong phiên bạn chọn hoặc phiên mới. Theo mặc định, cuộc gọi sẽ dùng phiên bạn xem gần nhất.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Chọn trong các phiên đã ghim và gần đây; ô sẽ hiển thị tiêu đề hiện tại của phiên.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Các ô chỉ mở ứng dụng: chưa có gì được gửi cho đến khi bạn nói hoặc nhập.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Mở Cài đặt nhanh, chạm Chỉnh sửa rồi kéo ô Mở phiên của OpenCode vào vị trí</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Mở Cài đặt nhanh, chạm Chỉnh sửa rồi kéo ô Mở phiên của Redcode vào vị trí</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Bàn phím không che cài đặt</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Hiệu ứng mở ứng dụng</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Khi khởi động ứng dụng từ đầu, biểu tượng OpenCode thu lại rồi bung mở vào phiên của bạn.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Khi khởi động ứng dụng từ đầu, biểu tượng Redcode thu lại rồi bung mở vào phiên của bạn.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Kéo phiên để ghim</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Khi bạn dán mà bộ nhớ tạm trống, thông báo sẽ hiện cạnh nút Dán; phần thiết lập cũng không còn hứa hẹn truy cập từ xa trong nửa phút.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Ghép cặp từ ứng dụng OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Màn hình chào mừng hướng dẫn bạn vào Cài đặt → Ghép cặp trong OpenCode trên máy tính, hoặc dùng /pair trong terminal, kèm lệnh cài đặt nếu bạn chưa có OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Ghép cặp từ ứng dụng Redcode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Màn hình chào mừng hướng dẫn bạn vào Cài đặt → Ghép cặp trong Redcode trên máy tính, hoặc dùng /pair trong terminal, kèm lệnh cài đặt nếu bạn chưa có Redcode.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Liên kết phiên</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Nhấn giữ để sao chép ID.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">ID mà máy chủ này không nhận ra sẽ hiển thị rút gọn.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Yêu cầu tác nhân nêu tên một phiên khác theo ID, rồi chạm vào tiêu đề.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Liệt kê năm phiên OpenCode gần đây nhất của tôi cùng ID của từng phiên.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Liệt kê năm phiên Redcode gần đây nhất của tôi cùng ID của từng phiên.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Nhiều cửa sổ trên máy tính bảng</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Khởi động đơn giản</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode mở với màn hình đơn giản rồi chuyển thẳng đến phiên ngay khi sẵn sàng, không có hiệu ứng tải.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode mở với màn hình đơn giản rồi chuyển thẳng đến phiên ngay khi sẵn sàng, không có hiệu ứng tải.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Âm thanh cuộc gọi dịu hơn</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">Khóa GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Cuộc gọi GPT-Live có thể dùng khóa OpenAI của bạn, khóa OpenAI của máy chủ hoặc kết nối OpenCode Console của máy chủ.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Cuộc gọi GPT-Live có thể dùng khóa OpenAI của bạn, khóa OpenAI của máy chủ hoặc kết nối Redcode Console của máy chủ.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Tiếp tục từ chỗ đã dừng</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Xem trước màn chào mừng</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Màn chào mừng mới khi mở lần đầu cho thấy OpenCode làm việc trên máy tính xách tay và được điều hướng bằng điện thoại, rồi ghép cặp chỉ trong một bước. Bật Xem trước màn chào mừng trong Cài đặt › Thực nghiệm › Ngăn điều hướng rồi chạm Hiện màn chào mừng để xem; đóng lại sẽ đưa bạn về màn trước.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Màn chào mừng mới khi mở lần đầu cho thấy Redcode làm việc trên máy tính xách tay và được điều hướng bằng điện thoại, rồi ghép cặp chỉ trong một bước. Bật Xem trước màn chào mừng trong Cài đặt › Thực nghiệm › Ngăn điều hướng rồi chạm Hiện màn chào mừng để xem; đóng lại sẽ đưa bạn về màn trước.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Chọn văn bản trong ô soạn thảo</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Kết nối máy chủ ổn định hơn</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode thử đồng thời mọi địa chỉ của máy chủ và dùng địa chỉ phản hồi đầu tiên, nên có thể kết nối lại khi bạn rời nhà mà không cần tắt rồi bật VPN.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode thử đồng thời mọi địa chỉ của máy chủ và dùng địa chỉ phản hồi đầu tiên, nên có thể kết nối lại khi bạn rời nhà mà không cần tắt rồi bật VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Địa chỉ từng hoạt động trên mạng nhà bạn không còn được ưu tiên thử ở mọi nơi khác.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Mất kết nối thoáng qua, mở khóa điện thoại hay kéo bảng Cài đặt nhanh xuống không còn làm nháy thông báo. Đang kết nối lại hiện sau vài giây, còn Ngoại tuyến hiện sau khoảng 12 giây, hoặc 4 giây nếu điện thoại không có mạng.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Khi đang mở phiên trên máy chủ đã ghép cặp qua Tailscale, hãy tắt Wi-Fi và tiếp tục làm việc</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Gọi bằng khóa trên máy chủ</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Giọng nói qua máy chủ nay được bật cho mọi người, không còn công tắc. Cuộc gọi có thể dùng khóa trên máy chủ OpenCode, nên điện thoại này không cần khóa OpenAI riêng.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Giọng nói qua máy chủ nay được bật cho mọi người, không còn công tắc. Cuộc gọi có thể dùng khóa trên máy chủ Redcode, nên điện thoại này không cần khóa OpenAI riêng.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Khi bật Tự động chọn, cuộc gọi ưu tiên máy chủ bạn đang dùng, rồi đến khóa OpenAI trên điện thoại này, sau đó là máy chủ đã lưu khác đang sẵn sàng.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Nếu cả điện thoại này và máy chủ đều có khóa OpenAI, cuộc gọi nay sẽ dùng khóa của máy chủ. Để tiếp tục dùng khóa trên điện thoại, mở Tài khoản OpenAI của bạn trong Nhà cung cấp giọng nói và chạm Dùng cho cuộc gọi.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live nay cũng là một nhà cung cấp trên các máy chủ có khóa Gemini.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Phiên mới dùng mô hình mặc định của bạn</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Phiên mới dùng mô hình mặc định bạn đã đặt trong OpenCode, với mức độ suy nghĩ bạn chọn gần nhất cho mô hình đó, thay vì mô hình của phiên trước.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Phiên mới dùng mô hình mặc định bạn đã đặt trong Redcode, với mức độ suy nghĩ bạn chọn gần nhất cho mô hình đó, thay vì mô hình của phiên trước.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Mở phản hồi khi đang nhận</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Tạm dừng video minh họa ở màn hình cần sửa, khoanh tròn chi tiết rồi thêm vào bản nháp.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Máy chủ có tên từ OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Máy chủ ghép cặp từ OpenCode Console sẽ có sẵn tên, chẳng hạn như “Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Máy chủ có tên từ Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Máy chủ ghép cặp từ Redcode Console sẽ có sẵn tên, chẳng hạn như “Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Đa phương tiện trong phiên</string>

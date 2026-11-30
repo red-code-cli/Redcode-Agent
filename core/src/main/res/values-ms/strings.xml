@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Pemilihan ejen</string>
     <string name="core_experiment_hide_models_title">Sembunyi model tidak digunakan</string>
     <string name="core_experiment_background_call_intent_title">Pintasan panggilan latar belakang</string>
-    <string name="core_experiment_voice_session_delegator_title">Pewakil sesi OpenCode</string>
+    <string name="core_experiment_voice_session_delegator_title">Pewakil sesi Redcode</string>
     <string name="core_experiment_share_screen_with_agents_title">Kongsi skrin dengan ejen</string>
     <string name="core_experiment_inbox_sidebar_title">Bar sisi peti masuk</string>
     <string name="core_experiment_session_live_activity_title">Kemas kini sesi langsung</string>

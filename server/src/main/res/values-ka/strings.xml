@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · ხელახლა ვცდილობ</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode სერვერთან დაკავშირება ვერ მოხერხდა</string>
+    <string name="server_error_unreachable">Redcode სერვერთან დაკავშირება ვერ მოხერხდა</string>
     <string name="server_error_folder_gone">საქაღალდე აღარ არსებობს</string>
-    <string name="server_error_uploads_unsupported">ამ სერვერს ფაილების მიმაგრების მხარდაჭერა არ აქვს. განაახლეთ OpenCode კომპიუტერზე.</string>
-    <string name="server_error_archiving_unsupported">ამ სერვერს არქივში გადატანის მხარდაჭერა არ აქვს. განაახლეთ OpenCode თქვენს კომპიუტერზე.</string>
+    <string name="server_error_uploads_unsupported">ამ სერვერს ფაილების მიმაგრების მხარდაჭერა არ აქვს. განაახლეთ Redcode კომპიუტერზე.</string>
+    <string name="server_error_archiving_unsupported">ამ სერვერს არქივში გადატანის მხარდაჭერა არ აქვს. განაახლეთ Redcode თქვენს კომპიუტერზე.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode-ს ადგილობრივი ქსელის მოწყობილობებთან წვდომის ნებართვა არ აქვს. პარამეტრებში OpenCode-სთვის ჩართეთ „ახლომდებარე მოწყობილობები“ და ხელახლა სცადეთ.</string>
+    <string name="server_local_network_denied">Redcode-ს ადგილობრივი ქსელის მოწყობილობებთან წვდომის ნებართვა არ აქვს. პარამეტრებში Redcode-სთვის ჩართეთ „ახლომდებარე მოწყობილობები“ და ხელახლა სცადეთ.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">უსათაურო სესია</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">დაწყვილების კოდს ვადა გაუვიდა ან უკვე გამოყენებულია. ხელახლა გაუშვით `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">ამ სერვერს დაწყვილების ბმულების მხარდაჭერა არ აქვს. განაახლეთ OpenCode კომპიუტერზე ან ხელით დაამატეთ სერვერი.</string>
+    <string name="server_error_pairing_unsupported">ამ სერვერს დაწყვილების ბმულების მხარდაჭერა არ აქვს. განაახლეთ Redcode კომპიუტერზე ან ხელით დაამატეთ სერვერი.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">შეიყვანეთ სერვერის სწორი HTTP ან HTTPS URL.</string>

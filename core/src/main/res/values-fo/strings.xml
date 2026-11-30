@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Val av agenti</string>
     <string name="core_experiment_hide_models_title">Goym óbrúkt modell</string>
     <string name="core_experiment_background_call_intent_title">Snarvegur til bakgrundarsamrøðu</string>
-    <string name="core_experiment_voice_session_delegator_title">OpenCode-setuútbýtari</string>
+    <string name="core_experiment_voice_session_delegator_title">Redcode-setuútbýtari</string>
     <string name="core_experiment_share_screen_with_agents_title">Deil skíggja við agentar</string>
     <string name="core_experiment_inbox_sidebar_title">Innbakki í síðustiku</string>
     <string name="core_experiment_session_live_activity_title">Beinleiðis setudagføringar</string>

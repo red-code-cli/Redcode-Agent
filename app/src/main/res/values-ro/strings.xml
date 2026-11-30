@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Scanează codul de asociere</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Pe computer, deschide OpenCode și mergi la Setări → Asociere sau rulează opencode pair --remote într-un terminal. Apoi scanează codul cu acest %1$s.</string>
-    <string name="app_setup_install_title">Nu ai încă OpenCode?</string>
+    <string name="app_setup_instructions">Pe computer, deschide Redcode și mergi la Setări → Asociere sau rulează opencode pair --remote într-un terminal. Apoi scanează codul cu acest %1$s.</string>
+    <string name="app_setup_install_title">Nu ai încă Redcode?</string>
     <string name="app_setup_other_ways_to_install">Alte metode de instalare</string>
     <string name="app_setup_terminal_title">Sau rulează asta într-un terminal</string>
     <string name="app_setup_terminal_detail">Funcționează din orice rețea.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Asociezi cu %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode va încerca %1$s și va trece la prima adresă care răspunde.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode se va asocia cu %1$s și va trece la acesta.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode va încerca %1$s și %2$s și va trece la prima adresă care răspunde.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode va încerca %1$s și %2$s și va trece la prima adresă care răspunde.</string>
+    <string name="app_pairing_confirm_try_one">Redcode va încerca %1$s și va trece la prima adresă care răspunde.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode se va asocia cu %1$s și va trece la acesta.</string>
+    <string name="app_pairing_confirm_try_two">Redcode va încerca %1$s și %2$s și va trece la prima adresă care răspunde.</string>
+    <string name="app_pairing_confirm_try_many">Redcode va încerca %1$s și %2$s și va trece la prima adresă care răspunde.</string>
     <string name="app_pairing_confirm_replaces">%1$s Datele de autentificare salvate pentru %2$s pot fi înlocuite.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Conectat la %1$s</string>
-    <string name="app_pairing_invalid_code">Acesta nu este un cod de asociere OpenCode. Rulează opencode pair --remote pe computer, apoi scanează codul QR sau lipește linkul afișat.</string>
+    <string name="app_pairing_invalid_code">Acesta nu este un cod de asociere Redcode. Rulează opencode pair --remote pe computer, apoi scanează codul QR sau lipește linkul afișat.</string>
     <string name="app_pairing_unusable_address">Nu s-a putut folosi adresa „%1$s” din acest cod de asociere: %2$s.</string>
     <string name="app_pairing_loopback">Serverul acceptă conexiuni doar pe localhost, deci acest %1$s nu îl poate accesa. Rulează în schimb opencode pair --remote pe computer, pentru a te conecta din orice rețea.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">folosit ultima dată</string>
-    <string name="app_server_form_hint_new">Pentru asociere, lipește linkul afișat de `opencode pair --remote` sau folosește adresa și parola serverului OpenCode. Numele de utilizator este de obicei opencode.</string>
+    <string name="app_server_form_hint_new">Pentru asociere, lipește linkul afișat de `opencode pair --remote` sau folosește adresa și parola serverului Redcode. Numele de utilizator este de obicei opencode.</string>
     <string name="app_server_form_hint_edit_paired">Modificările se salvează când serverul se conectează. Acest server a fost asociat, deci parola sa este un token de sesiune; scanează un cod de asociere nou în loc să o schimbi.</string>
     <string name="app_server_form_hint_edit">Modificările se salvează când serverul se conectează.</string>
 </resources>

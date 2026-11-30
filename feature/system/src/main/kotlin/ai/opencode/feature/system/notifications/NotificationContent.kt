@@ -14,7 +14,7 @@ import kotlinx.serialization.json.jsonObject
  */
 object NotificationContent {
     const val ENVELOPE_KEY = "opencode"
-    const val PLACEHOLDER_TITLE = "OpenCode"
+    const val PLACEHOLDER_TITLE = "Redcode"
     val PLACEHOLDER_BODY: String get() = localized(R.string.system_notification_placeholder_body)
 
     /** The v2 fields as they arrived, not yet authenticated. */

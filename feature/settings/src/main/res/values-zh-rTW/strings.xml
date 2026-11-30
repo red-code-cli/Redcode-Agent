@@ -53,8 +53,8 @@
     <string name="settings_notifications_level_all">一切</string>
     <string name="settings_notifications_level_attention">僅在需要我處理時</string>
     <string name="settings_notifications_off_footer">在工作階段完成、提出問題或需要權限時收到通知。</string>
-    <string name="settings_notifications_blocked_footer">已在 Android 設定中關閉 OpenCode 的通知。</string>
-    <string name="settings_notifications_unsupported_footer">此伺服器不支援通知。請更新電腦上的 OpenCode。</string>
+    <string name="settings_notifications_blocked_footer">已在 Android 設定中關閉 Redcode 的通知。</string>
+    <string name="settings_notifications_unsupported_footer">此伺服器不支援通知。請更新電腦上的 Redcode。</string>
     <string name="settings_notifications_open_android_settings">開啟 Android 設定</string>
 
     <!-- Sessions -->
@@ -77,9 +77,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">委派者</string>
     <string name="settings_delegator_other_server_note">「%1$s」位於其他伺服器。請選擇這台伺服器上的工作階段，或切換伺服器。</string>
-    <string name="settings_delegator_mode_footer">內建模式透過 OpenAI 執行，不使用工作階段。OpenCode 工作階段模式則在你伺服器上的工作階段中執行。</string>
+    <string name="settings_delegator_mode_footer">內建模式透過 OpenAI 執行，不使用工作階段。Redcode 工作階段模式則在你伺服器上的工作階段中執行。</string>
     <string name="settings_delegator_built_in">內建</string>
-    <string name="settings_delegator_opencode_session">OpenCode 工作階段</string>
+    <string name="settings_delegator_opencode_session">Redcode 工作階段</string>
     <string name="settings_delegator_target_header">目標工作階段</string>
     <string name="settings_delegator_target_footer">「自動」會使用此伺服器上的「語音」工作階段。「目前檢視的工作階段」則使用畫面上的工作階段。</string>
     <string name="settings_delegator_automatic">自動</string>
@@ -209,5 +209,5 @@
     <string name="settings_pairing_nothing_to_paste_message">剪貼簿中沒有配對連結。請複製 opencode pair 顯示的連結，再試一次。</string>
     <string name="settings_pairing_point_camera">將相機對準 QR 碼</string>
     <string name="settings_pairing_paste_link">貼上配對連結</string>
-    <string name="settings_pairing_computer_hint">在電腦上開啟 OpenCode 的「設定 → 配對」，或在終端機執行 %1$s。</string>
+    <string name="settings_pairing_computer_hint">在電腦上開啟 Redcode 的「設定 → 配對」，或在終端機執行 %1$s。</string>
 </resources>

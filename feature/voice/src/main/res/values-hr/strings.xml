@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Pozivi</string>
-    <string name="voice_notification_channel_description">OpenCode pozivi u tijeku</string>
+    <string name="voice_notification_channel_description">Redcode pozivi u tijeku</string>
     <string name="voice_notification_connecting">Povezivanje…</string>
     <string name="voice_notification_reconnecting">Ponovno povezivanje…</string>
     <string name="voice_notification_call_ended">Poziv je završen</string>
@@ -99,7 +99,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Spremno</string>
     <string name="voice_provider_state_no_key">Nema ključa</string>
-    <string name="voice_provider_state_needs_update">Ažuriraj OpenCode</string>
+    <string name="voice_provider_state_needs_update">Ažuriraj Redcode</string>
     <string name="voice_provider_state_offline">Izvan mreže</string>
     <string name="voice_provider_place_phone">Ovaj telefon</string>
     <string name="voice_provider_brand_openai_account">Vaš OpenAI račun</string>
@@ -112,14 +112,14 @@
     <string name="voice_key_source_server_row_title">Ključ na vašem poslužitelju</string>
     <string name="voice_key_source_phone_footer">Pozivi koriste vaš ključ za OpenAI ili xAI.</string>
     <string name="voice_key_source_server_footer">Pozivi koriste ključ za %1$s s vašeg poslužitelja.</string>
-    <string name="voice_key_source_opencode_footer">Pozivi se naplaćuju vašem radnom prostoru u OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Pozivi se naplaćuju vašem radnom prostoru u Redcode Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Postavi na ovom telefonu</string>
     <string name="voice_fix_choose_provider">Odaberite pružatelja usluga</string>
-    <string name="voice_fix_update_opencode">Ažuriraj OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s treba noviji OpenCode za glasovne pozive.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Vaš poslužitelj treba noviji OpenCode za glasovne pozive.</string>
+    <string name="voice_fix_update_opencode">Ažuriraj Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s treba noviji Redcode za glasovne pozive.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Vaš poslužitelj treba noviji Redcode za glasovne pozive.</string>
     <string name="voice_diagnosis_no_key">%1$s nema ključ za glasovne pozive.</string>
     <string name="voice_diagnosis_your_server_no_key">Vaš poslužitelj nema ključ za glasovne pozive.</string>
     <string name="voice_diagnosis_unreachable">Nije moguće povezati se s %1$s.</string>
@@ -133,7 +133,7 @@
     <string name="voice_error_microphone_denied">Dopustite pristup mikrofonu u postavkama za razgovor sa svojom sesijom.</string>
     <string name="voice_error_audio_format_unavailable">Zvučni format uređaja nije podržan.</string>
     <string name="voice_error_audio_engine_rejected">Nije moguće pokrenuti zvuk poziva. Pokušajte ponovno za trenutak.</string>
-    <string name="voice_error_server_unsupported">Ovaj poslužitelj treba noviji OpenCode za glasovne pozive</string>
+    <string name="voice_error_server_unsupported">Ovaj poslužitelj treba noviji Redcode za glasovne pozive</string>
     <string name="voice_error_invalid_server_url">Nije moguće pokrenuti glasovni razgovor: unesite valjani HTTP ili HTTPS URL poslužitelja.</string>
     <string name="voice_error_invalid_response">Nije moguće pokrenuti glasovni razgovor: poslužitelj je vratio nevažeći odgovor.</string>
     <string name="voice_error_start_voice_detail">Nije moguće pokrenuti glasovni razgovor: %1$s</string>
@@ -179,8 +179,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Sesija</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live prenosi zadatke izravno sesiji na zaslonu. Odaberite OpenAI kao pružatelja glasovnih usluga da biste koristili OpenCode sesiju.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s prenosi zadatke izravno sesiji na zaslonu. Promijenite glasovni model na GPT-Live da biste koristili OpenCode sesiju.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live prenosi zadatke izravno sesiji na zaslonu. Odaberite OpenAI kao pružatelja glasovnih usluga da biste koristili Redcode sesiju.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s prenosi zadatke izravno sesiji na zaslonu. Promijenite glasovni model na GPT-Live da biste koristili Redcode sesiju.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>

@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Programma amallary we salgylanmalar</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Google Assistant programma amallaryndan, programma salgylanmalaryndan ýa-da çalt sazlamalardan jaň ýa-da sessiýa başladyň, ýa-da habar iberiň.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Soňky sessiýalaryňyzy görmek üçin programmanyň nyşanyny basyp saklaň.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google, OpenCode-da sesli jaň başlat” diýiň</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google, Redcode-da sesli jaň başlat” diýiň</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Ýagdaý şary</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Paýlaşma panelinden iberiň</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Islendik zady OpenCode bilen paýlaşyň, sessiýa saýlaň, habar goşuň we programmany açman iberiň.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Islendik zady Redcode bilen paýlaşyň, sessiýa saýlaň, habar goşuň we programmany açman iberiň.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Soňky sessiýalaryňyz paýlaşma paneliniň ýokarky hatarynda görünýär.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON faýllary we eksport edilen maglumatlar atlary üýtgedilmän faýl hökmünde goşulýar.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«OpenCode-da dowam et» paýlaşan zadyňyzy habar meýdançasyna ýerleşdirip, sessiýany açýar.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«Redcode-da dowam et» paýlaşan zadyňyzy habar meýdançasyna ýerleşdirip, sessiýany açýar.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Iberip bolmasa, «Soň iber» ony programmany indiki gezek açanyňyzda iberýär.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Ekran suratyny OpenCode bilen paýlaşyň, sorag ýazyň we «Iber» düwmesine basyň</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Ekran suratyny Redcode bilen paýlaşyň, sorag ýazyň we «Iber» düwmesine basyň</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Klawiatura gapdal panel bilen süýşýär</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Jaň başla arkaly saýlan ýa-da täze sessiýaňyzda jaň edip bilersiňiz. Üýtgetmeseňiz, iň soňky gören sessiýaňyzda jaň başlanýar.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Berkidilen we soňky sessiýalaryňyzdan saýlaň; düwmede sessiýanyň häzirki ady görkezilýär.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Düwmeler diňe programmany açýar: siz gepleýänçäňiz ýa-da ýazýançaňyz hiç zat iberilmeýär.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Çalt sazlamalary açyň, Redaktirläň düwmesine basyň we OpenCode programmasynyň Sessiýany aç düwmesini ýerine süýşüriň</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Çalt sazlamalary açyň, Redaktirläň düwmesine basyň we Redcode programmasynyň Sessiýany aç düwmesini ýerine süýşüriň</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Klawiatura sazlamalary ýapmaýar</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Açylyşda ýaýylma</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Programma täzeden açylanda OpenCode nyşany kiçelip, soň ýaýylyp sessiýaňyzy açýar.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Programma täzeden açylanda Redcode nyşany kiçelip, soň ýaýylyp sessiýaňyzy açýar.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Sessiýany süýräp berkidiň</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Göçürme buferi boş wagty goýjak bolsaňyz, bu «Goý» düwmesiniň ýanynda aýdylýar. Başlangyç sazlama indi ýarym minutda uzakdan birikmegi wada bermeýär.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">OpenCode programmasyndan jübütleşdiriň</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Başlangyç ekran kompýuteriňizdäki OpenCode programmasynyň Sazlamalar → Jübütleşdiriş bölümine ýa-da terminaldaky /pair buýrugyna ugrukdyrýar. OpenCode entek ýok bolsa, gurnama buýrugyny hem görkezýär.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Redcode programmasyndan jübütleşdiriň</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Başlangyç ekran kompýuteriňizdäki Redcode programmasynyň Sazlamalar → Jübütleşdiriş bölümine ýa-da terminaldaky /pair buýrugyna ugrukdyrýar. Redcode entek ýok bolsa, gurnama buýrugyny hem görkezýär.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Sessiýa baglanyşyklary</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">ID-sini göçürmek üçin basyp saklaň.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Bu serweriň tanamaýan ID-si gysgaldylyp görkezilýär.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Agentden başga sessiýany ID-si boýunça görkezmegini soraň, soň adyna basyň.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Iň soňky bäş OpenCode sessiýamy sessiýa ID-leri bilen sanap ber.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Iň soňky bäş Redcode sessiýamy sessiýa ID-leri bilen sanap ber.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Planşetlerde birnäçe penjire</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Ýönekeý açylyş</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode ýönekeý ekran bilen açylýar we sessiýa taýýar bolansoň, ýükleme animasiýasyz göni oňa geçýär.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode ýönekeý ekran bilen açylýar we sessiýa taýýar bolansoň, ýükleme animasiýasyz göni oňa geçýär.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Has ýumşak jaň sesleri</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live açarlary</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live jaňlary öz OpenAI açaryňyzy, serweriňiziň OpenAI açaryny ýa-da onuň OpenCode Console baglanyşygyny ulanyp biler.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live jaňlary öz OpenAI açaryňyzy, serweriňiziň OpenAI açaryny ýa-da onuň Redcode Console baglanyşygyny ulanyp biler.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Galan ýeriňizden dowam ediň</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Garşylama syny</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Ilkinji açylyşdaky täze garşylamada OpenCode noutbukda işleýär, telefon bolsa ony ugrukdyrýar. Soň bir ädimde jübütleşdirilýär. Görmek üçin Sazlamalar › Synag › Gapdal panel bölüminde Garşylama synyny açyp, Garşylamany görkez düwmesine basyň. Ýapsaňyz, öňki ýeriňize dolanarsyňyz.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Ilkinji açylyşdaky täze garşylamada Redcode noutbukda işleýär, telefon bolsa ony ugrukdyrýar. Soň bir ädimde jübütleşdirilýär. Görmek üçin Sazlamalar › Synag › Gapdal panel bölüminde Garşylama synyny açyp, Garşylamany görkez düwmesine basyň. Ýapsaňyz, öňki ýeriňize dolanarsyňyz.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Habar ýazanda tekst saýlamak</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Has durnukly serwer baglanyşyklary</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode serweriň ähli salgylaryny birden barlap, ilkinji jogap berenini ulanýar. Şonuň üçin öýden çykanyňyzda VPN-i öçürip-ýakmazdan täzeden birigýär.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode serweriň ähli salgylaryny birden barlap, ilkinji jogap berenini ulanýar. Şonuň üçin öýden çykanyňyzda VPN-i öçürip-ýakmazdan täzeden birigýär.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Öý toruňyzda işlän salgy indi başga ýerlerde hemişe ilkinji synanyşylýan salgy däl.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Gysga wagtlyk arakesme, telefonyň gulpuny açmak ýa-da Çalt sazlamalary aşak çekmek indi duýduryşy ýalpyldatmaýar. Täzeden birikýär ýazgysy birnäçe sekuntdan, Oflayn bolsa takmynan 12 sekuntdan, telefonda tor ýok bolsa 4 sekuntdan görünýär.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale arkaly jübütleşdirilen serwerde sessiýa açykka Wi-Fi-y öçüriň we işlemegi dowam ediň</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Serweriňiziň açarlary bilen jaňlar</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Serwer sesi indi hemmeler üçin işledilen, aýratyn düwmesi ýok. Jaňlar OpenCode serweriňiziň açarlaryny ulanyp bilýär, şonuň üçin bu telefona aýratyn OpenAI açary gerek däl.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Serwer sesi indi hemmeler üçin işledilen, aýratyn düwmesi ýok. Jaňlar Redcode serweriňiziň açarlaryny ulanyp bilýär, şonuň üçin bu telefona aýratyn OpenAI açary gerek däl.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Awtomatik saýlamak işledilende, jaňlar ilki häzirki serweriňizi, soň bu telefondaky OpenAI açaryňyzy, soňra bolsa ýatda saklanan başga bir taýýar serweri ulanýar.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Bu telefonda-da, serweriňizde-de OpenAI açary bar bolsa, jaňlar indi serweriň açaryny ulanýar. Özüňiziňkini ulanmagy dowam etmek üçin Ses üpjün edijisi bölüminde Siziň OpenAI hasabyňyzy açyň we Jaňlar üçin ulan düwmesine basyň.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini açary bolan serwerlerde Gemini Live hem indi üpjün ediji hökmünde elýeterli.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Täze sessiýalar bellenen modeliňizi ulanýar</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Täze sessiýalar öňki sessiýanyň modelinde däl-de, OpenCode-da bellenen modeliňizde, onuň üçin soňky saýlan pikirleniş derejäňizde başlanýar.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Täze sessiýalar öňki sessiýanyň modelinde däl-de, Redcode-da bellenen modeliňizde, onuň üçin soňky saýlan pikirleniş derejäňizde başlanýar.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Jogaby gelýärkä açyň</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Görkezilişi üýtgetmeli ekranyňyzda sägindiriň, gerekli ýeri tegelekläň we garalamaňyza goşuň.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">OpenCode Console-dan atly serwerler</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Console arkaly jübütleşdiren serweriňiz öz ady bilen, meselem, “Anomaly Box” ady bilen goşulýar.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Redcode Console-dan atly serwerler</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Redcode Console arkaly jübütleşdiren serweriňiz öz ady bilen, meselem, “Anomaly Box” ady bilen goşulýar.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Sessiýanyň mediasy</string>

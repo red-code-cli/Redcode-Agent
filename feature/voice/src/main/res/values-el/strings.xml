@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Κλήσεις</string>
-    <string name="voice_notification_channel_description">Κλήσεις OpenCode σε εξέλιξη</string>
+    <string name="voice_notification_channel_description">Κλήσεις Redcode σε εξέλιξη</string>
     <string name="voice_notification_connecting">Σύνδεση…</string>
     <string name="voice_notification_reconnecting">Επανασύνδεση…</string>
     <string name="voice_notification_call_ended">Η κλήση τερματίστηκε</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Έτοιμο</string>
     <string name="voice_provider_state_no_key">Χωρίς κλειδί</string>
-    <string name="voice_provider_state_needs_update">Ενημέρωση OpenCode</string>
+    <string name="voice_provider_state_needs_update">Ενημέρωση Redcode</string>
     <string name="voice_provider_state_offline">Εκτός σύνδεσης</string>
     <string name="voice_provider_place_phone">Αυτό το κινητό</string>
     <string name="voice_provider_brand_openai_account">Ο λογαριασμός σας OpenAI</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">Κλειδί στον διακομιστή σας</string>
     <string name="voice_key_source_phone_footer">Οι κλήσεις χρησιμοποιούν το δικό σας κλειδί OpenAI ή xAI.</string>
     <string name="voice_key_source_server_footer">Οι κλήσεις χρησιμοποιούν το κλειδί %1$s του διακομιστή σας.</string>
-    <string name="voice_key_source_opencode_footer">Οι κλήσεις χρεώνονται στον χώρο εργασίας σας στο OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Οι κλήσεις χρεώνονται στον χώρο εργασίας σας στο Redcode Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Ρύθμιση σε αυτό το κινητό</string>
     <string name="voice_fix_choose_provider">Επιλογή παρόχου</string>
-    <string name="voice_fix_update_opencode">Ενημέρωση OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s: Απαιτείται νεότερη έκδοση του OpenCode για φωνητικές κλήσεις.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Ο διακομιστής σας χρειάζεται νεότερη έκδοση του OpenCode για φωνητικές κλήσεις.</string>
+    <string name="voice_fix_update_opencode">Ενημέρωση Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s: Απαιτείται νεότερη έκδοση του Redcode για φωνητικές κλήσεις.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Ο διακομιστής σας χρειάζεται νεότερη έκδοση του Redcode για φωνητικές κλήσεις.</string>
     <string name="voice_diagnosis_no_key">%1$s: Δεν υπάρχει κλειδί για φωνητικές κλήσεις.</string>
     <string name="voice_diagnosis_your_server_no_key">Ο διακομιστής σας δεν έχει κλειδί για φωνητικές κλήσεις.</string>
     <string name="voice_diagnosis_unreachable">Αδυναμία σύνδεσης με %1$s.</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">Επιτρέψτε την πρόσβαση στο μικρόφωνο από τις Ρυθμίσεις για να μιλήσετε στη συνεδρία σας.</string>
     <string name="voice_error_audio_format_unavailable">Η μορφή ήχου του εξοπλισμού δεν υποστηρίζεται.</string>
     <string name="voice_error_audio_engine_rejected">Αδυναμία έναρξης ήχου κλήσης. Δοκιμάστε ξανά σε λίγο.</string>
-    <string name="voice_error_server_unsupported">Αυτός ο διακομιστής χρειάζεται νεότερη έκδοση του OpenCode για φωνητικές κλήσεις</string>
+    <string name="voice_error_server_unsupported">Αυτός ο διακομιστής χρειάζεται νεότερη έκδοση του Redcode για φωνητικές κλήσεις</string>
     <string name="voice_error_invalid_server_url">Αδυναμία έναρξης φωνής: Εισαγάγετε έγκυρο URL διακομιστή HTTP ή HTTPS.</string>
     <string name="voice_error_invalid_response">Αδυναμία έναρξης φωνής: Ο διακομιστής επέστρεψε μη έγκυρη απάντηση.</string>
     <string name="voice_error_start_voice_detail">Αδυναμία έναρξης φωνής: %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Συνεδρία</string>
-    <string name="voice_delegator_unavailable_gemini">Το Gemini Live αναθέτει απευθείας στη συνεδρία που βλέπετε. Επιλέξτε πάροχο φωνής OpenAI για να χρησιμοποιήσετε μια συνεδρία OpenCode.</string>
-    <string name="voice_delegator_unavailable_engine">Το %1$s αναθέτει απευθείας στη συνεδρία που βλέπετε. Αλλάξτε το μοντέλο φωνής σε GPT-Live για να χρησιμοποιήσετε μια συνεδρία OpenCode.</string>
+    <string name="voice_delegator_unavailable_gemini">Το Gemini Live αναθέτει απευθείας στη συνεδρία που βλέπετε. Επιλέξτε πάροχο φωνής OpenAI για να χρησιμοποιήσετε μια συνεδρία Redcode.</string>
+    <string name="voice_delegator_unavailable_engine">Το %1$s αναθέτει απευθείας στη συνεδρία που βλέπετε. Αλλάξτε το μοντέλο φωνής σε GPT-Live για να χρησιμοποιήσετε μια συνεδρία Redcode.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$dδ</string>

@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">ສະແກນລະຫັດຈັບຄູ່</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">ໃນຄອມພິວເຕີ, ເປີດ OpenCode ແລ້ວໄປທີ່ ການຕັ້ງຄ່າ → ການຈັບຄູ່ ຫຼື ແລ່ນ opencode pair --remote ໃນສະຖານີ. ຈາກນັ້ນສະແກນລະຫັດດ້ວຍ %1$s ນີ້.</string>
-    <string name="app_setup_install_title">ຍັງບໍ່ມີ OpenCode ເທື່ອບໍ?</string>
+    <string name="app_setup_instructions">ໃນຄອມພິວເຕີ, ເປີດ Redcode ແລ້ວໄປທີ່ ການຕັ້ງຄ່າ → ການຈັບຄູ່ ຫຼື ແລ່ນ opencode pair --remote ໃນສະຖານີ. ຈາກນັ້ນສະແກນລະຫັດດ້ວຍ %1$s ນີ້.</string>
+    <string name="app_setup_install_title">ຍັງບໍ່ມີ Redcode ເທື່ອບໍ?</string>
     <string name="app_setup_other_ways_to_install">ວິທີຕິດຕັ້ງອື່ນໆ</string>
     <string name="app_setup_terminal_title">ຫຼື ແລ່ນຄຳສັ່ງນີ້ໃນສະຖານີ</string>
     <string name="app_setup_terminal_detail">ໃຊ້ໄດ້ຈາກທຸກເຄືອຂ່າຍ.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">ຈັບຄູ່ກັບ %1$s ບໍ?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode ຈະລອງ %1$s ແລ້ວສະຫຼັບໄປໃຊ້ທີ່ຢູ່ທຳອິດທີ່ຕອບກັບ.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode ຈະຈັບຄູ່ກັບ %1$s ແລ້ວສະຫຼັບໄປໃຊ້.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode ຈະລອງ %1$s ແລະ %2$s ແລ້ວສະຫຼັບໄປໃຊ້ທີ່ຢູ່ທຳອິດທີ່ຕອບກັບ.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode ຈະລອງ %1$s ແລະ %2$s ແລ້ວສະຫຼັບໄປໃຊ້ທີ່ຢູ່ທຳອິດທີ່ຕອບກັບ.</string>
+    <string name="app_pairing_confirm_try_one">Redcode ຈະລອງ %1$s ແລ້ວສະຫຼັບໄປໃຊ້ທີ່ຢູ່ທຳອິດທີ່ຕອບກັບ.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode ຈະຈັບຄູ່ກັບ %1$s ແລ້ວສະຫຼັບໄປໃຊ້.</string>
+    <string name="app_pairing_confirm_try_two">Redcode ຈະລອງ %1$s ແລະ %2$s ແລ້ວສະຫຼັບໄປໃຊ້ທີ່ຢູ່ທຳອິດທີ່ຕອບກັບ.</string>
+    <string name="app_pairing_confirm_try_many">Redcode ຈະລອງ %1$s ແລະ %2$s ແລ້ວສະຫຼັບໄປໃຊ້ທີ່ຢູ່ທຳອິດທີ່ຕອບກັບ.</string>
     <string name="app_pairing_confirm_replaces">%1$s ຂໍ້ມູນເຂົ້າລະບົບທີ່ບັນທຶກໄວ້ສຳລັບ %2$s ອາດຖືກແທນທີ່.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">ເຊື່ອມຕໍ່ກັບ %1$s ແລ້ວ</string>
-    <string name="app_pairing_invalid_code">ນັ້ນບໍ່ແມ່ນລະຫັດຈັບຄູ່ OpenCode. ແລ່ນ opencode pair --remote ໃນຄອມພິວເຕີຂອງເຈົ້າ ແລ້ວສະແກນ QR code ຫຼື ວາງລິ້ງທີ່ສະແດງຂຶ້ນ.</string>
+    <string name="app_pairing_invalid_code">ນັ້ນບໍ່ແມ່ນລະຫັດຈັບຄູ່ Redcode. ແລ່ນ opencode pair --remote ໃນຄອມພິວເຕີຂອງເຈົ້າ ແລ້ວສະແກນ QR code ຫຼື ວາງລິ້ງທີ່ສະແດງຂຶ້ນ.</string>
     <string name="app_pairing_unusable_address">ໃຊ້ “%1$s” ຈາກລະຫັດຈັບຄູ່ນີ້ບໍ່ໄດ້: ມັນ%2$s.</string>
     <string name="app_pairing_loopback">ເຊີບເວີນັ້ນຮັບການເຊື່ອມຕໍ່ຜ່ານ localhost ເທົ່ານັ້ນ, %1$s ນີ້ຈຶ່ງເຂົ້າເຖິງບໍ່ໄດ້. ໃຫ້ແລ່ນ opencode pair --remote ໃນຄອມພິວເຕີຂອງເຈົ້າແທນ ເພື່ອໃຊ້ໄດ້ຈາກທຸກເຄືອຂ່າຍ.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ໃຊ້ງານຫຼ້າສຸດ</string>
-    <string name="app_server_form_hint_new">ວາງລິ້ງທີ່ `opencode pair --remote` ສະແດງເພື່ອຈັບຄູ່ ຫຼື ໃຊ້ທີ່ຢູ່ ແລະ ລະຫັດຜ່ານຂອງເຊີບເວີ OpenCode ຂອງເຈົ້າ. ຊື່ຜູ້ໃຊ້ສ່ວນໃຫຍ່ແມ່ນ opencode.</string>
+    <string name="app_server_form_hint_new">ວາງລິ້ງທີ່ `opencode pair --remote` ສະແດງເພື່ອຈັບຄູ່ ຫຼື ໃຊ້ທີ່ຢູ່ ແລະ ລະຫັດຜ່ານຂອງເຊີບເວີ Redcode ຂອງເຈົ້າ. ຊື່ຜູ້ໃຊ້ສ່ວນໃຫຍ່ແມ່ນ opencode.</string>
     <string name="app_server_form_hint_edit_paired">ການປ່ຽນແປງຈະຖືກບັນທຶກເມື່ອເຊີບເວີນີ້ເຊື່ອມຕໍ່. ເຊີບເວີນີ້ເຄີຍຈັບຄູ່ແລ້ວ, ລະຫັດຜ່ານຈຶ່ງເປັນໂທເຄັນເຊດຊັນ; ໃຫ້ສະແກນລະຫັດຈັບຄູ່ໃໝ່ແທນການປ່ຽນມັນ.</string>
     <string name="app_server_form_hint_edit">ການປ່ຽນແປງຈະຖືກບັນທຶກເມື່ອເຊີບເວີນີ້ເຊື່ອມຕໍ່.</string>
 </resources>

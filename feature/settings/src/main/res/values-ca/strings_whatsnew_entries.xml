@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Accions i dreceres de l\'aplicació</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Inicia una trucada o una sessió, o envia un missatge, des de les accions d\'aplicacions de l\'Assistent de Google, les dreceres de l\'aplicació o la configuració ràpida.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Mantén premuda la icona de l\'aplicació per veure les sessions recents.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Digues «Hey Google, inicia una trucada de veu a OpenCode»</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Digues «Hey Google, inicia una trucada de veu a Redcode»</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Esfera d\'estat</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Envia des del menú de compartir</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Comparteix qualsevol cosa amb OpenCode, tria una sessió, afegeix un missatge i envia-ho sense obrir l\'aplicació.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Comparteix qualsevol cosa amb Redcode, tria una sessió, afegeix un missatge i envia-ho sense obrir l\'aplicació.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Les sessions recents apareixen a la primera fila del menú de compartir.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">Els fitxers JSON i les exportacions s\'adjunten com a fitxers amb els noms intactes.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Continua a OpenCode obre la sessió amb el que has compartit al quadre de missatge.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Continua a Redcode obre la sessió amb el que has compartit al quadre de missatge.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Si no es pot enviar, Envia més tard ho envia el pròxim cop que obris l\'aplicació.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Comparteix una captura de pantalla amb OpenCode, escriu una pregunta i toca Envia</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Comparteix una captura de pantalla amb Redcode, escriu una pregunta i toca Envia</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">El teclat llisca amb el panell lateral</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Inicia una trucada permet trucar a una sessió que triïs o a una de nova. Si no ho canvies, truca a l\'última sessió que has vist.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Tria entre les sessions fixades i recents; el botó mostra el títol actual de la sessió.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Els botons només obren l\'aplicació: no s\'envia res fins que parles o escrius.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Obre la configuració ràpida, toca Edita i arrossega el botó Obre la sessió d\'OpenCode al seu lloc</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Obre la configuració ràpida, toca Edita i arrossega el botó Obre la sessió d\'Redcode al seu lloc</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">La configuració, sense el teclat al damunt</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Animació d\'inici</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Quan obres l\'aplicació des de zero, el logotip d\'OpenCode es contrau i s\'expandeix per donar pas a la sessió.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Quan obres l\'aplicació des de zero, el logotip d\'Redcode es contrau i s\'expandeix per donar pas a la sessió.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Arrossega una sessió per fixar-la</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Si proves d’enganxar amb el porta-retalls buit, s’indica al costat d’«Enganxa», i la configuració ja no promet accés remot en mig minut.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Aparella des de l’aplicació OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">La pantalla de benvinguda t’indica que vagis a Configuració → Aparellament a l’OpenCode de l’ordinador, o que facis servir /pair al terminal, i inclou l’ordre d’instal·lació per a qui encara no tingui OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Aparella des de l’aplicació Redcode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">La pantalla de benvinguda t’indica que vagis a Configuració → Aparellament a l’Redcode de l’ordinador, o que facis servir /pair al terminal, i inclou l’ordre d’instal·lació per a qui encara no tingui Redcode.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Enllaços a sessions</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Mantén-ne premut un per copiar-ne l’ID.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Si el servidor no reconeix un ID, es mostra escurçat.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Demana a l’agent que esmenti una altra sessió pel seu ID i toca’n el títol.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Llista les meves cinc sessions més recents d’OpenCode amb els seus ID de sessió.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Llista les meves cinc sessions més recents d’Redcode amb els seus ID de sessió.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Diverses finestres en tauletes</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Inici senzill</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode s’obre amb una pantalla senzilla i passa directament a la teva sessió tan bon punt està a punt, sense animació de càrrega.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode s’obre amb una pantalla senzilla i passa directament a la teva sessió tan bon punt està a punt, sense animació de càrrega.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Sons de trucada més suaus</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">Tecles de GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Les trucades de GPT-Live poden fer servir la teva tecla d\'OpenAI, la del servidor o la seva connexió a OpenCode Console.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Les trucades de GPT-Live poden fer servir la teva tecla d\'OpenAI, la del servidor o la seva connexió a Redcode Console.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Reprèn on ho vas deixar</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Vista prèvia de la benvinguda</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">La nova benvinguda inicial mostra OpenCode treballant en un portàtil mentre un mòbil el dirigeix, i després permet aparellar-los en un sol pas. Activa Vista prèvia de la benvinguda a Configuració › Experimental › Panell lateral i toca Mostra la benvinguda per veure-la; en tancar-la, tornaràs on eres.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">La nova benvinguda inicial mostra Redcode treballant en un portàtil mentre un mòbil el dirigeix, i després permet aparellar-los en un sol pas. Activa Vista prèvia de la benvinguda a Configuració › Experimental › Panell lateral i toca Mostra la benvinguda per veure-la; en tancar-la, tornaràs on eres.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Selecciona text al redactor</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Connexions al servidor més estables</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode prova totes les adreces d\'un servidor alhora i fa servir la primera que respon, de manera que es reconnecta quan surts de casa sense haver de desactivar i reactivar la VPN.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode prova totes les adreces d\'un servidor alhora i fa servir la primera que respon, de manera que es reconnecta quan surts de casa sense haver de desactivar i reactivar la VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Una adreça que funcionava a la xarxa de casa ja no es prova primer a totes les altres xarxes.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Un tall breu, desbloquejar el mòbil o desplegar la configuració ràpida ja no fa aparèixer un avís fugaç. S\'està reconnectant apareix al cap d\'uns segons, i Sense connexió al cap d\'uns 12, o de 4 si el mòbil no té xarxa.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Amb una sessió oberta en un servidor aparellat amb Tailscale, desactiva la Wi-Fi i continua treballant</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Trucades amb les tecles del servidor</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Veu del servidor ja està activat per a tothom, sense interruptor. Les trucades poden fer servir les tecles del servidor OpenCode, així que aquest mòbil no necessita una tecla OpenAI pròpia.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Veu del servidor ja està activat per a tothom, sense interruptor. Les trucades poden fer servir les tecles del servidor Redcode, així que aquest mòbil no necessita una tecla OpenAI pròpia.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Amb Tria automàticament activat, les trucades fan servir el servidor actual, després la tecla OpenAI d\'aquest mòbil i, finalment, un altre servidor desat que estigui preparat.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Si tant aquest mòbil com el servidor tenen una tecla OpenAI, les trucades ara fan servir la del servidor. Per continuar fent servir la teva, obre El teu compte OpenAI a Proveïdor de veu i toca Fes servir per a les trucades.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live ara també és un proveïdor als servidors amb una tecla de Gemini.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Les noves sessions fan servir el teu model per defecte</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Les noves sessions comencen amb el model que has definit per defecte a OpenCode i l’últim nivell de pensament que hi has triat, en lloc del model de l’última sessió.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Les noves sessions comencen amb el model que has definit per defecte a Redcode i l’últim nivell de pensament que hi has triat, en lloc del model de l’última sessió.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Obre una resposta en curs</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Posa una demostració en pausa a la pantalla que cal canviar, encercla el detall i afegeix-la a l\'esborrany.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Servidors amb nom des d\'OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Els servidors que aparelles des d\'OpenCode Console ja venen amb el seu nom, com ara «Anomaly Box».</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Servidors amb nom des d\'Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Els servidors que aparelles des d\'Redcode Console ja venen amb el seu nom, com ara «Anomaly Box».</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Multimèdia de la sessió</string>

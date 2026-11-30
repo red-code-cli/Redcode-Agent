@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Símtöl</string>
-    <string name="voice_notification_channel_description">OpenCode-símtöl í gangi</string>
+    <string name="voice_notification_channel_description">Redcode-símtöl í gangi</string>
     <string name="voice_notification_connecting">Tengist…</string>
     <string name="voice_notification_reconnecting">Tengist aftur…</string>
     <string name="voice_notification_call_ended">Símtali lokið</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Tilbúið</string>
     <string name="voice_provider_state_no_key">Enginn lykill</string>
-    <string name="voice_provider_state_needs_update">Uppfæra OpenCode</string>
+    <string name="voice_provider_state_needs_update">Uppfæra Redcode</string>
     <string name="voice_provider_state_offline">Ótengdur</string>
     <string name="voice_provider_place_phone">Þessi sími</string>
     <string name="voice_provider_brand_openai_account">OpenAI reikningurinn þinn</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">Lykill á netþjóninum þínum</string>
     <string name="voice_key_source_phone_footer">Símtöl nota þinn eigin OpenAI eða xAI lykil.</string>
     <string name="voice_key_source_server_footer">Símtöl nota %1$s-lykilinn á netþjóninum þínum.</string>
-    <string name="voice_key_source_opencode_footer">Símtöl eru gjaldfærð á vinnusvæðið þitt í OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Símtöl eru gjaldfærð á vinnusvæðið þitt í Redcode Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Setja upp á þessum síma</string>
     <string name="voice_fix_choose_provider">Veldu þjónustuveitu</string>
-    <string name="voice_fix_update_opencode">Uppfæra OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s þarf nýrri útgáfu af OpenCode fyrir raddsímtöl.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Netþjónninn þinn þarf nýrri útgáfu af OpenCode fyrir raddsímtöl.</string>
+    <string name="voice_fix_update_opencode">Uppfæra Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s þarf nýrri útgáfu af Redcode fyrir raddsímtöl.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Netþjónninn þinn þarf nýrri útgáfu af Redcode fyrir raddsímtöl.</string>
     <string name="voice_diagnosis_no_key">%1$s er ekki með lykil fyrir raddsímtöl.</string>
     <string name="voice_diagnosis_your_server_no_key">Netþjónninn þinn er ekki með lykil fyrir raddsímtöl.</string>
     <string name="voice_diagnosis_unreachable">Ekki náðist samband við %1$s.</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">Leyfðu aðgang að hljóðnema í stillingum til að tala við setuna þína.</string>
     <string name="voice_error_audio_format_unavailable">Hljóðsnið tækisins er ekki stutt.</string>
     <string name="voice_error_audio_engine_rejected">Ekki tókst að ræsa símtalshljóð. Reyndu aftur eftir smástund.</string>
-    <string name="voice_error_server_unsupported">Þessi netþjónn þarf nýrri útgáfu af OpenCode fyrir raddsímtöl</string>
+    <string name="voice_error_server_unsupported">Þessi netþjónn þarf nýrri útgáfu af Redcode fyrir raddsímtöl</string>
     <string name="voice_error_invalid_server_url">Ekki tókst að hefja raddsamtal: Sláðu inn gilt HTTP eða HTTPS URL fyrir netþjóninn.</string>
     <string name="voice_error_invalid_response">Ekki tókst að hefja raddsamtal: Netþjónninn skilaði ógildu svari.</string>
     <string name="voice_error_start_voice_detail">Ekki tókst að hefja raddsamtal: %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Seta</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live felur setunni á skjánum verkefni beint. Veldu OpenAI sem raddþjónustuveitu til að nota OpenCode-setu.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s felur setunni á skjánum verkefni beint. Skiptu yfir í GPT-Live sem raddlíkan til að nota OpenCode-setu.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live felur setunni á skjánum verkefni beint. Veldu OpenAI sem raddþjónustuveitu til að nota Redcode-setu.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s felur setunni á skjánum verkefni beint. Skiptu yfir í GPT-Live sem raddlíkan til að nota Redcode-setu.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>

@@ -59,9 +59,9 @@ class VoiceScreenRequestFeature : Reducer<VoiceScreenRequestFeature.State, Voice
         const val callEnded = "The call ended before the user answered the screen request."
         const val busy = "The user is already being asked to share their screen."
         const val otherRequest = "The user is already answering another request on the phone."
-        const val noCall = "Screen sharing works only during a voice call in the OpenCode Android app."
-        const val background = "The OpenCode Android app is in the background, so the user can’t see the screen request."
-        const val covered = "The user has another screen open in the OpenCode Android app, so they can’t see the screen request."
+        const val noCall = "Screen sharing works only during a voice call in the Redcode Android app."
+        const val background = "The Redcode Android app is in the background, so the user can’t see the screen request."
+        const val covered = "The user has another screen open in the Redcode Android app, so they can’t see the screen request."
 
         fun failed(failure: VoiceScreenshotClient.Failure): String = when (failure) {
             VoiceScreenshotClient.Failure.credentials ->
@@ -201,7 +201,7 @@ class VoiceScreenRequestFeature : Reducer<VoiceScreenRequestFeature.State, Voice
 
         /** The line beside the image: what it is, never what's in it. */
         fun caption(capture: VoiceScreenshotClient.Capture): String {
-            val parts = mutableListOf("The user shared the OpenCode Android app's screen")
+            val parts = mutableListOf("The user shared the Redcode Android app's screen")
             if (capture.screen != null) parts.add("screen: ${capture.screen}")
             val style = capture.appearance?.style
             if (style != null) parts.add("$style mode")

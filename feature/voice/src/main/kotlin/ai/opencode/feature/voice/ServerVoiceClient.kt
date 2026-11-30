@@ -258,7 +258,7 @@ sealed class ServerVoiceError(message: String) : Exception(message) {
     override fun fillInStackTrace(): Throwable = this
 
     companion object {
-        const val unsupportedServerNotice = "This server needs a newer OpenCode for voice calls"
+        const val unsupportedServerNotice = "This server needs a newer Redcode for voice calls"
 
         fun fromHTTPResponse(statusCode: Int, data: ByteArray): ServerVoiceError {
             if (statusCode == 404) return UnsupportedRoute

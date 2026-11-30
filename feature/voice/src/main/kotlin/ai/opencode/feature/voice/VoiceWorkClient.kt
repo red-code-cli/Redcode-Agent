@@ -104,7 +104,7 @@ fun ReplyWatch.Outcome.notice(title: String): String = when (this) {
     is ReplyWatch.Outcome.Failed ->
         "The session “$title” stopped with an error on the work you started there: $message. Tell the user briefly what failed."
     is ReplyWatch.Outcome.Unreachable ->
-        "Couldn’t reach the OpenCode server while waiting for “$title” ($message). Tell the user the server connection dropped while waiting on “$title”, and offer to check it again."
+        "Couldn’t reach the Redcode server while waiting for “$title” ($message). Tell the user the server connection dropped while waiting on “$title”, and offer to check it again."
 }
 
 /** A reply as the voice agent gets it: code collapsed, bounded. */
@@ -129,7 +129,7 @@ private fun ReplyWatch.Outcome.backgroundNotice(title: String, work: String): St
         is ReplyWatch.Outcome.Failed ->
             "$started stopped with an error: $message. Tell the user briefly what failed."
         is ReplyWatch.Outcome.Unreachable ->
-            "Couldn’t reach the OpenCode server while waiting for the background work “$work” in “$title” ($message). Tell the user the connection dropped while waiting on it, and offer to check it again."
+            "Couldn’t reach the Redcode server while waiting for the background work “$work” in “$title” ($message). Tell the user the connection dropped while waiting on it, and offer to check it again."
     }
 }
 

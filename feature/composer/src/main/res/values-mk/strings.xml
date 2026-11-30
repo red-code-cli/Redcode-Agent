@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Провери го напишаното или пробај ново пребарување.</string>
     <string name="composer_model_load_failed_title">Не успеа вчитувањето на моделите</string>
     <string name="composer_model_empty_title">Нема модели</string>
-    <string name="composer_model_empty_message">Поврзи провајдер во OpenCode на компјутерот, па обиди се повторно.</string>
+    <string name="composer_model_empty_message">Поврзи провајдер во Redcode на компјутерот, па обиди се повторно.</string>
     <string name="composer_model_unfavorite">Отстрани од омилени</string>
     <string name="composer_model_favorite">Додадете во омилени</string>
     <string name="composer_model_choose_description">Изберете модел</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">Приложена слика %1$d од %2$d</string>
     <string name="composer_photo_viewer_image_format">Слика</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Пристапот до микрофонот е исклучен за OpenCode. Овозможи го во Поставки.</string>
+    <string name="composer_dictation_microphone_denied">Пристапот до микрофонот е исклучен за Redcode. Овозможи го во Поставки.</string>
     <string name="composer_dictation_locale_unsupported">Диктирањето сè уште не е достапно на твојот јазик.</string>
     <string name="composer_dictation_audio_unavailable">Диктирањето не можеше да започне аудио сесија.</string>
     <string name="composer_dictation_recognizer_failed">Не успеа претворањето на диктатот во текст (грешка %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Причина</string>
     <string name="composer_request_failed">Барањето не успеа</string>
     <!-- Location -->
-    <string name="composer_location_denied">Пристапот до локацијата е исклучен за OpenCode. Вклучи го во Поставки.</string>
+    <string name="composer_location_denied">Пристапот до локацијата е исклучен за Redcode. Вклучи го во Поставки.</string>
     <string name="composer_location_unavailable">Не успеа пронаоѓањето на твојата локација.</string>
     <string name="composer_request_yes">Да</string>
     <string name="composer_request_no">Не</string>

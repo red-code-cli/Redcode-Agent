@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Повици</string>
-    <string name="voice_notification_channel_description">Тековни повици со OpenCode</string>
+    <string name="voice_notification_channel_description">Тековни повици со Redcode</string>
     <string name="voice_notification_connecting">Се поврзува…</string>
     <string name="voice_notification_reconnecting">Повторно се поврзува…</string>
     <string name="voice_notification_call_ended">Повикот заврши</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Подготвено</string>
     <string name="voice_provider_state_no_key">Нема клуч</string>
-    <string name="voice_provider_state_needs_update">Ажурирај OpenCode</string>
+    <string name="voice_provider_state_needs_update">Ажурирај Redcode</string>
     <string name="voice_provider_state_offline">Нема врска</string>
     <string name="voice_provider_place_phone">Овој телефон</string>
     <string name="voice_provider_brand_openai_account">Твојата сметка на OpenAI</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">Клуч на твојот сервер</string>
     <string name="voice_key_source_phone_footer">Повиците го користат твојот клуч за OpenAI или xAI.</string>
     <string name="voice_key_source_server_footer">Повиците го користат клучот за %1$s на твојот сервер.</string>
-    <string name="voice_key_source_opencode_footer">Повиците се наплаќаат на твојот работен простор во OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Повиците се наплаќаат на твојот работен простор во Redcode Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Постави на овој телефон</string>
     <string name="voice_fix_choose_provider">Избери провајдер</string>
-    <string name="voice_fix_update_opencode">Ажурирај OpenCode</string>
-    <string name="voice_diagnosis_needs_update">На %1$s му треба понов OpenCode за гласовни повици.</string>
-    <string name="voice_diagnosis_your_server_needs_update">На твојот сервер му треба понов OpenCode за гласовни повици.</string>
+    <string name="voice_fix_update_opencode">Ажурирај Redcode</string>
+    <string name="voice_diagnosis_needs_update">На %1$s му треба понов Redcode за гласовни повици.</string>
+    <string name="voice_diagnosis_your_server_needs_update">На твојот сервер му треба понов Redcode за гласовни повици.</string>
     <string name="voice_diagnosis_no_key">%1$s нема клуч за гласовни повици.</string>
     <string name="voice_diagnosis_your_server_no_key">Твојот сервер нема клуч за гласовни повици.</string>
     <string name="voice_diagnosis_unreachable">Не може да се воспостави врска со %1$s.</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">Дозволи пристап до микрофонот во Поставки за да разговараш со твојата сесија.</string>
     <string name="voice_error_audio_format_unavailable">Аудиоформатот на хардверот не е поддржан.</string>
     <string name="voice_error_audio_engine_rejected">Не успеа вклучувањето на аудиото за повикот. Обиди се повторно за кратко.</string>
-    <string name="voice_error_server_unsupported">На овој сервер му треба понов OpenCode за гласовни повици</string>
+    <string name="voice_error_server_unsupported">На овој сервер му треба понов Redcode за гласовни повици</string>
     <string name="voice_error_invalid_server_url">Не успеа започнувањето на гласовниот повик: внеси важечки HTTP или HTTPS URL на серверот.</string>
     <string name="voice_error_invalid_response">Не успеа започнувањето на гласовниот повик: серверот врати неважечки одговор.</string>
     <string name="voice_error_start_voice_detail">Не успеа започнувањето на гласовниот повик: %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Сесија</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live ги пренесува задачите директно во сесијата на екранот. Избери OpenAI како провајдер за глас за да користиш OpenCode сесија.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s ги пренесува задачите директно во сесијата на екранот. Смени го гласовниот модел на GPT-Live за да користиш OpenCode сесија.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live ги пренесува задачите директно во сесијата на екранот. Избери OpenAI како провајдер за глас за да користиш Redcode сесија.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s ги пренесува задачите директно во сесијата на екранот. Смени го гласовниот модел на GPT-Live за да користиш Redcode сесија.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d с</string>

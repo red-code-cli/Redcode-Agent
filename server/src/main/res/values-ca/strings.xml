@@ -61,13 +61,13 @@
     <string name="server_run_retry_now">%1$s · tornant a provar</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">No s\'ha pogut contactar amb el servidor d\'OpenCode</string>
+    <string name="server_error_unreachable">No s\'ha pogut contactar amb el servidor d\'Redcode</string>
     <string name="server_error_folder_gone">La carpeta ja no existeix</string>
-    <string name="server_error_uploads_unsupported">Aquest servidor no admet fitxers adjunts. Actualitza OpenCode a l\'ordinador.</string>
-    <string name="server_error_archiving_unsupported">Aquest servidor no permet arxivar. Actualitza OpenCode al teu ordinador.</string>
+    <string name="server_error_uploads_unsupported">Aquest servidor no admet fitxers adjunts. Actualitza Redcode a l\'ordinador.</string>
+    <string name="server_error_archiving_unsupported">Aquest servidor no permet arxivar. Actualitza Redcode al teu ordinador.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode no té permís per accedir als dispositius de la xarxa local. Activa Dispositius propers per a OpenCode a Configuració i torna-ho a provar.</string>
+    <string name="server_local_network_denied">Redcode no té permís per accedir als dispositius de la xarxa local. Activa Dispositius propers per a Redcode a Configuració i torna-ho a provar.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sessió sense títol</string>
@@ -112,7 +112,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Aquest codi d\'aparellament ha caducat o ja s\'ha fet servir. Torna a executar `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Aquest servidor no admet enllaços d\'aparellament. Actualitza OpenCode a l\'ordinador o afegeix el servidor manualment.</string>
+    <string name="server_error_pairing_unsupported">Aquest servidor no admet enllaços d\'aparellament. Actualitza Redcode a l\'ordinador o afegeix el servidor manualment.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introdueix un URL de servidor HTTP o HTTPS vàlid.</string>

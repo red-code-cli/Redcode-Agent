@@ -112,7 +112,7 @@
     <string name="composer_model_no_results_message">Skontrolujte preklepy alebo skúste iné hľadanie.</string>
     <string name="composer_model_load_failed_title">Nepodarilo sa načítať modely</string>
     <string name="composer_model_empty_title">Žiadne modely</string>
-    <string name="composer_model_empty_message">Pripojte poskytovateľa v OpenCode na počítači a skúste znova.</string>
+    <string name="composer_model_empty_message">Pripojte poskytovateľa v Redcode na počítači a skúste znova.</string>
     <string name="composer_model_unfavorite">Odstrániť z obľúbených</string>
     <string name="composer_model_favorite">Pridať k obľúbeným</string>
     <string name="composer_model_choose_description">Vybrať model</string>
@@ -185,7 +185,7 @@
     <string name="composer_photo_viewer_image_label">Obrázková príloha %1$d z %2$d</string>
     <string name="composer_photo_viewer_image_format">Obrázok</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Prístup k mikrofónu je pre OpenCode vypnutý. Povoľte ho v nastaveniach.</string>
+    <string name="composer_dictation_microphone_denied">Prístup k mikrofónu je pre Redcode vypnutý. Povoľte ho v nastaveniach.</string>
     <string name="composer_dictation_locale_unsupported">Diktovanie zatiaľ nie je dostupné vo vašom jazyku.</string>
     <string name="composer_dictation_audio_unavailable">Nepodarilo sa spustiť zvukovú reláciu pre diktovanie.</string>
     <string name="composer_dictation_recognizer_failed">Nepodarilo sa prepísať diktovanie (chyba %1$d)</string>
@@ -204,7 +204,7 @@
     <string name="composer_request_reason_description">Dôvod</string>
     <string name="composer_request_failed">Požiadavka zlyhala</string>
     <!-- Location -->
-    <string name="composer_location_denied">Prístup k polohe je pre OpenCode vypnutý. Zapnite ho v nastaveniach.</string>
+    <string name="composer_location_denied">Prístup k polohe je pre Redcode vypnutý. Zapnite ho v nastaveniach.</string>
     <string name="composer_location_unavailable">Nepodarilo sa zistiť vašu polohu.</string>
     <string name="composer_request_yes">Áno</string>
     <string name="composer_request_no">Nie</string>

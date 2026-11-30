@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Agent kiezen</string>
     <string name="core_experiment_hide_models_title">Ongebruikte modellen verbergen</string>
     <string name="core_experiment_background_call_intent_title">Snelkoppeling voor achtergrondoproep</string>
-    <string name="core_experiment_voice_session_delegator_title">OpenCode-sessiedelegatie</string>
+    <string name="core_experiment_voice_session_delegator_title">Redcode-sessiedelegatie</string>
     <string name="core_experiment_share_screen_with_agents_title">Scherm delen met agenten</string>
     <string name="core_experiment_inbox_sidebar_title">Inbox in zijbalk</string>
     <string name="core_experiment_session_live_activity_title">Live sessie-updates</string>

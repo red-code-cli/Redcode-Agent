@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">ზარები</string>
-    <string name="voice_notification_channel_description">OpenCode-ის მიმდინარე ზარები</string>
+    <string name="voice_notification_channel_description">Redcode-ის მიმდინარე ზარები</string>
     <string name="voice_notification_connecting">მიმდინარეობს დაკავშირება…</string>
     <string name="voice_notification_reconnecting">ხელახლა უკავშირდება…</string>
     <string name="voice_notification_call_ended">ზარი დასრულდა</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">მზად არის</string>
     <string name="voice_provider_state_no_key">გასაღები არ არის</string>
-    <string name="voice_provider_state_needs_update">განაახლეთ OpenCode</string>
+    <string name="voice_provider_state_needs_update">განაახლეთ Redcode</string>
     <string name="voice_provider_state_offline">ქსელგარეშე</string>
     <string name="voice_provider_place_phone">ეს ტელეფონი</string>
     <string name="voice_provider_brand_openai_account">თქვენი OpenAI ანგარიში</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">გასაღები თქვენს სერვერზე</string>
     <string name="voice_key_source_phone_footer">ზარებისთვის თქვენი OpenAI ან xAI გასაღები გამოიყენება.</string>
     <string name="voice_key_source_server_footer">ზარებისთვის თქვენს სერვერზე არსებული %1$s-ის გასაღები გამოიყენება.</string>
-    <string name="voice_key_source_opencode_footer">ზარების საფასური თქვენს OpenCode Console სამუშაო სივრცეს ერიცხება.</string>
+    <string name="voice_key_source_opencode_footer">ზარების საფასური თქვენს Redcode Console სამუშაო სივრცეს ერიცხება.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">ამ ტელეფონზე გამართვა</string>
     <string name="voice_fix_choose_provider">აირჩიეთ პროვაიდერი</string>
-    <string name="voice_fix_update_opencode">განაახლეთ OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s-ს ხმოვანი ზარებისთვის OpenCode-ის ახალი ვერსია სჭირდება.</string>
-    <string name="voice_diagnosis_your_server_needs_update">თქვენს სერვერს ხმოვანი ზარებისთვის OpenCode-ის ახალი ვერსია სჭირდება.</string>
+    <string name="voice_fix_update_opencode">განაახლეთ Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s-ს ხმოვანი ზარებისთვის Redcode-ის ახალი ვერსია სჭირდება.</string>
+    <string name="voice_diagnosis_your_server_needs_update">თქვენს სერვერს ხმოვანი ზარებისთვის Redcode-ის ახალი ვერსია სჭირდება.</string>
     <string name="voice_diagnosis_no_key">%1$s-ს ხმოვანი ზარებისთვის გასაღები არ აქვს.</string>
     <string name="voice_diagnosis_your_server_no_key">თქვენს სერვერს ხმოვანი ზარებისთვის გასაღები არ აქვს.</string>
     <string name="voice_diagnosis_unreachable">%1$s-თან დაკავშირება ვერ მოხერხდა.</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">სესიასთან სასაუბროდ პარამეტრებში მიკროფონზე წვდომა დაუშვით.</string>
     <string name="voice_error_audio_format_unavailable">აუდიომოწყობილობის ფორმატი მხარდაჭერილი არ არის.</string>
     <string name="voice_error_audio_engine_rejected">ზარის აუდიო ვერ ჩაირთო. ცოტა ხანში ხელახლა სცადეთ.</string>
-    <string name="voice_error_server_unsupported">ამ სერვერს ხმოვანი ზარებისთვის OpenCode-ის ახალი ვერსია სჭირდება</string>
+    <string name="voice_error_server_unsupported">ამ სერვერს ხმოვანი ზარებისთვის Redcode-ის ახალი ვერსია სჭირდება</string>
     <string name="voice_error_invalid_server_url">ხმა ვერ ჩაირთო: შეიყვანეთ სერვერის სწორი HTTP ან HTTPS URL.</string>
     <string name="voice_error_invalid_response">ხმა ვერ ჩაირთო: სერვერმა არასწორი პასუხი დააბრუნა.</string>
     <string name="voice_error_start_voice_detail">ხმა ვერ ჩაირთო: %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">სესია</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live დავალებებს პირდაპირ ეკრანზე გახსნილ სესიას გადასცემს. OpenCode სესიის გამოსაყენებლად აირჩიეთ OpenAI ხმის პროვაიდერი.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s დავალებებს პირდაპირ ეკრანზე გახსნილ სესიას გადასცემს. OpenCode სესიის გამოსაყენებლად შეცვალეთ ხმის მოდელი GPT-Live-ით.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live დავალებებს პირდაპირ ეკრანზე გახსნილ სესიას გადასცემს. Redcode სესიის გამოსაყენებლად აირჩიეთ OpenAI ხმის პროვაიდერი.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s დავალებებს პირდაპირ ეკრანზე გახსნილ სესიას გადასცემს. Redcode სესიის გამოსაყენებლად შეცვალეთ ხმის მოდელი GPT-Live-ით.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$dწმ</string>

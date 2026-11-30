@@ -67,13 +67,13 @@
     <string name="server_run_retry_now">%1$s · opakuje sa</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Nepodarilo sa spojiť so serverom OpenCode</string>
+    <string name="server_error_unreachable">Nepodarilo sa spojiť so serverom Redcode</string>
     <string name="server_error_folder_gone">Priečinok už neexistuje</string>
-    <string name="server_error_uploads_unsupported">Tento server nepodporuje súborové prílohy. Aktualizujte OpenCode v počítači.</string>
-    <string name="server_error_archiving_unsupported">Tento server nepodporuje archiváciu. Aktualizujte OpenCode v počítači.</string>
+    <string name="server_error_uploads_unsupported">Tento server nepodporuje súborové prílohy. Aktualizujte Redcode v počítači.</string>
+    <string name="server_error_archiving_unsupported">Tento server nepodporuje archiváciu. Aktualizujte Redcode v počítači.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode nemá povolený prístup k zariadeniam v miestnej sieti. V nastaveniach povoľte pre OpenCode zariadenia v okolí a skúste znova.</string>
+    <string name="server_local_network_denied">Redcode nemá povolený prístup k zariadeniam v miestnej sieti. V nastaveniach povoľte pre Redcode zariadenia v okolí a skúste znova.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Relácia bez názvu</string>
@@ -118,7 +118,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Platnosť tohto párovacieho kódu vypršala alebo už bol použitý. Spustite znova `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Tento server nepodporuje párovacie odkazy. Aktualizujte OpenCode v počítači alebo zadajte server ručne.</string>
+    <string name="server_error_pairing_unsupported">Tento server nepodporuje párovacie odkazy. Aktualizujte Redcode v počítači alebo zadajte server ručne.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Zadajte platnú HTTP alebo HTTPS URL servera.</string>

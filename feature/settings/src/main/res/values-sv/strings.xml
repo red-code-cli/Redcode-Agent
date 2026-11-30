@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Allt</string>
     <string name="settings_notifications_level_attention">Endast när jag behövs</string>
     <string name="settings_notifications_off_footer">Få en avisering när en session blir klar, ställer en fråga eller behöver behörighet.</string>
-    <string name="settings_notifications_blocked_footer">Aviseringar är avstängda för OpenCode i Androids inställningar.</string>
-    <string name="settings_notifications_unsupported_footer">Den här servern stöder inte aviseringar. Uppdatera OpenCode på din dator.</string>
+    <string name="settings_notifications_blocked_footer">Aviseringar är avstängda för Redcode i Androids inställningar.</string>
+    <string name="settings_notifications_unsupported_footer">Den här servern stöder inte aviseringar. Uppdatera Redcode på din dator.</string>
     <string name="settings_notifications_open_android_settings">Öppna Android-inställningar</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegerare</string>
     <string name="settings_delegator_other_server_note">”%1$s” finns på en annan server. Välj en på den här servern eller byt server.</string>
-    <string name="settings_delegator_mode_footer">Inbyggt körs på OpenAI utan en session. OpenCode-session körs i en session på din server.</string>
+    <string name="settings_delegator_mode_footer">Inbyggt körs på OpenAI utan en session. Redcode-session körs i en session på din server.</string>
     <string name="settings_delegator_built_in">Inbyggt</string>
-    <string name="settings_delegator_opencode_session">OpenCode-session</string>
+    <string name="settings_delegator_opencode_session">Redcode-session</string>
     <string name="settings_delegator_target_header">Målsession</string>
     <string name="settings_delegator_target_footer">Automatiskt använder en ”Voice”-session på den här servern. Visad session använder den på skärmen.</string>
     <string name="settings_delegator_automatic">Automatiskt</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Urklipp innehåller ingen parkopplingslänk. Kopiera länken som opencode pair skriver ut och försök igen.</string>
     <string name="settings_pairing_point_camera">Rikta kameran mot QR-koden</string>
     <string name="settings_pairing_paste_link">Klistra in parkopplingslänk</string>
-    <string name="settings_pairing_computer_hint">Öppna Inställningar → Parkoppling i OpenCode på datorn, eller kör %1$s i en terminal.</string>
+    <string name="settings_pairing_computer_hint">Öppna Inställningar → Parkoppling i Redcode på datorn, eller kör %1$s i en terminal.</string>
 </resources>

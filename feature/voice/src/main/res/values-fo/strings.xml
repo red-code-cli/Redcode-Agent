@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Samrøður</string>
-    <string name="voice_notification_channel_description">Virknar OpenCode-samrøður</string>
+    <string name="voice_notification_channel_description">Virknar Redcode-samrøður</string>
     <string name="voice_notification_connecting">Fær samband…</string>
     <string name="voice_notification_reconnecting">Fær samband aftur…</string>
     <string name="voice_notification_call_ended">Samrøðan er endað</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Klárt</string>
     <string name="voice_provider_state_no_key">Eingin lykil</string>
-    <string name="voice_provider_state_needs_update">Dagfør OpenCode</string>
+    <string name="voice_provider_state_needs_update">Dagfør Redcode</string>
     <string name="voice_provider_state_offline">Uttan samband</string>
     <string name="voice_provider_place_phone">Henda telefonin</string>
     <string name="voice_provider_brand_openai_account">Tín OpenAI-konta</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">Lykil á tínum ambætara</string>
     <string name="voice_key_source_phone_footer">Samrøður brúka tín egna OpenAI- ella xAI-lykil.</string>
     <string name="voice_key_source_server_footer">Samrøður brúka %1$s-lykilin á tínum ambætara.</string>
-    <string name="voice_key_source_opencode_footer">Samrøður verða roknaðar á títt arbeiðsøki í OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Samrøður verða roknaðar á títt arbeiðsøki í Redcode Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Set upp á hesi telefonini</string>
     <string name="voice_fix_choose_provider">Vel veitara</string>
-    <string name="voice_fix_update_opencode">Dagfør OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s krevur nýggjari OpenCode til raddsamrøður.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Tín ambætari krevur nýggjari OpenCode til raddsamrøður.</string>
+    <string name="voice_fix_update_opencode">Dagfør Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s krevur nýggjari Redcode til raddsamrøður.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Tín ambætari krevur nýggjari Redcode til raddsamrøður.</string>
     <string name="voice_diagnosis_no_key">%1$s hevur ongan lykil til raddsamrøður.</string>
     <string name="voice_diagnosis_your_server_no_key">Tín ambætari hevur ongan lykil til raddsamrøður.</string>
     <string name="voice_diagnosis_unreachable">Fekk ikki samband við %1$s.</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">Loyv mikrofonatgongd í innstillingum fyri at tosa við tína setu.</string>
     <string name="voice_error_audio_format_unavailable">Ljóðsniðið hjá tólinum er ikki stuðlað.</string>
     <string name="voice_error_audio_engine_rejected">Kundi ikki byrja samrøðuljóðið. Royn aftur um eina løtu.</string>
-    <string name="voice_error_server_unsupported">Hesin ambætarin krevur nýggjari OpenCode til raddsamrøður</string>
+    <string name="voice_error_server_unsupported">Hesin ambætarin krevur nýggjari Redcode til raddsamrøður</string>
     <string name="voice_error_invalid_server_url">Kundi ikki byrja rødd: Skriva eitt gyldugt HTTP- ella HTTPS-URL til ambætaran.</string>
     <string name="voice_error_invalid_response">Kundi ikki byrja rødd: Ambætarin sendi eitt ógyldugt svar.</string>
     <string name="voice_error_start_voice_detail">Kundi ikki byrja rødd: %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Seta</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live sendir uppgávur beint til setuna á skíggjanum. Vel ein OpenAI-raddveitara fyri at brúka eina OpenCode-setu.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s sendir uppgávur beint til setuna á skíggjanum. Skift raddmodell til GPT-Live fyri at brúka eina OpenCode-setu.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live sendir uppgávur beint til setuna á skíggjanum. Vel ein OpenAI-raddveitara fyri at brúka eina Redcode-setu.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s sendir uppgávur beint til setuna á skíggjanum. Skift raddmodell til GPT-Live fyri at brúka eina Redcode-setu.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$ds</string>

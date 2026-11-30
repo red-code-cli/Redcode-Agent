@@ -5,7 +5,7 @@
     <string name="system_open_session">Atidaryti seansą</string>
     <string name="widget_start_call_description">Pradeda balso skambutį pasirinktame arba paskiausiai peržiūrėtame seanse.</string>
     <string name="widget_open_session_description">Atidaro pasirinktą seansą.</string>
-    <string name="widget_new_session_description">Atidaro naują OpenCode seansą.</string>
+    <string name="widget_new_session_description">Atidaro naują Redcode seansą.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Pasirinktas</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Seansas</string>
     <string name="system_project_type_name">Projektas</string>
-    <string name="system_intent_open_session_description">Atidaro seansą OpenCode programoje.</string>
-    <string name="system_intent_new_session_description">Pradeda naują seansą OpenCode programoje.</string>
+    <string name="system_intent_open_session_description">Atidaro seansą Redcode programoje.</string>
+    <string name="system_intent_new_session_description">Pradeda naują seansą Redcode programoje.</string>
     <string name="system_intent_start_voice_call_title">Pradėti balso skambutį</string>
-    <string name="system_intent_start_voice_call_description">Pradeda balso skambutį su OpenCode seanse. Nepasirinkus seanso, skambutis pradedamas paskiausiai peržiūrėtame seanse.</string>
+    <string name="system_intent_start_voice_call_description">Pradeda balso skambutį su Redcode seanse. Nepasirinkus seanso, skambutis pradedamas paskiausiai peržiūrėtame seanse.</string>
     <string name="system_intent_background_call_title">Pradėti balso skambutį fone</string>
-    <string name="system_intent_background_call_description">Pradeda balso skambutį su OpenCode neatidarant programos. Skambutis rodomas būsenos juostoje ir užrakinimo ekrane.</string>
+    <string name="system_intent_background_call_description">Pradeda balso skambutį su Redcode neatidarant programos. Skambutis rodomas būsenos juostoje ir užrakinimo ekrane.</string>
     <string name="system_delivery_type_name">Siuntimo būdas</string>
     <string name="system_delivery_steer">Nukreipti</string>
     <string name="system_delivery_queue">Įtraukti į eilę</string>
-    <string name="system_ask_title">Klausti OpenCode</string>
-    <string name="system_ask_description">Siunčia žinutę į OpenCode seansą neatidarant programos.</string>
+    <string name="system_ask_title">Klausti Redcode</string>
+    <string name="system_ask_description">Siunčia žinutę į Redcode seansą neatidarant programos.</string>
     <string name="system_ask_message_title">Žinutė</string>
-    <string name="system_ask_message_placeholder">Ką OpenCode turėtų padaryti?</string>
+    <string name="system_ask_message_placeholder">Ką Redcode turėtų padaryti?</string>
     <string name="system_ask_session_title">Seansas</string>
     <string name="system_ask_started_new_session">Pradėtas naujas seansas projekte %1$s</string>
     <string name="system_ask_queued_for">Įtraukta į eilę: „%1$s“</string>
     <string name="system_ask_sent_to">Išsiųsta: „%1$s“</string>
     <string name="system_ask_your_session">jūsų seansas</string>
-    <string name="system_ask_no_server">Pirmiausia atidarykite OpenCode ir prisijunkite prie serverio.</string>
-    <string name="system_ask_no_project">Pirmiausia atidarykite OpenCode ir pradėkite seansą.</string>
+    <string name="system_ask_no_server">Pirmiausia atidarykite Redcode ir prisijunkite prie serverio.</string>
+    <string name="system_ask_no_project">Pirmiausia atidarykite Redcode ir pradėkite seansą.</string>
     <string name="system_ask_empty_message">Nėra ką siųsti.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Nepavyko išsiųsti į OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Nepavyko išsiųsti į Redcode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Nutildytas</string>
@@ -160,11 +160,11 @@
     <string name="system_push_action_reply">Atsakyti</string>
     <string name="system_push_action_open">Atidaryti</string>
     <string name="system_push_hint_answer">Įveskite savo atsakymą</string>
-    <string name="system_push_hint_reply">Atsakyti OpenCode</string>
+    <string name="system_push_hint_reply">Atsakyti Redcode</string>
     <string name="system_push_send_failed">Nepavyko išsiųsti. Palieskite, kad atidarytumėte seansą.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Palieskite, kad tęstumėte OpenCode</string>
+    <string name="system_share_continue_notification_body">Palieskite, kad tęstumėte Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">jūsų serveris</string>
@@ -177,7 +177,7 @@
     <string name="system_share_problem_uploads_unsupported">Nepavyko įkelti failų į %1$s</string>
     <string name="system_share_problem_sign_in">Nepavyko prisijungti prie %1$s</string>
     <string name="system_share_problem_send">Nepavyko išsiųsti į %1$s</string>
-    <string name="system_share_problem_no_credentials">Kad siųstumėte iš čia, pirmiausia atidarykite OpenCode</string>
+    <string name="system_share_problem_no_credentials">Kad siųstumėte iš čia, pirmiausia atidarykite Redcode</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d vaizdas</item>
         <item quantity="few">%d vaizdai</item>
@@ -202,12 +202,12 @@
         <item quantity="many">Nepavyko pridėti %d failo</item>
         <item quantity="other">Nepavyko pridėti %d failų</item>
     </plurals>
-    <string name="system_share_save_failed_title">Nepavyko išsaugoti OpenCode</string>
-    <string name="system_share_continue_description">Tęsti OpenCode</string>
+    <string name="system_share_save_failed_title">Nepavyko išsaugoti Redcode</string>
+    <string name="system_share_continue_description">Tęsti Redcode</string>
     <string name="system_share_no_server_title">Pirmiausia prisijunkite prie serverio</string>
-    <string name="system_share_no_server_message">Atidarykite OpenCode ir prisijunkite prie savo kompiuterio, tada bendrinkite dar kartą.</string>
+    <string name="system_share_no_server_message">Atidarykite Redcode ir prisijunkite prie savo kompiuterio, tada bendrinkite dar kartą.</string>
     <string name="system_share_send_later">Siųsti vėliau</string>
-    <string name="system_share_saved_continue">Išsaugota. Norėdami tęsti, atidarykite OpenCode</string>
+    <string name="system_share_saved_continue">Išsaugota. Norėdami tęsti, atidarykite Redcode</string>
     <string name="system_share_loading_description">Įkeliami bendrinami elementai</string>
     <string name="system_share_image_description">Vaizdas</string>
     <string name="system_share_image_position_description">Vaizdas %1$d iš %2$d</string>

@@ -5,7 +5,7 @@
     <string name="system_open_session">Hap sesionin</string>
     <string name="widget_start_call_description">Nis një thirrje zanore në sesionin që zgjedh ose në atë që pe së fundi.</string>
     <string name="widget_open_session_description">Hap sesionin që zgjedh.</string>
-    <string name="widget_new_session_description">Hap një sesion të ri në OpenCode.</string>
+    <string name="widget_new_session_description">Hap një sesion të ri në Redcode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">I zgjedhur</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Sesioni</string>
     <string name="system_project_type_name">Projekti</string>
-    <string name="system_intent_open_session_description">Hap një sesion në OpenCode.</string>
-    <string name="system_intent_new_session_description">Nis një sesion të ri në OpenCode.</string>
+    <string name="system_intent_open_session_description">Hap një sesion në Redcode.</string>
+    <string name="system_intent_new_session_description">Nis një sesion të ri në Redcode.</string>
     <string name="system_intent_start_voice_call_title">Nis thirrje zanore</string>
-    <string name="system_intent_start_voice_call_description">Nis një thirrje zanore me OpenCode në një sesion. Pa zgjedhur sesion, thirrja nis në atë që pe së fundi.</string>
+    <string name="system_intent_start_voice_call_description">Nis një thirrje zanore me Redcode në një sesion. Pa zgjedhur sesion, thirrja nis në atë që pe së fundi.</string>
     <string name="system_intent_background_call_title">Nis thirrje zanore në sfond</string>
-    <string name="system_intent_background_call_description">Nis një thirrje zanore me OpenCode pa hapur aplikacionin. Thirrja shfaqet në shiritin e statusit dhe në ekranin e kyçur.</string>
+    <string name="system_intent_background_call_description">Nis një thirrje zanore me Redcode pa hapur aplikacionin. Thirrja shfaqet në shiritin e statusit dhe në ekranin e kyçur.</string>
     <string name="system_delivery_type_name">Dërgimi</string>
     <string name="system_delivery_steer">Drejto</string>
     <string name="system_delivery_queue">Vendos në radhë</string>
-    <string name="system_ask_title">Pyet OpenCode</string>
-    <string name="system_ask_description">Dërgon një mesazh në një sesion të OpenCode pa hapur aplikacionin.</string>
+    <string name="system_ask_title">Pyet Redcode</string>
+    <string name="system_ask_description">Dërgon një mesazh në një sesion të Redcode pa hapur aplikacionin.</string>
     <string name="system_ask_message_title">Mesazh</string>
-    <string name="system_ask_message_placeholder">Çfarë duhet të bëjë OpenCode?</string>
+    <string name="system_ask_message_placeholder">Çfarë duhet të bëjë Redcode?</string>
     <string name="system_ask_session_title">Sesioni</string>
     <string name="system_ask_started_new_session">U nis një sesion i ri në %1$s</string>
     <string name="system_ask_queued_for">U vendos në radhë për “%1$s”</string>
     <string name="system_ask_sent_to">U dërgua te “%1$s”</string>
     <string name="system_ask_your_session">sesioni yt</string>
-    <string name="system_ask_no_server">Hap OpenCode dhe lidhu fillimisht me një server.</string>
-    <string name="system_ask_no_project">Hap OpenCode dhe nis fillimisht një sesion.</string>
+    <string name="system_ask_no_server">Hap Redcode dhe lidhu fillimisht me një server.</string>
+    <string name="system_ask_no_project">Hap Redcode dhe nis fillimisht një sesion.</string>
     <string name="system_ask_empty_message">Nuk ka asgjë për të dërguar.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Nuk u dërgua dot te OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Nuk u dërgua dot te Redcode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Pa zë</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">Përgjigju</string>
     <string name="system_push_action_open">Hap</string>
     <string name="system_push_hint_answer">Shkruaj përgjigjen tënde</string>
-    <string name="system_push_hint_reply">Përgjigju në OpenCode</string>
+    <string name="system_push_hint_reply">Përgjigju në Redcode</string>
     <string name="system_push_send_failed">Nuk u dërgua dot. Prek për të hapur sesionin.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Prek për të vazhduar në OpenCode</string>
+    <string name="system_share_continue_notification_body">Prek për të vazhduar në Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">serveri yt</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">Nuk u ngarkuan dot skedarët te %1$s</string>
     <string name="system_share_problem_sign_in">Nuk u krye dot hyrja te %1$s</string>
     <string name="system_share_problem_send">Nuk u dërgua dot te %1$s</string>
-    <string name="system_share_problem_no_credentials">Hap OpenCode një herë për të dërguar nga këtu</string>
+    <string name="system_share_problem_no_credentials">Hap Redcode një herë për të dërguar nga këtu</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d imazh</item>
         <item quantity="other">%d imazhe</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d skedar nuk u shtua dot</item>
         <item quantity="other">%d skedarë nuk u shtuan dot</item>
     </plurals>
-    <string name="system_share_save_failed_title">Nuk u ruajt dot për OpenCode</string>
-    <string name="system_share_continue_description">Vazhdoni në OpenCode</string>
+    <string name="system_share_save_failed_title">Nuk u ruajt dot për Redcode</string>
+    <string name="system_share_continue_description">Vazhdoni në Redcode</string>
     <string name="system_share_no_server_title">Lidhu fillimisht me një server</string>
-    <string name="system_share_no_server_message">Hap OpenCode dhe lidhu me kompjuterin tënd, pastaj ndaj sërish.</string>
+    <string name="system_share_no_server_message">Hap Redcode dhe lidhu me kompjuterin tënd, pastaj ndaj sërish.</string>
     <string name="system_share_send_later">Dërgo më vonë</string>
-    <string name="system_share_saved_continue">U ruajt. Hap OpenCode për të vazhduar</string>
+    <string name="system_share_saved_continue">U ruajt. Hap Redcode për të vazhduar</string>
     <string name="system_share_loading_description">Po ngarkohen artikujt e ndarë</string>
     <string name="system_share_image_description">Imazhi</string>
     <string name="system_share_image_position_description">Imazhi %1$d nga %2$d</string>

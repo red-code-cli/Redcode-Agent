@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Kaikki</string>
     <string name="settings_notifications_level_attention">Vain kun minua tarvitaan</string>
     <string name="settings_notifications_off_footer">Saat ilmoituksen, kun istunto valmistuu, esittää kysymyksen tai tarvitsee luvan.</string>
-    <string name="settings_notifications_blocked_footer">OpenCoden ilmoitukset on poistettu käytöstä Androidin asetuksissa.</string>
-    <string name="settings_notifications_unsupported_footer">Tämä palvelin ei tue ilmoituksia. Päivitä OpenCode tietokoneellasi.</string>
+    <string name="settings_notifications_blocked_footer">Redcoden ilmoitukset on poistettu käytöstä Androidin asetuksissa.</string>
+    <string name="settings_notifications_unsupported_footer">Tämä palvelin ei tue ilmoituksia. Päivitä Redcode tietokoneellasi.</string>
     <string name="settings_notifications_open_android_settings">Avaa Android-asetukset</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegoija</string>
     <string name="settings_delegator_other_server_note">”%1$s” on toisella palvelimella. Valitse tältä palvelimelta tai vaihda palvelinta.</string>
-    <string name="settings_delegator_mode_footer">Sisäinen käyttää OpenAI-palvelua ilman istuntoa. OpenCode-istunto toimii palvelimellasi olevassa istunnossa.</string>
+    <string name="settings_delegator_mode_footer">Sisäinen käyttää OpenAI-palvelua ilman istuntoa. Redcode-istunto toimii palvelimellasi olevassa istunnossa.</string>
     <string name="settings_delegator_built_in">Sisäinen</string>
-    <string name="settings_delegator_opencode_session">OpenCode-istunto</string>
+    <string name="settings_delegator_opencode_session">Redcode-istunto</string>
     <string name="settings_delegator_target_header">Kohdeistunto</string>
     <string name="settings_delegator_target_footer">Automaattinen käyttää tämän palvelimen ”Ääni”-istuntoa. Näkyvä istunto käyttää näytöllä olevaa istuntoa.</string>
     <string name="settings_delegator_automatic">Automaattinen</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Leikepöydällä ei ole pariliitoslinkkiä. Kopioi komennon opencode pair tulostama linkki ja yritä uudelleen.</string>
     <string name="settings_pairing_point_camera">Suuntaa kamera QR-koodiin</string>
     <string name="settings_pairing_paste_link">Liitä pariliitoslinkki</string>
-    <string name="settings_pairing_computer_hint">Avaa tietokoneella OpenCode ja valitse Asetukset → Laiteparin muodostus tai suorita %1$s terminaalissa.</string>
+    <string name="settings_pairing_computer_hint">Avaa tietokoneella Redcode ja valitse Asetukset → Laiteparin muodostus tai suorita %1$s terminaalissa.</string>
 </resources>

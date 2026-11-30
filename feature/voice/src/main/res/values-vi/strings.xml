@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Cuộc gọi</string>
-    <string name="voice_notification_channel_description">Cuộc gọi OpenCode đang diễn ra</string>
+    <string name="voice_notification_channel_description">Cuộc gọi Redcode đang diễn ra</string>
     <string name="voice_notification_connecting">Đang kết nối…</string>
     <string name="voice_notification_reconnecting">Đang kết nối lại…</string>
     <string name="voice_notification_call_ended">Cuộc gọi đã kết thúc</string>
@@ -95,7 +95,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Sẵn sàng</string>
     <string name="voice_provider_state_no_key">Chưa có khóa</string>
-    <string name="voice_provider_state_needs_update">Cập nhật OpenCode</string>
+    <string name="voice_provider_state_needs_update">Cập nhật Redcode</string>
     <string name="voice_provider_state_offline">Ngoại tuyến</string>
     <string name="voice_provider_place_phone">Điện thoại này</string>
     <string name="voice_provider_brand_openai_account">Tài khoản OpenAI của bạn</string>
@@ -108,14 +108,14 @@
     <string name="voice_key_source_server_row_title">Khóa trên máy chủ của bạn</string>
     <string name="voice_key_source_phone_footer">Cuộc gọi dùng khóa OpenAI hoặc xAI của bạn.</string>
     <string name="voice_key_source_server_footer">Cuộc gọi dùng khóa %1$s trên máy chủ của bạn.</string>
-    <string name="voice_key_source_opencode_footer">Phí cuộc gọi được tính vào không gian làm việc OpenCode Console của bạn.</string>
+    <string name="voice_key_source_opencode_footer">Phí cuộc gọi được tính vào không gian làm việc Redcode Console của bạn.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Thiết lập trên điện thoại này</string>
     <string name="voice_fix_choose_provider">Chọn nhà cung cấp</string>
-    <string name="voice_fix_update_opencode">Cập nhật OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s cần OpenCode mới hơn để gọi thoại.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Máy chủ của bạn cần OpenCode mới hơn để gọi thoại.</string>
+    <string name="voice_fix_update_opencode">Cập nhật Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s cần Redcode mới hơn để gọi thoại.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Máy chủ của bạn cần Redcode mới hơn để gọi thoại.</string>
     <string name="voice_diagnosis_no_key">%1$s chưa có khóa để gọi thoại.</string>
     <string name="voice_diagnosis_your_server_no_key">Máy chủ của bạn chưa có khóa để gọi thoại.</string>
     <string name="voice_diagnosis_unreachable">Không thể kết nối với %1$s.</string>
@@ -129,7 +129,7 @@
     <string name="voice_error_microphone_denied">Cho phép truy cập micrô trong Cài đặt để trò chuyện với phiên của bạn.</string>
     <string name="voice_error_audio_format_unavailable">Định dạng âm thanh của phần cứng không được hỗ trợ.</string>
     <string name="voice_error_audio_engine_rejected">Không thể bật âm thanh cuộc gọi. Hãy thử lại sau giây lát.</string>
-    <string name="voice_error_server_unsupported">Máy chủ này cần OpenCode mới hơn để gọi thoại</string>
+    <string name="voice_error_server_unsupported">Máy chủ này cần Redcode mới hơn để gọi thoại</string>
     <string name="voice_error_invalid_server_url">Không thể bắt đầu gọi thoại: Nhập URL máy chủ HTTP hoặc HTTPS hợp lệ.</string>
     <string name="voice_error_invalid_response">Không thể bắt đầu gọi thoại: Máy chủ trả về phản hồi không hợp lệ.</string>
     <string name="voice_error_start_voice_detail">Không thể bắt đầu gọi thoại: %1$s</string>
@@ -175,8 +175,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Phiên</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live giao việc trực tiếp cho phiên đang xem. Chọn nhà cung cấp giọng nói OpenAI để dùng một phiên OpenCode.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s giao việc trực tiếp cho phiên đang xem. Đổi mô hình giọng nói sang GPT-Live để dùng một phiên OpenCode.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live giao việc trực tiếp cho phiên đang xem. Chọn nhà cung cấp giọng nói OpenAI để dùng một phiên Redcode.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s giao việc trực tiếp cho phiên đang xem. Đổi mô hình giọng nói sang GPT-Live để dùng một phiên Redcode.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d giây</string>

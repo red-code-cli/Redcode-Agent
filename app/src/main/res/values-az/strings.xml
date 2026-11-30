@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Cütləşdirmə kodunu skan et</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Kompüterinizdə OpenCode açıb Tənzimləmələr → Cütləşdirmə bölməsinə keçin və ya terminalda opencode pair --remote əmrini işlədin. Sonra bu %1$s ilə kodu skan edin.</string>
-    <string name="app_setup_install_title">Hələ OpenCode yoxdur?</string>
+    <string name="app_setup_instructions">Kompüterinizdə Redcode açıb Tənzimləmələr → Cütləşdirmə bölməsinə keçin və ya terminalda opencode pair --remote əmrini işlədin. Sonra bu %1$s ilə kodu skan edin.</string>
+    <string name="app_setup_install_title">Hələ Redcode yoxdur?</string>
     <string name="app_setup_other_ways_to_install">Digər quraşdırma yolları</string>
     <string name="app_setup_terminal_title">Və ya bunu terminalda işlədin</string>
     <string name="app_setup_terminal_detail">İstənilən şəbəkədə işləyir.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">%1$s ilə cütləşdirilsin?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode %1$s ünvanını yoxlayacaq və ilk cavab verən ünvana keçəcək.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode %1$s ilə cütləşəcək və ona keçəcək.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode %1$s və %2$s ünvanlarını yoxlayacaq və ilk cavab verənə keçəcək.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode %1$s və %2$s ünvanlarını yoxlayacaq və ilk cavab verənə keçəcək.</string>
+    <string name="app_pairing_confirm_try_one">Redcode %1$s ünvanını yoxlayacaq və ilk cavab verən ünvana keçəcək.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode %1$s ilə cütləşəcək və ona keçəcək.</string>
+    <string name="app_pairing_confirm_try_two">Redcode %1$s və %2$s ünvanlarını yoxlayacaq və ilk cavab verənə keçəcək.</string>
+    <string name="app_pairing_confirm_try_many">Redcode %1$s və %2$s ünvanlarını yoxlayacaq və ilk cavab verənə keçəcək.</string>
     <string name="app_pairing_confirm_replaces">%1$s %2$s üçün saxlanmış giriş məlumatları əvəz oluna bilər.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s ilə bağlantı quruldu</string>
-    <string name="app_pairing_invalid_code">Bu, OpenCode cütləşdirmə kodu deyil. Kompüterinizdə opencode pair --remote əmrini işlədin, sonra QR kodunu skan edin və ya göstərilən linki yapışdırın.</string>
+    <string name="app_pairing_invalid_code">Bu, Redcode cütləşdirmə kodu deyil. Kompüterinizdə opencode pair --remote əmrini işlədin, sonra QR kodunu skan edin və ya göstərilən linki yapışdırın.</string>
     <string name="app_pairing_unusable_address">Bu cütləşdirmə kodundakı “%1$s” istifadə edilə bilmədi: bu ünvan %2$s.</string>
     <string name="app_pairing_loopback">Bu server yalnız localhost üzərindən bağlantı qəbul edir, ona görə də bu %1$s ona qoşula bilmir. Əvəzində kompüterinizdə opencode pair --remote əmrini işlədin. Bu üsul istənilən şəbəkədən işləyir.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">son istifadə</string>
-    <string name="app_server_form_hint_new">Cütləşdirmək üçün `opencode pair --remote` əmrinin göstərdiyi linki yapışdırın və ya OpenCode serverinizin ünvanını və parolunu daxil edin. İstifadəçi adı adətən opencode olur.</string>
+    <string name="app_server_form_hint_new">Cütləşdirmək üçün `opencode pair --remote` əmrinin göstərdiyi linki yapışdırın və ya Redcode serverinizin ünvanını və parolunu daxil edin. İstifadəçi adı adətən opencode olur.</string>
     <string name="app_server_form_hint_edit_paired">Dəyişikliklər serverə qoşulduqda saxlanılır. Bu server cütləşdirilib, ona görə də parolu sessiya tokenidir; onu dəyişmək əvəzinə yeni cütləşdirmə kodunu skan edin.</string>
     <string name="app_server_form_hint_edit">Dəyişikliklər serverə qoşulduqda saxlanılır.</string>
 </resources>

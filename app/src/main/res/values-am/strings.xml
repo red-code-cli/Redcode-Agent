@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">የማጣመሪያ ኮድ ቃኝ</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">በኮምፒውተርዎ OpenCodeን ከፍተው ወደ ቅንብሮች → ማጣመር ይሂዱ፣ ወይም በተርሚናል opencode pair --remote ያሂዱ። ከዚያ በዚህ %1$s ኮዱን ይቃኙ።</string>
-    <string name="app_setup_install_title">እስካሁን OpenCode የለዎትም?</string>
+    <string name="app_setup_instructions">በኮምፒውተርዎ Redcodeን ከፍተው ወደ ቅንብሮች → ማጣመር ይሂዱ፣ ወይም በተርሚናል opencode pair --remote ያሂዱ። ከዚያ በዚህ %1$s ኮዱን ይቃኙ።</string>
+    <string name="app_setup_install_title">እስካሁን Redcode የለዎትም?</string>
     <string name="app_setup_other_ways_to_install">ሌሎች የመጫኛ መንገዶች</string>
     <string name="app_setup_terminal_title">ወይም ይህን በተርሚናል አሂድ</string>
     <string name="app_setup_terminal_detail">ከማንኛውም አውታረ መረብ ይሰራል።</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">ከ%1$s ጋር ይጣመር?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode %1$sን ይሞክራል፣ መጀመሪያ ምላሽ ወደሚሰጠውም አድራሻ ይቀየራል።</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode ከ%1$s ጋር ይጣመራል፣ ወደ እሱም ይቀየራል።</string>
-    <string name="app_pairing_confirm_try_two">OpenCode %1$s እና %2$sን ይሞክራል፣ መጀመሪያ ምላሽ ወደሚሰጠውም ይቀየራል።</string>
-    <string name="app_pairing_confirm_try_many">OpenCode %1$s፣ እና %2$sን ይሞክራል፣ መጀመሪያ ምላሽ ወደሚሰጠውም ይቀየራል።</string>
+    <string name="app_pairing_confirm_try_one">Redcode %1$sን ይሞክራል፣ መጀመሪያ ምላሽ ወደሚሰጠውም አድራሻ ይቀየራል።</string>
+    <string name="app_pairing_confirm_pair_one">Redcode ከ%1$s ጋር ይጣመራል፣ ወደ እሱም ይቀየራል።</string>
+    <string name="app_pairing_confirm_try_two">Redcode %1$s እና %2$sን ይሞክራል፣ መጀመሪያ ምላሽ ወደሚሰጠውም ይቀየራል።</string>
+    <string name="app_pairing_confirm_try_many">Redcode %1$s፣ እና %2$sን ይሞክራል፣ መጀመሪያ ምላሽ ወደሚሰጠውም ይቀየራል።</string>
     <string name="app_pairing_confirm_replaces">%1$s ለ%2$s የተቀመጡ የመግቢያ መረጃዎች ሊተኩ ይችላሉ።</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">ከ%1$s ጋር ተገናኝቷል</string>
-    <string name="app_pairing_invalid_code">ይህ የOpenCode ማጣመሪያ ኮድ አይደለም። በኮምፒውተርዎ ላይ opencode pair --remote ያሂዱ፣ ከዚያ የQR ኮዱን ይቃኙ ወይም የሚያሳየውን አገናኝ ይለጥፉ።</string>
+    <string name="app_pairing_invalid_code">ይህ የRedcode ማጣመሪያ ኮድ አይደለም። በኮምፒውተርዎ ላይ opencode pair --remote ያሂዱ፣ ከዚያ የQR ኮዱን ይቃኙ ወይም የሚያሳየውን አገናኝ ይለጥፉ።</string>
     <string name="app_pairing_unusable_address">ከዚህ የማጣመሪያ ኮድ “%1$s”ን መጠቀም አልተቻለም፦ %2$s።</string>
     <string name="app_pairing_loopback">ይህ አገልጋይ በlocalhost ብቻ ስለሚያዳምጥ፣ ይህ %1$s ሊደርስበት አይችልም። በምትኩ በኮምፒውተርዎ ላይ opencode pair --remote ያሂዱ፤ ይህ ከማንኛውም አውታረ መረብ ይሠራል።</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ለመጨረሻ ጊዜ የተጠቀሙበት</string>
-    <string name="app_server_form_hint_new">ለማጣመር `opencode pair --remote` የሚያሳየውን አገናኝ ይለጥፉ፣ ወይም የOpenCode አገልጋይዎን አድራሻ እና የይለፍ ቃል ይጠቀሙ። የተጠቃሚ ስሙ ብዙውን ጊዜ opencode ነው።</string>
+    <string name="app_server_form_hint_new">ለማጣመር `opencode pair --remote` የሚያሳየውን አገናኝ ይለጥፉ፣ ወይም የRedcode አገልጋይዎን አድራሻ እና የይለፍ ቃል ይጠቀሙ። የተጠቃሚ ስሙ ብዙውን ጊዜ opencode ነው።</string>
     <string name="app_server_form_hint_edit_paired">ይህ አገልጋይ ሲገናኝ ለውጦቹ ይቀመጣሉ። ይህ አገልጋይ በማጣመር ስለተገናኘ፣ የይለፍ ቃሉ የክፍለ ጊዜ ቶከን ነው፤ ከመቀየር ይልቅ አዲስ የማጣመሪያ ኮድ ይቃኙ።</string>
     <string name="app_server_form_hint_edit">ይህ አገልጋይ ሲገናኝ ለውጦቹ ይቀመጣሉ።</string>
 </resources>

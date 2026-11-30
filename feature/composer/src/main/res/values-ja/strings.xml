@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">入力を確認するか、別の言葉で検索してください。</string>
     <string name="composer_model_load_failed_title">モデルを読み込めませんでした</string>
     <string name="composer_model_empty_title">モデルがありません</string>
-    <string name="composer_model_empty_message">パソコンのOpenCodeでプロバイダーに接続してから、もう一度試してください。</string>
+    <string name="composer_model_empty_message">パソコンのRedcodeでプロバイダーに接続してから、もう一度試してください。</string>
     <string name="composer_model_unfavorite">お気に入りを解除</string>
     <string name="composer_model_favorite">お気に入りに登録</string>
     <string name="composer_model_choose_description">モデルを選択</string>
@@ -176,7 +176,7 @@
     <string name="composer_photo_viewer_image_label">添付画像、%2$d枚中%1$d枚目</string>
     <string name="composer_photo_viewer_image_format">画像</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCodeのマイクへのアクセスがオフです。設定で有効にしてください。</string>
+    <string name="composer_dictation_microphone_denied">Redcodeのマイクへのアクセスがオフです。設定で有効にしてください。</string>
     <string name="composer_dictation_locale_unsupported">お使いの言語では、まだ音声入力を利用できません。</string>
     <string name="composer_dictation_audio_unavailable">音声入力の音声セッションを開始できませんでした。</string>
     <string name="composer_dictation_recognizer_failed">音声を文字に変換できませんでした（エラー %1$d）</string>
@@ -195,7 +195,7 @@
     <string name="composer_request_reason_description">理由</string>
     <string name="composer_request_failed">リクエストに失敗しました</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCodeの位置情報へのアクセスがオフです。設定で有効にしてください。</string>
+    <string name="composer_location_denied">Redcodeの位置情報へのアクセスがオフです。設定で有効にしてください。</string>
     <string name="composer_location_unavailable">現在地を取得できませんでした。</string>
     <string name="composer_request_yes">はい</string>
     <string name="composer_request_no">いいえ</string>

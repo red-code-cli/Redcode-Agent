@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">တွဲချိတ်ကုဒ်ကို စကင်ဖတ်ပါ</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">ကွန်ပျူတာတွင် OpenCode ကိုဖွင့်ပြီး ဆက်တင်များ → တွဲချိတ်ရန် သို့ သွားပါ၊ သို့မဟုတ် terminal တွင် opencode pair --remote ကို လုပ်ဆောင်ပါ။ ထို့နောက် ဒီ %1$s ဖြင့် ကုဒ်ကို စကင်ဖတ်ပါ။</string>
-    <string name="app_setup_install_title">OpenCode မရှိသေးဘူးလား?</string>
+    <string name="app_setup_instructions">ကွန်ပျူတာတွင် Redcode ကိုဖွင့်ပြီး ဆက်တင်များ → တွဲချိတ်ရန် သို့ သွားပါ၊ သို့မဟုတ် terminal တွင် opencode pair --remote ကို လုပ်ဆောင်ပါ။ ထို့နောက် ဒီ %1$s ဖြင့် ကုဒ်ကို စကင်ဖတ်ပါ။</string>
+    <string name="app_setup_install_title">Redcode မရှိသေးဘူးလား?</string>
     <string name="app_setup_other_ways_to_install">အခြားထည့်သွင်းနည်းများ</string>
     <string name="app_setup_terminal_title">သို့မဟုတ် ဒါကို terminal တွင် လုပ်ဆောင်ပါ</string>
     <string name="app_setup_terminal_detail">မည်သည့်ကွန်ရက်မှမဆို သုံးနိုင်ပါသည်။</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">%1$s နှင့် တွဲချိတ်မလား?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode က %1$s ကို စမ်းသပ်ပြီး ပထမဆုံး တုံ့ပြန်သည့်လိပ်စာသို့ ပြောင်းပါမည်။</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode က %1$s နှင့် တွဲချိတ်ပြီး ၎င်းသို့ ပြောင်းပါမည်။</string>
-    <string name="app_pairing_confirm_try_two">OpenCode က %1$s နှင့် %2$s ကို စမ်းသပ်ပြီး ပထမဆုံး တုံ့ပြန်သည့်လိပ်စာသို့ ပြောင်းပါမည်။</string>
-    <string name="app_pairing_confirm_try_many">OpenCode က %1$s နှင့် %2$s ကို စမ်းသပ်ပြီး ပထမဆုံး တုံ့ပြန်သည့်လိပ်စာသို့ ပြောင်းပါမည်။</string>
+    <string name="app_pairing_confirm_try_one">Redcode က %1$s ကို စမ်းသပ်ပြီး ပထမဆုံး တုံ့ပြန်သည့်လိပ်စာသို့ ပြောင်းပါမည်။</string>
+    <string name="app_pairing_confirm_pair_one">Redcode က %1$s နှင့် တွဲချိတ်ပြီး ၎င်းသို့ ပြောင်းပါမည်။</string>
+    <string name="app_pairing_confirm_try_two">Redcode က %1$s နှင့် %2$s ကို စမ်းသပ်ပြီး ပထမဆုံး တုံ့ပြန်သည့်လိပ်စာသို့ ပြောင်းပါမည်။</string>
+    <string name="app_pairing_confirm_try_many">Redcode က %1$s နှင့် %2$s ကို စမ်းသပ်ပြီး ပထမဆုံး တုံ့ပြန်သည့်လိပ်စာသို့ ပြောင်းပါမည်။</string>
     <string name="app_pairing_confirm_replaces">%1$s %2$s အတွက် သိမ်းထားသည့် ဝင်ရောက်ခွင့်အချက်အလက်များကို အစားထိုးနိုင်ပါသည်။</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s သို့ ချိတ်ဆက်ပြီးပါပြီ</string>
-    <string name="app_pairing_invalid_code">ဒါက OpenCode တွဲချိတ်ကုဒ် မဟုတ်ပါ။ ကွန်ပျူတာတွင် opencode pair --remote ကို လုပ်ဆောင်ပြီး ပြလာသည့် QR ကုဒ်ကို စကင်ဖတ်ပါ သို့မဟုတ် လင့်ခ်ကို ကူးထည့်ပါ။</string>
+    <string name="app_pairing_invalid_code">ဒါက Redcode တွဲချိတ်ကုဒ် မဟုတ်ပါ။ ကွန်ပျူတာတွင် opencode pair --remote ကို လုပ်ဆောင်ပြီး ပြလာသည့် QR ကုဒ်ကို စကင်ဖတ်ပါ သို့မဟုတ် လင့်ခ်ကို ကူးထည့်ပါ။</string>
     <string name="app_pairing_unusable_address">ဒီတွဲချိတ်ကုဒ်မှ “%1$s” ကို မသုံးနိုင်ပါ: %2$s။</string>
     <string name="app_pairing_loopback">ဒီဆာဗာက localhost မှသာ ချိတ်ဆက်မှုကို လက်ခံသဖြင့် ဒီ %1$s မှ ချိတ်ဆက်မရပါ။ ကွန်ပျူတာတွင် opencode pair --remote ကို အစားထိုး လုပ်ဆောင်ပါ။ ကွန်ရက်မရွေး ချိတ်ဆက်နိုင်ပါသည်။</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">နောက်ဆုံးအသုံးပြုခဲ့သည်</string>
-    <string name="app_server_form_hint_new">တွဲချိတ်ရန် `opencode pair --remote` မှ ပြလာသည့် လင့်ခ်ကို ကူးထည့်ပါ၊ သို့မဟုတ် သင့် OpenCode ဆာဗာ၏ လိပ်စာနှင့် စကားဝှက်ကို သုံးပါ။ အသုံးပြုသူအမည်မှာ များသောအားဖြင့် opencode ဖြစ်သည်။</string>
+    <string name="app_server_form_hint_new">တွဲချိတ်ရန် `opencode pair --remote` မှ ပြလာသည့် လင့်ခ်ကို ကူးထည့်ပါ၊ သို့မဟုတ် သင့် Redcode ဆာဗာ၏ လိပ်စာနှင့် စကားဝှက်ကို သုံးပါ။ အသုံးပြုသူအမည်မှာ များသောအားဖြင့် opencode ဖြစ်သည်။</string>
     <string name="app_server_form_hint_edit_paired">ဒီဆာဗာနှင့် ချိတ်ဆက်ပြီးမှ အပြောင်းအလဲများကို သိမ်းဆည်းပါမည်။ ဒီဆာဗာကို တွဲချိတ်ထားသဖြင့် ၎င်း၏ စကားဝှက်သည် စက်ရှင်တိုကင် ဖြစ်သည်။ စကားဝှက်ကို ပြောင်းမည့်အစား တွဲချိတ်ကုဒ်အသစ်ကို စကင်ဖတ်ပါ။</string>
     <string name="app_server_form_hint_edit">ဒီဆာဗာနှင့် ချိတ်ဆက်ပြီးမှ အပြောင်းအလဲများကို သိမ်းဆည်းပါမည်။</string>
 </resources>

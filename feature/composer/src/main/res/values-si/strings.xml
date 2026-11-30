@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">අක්ෂර වින්‍යාසය බලන්න හෝ වෙනත් සෙවුමක් කරන්න.</string>
     <string name="composer_model_load_failed_title">ආකෘති පූරණය කිරීමට නොහැකි විය</string>
     <string name="composer_model_empty_title">ආකෘති නැත</string>
-    <string name="composer_model_empty_message">ඔබේ පරිගණකයේ OpenCode තුළ සපයන්නෙකු සම්බන්ධ කර නැවත උත්සාහ කරන්න.</string>
+    <string name="composer_model_empty_message">ඔබේ පරිගණකයේ Redcode තුළ සපයන්නෙකු සම්බන්ධ කර නැවත උත්සාහ කරන්න.</string>
     <string name="composer_model_unfavorite">ප්‍රියතමයන්ගෙන් ඉවත් කරන්න</string>
     <string name="composer_model_favorite">ප්‍රියතමයන්ට එකතු කරන්න</string>
     <string name="composer_model_choose_description">ආකෘතිය තෝරන්න</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">රූප ඇමුණුම් %2$dන් %1$d</string>
     <string name="composer_photo_viewer_image_format">රූපය</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCode සඳහා මයික්‍රෆෝන ප්‍රවේශය අක්‍රියයි. සැකසීම් තුළ එය සක්‍රිය කරන්න.</string>
+    <string name="composer_dictation_microphone_denied">Redcode සඳහා මයික්‍රෆෝන ප්‍රවේශය අක්‍රියයි. සැකසීම් තුළ එය සක්‍රිය කරන්න.</string>
     <string name="composer_dictation_locale_unsupported">ඔබේ භාෂාව සඳහා හඬින් ලිවීම තවම ලබාගත නොහැකියි.</string>
     <string name="composer_dictation_audio_unavailable">හඬින් ලිවීම සඳහා ශ්රව්ය සැසියක් ආරම්භ කිරීමට නොහැකි විය.</string>
     <string name="composer_dictation_recognizer_failed">කී දේ පෙළට හැරවීමට නොහැකි විය (දෝෂය %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">හේතුව</string>
     <string name="composer_request_failed">ඉල්ලීම අසාර්ථක විය</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCode සඳහා ස්ථාන ප්‍රවේශය අක්‍රියයි. සැකසීම් තුළ එය සක්‍රිය කරන්න.</string>
+    <string name="composer_location_denied">Redcode සඳහා ස්ථාන ප්‍රවේශය අක්‍රියයි. සැකසීම් තුළ එය සක්‍රිය කරන්න.</string>
     <string name="composer_location_unavailable">ඔබේ ස්ථානය සොයාගැනීමට නොහැකි විය.</string>
     <string name="composer_request_yes">ඔව්</string>
     <string name="composer_request_no">නැහැ</string>

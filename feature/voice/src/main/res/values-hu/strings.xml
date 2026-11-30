@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Hívások</string>
-    <string name="voice_notification_channel_description">Folyamatban lévő OpenCode-hívások</string>
+    <string name="voice_notification_channel_description">Folyamatban lévő Redcode-hívások</string>
     <string name="voice_notification_connecting">Csatlakozás…</string>
     <string name="voice_notification_reconnecting">Újracsatlakozás…</string>
     <string name="voice_notification_call_ended">A hívás véget ért</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Kész</string>
     <string name="voice_provider_state_no_key">Nincs kulcs</string>
-    <string name="voice_provider_state_needs_update">OpenCode frissítése</string>
+    <string name="voice_provider_state_needs_update">Redcode frissítése</string>
     <string name="voice_provider_state_offline">Nincs kapcsolat</string>
     <string name="voice_provider_place_phone">Ez a telefon</string>
     <string name="voice_provider_brand_openai_account">Az Ön OpenAI-fiókja</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">Kulcs az Ön kiszolgálóján</string>
     <string name="voice_key_source_phone_footer">A hívások az Ön saját OpenAI- vagy xAI-kulcsát használják.</string>
     <string name="voice_key_source_server_footer">A hívások az Ön kiszolgálójának %1$s-kulcsát használják.</string>
-    <string name="voice_key_source_opencode_footer">A hívások díját az Ön OpenCode Console-munkaterületére terheljük.</string>
+    <string name="voice_key_source_opencode_footer">A hívások díját az Ön Redcode Console-munkaterületére terheljük.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Beállítás ezen a telefonon</string>
     <string name="voice_fix_choose_provider">Válasszon szolgáltatót</string>
-    <string name="voice_fix_update_opencode">OpenCode frissítése</string>
-    <string name="voice_diagnosis_needs_update">%1$s: a hanghívásokhoz újabb OpenCode szükséges.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Az Ön kiszolgálóján újabb OpenCode szükséges a hanghívásokhoz.</string>
+    <string name="voice_fix_update_opencode">Redcode frissítése</string>
+    <string name="voice_diagnosis_needs_update">%1$s: a hanghívásokhoz újabb Redcode szükséges.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Az Ön kiszolgálóján újabb Redcode szükséges a hanghívásokhoz.</string>
     <string name="voice_diagnosis_no_key">%1$s: nincs kulcs a hanghívásokhoz.</string>
     <string name="voice_diagnosis_your_server_no_key">Az Ön kiszolgálóján nincs kulcs a hanghívásokhoz.</string>
     <string name="voice_diagnosis_unreachable">%1$s nem érhető el.</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">Engedélyezze a mikrofon használatát a Beállításokban, hogy beszélhessen a munkamenettel.</string>
     <string name="voice_error_audio_format_unavailable">A hangeszköz formátuma nem támogatott.</string>
     <string name="voice_error_audio_engine_rejected">Nem sikerült elindítani a hívás hangját. Próbálja újra egy kis idő múlva.</string>
-    <string name="voice_error_server_unsupported">Ezen a kiszolgálón újabb OpenCode szükséges a hanghívásokhoz</string>
+    <string name="voice_error_server_unsupported">Ezen a kiszolgálón újabb Redcode szükséges a hanghívásokhoz</string>
     <string name="voice_error_invalid_server_url">Nem sikerült elindítani a hangot: adjon meg érvényes HTTP vagy HTTPS kiszolgáló-URL-t.</string>
     <string name="voice_error_invalid_response">Nem sikerült elindítani a hangot: a kiszolgáló érvénytelen választ adott.</string>
     <string name="voice_error_start_voice_detail">Nem sikerült elindítani a hangot: %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Munkamenet</string>
-    <string name="voice_delegator_unavailable_gemini">A Gemini Live közvetlenül a képernyőn látható munkamenetnek adja át a feladatokat. OpenCode-munkamenet használatához válasszon OpenAI hangszolgáltatót.</string>
-    <string name="voice_delegator_unavailable_engine">A(z) %1$s közvetlenül a képernyőn látható munkamenetnek adja át a feladatokat. OpenCode-munkamenet használatához váltson GPT-Live hangmodellre.</string>
+    <string name="voice_delegator_unavailable_gemini">A Gemini Live közvetlenül a képernyőn látható munkamenetnek adja át a feladatokat. Redcode-munkamenet használatához válasszon OpenAI hangszolgáltatót.</string>
+    <string name="voice_delegator_unavailable_engine">A(z) %1$s közvetlenül a képernyőn látható munkamenetnek adja át a feladatokat. Redcode-munkamenet használatához váltson GPT-Live hangmodellre.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d mp</string>

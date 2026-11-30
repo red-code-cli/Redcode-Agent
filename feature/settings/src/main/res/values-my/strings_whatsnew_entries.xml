@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">App Actions နှင့် ဖြတ်လမ်းများ</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Google Assistant ၏ App Actions၊ အက်ပ်ဖြတ်လမ်းများ သို့မဟုတ် အမြန်ဆက်တင်များမှ ခေါ်ဆိုမှု၊ စက်ရှင် စတင်နိုင်သလို မက်ဆေ့ဂျ်လည်း ပို့နိုင်သည်။</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">လတ်တလော စက်ရှင်များကို ကြည့်ရန် အက်ပ်သင်္ကေတကို ဖိထားပါ။</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google၊ OpenCode မှာ အသံခေါ်ဆိုမှု စပေးပါ” ဟု ပြောပါ</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google၊ Redcode မှာ အသံခေါ်ဆိုမှု စပေးပါ” ဟု ပြောပါ</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">အခြေအနေပြ စက်လုံး</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">မျှဝေမှုအကန့်မှ ပို့ပါ</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">မည်သည့်အရာကိုမဆို OpenCode သို့ မျှဝေပြီး စက်ရှင်ရွေးကာ မက်ဆေ့ဂျ်ထည့်၍ အက်ပ်မဖွင့်ဘဲ ပို့နိုင်သည်။</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">မည်သည့်အရာကိုမဆို Redcode သို့ မျှဝေပြီး စက်ရှင်ရွေးကာ မက်ဆေ့ဂျ်ထည့်၍ အက်ပ်မဖွင့်ဘဲ ပို့နိုင်သည်။</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">လတ်တလောစက်ရှင်များကို မျှဝေမှုအကန့်၏ အပေါ်ဆုံးအတန်းတွင် ပြထားသည်။</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON ဖိုင်များနှင့် ထုတ်ယူထားသည့်ဖိုင်များကို မူလအမည်မပြောင်းဘဲ ဖိုင်အဖြစ် ပူးတွဲပေးမည်။</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">“OpenCode တွင် ဆက်ရန်” က သင်မျှဝေထားသည့်အရာကို မက်ဆေ့ဂျ်အကွက်ထဲ ထည့်ပြီး စက်ရှင်ကို ဖွင့်ပေးသည်။</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">“Redcode တွင် ဆက်ရန်” က သင်မျှဝေထားသည့်အရာကို မက်ဆေ့ဂျ်အကွက်ထဲ ထည့်ပြီး စက်ရှင်ကို ဖွင့်ပေးသည်။</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">ပို့မရပါက “နောက်မှပို့ပါ” ကို နှိပ်ထားလျှင် အက်ပ်ကို နောက်တစ်ကြိမ်ဖွင့်ချိန်တွင် ပို့ပေးမည်။</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">ဖန်သားပြင်ပုံကို OpenCode သို့ မျှဝေပြီး မေးခွန်းရေးကာ “ပို့ပါ” ကို နှိပ်ပါ</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">ဖန်သားပြင်ပုံကို Redcode သို့ မျှဝေပြီး မေးခွန်းရေးကာ “ပို့ပါ” ကို နှိပ်ပါ</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">ဘေးအကန့်နှင့်အတူ ကီးဘုတ်လျှောရွေ့ခြင်း</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">ခေါ်ဆိုမှုစရန် ခလုတ်ဖြင့် ရွေးထားသည့် စက်ရှင် သို့မဟုတ် စက်ရှင်အသစ်တွင် ခေါ်ဆိုနိုင်သည်။ မပြောင်းထားလျှင် နောက်ဆုံးကြည့်ခဲ့သည့် စက်ရှင်တွင် ခေါ်ဆိုမည်။</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">ထိပ်တွင် ချိတ်ထားသည့် သို့မဟုတ် လတ်တလော ဆက်ရှင်များမှ ရွေးပါ။ ခလုတ်ပေါ်တွင် စက်ရှင်၏ လက်ရှိခေါင်းစဉ်ကို ပြထားသည်။</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">ခလုတ်များက အက်ပ်ကိုသာ ဖွင့်ပေးသည်။ သင် စကားမပြောမချင်း သို့မဟုတ် စာမရိုက်မချင်း ဘာမှမပို့ပါ။</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">အမြန်ဆက်တင်များကို ဖွင့်ပါ၊ တည်းဖြတ်ပါကို နှိပ်ပြီး OpenCode ၏ စက်ရှင်ဖွင့်ရန် ခလုတ်ကို နေရာသို့ ဆွဲထည့်ပါ</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">အမြန်ဆက်တင်များကို ဖွင့်ပါ၊ တည်းဖြတ်ပါကို နှိပ်ပြီး Redcode ၏ စက်ရှင်ဖွင့်ရန် ခလုတ်ကို နေရာသို့ ဆွဲထည့်ပါ</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">ဆက်တင်များကို ကီးဘုတ်မဖုံးတော့ပါ</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">အက်ပ်ဖွင့်ချိန် ပွင့်ကားမှု</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">အက်ပ်ကို အစကနေ ဖွင့်သည့်အခါ OpenCode အမှတ်အသား ကျုံ့ဝင်ပြီး သင့်စက်ရှင်အဖြစ် ပွင့်ကားလာပါသည်။</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">အက်ပ်ကို အစကနေ ဖွင့်သည့်အခါ Redcode အမှတ်အသား ကျုံ့ဝင်ပြီး သင့်စက်ရှင်အဖြစ် ပွင့်ကားလာပါသည်။</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">စက်ရှင်ကို ဆွဲ၍ ထိပ်တွင် ချိတ်ထားပါ</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">ကူးထားသည့်အရာ မရှိဘဲ ကူးထည့်လျှင် “ကူးထည့်ပါ” ဘေးတွင် အသိပေးသည်။ စတင်သတ်မှတ်ရာတွင်လည်း မိနစ်ဝက်အတွင်း အဝေးမှ ချိတ်ဆက်နိုင်မည်ဟု မကတိပေးတော့ပါ။</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">OpenCode အက်ပ်မှ တွဲချိတ်ပါ</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">ကြိုဆိုမျက်နှာပြင်က ကွန်ပျူတာရှိ OpenCode ၏ ဆက်တင်များ → တွဲချိတ်ခြင်း သို့မဟုတ် terminal ရှိ /pair ကို ညွှန်ပြပေးပြီး OpenCode မရှိသေးသူများအတွက် ထည့်သွင်းရန် အမိန့်ကိုလည်း ပြထားသည်။</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Redcode အက်ပ်မှ တွဲချိတ်ပါ</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">ကြိုဆိုမျက်နှာပြင်က ကွန်ပျူတာရှိ Redcode ၏ ဆက်တင်များ → တွဲချိတ်ခြင်း သို့မဟုတ် terminal ရှိ /pair ကို ညွှန်ပြပေးပြီး Redcode မရှိသေးသူများအတွက် ထည့်သွင်းရန် အမိန့်ကိုလည်း ပြထားသည်။</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">စက်ရှင်လင့်ခ်များ</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">ID ကို ကူးယူရန် ဖိထားပါ။</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">ဤဆာဗာ မသိသော ID ကို အတိုချုံ့ပြသည်။</string>
     <string name="settings_whatsnew_entry_session_id_links_example">အခြားစက်ရှင်တစ်ခုကို ၎င်း၏ ID ဖြင့် ဖော်ပြရန် အေးဂျင့်ကို ပြောပြီး ခေါင်းစဉ်ကို နှိပ်ပါ။</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">ကျွန်ုပ်၏ နောက်ဆုံး OpenCode စက်ရှင် ငါးခုကို ၎င်းတို့၏ စက်ရှင် ID များနှင့်အတူ စာရင်းပြပါ။</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">ကျွန်ုပ်၏ နောက်ဆုံး Redcode စက်ရှင် ငါးခုကို ၎င်းတို့၏ စက်ရှင် ID များနှင့်အတူ စာရင်းပြပါ။</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">တက်ဘလက်တွင် ဝင်းဒိုးများစွာ သုံးနိုင်သည်</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">ရိုးရှင်းသော အက်ပ်စတင်မှု</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode က ရိုးရှင်းသော မျက်နှာပြင်ဖြင့် စဖွင့်ပြီး စက်ရှင် အဆင်သင့်ဖြစ်သည်နှင့် ချက်ချင်း ပြောင်းပေးသည်။ ဖွင့်တင်နေသည့် လှုပ်ရှားမှုပုံ မပါဝင်ပါ။</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode က ရိုးရှင်းသော မျက်နှာပြင်ဖြင့် စဖွင့်ပြီး စက်ရှင် အဆင်သင့်ဖြစ်သည်နှင့် ချက်ချင်း ပြောင်းပေးသည်။ ဖွင့်တင်နေသည့် လှုပ်ရှားမှုပုံ မပါဝင်ပါ။</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">ပိုညင်သာသော ခေါ်ဆိုမှုအသံများ</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live သော့များ</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live ခေါ်ဆိုမှုများတွင် သင့်ကိုယ်ပိုင် OpenAI သော့၊ ဆာဗာ၏ OpenAI သော့ သို့မဟုတ် ၎င်း၏ OpenCode Console ချိတ်ဆက်မှုကို သုံးနိုင်ပါပြီ။</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live ခေါ်ဆိုမှုများတွင် သင့်ကိုယ်ပိုင် OpenAI သော့၊ ဆာဗာ၏ OpenAI သော့ သို့မဟုတ် ၎င်း၏ Redcode Console ချိတ်ဆက်မှုကို သုံးနိုင်ပါပြီ။</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">ရပ်ထားသည့်နေရာမှ ဆက်လုပ်ပါ</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">ကြိုဆိုမျက်နှာပြင် အစမ်းကြည့်</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">ပထမဆုံးဖွင့်ချိန် ကြိုဆိုမျက်နှာပြင်အသစ်က လက်ပ်တော့ပေါ်ရှိ OpenCode ကို ဖုန်းဖြင့် လမ်းညွှန်နေပုံ ပြပြီး တစ်ဆင့်တည်းဖြင့် တွဲချိတ်ပေးပါမည်။ ကြည့်ရန် ဆက်တင်များ › သမ္ဘာ › ဘေးအကန့် တွင် ကြိုဆိုမျက်နှာပြင် အစမ်းကြည့်ကို ဖွင့်ပြီး ကြိုဆိုမျက်နှာပြင်ကို ပြပါကို နှိပ်ပါ။ ပိတ်လျှင် မူလနေရာသို့ ပြန်ရောက်ပါမည်။</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">ပထမဆုံးဖွင့်ချိန် ကြိုဆိုမျက်နှာပြင်အသစ်က လက်ပ်တော့ပေါ်ရှိ Redcode ကို ဖုန်းဖြင့် လမ်းညွှန်နေပုံ ပြပြီး တစ်ဆင့်တည်းဖြင့် တွဲချိတ်ပေးပါမည်။ ကြည့်ရန် ဆက်တင်များ › သမ္ဘာ › ဘေးအကန့် တွင် ကြိုဆိုမျက်နှာပြင် အစမ်းကြည့်ကို ဖွင့်ပြီး ကြိုဆိုမျက်နှာပြင်ကို ပြပါကို နှိပ်ပါ။ ပိတ်လျှင် မူလနေရာသို့ ပြန်ရောက်ပါမည်။</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">စာရေးကွက်တွင် စာသားရွေးပါ</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">ပိုတည်ငြိမ်သော ဆာဗာချိတ်ဆက်မှု</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode က ဆာဗာလိပ်စာအားလုံးကို တစ်ပြိုင်နက် ချိတ်ကြည့်ပြီး အရင်ဆုံးတုံ့ပြန်သည့် လိပ်စာကို သုံးသည်။ ထို့ကြောင့် အိမ်မှထွက်လျှင် VPN ကို ပိတ်ဖွင့်လုပ်စရာမလိုဘဲ ပြန်ချိတ်ဆက်ပေးသည်။</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode က ဆာဗာလိပ်စာအားလုံးကို တစ်ပြိုင်နက် ချိတ်ကြည့်ပြီး အရင်ဆုံးတုံ့ပြန်သည့် လိပ်စာကို သုံးသည်။ ထို့ကြောင့် အိမ်မှထွက်လျှင် VPN ကို ပိတ်ဖွင့်လုပ်စရာမလိုဘဲ ပြန်ချိတ်ဆက်ပေးသည်။</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">အိမ်ကွန်ရက်တွင် အလုပ်ဖြစ်ခဲ့သည့် လိပ်စာကို အခြားနေရာတိုင်း၌ အရင်ဆုံး ချိတ်ကြည့်ခြင်း မရှိတော့ပါ။</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">ခဏလိုင်းပြတ်ခြင်း၊ ဖုန်းသော့ဖွင့်ခြင်း၊ အမြန်ဆက်တင်များကို ဆွဲချခြင်းတို့ကြောင့် အကြောင်းကြားဘား ခဏပေါ်ခြင်း မရှိတော့ပါ။ စက္ကန့်အနည်းငယ်ကြာမှ ပြန်ချိတ်ဆက်နေသည် ဟု ပြပြီး ၁၂ စက္ကန့်ခန့်၊ ဖုန်းကွန်ရက်မရှိလျှင် ၄ စက္ကန့်ခန့်ကြာမှ အော့ဖ်လိုင်း ဟု ပြသည်။</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale ဖြင့် တွဲချိတ်ထားသော ဆာဗာတွင် စက်ရှင်တစ်ခု ဖွင့်ထားပြီး Wi-Fi ကို ပိတ်ကာ အလုပ်ဆက်လုပ်ကြည့်ပါ</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">ဆာဗာ၏ သော့များဖြင့် ခေါ်ဆိုပါ</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">ဆာဗာမှ အသံခေါ်ဆိုမှုကို ယခု အားလုံးအတွက် ဖွင့်ပေးထားပြီး အဖွင့်အပိတ်ခလုတ် မရှိတော့ပါ။ ခေါ်ဆိုမှုများတွင် OpenCode ဆာဗာ၏ သော့များကို သုံးနိုင်သဖြင့် ဤဖုန်းတွင် သီးသန့် OpenAI သော့ မလိုပါ။</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">ဆာဗာမှ အသံခေါ်ဆိုမှုကို ယခု အားလုံးအတွက် ဖွင့်ပေးထားပြီး အဖွင့်အပိတ်ခလုတ် မရှိတော့ပါ။ ခေါ်ဆိုမှုများတွင် Redcode ဆာဗာ၏ သော့များကို သုံးနိုင်သဖြင့် ဤဖုန်းတွင် သီးသန့် OpenAI သော့ မလိုပါ။</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">အလိုအလျောက်ရွေးရန်ကို ဖွင့်ထားလျှင် ခေါ်ဆိုမှုများအတွက် လက်ရှိဆာဗာ၊ ထို့နောက် ဤဖုန်းရှိ OpenAI သော့၊ ထို့နောက် အသင့်ရှိသော အခြားသိမ်းထားသည့်ဆာဗာဟူ၍ အစဉ်လိုက် သုံးသည်။</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">ဤဖုန်းနှင့် ဆာဗာ နှစ်ခုလုံးတွင် OpenAI သော့ရှိလျှင် ယခု ဆာဗာ၏သော့ကို သုံးမည်။ သင့်သော့ကို ဆက်သုံးရန် အသံဝန်ဆောင်မှုပေးသူရှိ သင့် OpenAI အကောင့်ကို ဖွင့်ပြီး ခေါ်ဆိုမှုအတွက် သုံးပါ ကို နှိပ်ပါ။</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini သော့ရှိသည့် ဆာဗာများတွင် Gemini Live ကိုလည်း ဝန်ဆောင်မှုပေးသူအဖြစ် သုံးနိုင်ပါပြီ။</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">စက်ရှင်အသစ်များက သင့်မူရင်းမော်ဒယ်ကို သုံးမည်</string>
-    <string name="settings_whatsnew_entry_default_model_summary">စက်ရှင်အသစ်များက ယခင်စက်ရှင်၏ မော်ဒယ်အစား OpenCode တွင် မူရင်းအဖြစ် သတ်မှတ်ထားသော မော်ဒယ်ကို သုံးပြီး ထိုမော်ဒယ်အတွက် နောက်ဆုံးရွေးခဲ့သည့် စဉ်းစားမှုအဆင့်ဖြင့် စတင်ပါမည်။</string>
+    <string name="settings_whatsnew_entry_default_model_summary">စက်ရှင်အသစ်များက ယခင်စက်ရှင်၏ မော်ဒယ်အစား Redcode တွင် မူရင်းအဖြစ် သတ်မှတ်ထားသော မော်ဒယ်ကို သုံးပြီး ထိုမော်ဒယ်အတွက် နောက်ဆုံးရွေးခဲ့သည့် စဉ်းစားမှုအဆင့်ဖြင့် စတင်ပါမည်။</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">ပြန်စာ ပို့နေဆဲမှာ ဖွင့်ဖတ်ပါ</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">သရုပ်ပြဗီဒီယိုကို ပြင်လိုသည့် မျက်နှာပြင်မှာ ခဏရပ်ပြီး ပြင်လိုသည့်နေရာကို ဝိုင်းပြကာ မူကြမ်းတွင် ထည့်ပါ။</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">OpenCode Console မှ အမည်ပါသော ဆာဗာများ</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Console မှ တွဲချိတ်သည့် ဆာဗာတွင် “Anomaly Box” ကဲ့သို့ ၎င်း၏အမည်ပါ တစ်ပါတည်း ပါလာပါမည်။</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Redcode Console မှ အမည်ပါသော ဆာဗာများ</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Redcode Console မှ တွဲချိတ်သည့် ဆာဗာတွင် “Anomaly Box” ကဲ့သို့ ၎င်း၏အမည်ပါ တစ်ပါတည်း ပါလာပါမည်။</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">စက်ရှင် မီဒီယာ</string>

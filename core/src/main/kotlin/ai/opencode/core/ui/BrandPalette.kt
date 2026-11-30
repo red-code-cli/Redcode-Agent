@@ -13,7 +13,7 @@ internal object BrandPalette {
 
     val opencode = ThemeDefinition(
         id = AppTheme.OpenCode,
-        title = "OpenCode",
+        title = "Redcode",
         light = ThemeVariant(
             canvas = hex("#FFFFFF"),
             canvasWeak = hex("#FAFAFA"),

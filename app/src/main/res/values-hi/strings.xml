@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">पेयरिंग कोड स्कैन करें</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">अपने कंप्यूटर पर OpenCode खोलें और सेटिंग्स → पेयरिंग पर जाएँ या टर्मिनल में opencode pair --remote चलाएँ। फिर इस %1$s से कोड स्कैन करें।</string>
-    <string name="app_setup_install_title">अभी तक OpenCode नहीं है?</string>
+    <string name="app_setup_instructions">अपने कंप्यूटर पर Redcode खोलें और सेटिंग्स → पेयरिंग पर जाएँ या टर्मिनल में opencode pair --remote चलाएँ। फिर इस %1$s से कोड स्कैन करें।</string>
+    <string name="app_setup_install_title">अभी तक Redcode नहीं है?</string>
     <string name="app_setup_other_ways_to_install">इंस्टॉल करने के अन्य तरीके</string>
     <string name="app_setup_terminal_title">या टर्मिनल में यह चलाएँ</string>
     <string name="app_setup_terminal_detail">यह किसी भी नेटवर्क से काम करता है।</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">%1$s से पेयर करें?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode %1$s से कनेक्ट करने की कोशिश करेगा और सबसे पहले जवाब देने वाले पते पर स्विच करेगा।</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode %1$s से पेयर होकर उस पर स्विच करेगा।</string>
-    <string name="app_pairing_confirm_try_two">OpenCode %1$s और %2$s से कनेक्ट करने की कोशिश करेगा और सबसे पहले जवाब देने वाले पते पर स्विच करेगा।</string>
-    <string name="app_pairing_confirm_try_many">OpenCode %1$s और %2$s से कनेक्ट करने की कोशिश करेगा और सबसे पहले जवाब देने वाले पते पर स्विच करेगा।</string>
+    <string name="app_pairing_confirm_try_one">Redcode %1$s से कनेक्ट करने की कोशिश करेगा और सबसे पहले जवाब देने वाले पते पर स्विच करेगा।</string>
+    <string name="app_pairing_confirm_pair_one">Redcode %1$s से पेयर होकर उस पर स्विच करेगा।</string>
+    <string name="app_pairing_confirm_try_two">Redcode %1$s और %2$s से कनेक्ट करने की कोशिश करेगा और सबसे पहले जवाब देने वाले पते पर स्विच करेगा।</string>
+    <string name="app_pairing_confirm_try_many">Redcode %1$s और %2$s से कनेक्ट करने की कोशिश करेगा और सबसे पहले जवाब देने वाले पते पर स्विच करेगा।</string>
     <string name="app_pairing_confirm_replaces">%1$s %2$s के लिए सहेजी गई लॉगिन जानकारी बदली जा सकती है।</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s से कनेक्ट हो गया</string>
-    <string name="app_pairing_invalid_code">यह OpenCode पेयरिंग कोड नहीं है। अपने कंप्यूटर पर opencode pair --remote चलाएँ, फिर उसका QR कोड स्कैन करें या उससे मिला लिंक पेस्ट करें।</string>
+    <string name="app_pairing_invalid_code">यह Redcode पेयरिंग कोड नहीं है। अपने कंप्यूटर पर opencode pair --remote चलाएँ, फिर उसका QR कोड स्कैन करें या उससे मिला लिंक पेस्ट करें।</string>
     <string name="app_pairing_unusable_address">इस पेयरिंग कोड का “%1$s” इस्तेमाल नहीं हो सका: %2$s।</string>
     <string name="app_pairing_loopback">यह सर्वर केवल localhost पर कनेक्शन लेता है, इसलिए यह %1$s उससे कनेक्ट नहीं हो सकता। इसके बजाय अपने कंप्यूटर पर opencode pair --remote चलाएँ, जो किसी भी नेटवर्क से काम करता है।</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">पिछली बार इस्तेमाल</string>
-    <string name="app_server_form_hint_new">पेयर करने के लिए `opencode pair --remote` से मिला लिंक पेस्ट करें या अपने OpenCode सर्वर का पता और पासवर्ड इस्तेमाल करें। उपयोगकर्ता नाम आम तौर पर opencode होता है।</string>
+    <string name="app_server_form_hint_new">पेयर करने के लिए `opencode pair --remote` से मिला लिंक पेस्ट करें या अपने Redcode सर्वर का पता और पासवर्ड इस्तेमाल करें। उपयोगकर्ता नाम आम तौर पर opencode होता है।</string>
     <string name="app_server_form_hint_edit_paired">इस सर्वर से कनेक्ट होते ही बदलाव सहेजे जाएँगे। यह सर्वर पेयर किया गया था, इसलिए इसका पासवर्ड एक सेशन टोकन है; इसे बदलने के बजाय नया पेयरिंग कोड स्कैन करें।</string>
     <string name="app_server_form_hint_edit">इस सर्वर से कनेक्ट होते ही बदलाव सहेजे जाएँगे।</string>
 </resources>

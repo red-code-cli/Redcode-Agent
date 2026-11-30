@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Kontrolli õigekirja või proovi uut otsingut.</string>
     <string name="composer_model_load_failed_title">Mudelite laadimine ebaõnnestus</string>
     <string name="composer_model_empty_title">Mudeleid pole</string>
-    <string name="composer_model_empty_message">Ühenda arvutis OpenCode\'is pakkuja ja proovi uuesti.</string>
+    <string name="composer_model_empty_message">Ühenda arvutis Redcode\'is pakkuja ja proovi uuesti.</string>
     <string name="composer_model_unfavorite">Eemalda lemmikutest</string>
     <string name="composer_model_favorite">Lisa lemmikutesse</string>
     <string name="composer_model_choose_description">Valige mudel</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">Pildimanus %1$d / %2$d</string>
     <string name="composer_photo_viewer_image_format">Pilt</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCode\'i juurdepääs mikrofonile on väljas. Luba see seadetes.</string>
+    <string name="composer_dictation_microphone_denied">Redcode\'i juurdepääs mikrofonile on väljas. Luba see seadetes.</string>
     <string name="composer_dictation_locale_unsupported">Dikteerimine pole sinu keeles veel saadaval.</string>
     <string name="composer_dictation_audio_unavailable">Dikteerimise heliseansi käivitamine ebaõnnestus.</string>
     <string name="composer_dictation_recognizer_failed">Dikteeritud teksti tuvastamine ebaõnnestus (viga %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Põhjus</string>
     <string name="composer_request_failed">Taotlus ebaõnnestus</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCode\'i juurdepääs asukohale on väljas. Luba see seadetes.</string>
+    <string name="composer_location_denied">Redcode\'i juurdepääs asukohale on väljas. Luba see seadetes.</string>
     <string name="composer_location_unavailable">Sinu asukoha leidmine ebaõnnestus.</string>
     <string name="composer_request_yes">Jah</string>
     <string name="composer_request_no">Ei</string>

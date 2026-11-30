@@ -61,13 +61,13 @@
     <string name="server_run_retry_now">%1$s · nuovo tentativo in corso</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Impossibile raggiungere il server OpenCode</string>
+    <string name="server_error_unreachable">Impossibile raggiungere il server Redcode</string>
     <string name="server_error_folder_gone">La cartella non esiste più</string>
-    <string name="server_error_uploads_unsupported">Questo server non supporta i file allegati. Aggiorna OpenCode sul computer.</string>
-    <string name="server_error_archiving_unsupported">Questo server non supporta l’archiviazione. Aggiorna OpenCode sul tuo computer.</string>
+    <string name="server_error_uploads_unsupported">Questo server non supporta i file allegati. Aggiorna Redcode sul computer.</string>
+    <string name="server_error_archiving_unsupported">Questo server non supporta l’archiviazione. Aggiorna Redcode sul tuo computer.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode non ha il permesso di raggiungere i dispositivi sulla rete locale. Attiva Dispositivi nelle vicinanze per OpenCode nelle Impostazioni, poi riprova.</string>
+    <string name="server_local_network_denied">Redcode non ha il permesso di raggiungere i dispositivi sulla rete locale. Attiva Dispositivi nelle vicinanze per Redcode nelle Impostazioni, poi riprova.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sessione senza titolo</string>
@@ -112,7 +112,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Questo codice di associazione è scaduto o è già stato usato. Esegui di nuovo `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Questo server non supporta i link di associazione. Aggiorna OpenCode sul computer o inserisci il server manualmente.</string>
+    <string name="server_error_pairing_unsupported">Questo server non supporta i link di associazione. Aggiorna Redcode sul computer o inserisci il server manualmente.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Inserisci un URL del server HTTP o HTTPS valido.</string>

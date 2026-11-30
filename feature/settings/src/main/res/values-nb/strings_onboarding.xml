@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Den viser en kode du kan skanne eller en lenke du kan lime inn, og fungerer fra alle nettverk.</string>
     <string name="settings_onboarding_other_ways_paste_link">Lim inn en sammenkoblingslenke</string>
     <string name="settings_onboarding_other_ways_enter_address">Skriv inn en server-URL</string>
-    <string name="settings_onboarding_other_ways_install_header">Har du ikke OpenCode ennå?</string>
+    <string name="settings_onboarding_other_ways_install_header">Har du ikke Redcode ennå?</string>
     <string name="settings_onboarding_other_ways_install">Andre måter å installere på</string>
     <string name="settings_onboarding_command_copy_description">Kopier %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">OpenCodes sammenkoblingskode på en bærbar datamaskin og et telefonkamera som skanner den</string>
-    <string name="settings_onboarding_scene_story_description">Noen dikterer en oppgave på en telefon, OpenCode utfører den på en bærbar datamaskin og tar et skjermbilde, og skjermbildet sendes tilbake til telefonen</string>
+    <string name="settings_onboarding_scene_pairing_description">Redcodes sammenkoblingskode på en bærbar datamaskin og et telefonkamera som skanner den</string>
+    <string name="settings_onboarding_scene_story_description">Noen dikterer en oppgave på en telefon, Redcode utfører den på en bærbar datamaskin og tar et skjermbilde, og skjermbildet sendes tilbake til telefonen</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Dokumentasjon</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Følg opp, / for kommandoer, @ for kontekst…</string>
     <string name="settings_onboarding_desktop_back_to_app">Tilbake til appen</string>
     <string name="settings_onboarding_desktop_pairing_title">Sammenkobling</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Koble en annen enhet til OpenCode-serveren på denne maskinen.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Koble en annen enhet til Redcode-serveren på denne maskinen.</string>
     <string name="settings_onboarding_desktop_pair_device">Koble sammen med en enhet</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Skann koden med OpenCode-appen på en annen enhet, eller kopier lenken.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Skann koden med Redcode-appen på en annen enhet, eller kopier lenken.</string>
     <string name="settings_onboarding_desktop_copy_link">Kopier lenke</string>
     <string name="settings_onboarding_desktop_pair_expires">Utløper om 4:52 · Ny kode</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Ny</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\noveralt.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode overalt.</string>
+    <string name="settings_onboarding_headline">Redcode\noveralt.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode overalt.</string>
     <string name="settings_onboarding_subhead">Start oppgaver, svar på spørsmål og se gjennom endringer når du er borte fra skrivebordet.</string>
-    <string name="settings_onboarding_instruction">Åpne OpenCode på datamaskinen og gå til Innstillinger → Sammenkobling.</string>
+    <string name="settings_onboarding_instruction">Åpne Redcode på datamaskinen og gå til Innstillinger → Sammenkobling.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Legg til en nedlastingsknapp for Android og vis meg</string>

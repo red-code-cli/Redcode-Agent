@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Tətbiq əməliyyatları və qısa yollar</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Google Assistant tətbiq əməliyyatları, tətbiqin qısa yolları və ya Sürətli tənzimləmələr vasitəsilə zəngə və ya sessiyaya başlayın, yaxud mesaj göndərin.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Son sessiyaları görmək üçün tətbiqin ikonunu basıb saxlayın.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google, OpenCode-da səsli zəng başlat” deyin</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google, Redcode-da səsli zəng başlat” deyin</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Status kürəsi</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Paylaşım panelindən göndərin</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">İstənilən məzmunu OpenCode ilə paylaşın, sessiya seçin, mesaj əlavə edin və tətbiqi açmadan göndərin.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">İstənilən məzmunu Redcode ilə paylaşın, sessiya seçin, mesaj əlavə edin və tətbiqi açmadan göndərin.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Son istifadə etdiyiniz sessiyalar paylaşım panelinin üst sətrində görünür.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON faylları və ixrac edilmiş məlumatlar adları dəyişmədən fayl kimi əlavə olunur.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">“OpenCode-da davam et” sessiyanı açır və paylaşdığınızı mesaj xanasına yerləşdirir.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">“Redcode-da davam et” sessiyanı açır və paylaşdığınızı mesaj xanasına yerləşdirir.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Göndərmək alınmasa, “Sonra göndər” tətbiqi növbəti dəfə açanda onu göndərir.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Ekran görüntüsünü OpenCode ilə paylaşın, sual yazın və “Göndər”ə toxunun</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Ekran görüntüsünü Redcode ilə paylaşın, sual yazın və “Göndər”ə toxunun</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Klaviatura yan panellə sürüşür</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Zəng başlat seçdiyiniz və ya yeni sessiyada zəng başlada bilər. Dəyişməsəniz, son baxdığınız sessiyaya zəng edir.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Bərkidilmiş və son istifadə olunan sessiyalardan seçin; qısayolda sessiyanın cari başlığı göstərilir.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Qısayollar yalnız tətbiqi açır: siz danışana və ya yazana qədər heç nə göndərilmir.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Sürətli tənzimləmələri açın, Redaktə et düyməsinə toxunun və OpenCode-un Sessiyanı aç qısayolunu yerinə sürükləyin</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Sürətli tənzimləmələri açın, Redaktə et düyməsinə toxunun və Redcode-un Sessiyanı aç qısayolunu yerinə sürükləyin</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Tənzimləmələrdə klaviatura gizlənir</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Açılış animasiyası</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Tətbiq sıfırdan açılarkən OpenCode nişanı yığılır, sonra genişlənərək sessiyanıza keçid edir.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Tətbiq sıfırdan açılarkən Redcode nişanı yığılır, sonra genişlənərək sessiyanıza keçid edir.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Sessiyanı sürükləyib bərkit</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Mübadilə buferi boş olduqda yapışdırmağa cəhd etsəniz, bu, Yapışdır seçiminin yanında bildirilir. Quraşdırma artıq yarım dəqiqəyə uzaqdan giriş vəd etmir.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">OpenCode tətbiqindən cütləşdirin</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Qarşılama ekranı kompüterinizdəki OpenCode tətbiqində Tənzimləmələr → Cütləşdirmə bölməsinə və ya terminalda /pair əmrinə yönləndirir. OpenCode hələ quraşdırılmayıbsa, quraşdırma əmri də göstərilir.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Redcode tətbiqindən cütləşdirin</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Qarşılama ekranı kompüterinizdəki Redcode tətbiqində Tənzimləmələr → Cütləşdirmə bölməsinə və ya terminalda /pair əmrinə yönləndirir. Redcode hələ quraşdırılmayıbsa, quraşdırma əmri də göstərilir.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Sessiya linkləri</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">ID-ni kopyalamaq üçün onu basıb saxlayın.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Bu serverin tanımadığı ID qısaldılmış görünür.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Agentdən başqa sessiyanı ID-si ilə qeyd etməsini istəyin, sonra başlığa toxunun.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Ən son beş OpenCode sessiyamı sessiya ID-ləri ilə birlikdə sadala.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Ən son beş Redcode sessiyamı sessiya ID-ləri ilə birlikdə sadala.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Planşetlərdə bir neçə pəncərə</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Sadə açılış</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode sadə ekranla açılır və sessiyanız hazır olan kimi yüklənmə animasiyası olmadan birbaşa ona keçir.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode sadə ekranla açılır və sessiyanız hazır olan kimi yüklənmə animasiyası olmadan birbaşa ona keçir.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Daha yumşaq zəng səsləri</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live açarları</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live zəngləri şəxsi OpenAI açarınızdan, serverinizin OpenAI açarından və ya onun OpenCode Console bağlantısından istifadə edə bilər.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live zəngləri şəxsi OpenAI açarınızdan, serverinizin OpenAI açarından və ya onun Redcode Console bağlantısından istifadə edə bilər.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Qaldığınız yerdən davam edin</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Qarşılama önbaxışı</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Yeni ilk açılış ekranı noutbukda işləyən və telefonla idarə olunan OpenCode-u göstərir, sonra bir addımda cütləşdirir. Baxmaq üçün Tənzimləmələr › Eksperimental › Yan panel bölməsində Qarşılama önbaxışını aktiv edib Qarşılamanı göstər düyməsinə toxunun. Bağlayanda əvvəlki ekrana qayıdırsınız.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Yeni ilk açılış ekranı noutbukda işləyən və telefonla idarə olunan Redcode-u göstərir, sonra bir addımda cütləşdirir. Baxmaq üçün Tənzimləmələr › Eksperimental › Yan panel bölməsində Qarşılama önbaxışını aktiv edib Qarşılamanı göstər düyməsinə toxunun. Bağlayanda əvvəlki ekrana qayıdırsınız.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Yazma sahəsində mətn seçimi</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Daha sabit server əlaqələri</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode serverin bütün ünvanlarını eyni vaxtda yoxlayır və ilk cavab verəndən istifadə edir. Beləliklə, evdən çıxanda VPN-i söndürüb yandırmadan yenidən qoşulur.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode serverin bütün ünvanlarını eyni vaxtda yoxlayır və ilk cavab verəndən istifadə edir. Beləliklə, evdən çıxanda VPN-i söndürüb yandırmadan yenidən qoşulur.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Ev şəbəkəsində işləyən ünvan artıq başqa hər yerdə ilk olaraq yoxlanmır.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Qısa bağlantı kəsilməsi, telefonun kilidini açmaq və ya Sürətli tənzimləmələri aşağı çəkmək artıq bildiriş zolağını yanıb-söndürmür. Yenidən qoşulur bir neçə saniyə sonra, Oflayn isə təxminən 12 saniyə sonra, telefonda şəbəkə yoxdursa 4 saniyə sonra görünür.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale ilə cütləşdirilmiş serverdə sessiya açıq olarkən Wi-Fi-ı söndürün və işə davam edin</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Serverinizin açarları ilə zənglər</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Server üzərindən səs artıq hamı üçün aktivdir, ayrıca keçidi yoxdur. Zənglər OpenCode serverinizin açarlarından istifadə edə bilər, bu telefonda ayrıca OpenAI açarına ehtiyac yoxdur.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Server üzərindən səs artıq hamı üçün aktivdir, ayrıca keçidi yoxdur. Zənglər Redcode serverinizin açarlarından istifadə edə bilər, bu telefonda ayrıca OpenAI açarına ehtiyac yoxdur.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Avtomatik seç aktiv olduqda zənglər əvvəlcə qoşulduğunuz serverdən, sonra bu telefondakı OpenAI açarınızdan, daha sonra isə hazır olan başqa saxlanılmış serverdən istifadə edir.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Həm bu telefonda, həm də serverinizdə OpenAI açarı varsa, zənglər artıq serverin açarından istifadə edir. Öz açarınızla davam etmək üçün Səs provayderi bölməsində OpenAI hesabınız seçimini açın və Zənglər üçün istifadə et düyməsinə toxunun.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini açarı olan serverlərdə Gemini Live da artıq provayder kimi mövcuddur.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Yeni sessiyalar standart modelinizdən istifadə edir</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Yeni sessiyalar əvvəlki sessiyanın modeli ilə deyil, OpenCode-da standart seçdiyiniz modellə və onun üçün son seçdiyiniz düşünmə səviyyəsində başlayır.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Yeni sessiyalar əvvəlki sessiyanın modeli ilə deyil, Redcode-da standart seçdiyiniz modellə və onun üçün son seçdiyiniz düşünmə səviyyəsində başlayır.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Cavab yazılarkən onu açın</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Demo videosunu dəyişiklik lazım olan ekranda dayandırın, detalı dairəyə alın və qaralamanıza əlavə edin.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">OpenCode Console-dan adlı serverlər</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Console vasitəsilə cütləşdirdiyiniz server öz adı ilə, məsələn, “Anomaly Box” olaraq əlavə olunur.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Redcode Console-dan adlı serverlər</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Redcode Console vasitəsilə cütləşdirdiyiniz server öz adı ilə, məsələn, “Anomaly Box” olaraq əlavə olunur.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Sessiya mediası</string>

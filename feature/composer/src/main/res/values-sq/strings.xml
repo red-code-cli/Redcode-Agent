@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Kontrollo drejtshkrimin ose provo një kërkim tjetër.</string>
     <string name="composer_model_load_failed_title">Nuk u ngarkuan dot modelet</string>
     <string name="composer_model_empty_title">Nuk ka modele</string>
-    <string name="composer_model_empty_message">Lidh një ofrues në OpenCode në kompjuterin tënd, pastaj provo sërish.</string>
+    <string name="composer_model_empty_message">Lidh një ofrues në Redcode në kompjuterin tënd, pastaj provo sërish.</string>
     <string name="composer_model_unfavorite">Hiq nga të preferuarat</string>
     <string name="composer_model_favorite">Shto te të preferuarat</string>
     <string name="composer_model_choose_description">Zgjidhni modelin</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">Imazhi i bashkëngjitur %1$d nga %2$d</string>
     <string name="composer_photo_viewer_image_format">Imazhi</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Qasja te mikrofoni është çaktivizuar për OpenCode. Aktivizoje te Cilësimet.</string>
+    <string name="composer_dictation_microphone_denied">Qasja te mikrofoni është çaktivizuar për Redcode. Aktivizoje te Cilësimet.</string>
     <string name="composer_dictation_locale_unsupported">Diktimi nuk është ende i disponueshëm për gjuhën tënde.</string>
     <string name="composer_dictation_audio_unavailable">Diktimi nuk nisi dot një sesion audio.</string>
     <string name="composer_dictation_recognizer_failed">Nuk u transkriptua dot diktimi (gabim %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Arsyeja</string>
     <string name="composer_request_failed">Kërkesa dështoi</string>
     <!-- Location -->
-    <string name="composer_location_denied">Qasja te vendndodhja është çaktivizuar për OpenCode. Aktivizoje te Cilësimet.</string>
+    <string name="composer_location_denied">Qasja te vendndodhja është çaktivizuar për Redcode. Aktivizoje te Cilësimet.</string>
     <string name="composer_location_unavailable">Nuk u gjet dot vendndodhja jote.</string>
     <string name="composer_request_yes">Po</string>
     <string name="composer_request_no">Jo</string>

@@ -53,8 +53,8 @@
     <string name="settings_notifications_level_all">ທຸກຢ່າງ</string>
     <string name="settings_notifications_level_attention">ສະເພາະເມື່ອຕ້ອງການຂ້ອຍ</string>
     <string name="settings_notifications_off_footer">ຮັບການແຈ້ງເຕືອນເມື່ອເຊດຊັນສຳເລັດ, ຖາມຄຳຖາມ ຫຼື ຕ້ອງການການອະນຸຍາດ.</string>
-    <string name="settings_notifications_blocked_footer">ການແຈ້ງເຕືອນສຳລັບ OpenCode ຖືກປິດໄວ້ໃນການຕັ້ງຄ່າ Android.</string>
-    <string name="settings_notifications_unsupported_footer">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການແຈ້ງເຕືອນ. ອັບເດດ OpenCode ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="settings_notifications_blocked_footer">ການແຈ້ງເຕືອນສຳລັບ Redcode ຖືກປິດໄວ້ໃນການຕັ້ງຄ່າ Android.</string>
+    <string name="settings_notifications_unsupported_footer">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການແຈ້ງເຕືອນ. ອັບເດດ Redcode ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
     <string name="settings_notifications_open_android_settings">ເປີດການຕັ້ງຄ່າ Android</string>
 
     <!-- Sessions -->
@@ -77,9 +77,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">ຕົວມອບໝາຍວຽກ</string>
     <string name="settings_delegator_other_server_note">“%1$s” ຢູ່ເຊີບເວີອື່ນ. ເລືອກອັນທີ່ຢູ່ເຊີບເວີນີ້ ຫຼື ປ່ຽນເຊີບເວີ.</string>
-    <string name="settings_delegator_mode_footer">ແບບໃນຕົວໃຊ້ OpenAI ໂດຍບໍ່ມີເຊດຊັນ. ເຊດຊັນ OpenCode ເຮັດວຽກໃນເຊດຊັນເທິງເຊີບເວີຂອງເຈົ້າ.</string>
+    <string name="settings_delegator_mode_footer">ແບບໃນຕົວໃຊ້ OpenAI ໂດຍບໍ່ມີເຊດຊັນ. ເຊດຊັນ Redcode ເຮັດວຽກໃນເຊດຊັນເທິງເຊີບເວີຂອງເຈົ້າ.</string>
     <string name="settings_delegator_built_in">ໃນຕົວ</string>
-    <string name="settings_delegator_opencode_session">ເຊດຊັນ OpenCode</string>
+    <string name="settings_delegator_opencode_session">ເຊດຊັນ Redcode</string>
     <string name="settings_delegator_target_header">ເຊດຊັນເປົ້າໝາຍ</string>
     <string name="settings_delegator_target_footer">ອັດຕະໂນມັດໃຊ້ເຊດຊັນ “Voice” ໃນເຊີບເວີນີ້. ເຊດຊັນທີ່ກຳລັງເບິ່ງໃຊ້ເຊດຊັນທີ່ຢູ່ໜ້າຈໍ.</string>
     <string name="settings_delegator_automatic">ອັດຕະໂນມັດ</string>
@@ -209,5 +209,5 @@
     <string name="settings_pairing_nothing_to_paste_message">ຄລິບບອດບໍ່ມີລິ້ງຈັບຄູ່. ສຳເນົາລິ້ງທີ່ opencode pair ສະແດງ ແລ້ວລອງໃໝ່.</string>
     <string name="settings_pairing_point_camera">ເລັງກ້ອງໄປທີ່ QR code</string>
     <string name="settings_pairing_paste_link">ວາງລິ້ງຈັບຄູ່</string>
-    <string name="settings_pairing_computer_hint">ໃນຄອມພິວເຕີ ເປີດການຕັ້ງຄ່າຂອງ OpenCode → ການຈັບຄູ່ ຫຼື ແລ່ນ %1$s ໃນສະຖານີ.</string>
+    <string name="settings_pairing_computer_hint">ໃນຄອມພິວເຕີ ເປີດການຕັ້ງຄ່າຂອງ Redcode → ການຈັບຄູ່ ຫຼື ແລ່ນ %1$s ໃນສະຖານີ.</string>
 </resources>

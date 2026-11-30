@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">එය පරිලෝකනය කිරීමට කේතයක් හෝ ඇලවීමට සබැඳියක් පෙන්වයි. ඕනෑම ජාලයකින් භාවිත කළ හැක.</string>
     <string name="settings_onboarding_other_ways_paste_link">යුගල කිරීමේ සබැඳියක් අලවන්න</string>
     <string name="settings_onboarding_other_ways_enter_address">සේවාදායක ලිපිනයක් ඇතුළත් කරන්න</string>
-    <string name="settings_onboarding_other_ways_install_header">තවම OpenCode නැද්ද?</string>
+    <string name="settings_onboarding_other_ways_install_header">තවම Redcode නැද්ද?</string>
     <string name="settings_onboarding_other_ways_install">ස්ථාපනය කිරීමට වෙනත් ක්‍රම</string>
     <string name="settings_onboarding_command_copy_description">%1$s පිටපත් කරන්න</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">ලැප්ටොප් පරිගණකයක OpenCode යුගල කිරීමේ කේතය සහ එය පරිලෝකනය කරන දුරකථන කැමරාවක්</string>
-    <string name="settings_onboarding_scene_story_description">කෙනෙක් දුරකථනයට කාර්යයක් කියයි. OpenCode එය ලැප්ටොප් පරිගණකයක කර තිර රුවක් ගනී. එම තිර රුව දුරකථනයට ලැබෙයි</string>
+    <string name="settings_onboarding_scene_pairing_description">ලැප්ටොප් පරිගණකයක Redcode යුගල කිරීමේ කේතය සහ එය පරිලෝකනය කරන දුරකථන කැමරාවක්</string>
+    <string name="settings_onboarding_scene_story_description">කෙනෙක් දුරකථනයට කාර්යයක් කියයි. Redcode එය ලැප්ටොප් පරිගණකයක කර තිර රුවක් ගනී. එම තිර රුව දුරකථනයට ලැබෙයි</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">ලේඛන</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">වැඩිදුර උපදෙස් දෙන්න, විධාන සඳහා /, සන්දර්භය සඳහා @…</string>
     <string name="settings_onboarding_desktop_back_to_app">යෙදුමට ආපසු යන්න</string>
     <string name="settings_onboarding_desktop_pairing_title">යුගල කිරීම</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">මෙම පරිගණකයේ OpenCode සේවාදායකයට වෙනත් උපාංගයක් සම්බන්ධ කරන්න.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">මෙම පරිගණකයේ Redcode සේවාදායකයට වෙනත් උපාංගයක් සම්බන්ධ කරන්න.</string>
     <string name="settings_onboarding_desktop_pair_device">උපාංගයක් යුගල කරන්න</string>
-    <string name="settings_onboarding_desktop_pair_device_message">වෙනත් උපාංගයක OpenCode යෙදුමෙන් කේතය පරිලෝකනය කරන්න, නැතිනම් සබැඳිය පිටපත් කරන්න.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">වෙනත් උපාංගයක Redcode යෙදුමෙන් කේතය පරිලෝකනය කරන්න, නැතිනම් සබැඳිය පිටපත් කරන්න.</string>
     <string name="settings_onboarding_desktop_copy_link">සබැඳිය පිටපත් කරන්න</string>
     <string name="settings_onboarding_desktop_pair_expires">4:52 කින් කල් ඉකුත් වේ · නව කේතයක්</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">අලුත්</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nඕනෑම තැනක.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode ඕනෑම තැනක.</string>
+    <string name="settings_onboarding_headline">Redcode\nඕනෑම තැනක.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode ඕනෑම තැනක.</string>
     <string name="settings_onboarding_subhead">ඔබේ මේසයෙන් බැහැරව සිටියත් කාර්යයන් අරඹන්න, ප්‍රශ්නවලට පිළිතුරු දෙන්න, වෙනස්කම් සමාලෝචනය කරන්න.</string>
-    <string name="settings_onboarding_instruction">ඔබේ පරිගණකයේ OpenCode විවෘත කර සැකසීම් → යුගල කිරීම වෙත යන්න.</string>
+    <string name="settings_onboarding_instruction">ඔබේ පරිගණකයේ Redcode විවෘත කර සැකසීම් → යුගල කිරීම වෙත යන්න.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Android සඳහා බාගැනීමේ බොත්තමක් එකතු කර මට පෙන්වන්න</string>

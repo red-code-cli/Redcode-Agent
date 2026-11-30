@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Skeniraj kodo za seznanjanje</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">V računalniku odprite OpenCode in pojdite v Nastavitve → Seznanjanje ali v terminalu zaženite opencode pair --remote. Nato skenirajte kodo s to napravo: %1$s.</string>
-    <string name="app_setup_install_title">Še nimate OpenCode?</string>
+    <string name="app_setup_instructions">V računalniku odprite Redcode in pojdite v Nastavitve → Seznanjanje ali v terminalu zaženite opencode pair --remote. Nato skenirajte kodo s to napravo: %1$s.</string>
+    <string name="app_setup_install_title">Še nimate Redcode?</string>
     <string name="app_setup_other_ways_to_install">Drugi načini namestitve</string>
     <string name="app_setup_terminal_title">Ali v terminalu zaženite to</string>
     <string name="app_setup_terminal_detail">Deluje v katerem koli omrežju.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Seznanim s strežnikom %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode bo poskusil naslov %1$s in preklopil na prvi naslov, ki se odzove.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode se bo seznanil s strežnikom %1$s in preklopil nanj.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode bo poskusil naslova %1$s in %2$s ter preklopil na prvega, ki se odzove.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode bo poskusil naslove %1$s in %2$s ter preklopil na prvega, ki se odzove.</string>
+    <string name="app_pairing_confirm_try_one">Redcode bo poskusil naslov %1$s in preklopil na prvi naslov, ki se odzove.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode se bo seznanil s strežnikom %1$s in preklopil nanj.</string>
+    <string name="app_pairing_confirm_try_two">Redcode bo poskusil naslova %1$s in %2$s ter preklopil na prvega, ki se odzove.</string>
+    <string name="app_pairing_confirm_try_many">Redcode bo poskusil naslove %1$s in %2$s ter preklopil na prvega, ki se odzove.</string>
     <string name="app_pairing_confirm_replaces">%1$s Shranjeni prijavni podatki za %2$s bodo morda zamenjani.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Povezava s strežnikom %1$s je vzpostavljena</string>
-    <string name="app_pairing_invalid_code">To ni koda za seznanjanje OpenCode. V računalniku zaženite opencode pair --remote, nato skenirajte prikazano QR kodo ali prilepite izpisano povezavo.</string>
+    <string name="app_pairing_invalid_code">To ni koda za seznanjanje Redcode. V računalniku zaženite opencode pair --remote, nato skenirajte prikazano QR kodo ali prilepite izpisano povezavo.</string>
     <string name="app_pairing_unusable_address">Naslova »%1$s« iz te kode za seznanjanje ni mogoče uporabiti, ker %2$s.</string>
     <string name="app_pairing_loopback">Ta strežnik posluša le na lokalnem gostitelju, zato naprava %1$s ne more dostopati do njega. V računalniku raje zaženite opencode pair --remote, ki deluje iz katerega koli omrežja.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">nazadnje uporabljen</string>
-    <string name="app_server_form_hint_new">Za seznanjanje prilepite povezavo, ki jo izpiše `opencode pair --remote`, ali uporabite naslov in geslo strežnika OpenCode. Uporabniško ime je običajno opencode.</string>
+    <string name="app_server_form_hint_new">Za seznanjanje prilepite povezavo, ki jo izpiše `opencode pair --remote`, ali uporabite naslov in geslo strežnika Redcode. Uporabniško ime je običajno opencode.</string>
     <string name="app_server_form_hint_edit_paired">Spremembe se shranijo, ko se vzpostavi povezava s tem strežnikom. Strežnik je bil seznanjen, zato je njegovo geslo žeton seje; namesto spreminjanja gesla skenirajte novo kodo za seznanjanje.</string>
     <string name="app_server_form_hint_edit">Spremembe se shranijo, ko se vzpostavi povezava s tem strežnikom.</string>
 </resources>

@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Дуудлага</string>
-    <string name="voice_notification_channel_description">Үргэлжилж буй OpenCode дуудлагууд</string>
+    <string name="voice_notification_channel_description">Үргэлжилж буй Redcode дуудлагууд</string>
     <string name="voice_notification_connecting">Холбож байна…</string>
     <string name="voice_notification_reconnecting">Дахин холбож байна…</string>
     <string name="voice_notification_call_ended">Дуудлага дууслаа</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Бэлэн</string>
     <string name="voice_provider_state_no_key">Түлхүүр алга</string>
-    <string name="voice_provider_state_needs_update">OpenCode-ийг шинэчлэх</string>
+    <string name="voice_provider_state_needs_update">Redcode-ийг шинэчлэх</string>
     <string name="voice_provider_state_offline">Офлайн</string>
     <string name="voice_provider_place_phone">Энэ утас</string>
     <string name="voice_provider_brand_openai_account">Таны OpenAI бүртгэл</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">Таны сервер дээрх түлхүүр</string>
     <string name="voice_key_source_phone_footer">Дуудлагад таны OpenAI эсвэл xAI түлхүүрийг ашиглана.</string>
     <string name="voice_key_source_server_footer">Дуудлагад таны серверийн %1$s түлхүүрийг ашиглана.</string>
-    <string name="voice_key_source_opencode_footer">Дуудлагын төлбөрийг таны OpenCode Console ажлын талбарт тооцно.</string>
+    <string name="voice_key_source_opencode_footer">Дуудлагын төлбөрийг таны Redcode Console ажлын талбарт тооцно.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Энэ утсан дээр тохируулах</string>
     <string name="voice_fix_choose_provider">Үйлчилгээ үзүүлэгч сонгох</string>
-    <string name="voice_fix_update_opencode">OpenCode-ийг шинэчлэх</string>
-    <string name="voice_diagnosis_needs_update">%1$s дээр дуут дуудлага хийхэд OpenCode-ийн шинэ хувилбар хэрэгтэй.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Таны сервер дээр дуут дуудлага хийхэд OpenCode-ийн шинэ хувилбар хэрэгтэй.</string>
+    <string name="voice_fix_update_opencode">Redcode-ийг шинэчлэх</string>
+    <string name="voice_diagnosis_needs_update">%1$s дээр дуут дуудлага хийхэд Redcode-ийн шинэ хувилбар хэрэгтэй.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Таны сервер дээр дуут дуудлага хийхэд Redcode-ийн шинэ хувилбар хэрэгтэй.</string>
     <string name="voice_diagnosis_no_key">%1$s дээр дуут дуудлагын түлхүүр алга.</string>
     <string name="voice_diagnosis_your_server_no_key">Таны сервер дээр дуут дуудлагын түлхүүр алга.</string>
     <string name="voice_diagnosis_unreachable">%1$s рүү холбогдож чадсангүй.</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">Сесстэйгээ ярихын тулд Тохиргоо дотроос микрофон ашиглахыг зөвшөөрнө үү.</string>
     <string name="voice_error_audio_format_unavailable">Аудио төхөөрөмжийн форматыг дэмжихгүй байна.</string>
     <string name="voice_error_audio_engine_rejected">Дуудлагын аудиог эхлүүлж чадсангүй. Түр хүлээгээд дахин оролдоно уу.</string>
-    <string name="voice_error_server_unsupported">Энэ сервер дээр дуут дуудлага хийхэд OpenCode-ийн шинэ хувилбар хэрэгтэй</string>
+    <string name="voice_error_server_unsupported">Энэ сервер дээр дуут дуудлага хийхэд Redcode-ийн шинэ хувилбар хэрэгтэй</string>
     <string name="voice_error_invalid_server_url">Дуут холболтыг эхлүүлж чадсангүй: Серверийн зөв HTTP эсвэл HTTPS URL оруулна уу.</string>
     <string name="voice_error_invalid_response">Дуут холболтыг эхлүүлж чадсангүй: Сервер буруу хариулт буцаалаа.</string>
     <string name="voice_error_start_voice_detail">Дуут холболтыг эхлүүлж чадсангүй: %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Сесс</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live ажлыг дэлгэц дээрх сесс рүү шууд даалгадаг. OpenCode сесс ашиглахын тулд дуу хоолойн үйлчилгээ үзүүлэгчээр OpenAI-г сонгоно уу.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s ажлыг дэлгэц дээрх сесс рүү шууд даалгадаг. OpenCode сесс ашиглахын тулд дуу хоолойн загварыг GPT-Live болгож солино уу.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live ажлыг дэлгэц дээрх сесс рүү шууд даалгадаг. Redcode сесс ашиглахын тулд дуу хоолойн үйлчилгээ үзүүлэгчээр OpenAI-г сонгоно уу.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s ажлыг дэлгэц дээрх сесс рүү шууд даалгадаг. Redcode сесс ашиглахын тулд дуу хоолойн загварыг GPT-Live болгож солино уу.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d сек</string>

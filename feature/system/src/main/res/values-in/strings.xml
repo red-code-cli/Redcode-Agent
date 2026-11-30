@@ -5,7 +5,7 @@
     <string name="system_open_session">Buka sesi</string>
     <string name="widget_start_call_description">Memulai panggilan suara di sesi pilihan Anda atau sesi yang terakhir dilihat.</string>
     <string name="widget_open_session_description">Membuka sesi pilihan Anda.</string>
-    <string name="widget_new_session_description">Membuka sesi OpenCode baru.</string>
+    <string name="widget_new_session_description">Membuka sesi Redcode baru.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Dipilih</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Sesi</string>
     <string name="system_project_type_name">Proyek</string>
-    <string name="system_intent_open_session_description">Membuka sesi di OpenCode.</string>
-    <string name="system_intent_new_session_description">Memulai sesi baru di OpenCode.</string>
+    <string name="system_intent_open_session_description">Membuka sesi di Redcode.</string>
+    <string name="system_intent_new_session_description">Memulai sesi baru di Redcode.</string>
     <string name="system_intent_start_voice_call_title">Mulai panggilan suara</string>
-    <string name="system_intent_start_voice_call_description">Memulai panggilan suara dengan OpenCode dalam sesi. Jika sesi tidak dipilih, panggilan dimulai di sesi yang terakhir dilihat.</string>
+    <string name="system_intent_start_voice_call_description">Memulai panggilan suara dengan Redcode dalam sesi. Jika sesi tidak dipilih, panggilan dimulai di sesi yang terakhir dilihat.</string>
     <string name="system_intent_background_call_title">Mulai panggilan suara di latar belakang</string>
-    <string name="system_intent_background_call_description">Memulai panggilan suara dengan OpenCode tanpa membuka aplikasi. Panggilan muncul di bilah status dan layar kunci.</string>
+    <string name="system_intent_background_call_description">Memulai panggilan suara dengan Redcode tanpa membuka aplikasi. Panggilan muncul di bilah status dan layar kunci.</string>
     <string name="system_delivery_type_name">Pengiriman</string>
     <string name="system_delivery_steer">Arahkan</string>
     <string name="system_delivery_queue">Antrekan</string>
-    <string name="system_ask_title">Tanya OpenCode</string>
-    <string name="system_ask_description">Mengirim pesan ke sesi OpenCode tanpa membuka aplikasi.</string>
+    <string name="system_ask_title">Tanya Redcode</string>
+    <string name="system_ask_description">Mengirim pesan ke sesi Redcode tanpa membuka aplikasi.</string>
     <string name="system_ask_message_title">Pesan</string>
-    <string name="system_ask_message_placeholder">Apa yang perlu OpenCode lakukan?</string>
+    <string name="system_ask_message_placeholder">Apa yang perlu Redcode lakukan?</string>
     <string name="system_ask_session_title">Sesi</string>
     <string name="system_ask_started_new_session">Sesi baru dimulai di %1$s</string>
     <string name="system_ask_queued_for">Diantrekan untuk “%1$s”</string>
     <string name="system_ask_sent_to">Terkirim ke “%1$s”</string>
     <string name="system_ask_your_session">sesi Anda</string>
-    <string name="system_ask_no_server">Buka OpenCode dan hubungkan ke server terlebih dahulu.</string>
-    <string name="system_ask_no_project">Buka OpenCode dan mulai sesi terlebih dahulu.</string>
+    <string name="system_ask_no_server">Buka Redcode dan hubungkan ke server terlebih dahulu.</string>
+    <string name="system_ask_no_project">Buka Redcode dan mulai sesi terlebih dahulu.</string>
     <string name="system_ask_empty_message">Tidak ada yang bisa dikirim.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Gagal mengirim ke OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Gagal mengirim ke Redcode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Dibisukan</string>
@@ -133,11 +133,11 @@
     <string name="system_push_action_reply">Balas</string>
     <string name="system_push_action_open">Buka</string>
     <string name="system_push_hint_answer">Ketik jawaban sendiri</string>
-    <string name="system_push_hint_reply">Balas OpenCode</string>
+    <string name="system_push_hint_reply">Balas Redcode</string>
     <string name="system_push_send_failed">Gagal mengirim. Ketuk untuk membuka sesi.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Ketuk untuk melanjutkan di OpenCode</string>
+    <string name="system_share_continue_notification_body">Ketuk untuk melanjutkan di Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">server Anda</string>
@@ -150,7 +150,7 @@
     <string name="system_share_problem_uploads_unsupported">Gagal mengunggah berkas ke %1$s</string>
     <string name="system_share_problem_sign_in">Gagal masuk ke %1$s</string>
     <string name="system_share_problem_send">Gagal mengirim ke %1$s</string>
-    <string name="system_share_problem_no_credentials">Buka OpenCode sekali untuk mengirim dari sini</string>
+    <string name="system_share_problem_no_credentials">Buka Redcode sekali untuk mengirim dari sini</string>
     <plurals name="system_share_image_count">
         <item quantity="other">%d gambar</item>
     </plurals>
@@ -163,12 +163,12 @@
     <plurals name="system_share_files_skipped">
         <item quantity="other">%d berkas gagal ditambahkan</item>
     </plurals>
-    <string name="system_share_save_failed_title">Gagal menyimpan untuk OpenCode</string>
-    <string name="system_share_continue_description">Lanjutkan di OpenCode</string>
+    <string name="system_share_save_failed_title">Gagal menyimpan untuk Redcode</string>
+    <string name="system_share_continue_description">Lanjutkan di Redcode</string>
     <string name="system_share_no_server_title">Hubungkan ke server dulu</string>
-    <string name="system_share_no_server_message">Buka OpenCode dan hubungkan ke komputer Anda, lalu bagikan lagi.</string>
+    <string name="system_share_no_server_message">Buka Redcode dan hubungkan ke komputer Anda, lalu bagikan lagi.</string>
     <string name="system_share_send_later">Kirim nanti</string>
-    <string name="system_share_saved_continue">Tersimpan. Buka OpenCode untuk melanjutkan</string>
+    <string name="system_share_saved_continue">Tersimpan. Buka Redcode untuk melanjutkan</string>
     <string name="system_share_loading_description">Memuat item yang dibagikan</string>
     <string name="system_share_image_description">Gambar</string>
     <string name="system_share_image_position_description">Gambar %1$d dari %2$d</string>

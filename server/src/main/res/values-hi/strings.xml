@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · दोबारा प्रयास हो रहा है</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode सर्वर से संपर्क नहीं हो सका</string>
+    <string name="server_error_unreachable">Redcode सर्वर से संपर्क नहीं हो सका</string>
     <string name="server_error_folder_gone">फ़ोल्डर अब मौजूद नहीं है</string>
-    <string name="server_error_uploads_unsupported">यह सर्वर फ़ाइल अटैचमेंट का समर्थन नहीं करता। अपने कंप्यूटर पर OpenCode अपडेट करें।</string>
-    <string name="server_error_archiving_unsupported">यह सर्वर सेशन संग्रहित करने का समर्थन नहीं करता। अपने कंप्यूटर पर OpenCode अपडेट करें।</string>
+    <string name="server_error_uploads_unsupported">यह सर्वर फ़ाइल अटैचमेंट का समर्थन नहीं करता। अपने कंप्यूटर पर Redcode अपडेट करें।</string>
+    <string name="server_error_archiving_unsupported">यह सर्वर सेशन संग्रहित करने का समर्थन नहीं करता। अपने कंप्यूटर पर Redcode अपडेट करें।</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode को आपके स्थानीय नेटवर्क के डिवाइस से जुड़ने की अनुमति नहीं है। सेटिंग्स में OpenCode के लिए आस-पास के डिवाइस की अनुमति चालू करें, फिर से कोशिश करें।</string>
+    <string name="server_local_network_denied">Redcode को आपके स्थानीय नेटवर्क के डिवाइस से जुड़ने की अनुमति नहीं है। सेटिंग्स में Redcode के लिए आस-पास के डिवाइस की अनुमति चालू करें, फिर से कोशिश करें।</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">बिना शीर्षक का सेशन</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">यह पेयरिंग कोड समाप्त हो गया है या पहले इस्तेमाल हो चुका है। `opencode pair --remote` फिर से चलाएँ।</string>
-    <string name="server_error_pairing_unsupported">यह सर्वर पेयरिंग लिंक का समर्थन नहीं करता। अपने कंप्यूटर पर OpenCode अपडेट करें या सर्वर मैन्युअल रूप से दर्ज करें।</string>
+    <string name="server_error_pairing_unsupported">यह सर्वर पेयरिंग लिंक का समर्थन नहीं करता। अपने कंप्यूटर पर Redcode अपडेट करें या सर्वर मैन्युअल रूप से दर्ज करें।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">मान्य HTTP या HTTPS सर्वर URL दर्ज करें।</string>

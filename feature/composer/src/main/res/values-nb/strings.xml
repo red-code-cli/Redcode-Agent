@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Sjekk stavemåten eller prøv et nytt søk.</string>
     <string name="composer_model_load_failed_title">Kunne ikke laste inn modeller</string>
     <string name="composer_model_empty_title">Ingen modeller</string>
-    <string name="composer_model_empty_message">Koble til en leverandør i OpenCode på datamaskinen, og prøv igjen.</string>
+    <string name="composer_model_empty_message">Koble til en leverandør i Redcode på datamaskinen, og prøv igjen.</string>
     <string name="composer_model_unfavorite">Fjern fra favoritter</string>
     <string name="composer_model_favorite">Legg til i favoritter</string>
     <string name="composer_model_choose_description">Velg modell</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">Bildevedlegg %1$d av %2$d</string>
     <string name="composer_photo_viewer_image_format">Bilde</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Mikrofontilgang er av for OpenCode. Slå den på i innstillingene.</string>
+    <string name="composer_dictation_microphone_denied">Mikrofontilgang er av for Redcode. Slå den på i innstillingene.</string>
     <string name="composer_dictation_locale_unsupported">Diktering er ikke tilgjengelig på språket ditt ennå.</string>
     <string name="composer_dictation_audio_unavailable">Diktering kunne ikke starte en lydøkt.</string>
     <string name="composer_dictation_recognizer_failed">Kunne ikke transkribere dikteringen (feil %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Begrunnelse</string>
     <string name="composer_request_failed">Forespørselen mislyktes</string>
     <!-- Location -->
-    <string name="composer_location_denied">Stedstilgang er av for OpenCode. Slå den på i innstillingene.</string>
+    <string name="composer_location_denied">Stedstilgang er av for Redcode. Slå den på i innstillingene.</string>
     <string name="composer_location_unavailable">Kunne ikke finne posisjonen din.</string>
     <string name="composer_request_yes">Ja</string>
     <string name="composer_request_no">Nei</string>

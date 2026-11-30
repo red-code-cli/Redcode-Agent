@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">ຄຳສັ່ງແອັບ ແລະທາງລັດ</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">ເລີ່ມການໂທ ຫຼືເຊດຊັນ ຫຼືສົ່ງຂໍ້ຄວາມຜ່ານ App Actions ຂອງ Google Assistant, ທາງລັດແອັບ ຫຼືການຕັ້ງຄ່າດ່ວນ.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">ກົດໄອຄອນແອັບຄ້າງໄວ້ເພື່ອເບິ່ງເຊດຊັນຫຼ້າສຸດ.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">ເວົ້າວ່າ “Hey Google, ເລີ່ມໂທດ້ວຍສຽງໃນ OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">ເວົ້າວ່າ “Hey Google, ເລີ່ມໂທດ້ວຍສຽງໃນ Redcode”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">ວົງສະຖານະ</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">ສົ່ງຈາກແຜງແບ່ງປັນ</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">ແບ່ງປັນສິ່ງໃດກໍໄດ້ໄປຫາ OpenCode, ເລືອກເຊດຊັນ, ເພີ່ມຂໍ້ຄວາມ ແລ້ວສົ່ງໂດຍບໍ່ຕ້ອງເປີດແອັບ.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">ແບ່ງປັນສິ່ງໃດກໍໄດ້ໄປຫາ Redcode, ເລືອກເຊດຊັນ, ເພີ່ມຂໍ້ຄວາມ ແລ້ວສົ່ງໂດຍບໍ່ຕ້ອງເປີດແອັບ.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">ເຊດຊັນຫຼ້າສຸດຂອງທ່ານຈະປາກົດຢູ່ແຖວເທິງສຸດຂອງແຜງແບ່ງປັນ.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">ໄຟລ໌ JSON ແລະ ໄຟລ໌ສົ່ງອອກຈະຖືກແນບເປັນໄຟລ໌ ໂດຍຮັກສາຊື່ເດີມໄວ້.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">ສືບຕໍ່ໃນ OpenCode ຈະເປີດເຊດຊັນ ພ້ອມສິ່ງທີ່ເຈົ້າແບ່ງປັນໃນຊ່ອງຂໍ້ຄວາມ.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">ສືບຕໍ່ໃນ Redcode ຈະເປີດເຊດຊັນ ພ້ອມສິ່ງທີ່ເຈົ້າແບ່ງປັນໃນຊ່ອງຂໍ້ຄວາມ.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">ຖ້າສົ່ງບໍ່ໄດ້, ສົ່ງພາຍຫຼັງ ຈະສົ່ງໃຫ້ເມື່ອເຈົ້າເປີດແອັບຄັ້ງຕໍ່ໄປ.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">ແບ່ງປັນຮູບໜ້າຈໍໄປທີ່ OpenCode, ພິມຄຳຖາມ ແລ້ວແຕະ ສົ່ງ</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">ແບ່ງປັນຮູບໜ້າຈໍໄປທີ່ Redcode, ພິມຄຳຖາມ ແລ້ວແຕະ ສົ່ງ</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">ແປ້ນພິມເລື່ອນຕາມແຖບເມນູຂ້າງ</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">ເລີ່ມໂທ ສາມາດໂທໃນເຊດຊັນທີ່ເລືອກ ຫຼື ເຊດຊັນໃໝ່. ຖ້າບໍ່ປ່ຽນຄ່າ, ຈະໂທໃນເຊດຊັນທີ່ທ່ານເບິ່ງຫຼ້າສຸດ.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">ເລືອກຈາກເຊດຊັນທີ່ປັກໝຸດໄວ້ ແລະ ຫຼ້າສຸດ; ປຸ່ມລັດຈະສະແດງຊື່ປັດຈຸບັນຂອງເຊດຊັນ.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">ປຸ່ມລັດພຽງແຕ່ເປີດແອັບ: ຈະບໍ່ສົ່ງຫຍັງຈົນກວ່າທ່ານຈະເວົ້າ ຫຼື ພິມ.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">ເປີດການຕັ້ງຄ່າດ່ວນ, ແຕະ ແກ້ໄຂ ແລ້ວລາກປຸ່ມລັດ ເປີດເຊດຊັນ ຂອງ OpenCode ເຂົ້າບ່ອນທີ່ຕ້ອງການ</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">ເປີດການຕັ້ງຄ່າດ່ວນ, ແຕະ ແກ້ໄຂ ແລ້ວລາກປຸ່ມລັດ ເປີດເຊດຊັນ ຂອງ Redcode ເຂົ້າບ່ອນທີ່ຕ້ອງການ</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">ແປ້ນພິມບໍ່ບັງການຕັ້ງຄ່າ</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">ເອັບເຟັກບານຕອນເປີດແອັບ</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">ເມື່ອເປີດແອັບຂຶ້ນໃໝ່ ໂລໂກ້ OpenCode ຈະຫົດເຂົ້າ ແລ້ວບານອອກເປັນເຊດຊັນຂອງເຈົ້າ.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">ເມື່ອເປີດແອັບຂຶ້ນໃໝ່ ໂລໂກ້ Redcode ຈະຫົດເຂົ້າ ແລ້ວບານອອກເປັນເຊດຊັນຂອງເຈົ້າ.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">ລາກເຊດຊັນເພື່ອປັກໝຸດ</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">ຖ້າກົດວາງແຕ່ຄລິບບອດວ່າງ ຈະມີແຈ້ງຂ້າງປຸ່ມ ວາງ ແລະ ການຕັ້ງຄ່າຈະບໍ່ຮັບປາກອີກວ່າຈະເຂົ້າໃຊ້ຈາກໄລຍະໄກໄດ້ພາຍໃນເຄິ່ງນາທີ.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">ຈັບຄູ່ຈາກແອັບ OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">ໜ້າຕ້ອນຮັບແນະນຳໃຫ້ໄປທີ່ ການຕັ້ງຄ່າ → ກຳລັງຈັບຄູ່ ໃນ OpenCode ເທິງຄອມພິວເຕີ ຫຼື ໃຊ້ /pair ໃນສະຖານີ ພ້ອມຄຳສັ່ງຕິດຕັ້ງສຳລັບຜູ້ທີ່ຍັງບໍ່ມີ OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">ຈັບຄູ່ຈາກແອັບ Redcode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">ໜ້າຕ້ອນຮັບແນະນຳໃຫ້ໄປທີ່ ການຕັ້ງຄ່າ → ກຳລັງຈັບຄູ່ ໃນ Redcode ເທິງຄອມພິວເຕີ ຫຼື ໃຊ້ /pair ໃນສະຖານີ ພ້ອມຄຳສັ່ງຕິດຕັ້ງສຳລັບຜູ້ທີ່ຍັງບໍ່ມີ Redcode.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">ລິ້ງເຊດຊັນ</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">ກົດຄ້າງເພື່ອສຳເນົາ ID.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">ID ທີ່ເຊີບເວີນີ້ບໍ່ຮູ້ຈັກຈະສະແດງແບບຫຍໍ້.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">ຂໍໃຫ້ຕົວແທນລະບຸເຊດຊັນອື່ນດ້ວຍ ID ແລ້ວແຕະຊື່.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">ສະແດງລາຍການເຊດຊັນ OpenCode ຫ້າອັນຫຼ້າສຸດຂອງຂ້ອຍ ພ້ອມ ID ຂອງແຕ່ລະເຊດຊັນ.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">ສະແດງລາຍການເຊດຊັນ Redcode ຫ້າອັນຫຼ້າສຸດຂອງຂ້ອຍ ພ້ອມ ID ຂອງແຕ່ລະເຊດຊັນ.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">ຫຼາຍໜ້າຕ່າງເທິງແທັບເລັດ</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">ເປີດແອັບແບບລຽບງ່າຍ</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode ເປີດດ້ວຍໜ້າຈໍລຽບໆ ແລະ ເຂົ້າເຊດຊັນທັນທີທີ່ພ້ອມ ໂດຍບໍ່ມີພາບເຄື່ອນໄຫວຂະນະໂຫຼດ.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode ເປີດດ້ວຍໜ້າຈໍລຽບໆ ແລະ ເຂົ້າເຊດຊັນທັນທີທີ່ພ້ອມ ໂດຍບໍ່ມີພາບເຄື່ອນໄຫວຂະນະໂຫຼດ.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">ສຽງການໂທນຸ່ມນວນຂຶ້ນ</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">ລະຫັດ GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">ການໂທ GPT-Live ໃຊ້ໄດ້ທັງລະຫັດ OpenAI ຂອງເຈົ້າ, ລະຫັດ OpenAI ຂອງເຊີບເວີ ຫຼືການເຊື່ອມຕໍ່ OpenCode Console ຂອງເຊີບເວີ.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">ການໂທ GPT-Live ໃຊ້ໄດ້ທັງລະຫັດ OpenAI ຂອງເຈົ້າ, ລະຫັດ OpenAI ຂອງເຊີບເວີ ຫຼືການເຊື່ອມຕໍ່ Redcode Console ຂອງເຊີບເວີ.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">ເຮັດຕໍ່ຈາກບ່ອນທີ່ຄ້າງໄວ້</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">ຕົວຢ່າງໜ້າຕ້ອນຮັບ</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">ໜ້າຕ້ອນຮັບໃໝ່ສຳລັບການໃຊ້ຄັ້ງທຳອິດ ສະແດງ OpenCode ເຮັດວຽກຢູ່ເທິງແລັບທັອບ ໂດຍມີໂທລະສັບຊີ້ນຳ, ແລ້ວຈັບຄູ່ໃນຂັ້ນຕອນດຽວ. ເປີດຕົວຢ່າງໜ້າຕ້ອນຮັບ ໃນການຕັ້ງຄ່າ › ທົດລອງ › ແຖບເມນູຂ້າງ ແລ້ວແຕະສະແດງໜ້າຕ້ອນຮັບເພື່ອເບິ່ງ; ປິດແລ້ວຈະກັບມາບ່ອນເກົ່າ.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">ໜ້າຕ້ອນຮັບໃໝ່ສຳລັບການໃຊ້ຄັ້ງທຳອິດ ສະແດງ Redcode ເຮັດວຽກຢູ່ເທິງແລັບທັອບ ໂດຍມີໂທລະສັບຊີ້ນຳ, ແລ້ວຈັບຄູ່ໃນຂັ້ນຕອນດຽວ. ເປີດຕົວຢ່າງໜ້າຕ້ອນຮັບ ໃນການຕັ້ງຄ່າ › ທົດລອງ › ແຖບເມນູຂ້າງ ແລ້ວແຕະສະແດງໜ້າຕ້ອນຮັບເພື່ອເບິ່ງ; ປິດແລ້ວຈະກັບມາບ່ອນເກົ່າ.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">ເລືອກຂໍ້ຄວາມໃນຊ່ອງຂຽນ</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">ເຊື່ອມຕໍ່ເຊີບເວີໄດ້ໝັ້ນຄົງຂຶ້ນ</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode ລອງທຸກທີ່ຢູ່ຂອງເຊີບເວີພ້ອມກັນ ແລະ ໃຊ້ທີ່ຢູ່ທີ່ຕອບກ່ອນ ຈຶ່ງເຊື່ອມຕໍ່ຄືນເມື່ອອອກຈາກເຮືອນໄດ້ ໂດຍບໍ່ຕ້ອງປິດແລ້ວເປີດ VPN.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode ລອງທຸກທີ່ຢູ່ຂອງເຊີບເວີພ້ອມກັນ ແລະ ໃຊ້ທີ່ຢູ່ທີ່ຕອບກ່ອນ ຈຶ່ງເຊື່ອມຕໍ່ຄືນເມື່ອອອກຈາກເຮືອນໄດ້ ໂດຍບໍ່ຕ້ອງປິດແລ້ວເປີດ VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">ທີ່ຢູ່ທີ່ໃຊ້ໄດ້ໃນເຄືອຂ່າຍເຮືອນ ຈະບໍ່ຖືກລອງກ່ອນທຸກຄັ້ງເມື່ອຢູ່ບ່ອນອື່ນອີກແລ້ວ.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">ສາຍຫຼຸດຊົ່ວຄາວ, ການປົດລັອກໂທລະສັບ ຫຼື ດຶງແຜງຕັ້ງຄ່າດ່ວນລົງ ຈະບໍ່ເຮັດໃຫ້ປ້າຍແຈ້ງເຕືອນກະພິບອີກແລ້ວ. ກຳລັງເຊື່ອມຕໍ່ໃໝ່ ຈະສະແດງຫຼັງຈາກສອງສາມວິນາທີ ແລະ ອອບລາຍ ຫຼັງປະມານ 12 ວິນາທີ ຫຼື 4 ວິນາທີເມື່ອໂທລະສັບບໍ່ມີເຄືອຂ່າຍ.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">ເປີດເຊດຊັນໃນເຊີບເວີທີ່ຈັບຄູ່ຜ່ານ Tailscale ແລ້ວປິດ Wi-Fi ແລະ ເຮັດວຽກຕໍ່</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">ໂທດ້ວຍລະຫັດຂອງເຊີບເວີ</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">ສຽງຜ່ານເຊີບເວີເປີດໃຫ້ທຸກຄົນໃຊ້ແລ້ວ ໂດຍບໍ່ມີສະວິດ. ການໂທໃຊ້ລະຫັດຂອງເຊີບເວີ OpenCode ໄດ້ ໂທລະສັບນີ້ຈຶ່ງບໍ່ຕ້ອງມີລະຫັດ OpenAI ຂອງຕົນເອງ.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">ສຽງຜ່ານເຊີບເວີເປີດໃຫ້ທຸກຄົນໃຊ້ແລ້ວ ໂດຍບໍ່ມີສະວິດ. ການໂທໃຊ້ລະຫັດຂອງເຊີບເວີ Redcode ໄດ້ ໂທລະສັບນີ້ຈຶ່ງບໍ່ຕ້ອງມີລະຫັດ OpenAI ຂອງຕົນເອງ.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">ເມື່ອເປີດ ເລືອກອັດຕະໂນມັດ ການໂທຈະໃຊ້ເຊີບເວີປັດຈຸບັນກ່ອນ ຈາກນັ້ນໃຊ້ລະຫັດ OpenAI ໃນໂທລະສັບນີ້ ແລ້ວຈຶ່ງໃຊ້ເຊີບເວີອື່ນທີ່ບັນທຶກໄວ້ແລະພ້ອມໃຊ້.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">ຖ້າທັງໂທລະສັບນີ້ ແລະ ເຊີບເວີມີລະຫັດ OpenAI ການໂທຈະໃຊ້ລະຫັດຂອງເຊີບເວີ. ຖ້າຢາກໃຊ້ລະຫັດຂອງເຈົ້າຕໍ່ ໃຫ້ເປີດ ບັນຊີ OpenAI ຂອງເຈົ້າ ໃນ ຜູ້ໃຫ້ບໍລິການສຽງ ແລ້ວແຕະ ໃຊ້ສຳລັບການໂທ.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live ເປັນຜູ້ໃຫ້ບໍລິການອີກອັນແລ້ວ ສຳລັບເຊີບເວີທີ່ມີລະຫັດ Gemini.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">ເຊດຊັນໃໝ່ໃຊ້ຕົວແບບເລີ່ມຕົ້ນຂອງເຈົ້າ</string>
-    <string name="settings_whatsnew_entry_default_model_summary">ເຊດຊັນໃໝ່ຈະໃຊ້ຕົວແບບທີ່ເຈົ້າຕັ້ງເປັນຄ່າເລີ່ມຕົ້ນໃນ OpenCode ພ້ອມລະດັບການຄິດທີ່ເລືອກໄວ້ຫຼ້າສຸດສຳລັບຕົວແບບນັ້ນ ແທນທີ່ຈະໃຊ້ຕົວແບບຈາກເຊດຊັນຫຼ້າສຸດ.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">ເຊດຊັນໃໝ່ຈະໃຊ້ຕົວແບບທີ່ເຈົ້າຕັ້ງເປັນຄ່າເລີ່ມຕົ້ນໃນ Redcode ພ້ອມລະດັບການຄິດທີ່ເລືອກໄວ້ຫຼ້າສຸດສຳລັບຕົວແບບນັ້ນ ແທນທີ່ຈະໃຊ້ຕົວແບບຈາກເຊດຊັນຫຼ້າສຸດ.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">ເປີດອ່ານຄຳຕອບທີ່ກຳລັງສົ່ງ</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">ຢຸດວິດີໂອສາທິດຊົ່ວຄາວຢູ່ໜ້າຈໍທີ່ຕ້ອງແກ້ໄຂ, ວົງມົນອ້ອມຈຸດນັ້ນ ແລ້ວເພີ່ມໃສ່ຮ່າງຂໍ້ຄວາມ.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">ເຊີບເວີພ້ອມຊື່ຈາກ OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">ເຊີບເວີທີ່ຈັບຄູ່ຈາກ OpenCode Console ຈະມີຊື່ມາພ້ອມ ເຊັ່ນ “Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">ເຊີບເວີພ້ອມຊື່ຈາກ Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">ເຊີບເວີທີ່ຈັບຄູ່ຈາກ Redcode Console ຈະມີຊື່ມາພ້ອມ ເຊັ່ນ “Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">ສື່ໃນເຊດຊັນ</string>

@@ -168,7 +168,7 @@ private fun MainPage(
                 "Developer Mode",
                 null,
                 state.developerMode,
-                hint = "Toggle adding Report a Problem to the session menu and uploading voice calls to the OpenCode log server",
+                hint = "Toggle adding Report a Problem to the session menu and uploading voice calls to the Redcode log server",
             ) { send(DevToolsFeature.Action.DeveloperModeChanged(it)) }
         }
         item {

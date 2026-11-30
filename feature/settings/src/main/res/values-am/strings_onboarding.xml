@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">ለመቃኘት ኮድ ወይም ለመለጠፍ አገናኝ ያሳያል፤ በማንኛውም አውታረ መረብ ይሠራል።</string>
     <string name="settings_onboarding_other_ways_paste_link">የማጣመሪያ አገናኝ ለጥፍ</string>
     <string name="settings_onboarding_other_ways_enter_address">የአገልጋይ አድራሻ አስገባ</string>
-    <string name="settings_onboarding_other_ways_install_header">ገና OpenCode የለዎትም?</string>
+    <string name="settings_onboarding_other_ways_install_header">ገና Redcode የለዎትም?</string>
     <string name="settings_onboarding_other_ways_install">ሌሎች የመጫኛ መንገዶች</string>
     <string name="settings_onboarding_command_copy_description">%1$s ኮፒ አድርግ</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">በላፕቶፕ ላይ የOpenCode ማጣመሪያ ኮድ፣ እሱን የሚቃኝ የስልክ ካሜራ</string>
-    <string name="settings_onboarding_scene_story_description">አንድ ሰው በስልክ በድምፅ ተግባር ይሰጣል፤ OpenCode በላፕቶፕ ይሠራዋል፣ የማያ ገጽ ፎቶ ያነሳል፣ ፎቶውም ወደ ስልኩ ይመለሳል</string>
+    <string name="settings_onboarding_scene_pairing_description">በላፕቶፕ ላይ የRedcode ማጣመሪያ ኮድ፣ እሱን የሚቃኝ የስልክ ካሜራ</string>
+    <string name="settings_onboarding_scene_story_description">አንድ ሰው በስልክ በድምፅ ተግባር ይሰጣል፤ Redcode በላፕቶፕ ይሠራዋል፣ የማያ ገጽ ፎቶ ያነሳል፣ ፎቶውም ወደ ስልኩ ይመለሳል</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">ሰነዶች</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">ተከታይ መልእክት ያክሉ፣ / ለትዕዛዞች፣ @ ለአውድ…</string>
     <string name="settings_onboarding_desktop_back_to_app">ወደ መተግበሪያው ተመለስ</string>
     <string name="settings_onboarding_desktop_pairing_title">በማጣመር ላይ</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">ሌላ መሣሪያ ከዚህ ኮምፒውተር የOpenCode አገልጋይ ጋር ያገናኙ።</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">ሌላ መሣሪያ ከዚህ ኮምፒውተር የRedcode አገልጋይ ጋር ያገናኙ።</string>
     <string name="settings_onboarding_desktop_pair_device">መሣሪያ አጣምር</string>
-    <string name="settings_onboarding_desktop_pair_device_message">በሌላ መሣሪያ ላይ ባለው የOpenCode መተግበሪያ ኮዱን ይቃኙ፣ ወይም አገናኙን ኮፒ ያድርጉ።</string>
+    <string name="settings_onboarding_desktop_pair_device_message">በሌላ መሣሪያ ላይ ባለው የRedcode መተግበሪያ ኮዱን ይቃኙ፣ ወይም አገናኙን ኮፒ ያድርጉ።</string>
     <string name="settings_onboarding_desktop_copy_link">መገልበጥ አገናኝ</string>
     <string name="settings_onboarding_desktop_pair_expires">በ4:52 ያበቃል · አዲስ ኮድ</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">አዲስ</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nበሁሉም ቦታ።</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode በሁሉም ቦታ።</string>
+    <string name="settings_onboarding_headline">Redcode\nበሁሉም ቦታ።</string>
+    <string name="settings_onboarding_headline_spoken">Redcode በሁሉም ቦታ።</string>
     <string name="settings_onboarding_subhead">ከጠረጴዛዎ ርቀው ተግባሮችን ይጀምሩ፣ ጥያቄዎችን ይመልሱ፣ ለውጦችን ይገምግሙ።</string>
-    <string name="settings_onboarding_instruction">በኮምፒውተርዎ ላይ OpenCode ከፍተው ወደ ቅንብሮች → በማጣመር ላይ ይሂዱ።</string>
+    <string name="settings_onboarding_instruction">በኮምፒውተርዎ ላይ Redcode ከፍተው ወደ ቅንብሮች → በማጣመር ላይ ይሂዱ።</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">ለAndroid የማውረጃ አዝራር አክልና አሳየኝ</string>

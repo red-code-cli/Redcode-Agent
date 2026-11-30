@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Akcje aplikacji i skróty</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Rozpocznij rozmowę lub sesję albo wyślij wiadomość przez akcje aplikacji Asystenta Google, skróty aplikacji lub szybkie ustawienia.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Przytrzymaj ikonę aplikacji, by zobaczyć ostatnie sesje.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Powiedz „Hej Google, rozpocznij rozmowę głosową w OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Powiedz „Hej Google, rozpocznij rozmowę głosową w Redcode”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Kula statusu</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Wysyłaj z panelu udostępniania</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Udostępnij dowolną treść do OpenCode, wybierz sesję, dodaj wiadomość i wyślij bez otwierania aplikacji.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Udostępnij dowolną treść do Redcode, wybierz sesję, dodaj wiadomość i wyślij bez otwierania aplikacji.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Ostatnie sesje pojawiają się w górnym wierszu panelu udostępniania.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">Pliki JSON i eksporty są dołączane jako pliki z zachowaniem ich nazw.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Opcja „Kontynuuj w OpenCode” otwiera sesję z udostępnioną treścią w polu wiadomości.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Opcja „Kontynuuj w Redcode” otwiera sesję z udostępnioną treścią w polu wiadomości.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Jeśli wysyłanie się nie uda, opcja „Wyślij później” wyśle treść przy następnym otwarciu aplikacji.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Udostępnij zrzut ekranu w OpenCode, wpisz pytanie i dotknij „Wyślij”</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Udostępnij zrzut ekranu w Redcode, wpisz pytanie i dotknij „Wyślij”</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Klawiatura przesuwa się z panelem</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Kafelek Rozpocznij rozmowę może uruchomić rozmowę w wybranej lub nowej sesji. Domyślnie używa ostatnio przeglądanej sesji.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Wybierz sesję z przypiętych lub ostatnich. Kafelek pokazuje jej aktualny tytuł.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Kafelki tylko otwierają aplikację — nic nie jest wysyłane, dopóki nie zaczniesz mówić lub pisać.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Otwórz szybkie ustawienia, dotknij Edycja i przeciągnij kafelek OpenCode Otwórz sesję na wybrane miejsce</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Otwórz szybkie ustawienia, dotknij Edycja i przeciągnij kafelek Redcode Otwórz sesję na wybrane miejsce</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Klawiatura nie zasłania ustawień</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Animacja przy uruchamianiu</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Przy uruchamianiu aplikacji od zera logo OpenCode kurczy się, po czym płynnie odsłania sesję.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Przy uruchamianiu aplikacji od zera logo Redcode kurczy się, po czym płynnie odsłania sesję.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Przeciągnij sesję, aby ją przypiąć</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Jeśli schowek jest pusty, próba wklejenia wyświetla informację obok „Wklej”, a konfiguracja nie obiecuje już zdalnego dostępu w pół minuty.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Parowanie z aplikacji OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Ekran powitalny kieruje do Ustawienia → Parowanie w OpenCode na komputerze lub do /pair w terminalu. Podaje też polecenie instalacji dla osób, które nie mają jeszcze OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Parowanie z aplikacji Redcode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Ekran powitalny kieruje do Ustawienia → Parowanie w Redcode na komputerze lub do /pair w terminalu. Podaje też polecenie instalacji dla osób, które nie mają jeszcze Redcode.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Linki do sesji</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Przytrzymaj link, aby skopiować identyfikator.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Identyfikator nieznany temu serwerowi jest wyświetlany w skróconej formie.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Poproś agenta o wskazanie innej sesji przez jej identyfikator, a potem dotknij tytułu.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Wymień pięć moich ostatnich sesji OpenCode wraz z ich identyfikatorami.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Wymień pięć moich ostatnich sesji Redcode wraz z ich identyfikatorami.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Wiele okien na tabletach</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Prosty start</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode otwiera się na prostym ekranie i przechodzi od razu do sesji, gdy jest gotowa, bez animacji ładowania.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode otwiera się na prostym ekranie i przechodzi od razu do sesji, gdy jest gotowa, bez animacji ładowania.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Łagodniejsze dźwięki rozmów</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">Klucze GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Rozmowy GPT-Live mogą korzystać z Twojego klucza OpenAI, klucza OpenAI serwera lub jego połączenia z OpenCode Console.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Rozmowy GPT-Live mogą korzystać z Twojego klucza OpenAI, klucza OpenAI serwera lub jego połączenia z Redcode Console.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Wróć do przerwanej pracy</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Podgląd powitania</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Nowe powitanie przy pierwszym uruchomieniu pokazuje OpenCode pracujące na laptopie i sterowane telefonem, a potem umożliwia parowanie w jednym kroku. Włącz Podgląd powitania w Ustawienia › Eksperymentalne › Panel boczny i dotknij Pokaż powitanie. Po zamknięciu wrócisz do poprzedniego widoku.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Nowe powitanie przy pierwszym uruchomieniu pokazuje Redcode pracujące na laptopie i sterowane telefonem, a potem umożliwia parowanie w jednym kroku. Włącz Podgląd powitania w Ustawienia › Eksperymentalne › Panel boczny i dotknij Pokaż powitanie. Po zamknięciu wrócisz do poprzedniego widoku.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Zaznaczanie tekstu w polu wiadomości</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Stabilniejsze połączenia z serwerem</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode próbuje wszystkich adresów serwera naraz i używa tego, który odpowie pierwszy. Dzięki temu po wyjściu z domu łączy się ponownie bez wyłączania i włączania VPN.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode próbuje wszystkich adresów serwera naraz i używa tego, który odpowie pierwszy. Dzięki temu po wyjściu z domu łączy się ponownie bez wyłączania i włączania VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Adres, który działał w sieci domowej, nie jest już sprawdzany jako pierwszy w innych sieciach.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Krótka przerwa, odblokowanie telefonu lub rozwinięcie szybkich ustawień nie powodują już migania banera. „Ponowne łączenie” pojawia się po kilku sekundach, a „Brak połączenia” po około 12 — lub 4, gdy telefon nie ma sieci.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Otwórz sesję na serwerze sparowanym przez Tailscale, wyłącz Wi-Fi i pracuj dalej</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Rozmowy z kluczami serwera</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Rozmowy głosowe przez serwer są już włączone u wszystkich, bez przełącznika. Mogą korzystać z kluczy serwera OpenCode, więc telefon nie potrzebuje własnego klucza OpenAI.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Rozmowy głosowe przez serwer są już włączone u wszystkich, bez przełącznika. Mogą korzystać z kluczy serwera Redcode, więc telefon nie potrzebuje własnego klucza OpenAI.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Przy włączonej opcji Wybieraj automatycznie rozmowy korzystają najpierw z bieżącego serwera, potem z klucza OpenAI na telefonie, a na końcu z innego gotowego do użycia zapisanego serwera.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Jeśli telefon i serwer mają klucz OpenAI, rozmowy korzystają teraz z klucza serwera. Aby nadal używać klucza z telefonu, otwórz Twoje konto OpenAI w sekcji Dostawca głosu i dotknij Używaj do rozmów.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live jest teraz także dostępny jako dostawca na serwerach z kluczem Gemini.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Nowe sesje z domyślnym modelem</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Nowe sesje używają modelu ustawionego jako domyślny w OpenCode i ostatnio wybranego dla niego poziomu myślenia, zamiast modelu z ostatniej sesji.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Nowe sesje używają modelu ustawionego jako domyślny w Redcode i ostatnio wybranego dla niego poziomu myślenia, zamiast modelu z ostatniej sesji.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Otwórz odpowiedź w trakcie generowania</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Wstrzymaj nagranie demonstracyjne na ekranie wymagającym zmian, zakreśl szczegół i dodaj klatkę do szkicu.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Nazwy serwerów z OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Serwer sparowany z OpenCode Console zachowuje swoją nazwę, na przykład „Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Nazwy serwerów z Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Serwer sparowany z Redcode Console zachowuje swoją nazwę, na przykład „Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Multimedia sesji</string>

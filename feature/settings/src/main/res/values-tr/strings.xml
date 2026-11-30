@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Her şey</string>
     <string name="settings_notifications_level_attention">Yalnızca beni beklediğinde</string>
     <string name="settings_notifications_off_footer">Bir oturum tamamlandığında, soru sorduğunda veya izin gerektiğinde bildirim alın.</string>
-    <string name="settings_notifications_blocked_footer">Android ayarlarında OpenCode için bildirimler kapalı.</string>
-    <string name="settings_notifications_unsupported_footer">Bu sunucu bildirimleri desteklemiyor. Bilgisayarınızdaki OpenCode\'u güncelleyin.</string>
+    <string name="settings_notifications_blocked_footer">Android ayarlarında Redcode için bildirimler kapalı.</string>
+    <string name="settings_notifications_unsupported_footer">Bu sunucu bildirimleri desteklemiyor. Bilgisayarınızdaki Redcode\'u güncelleyin.</string>
     <string name="settings_notifications_open_android_settings">Android ayarlarını aç</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Görev devredici</string>
     <string name="settings_delegator_other_server_note">“%1$s” başka bir sunucuda. Bu sunucudan birini seçin veya sunucuyu değiştirin.</string>
-    <string name="settings_delegator_mode_footer">Yerleşik seçenek, oturum olmadan OpenAI üzerinde çalışır. OpenCode oturumu ise sunucunuzdaki bir oturumda çalışır.</string>
+    <string name="settings_delegator_mode_footer">Yerleşik seçenek, oturum olmadan OpenAI üzerinde çalışır. Redcode oturumu ise sunucunuzdaki bir oturumda çalışır.</string>
     <string name="settings_delegator_built_in">Yerleşik</string>
-    <string name="settings_delegator_opencode_session">OpenCode oturumu</string>
+    <string name="settings_delegator_opencode_session">Redcode oturumu</string>
     <string name="settings_delegator_target_header">Hedef oturum</string>
     <string name="settings_delegator_target_footer">Otomatik, bu sunucuda bir “Ses” oturumu kullanır. Görüntülenen oturum ise ekrandaki oturumu kullanır.</string>
     <string name="settings_delegator_automatic">Otomatik</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Panonuzda eşleştirme bağlantısı yok. opencode pair komutunun gösterdiği bağlantıyı kopyalayıp tekrar deneyin.</string>
     <string name="settings_pairing_point_camera">Kameranızı QR koduna doğrultun</string>
     <string name="settings_pairing_paste_link">Eşleştirme bağlantısını yapıştır</string>
-    <string name="settings_pairing_computer_hint">Bilgisayarınızda OpenCode\'un Ayarlar → Eşleştirme bölümünü açın veya terminalde %1$s komutunu çalıştırın.</string>
+    <string name="settings_pairing_computer_hint">Bilgisayarınızda Redcode\'un Ayarlar → Eşleştirme bölümünü açın veya terminalde %1$s komutunu çalıştırın.</string>
 </resources>

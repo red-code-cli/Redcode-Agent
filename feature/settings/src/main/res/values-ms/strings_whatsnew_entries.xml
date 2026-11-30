@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Tindakan aplikasi dan pintasan</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Mulakan panggilan atau sesi, atau hantar mesej, melalui Tindakan Aplikasi Google Assistant, pintasan aplikasi atau Tetapan pantas.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Tekan lama ikon aplikasi untuk melihat sesi terkini anda.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Sebut “Hey Google, mulakan panggilan suara dalam OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Sebut “Hey Google, mulakan panggilan suara dalam Redcode”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Bebola status</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Hantar dari panel perkongsian</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Kongsi apa sahaja ke OpenCode, pilih sesi, tambah mesej dan hantar tanpa membuka aplikasi.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Kongsi apa sahaja ke Redcode, pilih sesi, tambah mesej dan hantar tanpa membuka aplikasi.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Sesi terkini anda muncul pada baris teratas panel perkongsian.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">Fail JSON dan eksport dilampirkan sebagai fail dengan nama asalnya dikekalkan.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Teruskan dalam OpenCode membuka sesi dengan kandungan yang anda kongsi dalam kotak mesej.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Teruskan dalam Redcode membuka sesi dengan kandungan yang anda kongsi dalam kotak mesej.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Jika penghantaran gagal, Hantar kemudian akan menghantarnya apabila anda membuka aplikasi semula.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Kongsi tangkapan skrin ke OpenCode, taip soalan, kemudian ketik Hantar</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Kongsi tangkapan skrin ke Redcode, taip soalan, kemudian ketik Hantar</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Papan kekunci meluncur bersama panel sisi</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Mula panggilan boleh memulakan panggilan dalam sesi pilihan anda atau sesi baharu. Jika tidak diubah, sesi yang terakhir anda lihat akan digunakan.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Pilih daripada sesi disematkan dan terkini anda; jubin memaparkan tajuk semasa sesi.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Jubin hanya membuka aplikasi: tiada apa-apa dihantar sehingga anda bercakap atau menaip.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Buka Tetapan pantas, ketik Sunting, kemudian seret jubin Buka sesi OpenCode ke tempatnya</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Buka Tetapan pantas, ketik Sunting, kemudian seret jubin Buka sesi Redcode ke tempatnya</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Papan kekunci tidak menutupi tetapan</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Animasi mekar semasa dibuka</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Apabila aplikasi dimulakan dari keadaan tertutup, logo OpenCode mengecil lalu mekar ke paparan sesi anda.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Apabila aplikasi dimulakan dari keadaan tertutup, logo Redcode mengecil lalu mekar ke paparan sesi anda.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Seret sesi untuk semat</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Jika papan klip kosong semasa menampal, makluman dipaparkan di sebelah Tampal, dan persediaan tidak lagi menjanjikan akses jauh dalam setengah minit.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Berpasangan dari aplikasi OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Skrin alu-aluan mengarahkan anda ke Tetapan → Memasangkan dalam OpenCode pada komputer anda, atau /pair dalam terminal, berserta arahan pemasangan jika anda belum mempunyai OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Berpasangan dari aplikasi Redcode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Skrin alu-aluan mengarahkan anda ke Tetapan → Memasangkan dalam Redcode pada komputer anda, atau /pair dalam terminal, berserta arahan pemasangan jika anda belum mempunyai Redcode.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Pautan sesi</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Tekan lama untuk menyalin IDnya.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">ID yang tidak dikenali pelayan ini dipaparkan dalam bentuk pendek.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Minta ejen menyebut sesi lain menggunakan IDnya, kemudian ketik tajuk itu.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Senaraikan lima sesi OpenCode terkini saya berserta ID sesinya.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Senaraikan lima sesi Redcode terkini saya berserta ID sesinya.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Berbilang tetingkap pada tablet</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Pembukaan ringkas</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode dibuka dengan skrin kosong dan terus beralih ke sesi anda sebaik sahaja sedia, tanpa animasi pemuatan.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode dibuka dengan skrin kosong dan terus beralih ke sesi anda sebaik sahaja sedia, tanpa animasi pemuatan.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Bunyi panggilan lebih lembut</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">Kunci GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Panggilan GPT-Live boleh menggunakan kunci OpenAI anda sendiri, kunci OpenAI pelayan anda, atau sambungan OpenCode Console pelayan itu.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Panggilan GPT-Live boleh menggunakan kunci OpenAI anda sendiri, kunci OpenAI pelayan anda, atau sambungan Redcode Console pelayan itu.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Sambung dari tempat terakhir</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Pratonton alu-aluan</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Skrin alu-aluan baharu pada pelancaran pertama menunjukkan OpenCode bekerja pada komputer riba sambil telefon menghalakannya, kemudian memasangkan peranti dalam satu langkah. Hidupkan Pratonton alu-aluan dalam Tetapan › Eksperimen › Panel sisi dan ketik Tunjukkan alu-aluan untuk melihatnya; tutup untuk kembali.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Skrin alu-aluan baharu pada pelancaran pertama menunjukkan Redcode bekerja pada komputer riba sambil telefon menghalakannya, kemudian memasangkan peranti dalam satu langkah. Hidupkan Pratonton alu-aluan dalam Tetapan › Eksperimen › Panel sisi dan ketik Tunjukkan alu-aluan untuk melihatnya; tutup untuk kembali.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Pilih teks dalam ruang karang</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Sambungan pelayan lebih stabil</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode mencuba semua alamat pelayan serentak dan menggunakan yang memberi respons dahulu, jadi ia menyambung semula apabila anda keluar rumah tanpa perlu mematikan dan menghidupkan VPN.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode mencuba semua alamat pelayan serentak dan menggunakan yang memberi respons dahulu, jadi ia menyambung semula apabila anda keluar rumah tanpa perlu mematikan dan menghidupkan VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Alamat yang berjaya pada rangkaian rumah anda tidak lagi dicuba dahulu di semua tempat lain.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Sambungan terputus sebentar, membuka kunci telefon atau menarik turun Tetapan pantas tidak lagi memaparkan sepanduk seketika. Menyambung semula muncul selepas beberapa saat, dan Luar talian selepas kira-kira 12 saat, atau 4 saat jika telefon tiada rangkaian.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Dengan sesi terbuka pada pelayan yang dipasangkan melalui Tailscale, matikan Wi-Fi dan teruskan kerja</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Panggilan dengan kunci pelayan anda</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Suara pelayan kini dihidupkan untuk semua, tanpa suis. Panggilan boleh menggunakan kunci pelayan OpenCode anda, jadi telefon ini tidak memerlukan kunci OpenAI sendiri.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Suara pelayan kini dihidupkan untuk semua, tanpa suis. Panggilan boleh menggunakan kunci pelayan Redcode anda, jadi telefon ini tidak memerlukan kunci OpenAI sendiri.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Apabila Pilih secara automatik dihidupkan, panggilan menggunakan pelayan semasa, kemudian kunci OpenAI pada telefon ini, kemudian pelayan tersimpan lain yang sedia digunakan.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Jika telefon dan pelayan anda kedua-duanya mempunyai kunci OpenAI, panggilan kini menggunakan kunci pelayan. Untuk terus menggunakan kunci telefon, buka Akaun OpenAI anda dalam Penyedia suara dan ketik Gunakan untuk panggilan.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live kini juga tersedia sebagai penyedia pada pelayan yang mempunyai kunci Gemini.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Sesi baharu menggunakan model lalai anda</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Sesi baharu bermula dengan model lalai yang anda tetapkan dalam OpenCode, pada tahap berfikir terakhir yang anda pilih untuknya, bukan model sesi sebelumnya.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Sesi baharu bermula dengan model lalai yang anda tetapkan dalam Redcode, pada tahap berfikir terakhir yang anda pilih untuknya, bukan model sesi sebelumnya.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Buka balasan yang masih diterima</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Jeda demo pada skrin yang perlu diubah, bulatkan butirannya, dan tambahkannya pada draf anda.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Pelayan bernama daripada OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Pelayan yang anda gandingkan daripada OpenCode Console disertakan namanya, seperti “Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Pelayan bernama daripada Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Pelayan yang anda gandingkan daripada Redcode Console disertakan namanya, seperti “Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Media sesi</string>

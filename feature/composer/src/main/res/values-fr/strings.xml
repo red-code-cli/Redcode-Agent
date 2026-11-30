@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Vérifiez l’orthographe ou essayez une autre recherche.</string>
     <string name="composer_model_load_failed_title">Impossible de charger les modèles</string>
     <string name="composer_model_empty_title">Aucun modèle</string>
-    <string name="composer_model_empty_message">Connectez un fournisseur dans OpenCode sur votre ordinateur, puis réessayez.</string>
+    <string name="composer_model_empty_message">Connectez un fournisseur dans Redcode sur votre ordinateur, puis réessayez.</string>
     <string name="composer_model_unfavorite">Retirer des favoris</string>
     <string name="composer_model_favorite">Ajouter aux favoris</string>
     <string name="composer_model_choose_description">Choisir le modèle</string>
@@ -182,7 +182,7 @@
     <string name="composer_photo_viewer_image_label">Image jointe %1$d sur %2$d</string>
     <string name="composer_photo_viewer_image_format">Image</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">L’accès au microphone est désactivé pour OpenCode. Activez-le dans les paramètres.</string>
+    <string name="composer_dictation_microphone_denied">L’accès au microphone est désactivé pour Redcode. Activez-le dans les paramètres.</string>
     <string name="composer_dictation_locale_unsupported">La dictée n’est pas encore disponible dans votre langue.</string>
     <string name="composer_dictation_audio_unavailable">La dictée n’a pas pu démarrer de session audio.</string>
     <string name="composer_dictation_recognizer_failed">Impossible de transcrire la dictée (erreur %1$d)</string>
@@ -201,7 +201,7 @@
     <string name="composer_request_reason_description">Motif</string>
     <string name="composer_request_failed">La demande a échoué</string>
     <!-- Location -->
-    <string name="composer_location_denied">L’accès à la position est désactivé pour OpenCode. Activez-le dans les paramètres.</string>
+    <string name="composer_location_denied">L’accès à la position est désactivé pour Redcode. Activez-le dans les paramètres.</string>
     <string name="composer_location_unavailable">Impossible de trouver votre position.</string>
     <string name="composer_request_yes">Oui</string>
     <string name="composer_request_no">Non</string>

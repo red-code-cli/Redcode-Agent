@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">পেয়ারিং কোড স্ক্যান করুন</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">কম্পিউটারে OpenCode খুলে সেটিংস → পেয়ারিং-এ যান, বা টার্মিনালে opencode pair --remote চালান। তারপর এই %1$s দিয়ে কোডটি স্ক্যান করুন।</string>
-    <string name="app_setup_install_title">এখনও OpenCode নেই?</string>
+    <string name="app_setup_instructions">কম্পিউটারে Redcode খুলে সেটিংস → পেয়ারিং-এ যান, বা টার্মিনালে opencode pair --remote চালান। তারপর এই %1$s দিয়ে কোডটি স্ক্যান করুন।</string>
+    <string name="app_setup_install_title">এখনও Redcode নেই?</string>
     <string name="app_setup_other_ways_to_install">ইনস্টল করার অন্য উপায়</string>
     <string name="app_setup_terminal_title">অথবা টার্মিনালে এটি চালান</string>
     <string name="app_setup_terminal_detail">এটি যেকোনো নেটওয়ার্ক থেকে কাজ করে।</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">%1$s-এর সাথে পেয়ার করবেন?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode %1$s-এ সংযোগের চেষ্টা করবে এবং প্রথম সাড়া দেওয়া ঠিকানায় স্যুইচ করবে।</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode %1$s-এর সাথে পেয়ার করে সেটিতে স্যুইচ করবে।</string>
-    <string name="app_pairing_confirm_try_two">OpenCode %1$s ও %2$s-এ সংযোগের চেষ্টা করবে এবং যেটি আগে সাড়া দেবে সেটিতে স্যুইচ করবে।</string>
-    <string name="app_pairing_confirm_try_many">OpenCode %1$s ও %2$s-এ সংযোগের চেষ্টা করবে এবং যেটি আগে সাড়া দেবে সেটিতে স্যুইচ করবে।</string>
+    <string name="app_pairing_confirm_try_one">Redcode %1$s-এ সংযোগের চেষ্টা করবে এবং প্রথম সাড়া দেওয়া ঠিকানায় স্যুইচ করবে।</string>
+    <string name="app_pairing_confirm_pair_one">Redcode %1$s-এর সাথে পেয়ার করে সেটিতে স্যুইচ করবে।</string>
+    <string name="app_pairing_confirm_try_two">Redcode %1$s ও %2$s-এ সংযোগের চেষ্টা করবে এবং যেটি আগে সাড়া দেবে সেটিতে স্যুইচ করবে।</string>
+    <string name="app_pairing_confirm_try_many">Redcode %1$s ও %2$s-এ সংযোগের চেষ্টা করবে এবং যেটি আগে সাড়া দেবে সেটিতে স্যুইচ করবে।</string>
     <string name="app_pairing_confirm_replaces">%1$s %2$s-এর সংরক্ষিত লগইন তথ্য বদলে যেতে পারে।</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s-এর সাথে সংযুক্ত হয়েছে</string>
-    <string name="app_pairing_invalid_code">এটি OpenCode পেয়ারিং কোড নয়। কম্পিউটারে opencode pair --remote চালান, তারপর এর QR কোড স্ক্যান করুন বা দেখানো লিঙ্ক পেস্ট করুন।</string>
+    <string name="app_pairing_invalid_code">এটি Redcode পেয়ারিং কোড নয়। কম্পিউটারে opencode pair --remote চালান, তারপর এর QR কোড স্ক্যান করুন বা দেখানো লিঙ্ক পেস্ট করুন।</string>
     <string name="app_pairing_unusable_address">এই পেয়ারিং কোডের “%1$s” ব্যবহার করা যায়নি: %2$s।</string>
     <string name="app_pairing_loopback">সার্ভারটি শুধু localhost-এ সংযোগ গ্রহণ করে, তাই এই %1$s থেকে এতে সংযোগ করা যায় না। এর বদলে কম্পিউটারে opencode pair --remote চালান, যা যেকোনো নেটওয়ার্ক থেকে কাজ করে।</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">শেষ ব্যবহার</string>
-    <string name="app_server_form_hint_new">পেয়ার করতে `opencode pair --remote` চালিয়ে পাওয়া লিঙ্ক পেস্ট করুন, অথবা আপনার OpenCode সার্ভারের ঠিকানা ও পাসওয়ার্ড ব্যবহার করুন। ব্যবহারকারীর নাম সাধারণত opencode।</string>
+    <string name="app_server_form_hint_new">পেয়ার করতে `opencode pair --remote` চালিয়ে পাওয়া লিঙ্ক পেস্ট করুন, অথবা আপনার Redcode সার্ভারের ঠিকানা ও পাসওয়ার্ড ব্যবহার করুন। ব্যবহারকারীর নাম সাধারণত opencode।</string>
     <string name="app_server_form_hint_edit_paired">এই সার্ভারে সংযোগ হলেই পরিবর্তন সংরক্ষিত হবে। সার্ভারটি পেয়ার করা হয়েছিল, তাই এর পাসওয়ার্ড একটি সেশন টোকেন; এটি না বদলে নতুন পেয়ারিং কোড স্ক্যান করুন।</string>
     <string name="app_server_form_hint_edit">এই সার্ভারে সংযোগ হলেই পরিবর্তন সংরক্ষিত হবে।</string>
 </resources>

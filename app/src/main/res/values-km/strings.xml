@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">ស្កេនកូដផ្គូផ្គង</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">នៅលើកុំព្យូទ័រ បើក OpenCode ហើយចូលទៅ ការកំណត់ → ការផ្គូផ្គង ឬដំណើរការ opencode pair --remote ក្នុងស្ថានីយ។ រួចស្កេនកូដដោយប្រើ %1$s នេះ។</string>
-    <string name="app_setup_install_title">មិនទាន់មាន OpenCode មែនទេ?</string>
+    <string name="app_setup_instructions">នៅលើកុំព្យូទ័រ បើក Redcode ហើយចូលទៅ ការកំណត់ → ការផ្គូផ្គង ឬដំណើរការ opencode pair --remote ក្នុងស្ថានីយ។ រួចស្កេនកូដដោយប្រើ %1$s នេះ។</string>
+    <string name="app_setup_install_title">មិនទាន់មាន Redcode មែនទេ?</string>
     <string name="app_setup_other_ways_to_install">វិធីដំឡើងផ្សេងទៀត</string>
     <string name="app_setup_terminal_title">ឬដំណើរការពាក្យបញ្ជានេះក្នុងស្ថានីយ</string>
     <string name="app_setup_terminal_detail">អាចប្រើបានពីបណ្តាញណាក៏បាន។</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">ផ្គូផ្គងជាមួយ %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode នឹងសាកល្បង %1$s ហើយប្តូរទៅអាសយដ្ឋានដំបូងដែលឆ្លើយតប។</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode នឹងផ្គូផ្គងជាមួយ %1$s ហើយប្តូរទៅវា។</string>
-    <string name="app_pairing_confirm_try_two">OpenCode នឹងសាកល្បង %1$s និង %2$s ហើយប្តូរទៅអាសយដ្ឋានដំបូងដែលឆ្លើយតប។</string>
-    <string name="app_pairing_confirm_try_many">OpenCode នឹងសាកល្បង %1$s និង %2$s ហើយប្តូរទៅអាសយដ្ឋានដំបូងដែលឆ្លើយតប។</string>
+    <string name="app_pairing_confirm_try_one">Redcode នឹងសាកល្បង %1$s ហើយប្តូរទៅអាសយដ្ឋានដំបូងដែលឆ្លើយតប។</string>
+    <string name="app_pairing_confirm_pair_one">Redcode នឹងផ្គូផ្គងជាមួយ %1$s ហើយប្តូរទៅវា។</string>
+    <string name="app_pairing_confirm_try_two">Redcode នឹងសាកល្បង %1$s និង %2$s ហើយប្តូរទៅអាសយដ្ឋានដំបូងដែលឆ្លើយតប។</string>
+    <string name="app_pairing_confirm_try_many">Redcode នឹងសាកល្បង %1$s និង %2$s ហើយប្តូរទៅអាសយដ្ឋានដំបូងដែលឆ្លើយតប។</string>
     <string name="app_pairing_confirm_replaces">%1$s ព័ត៌មានចូលប្រើដែលបានរក្សាទុកសម្រាប់ %2$s អាចត្រូវបានជំនួស។</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">បានភ្ជាប់ទៅ %1$s</string>
-    <string name="app_pairing_invalid_code">នេះមិនមែនជាកូដផ្គូផ្គង OpenCode ទេ។ ដំណើរការ opencode pair --remote លើកុំព្យូទ័ររបស់អ្នក រួចស្កេនកូដ QR ឬបិទភ្ជាប់តំណដែលវាបង្ហាញ។</string>
+    <string name="app_pairing_invalid_code">នេះមិនមែនជាកូដផ្គូផ្គង Redcode ទេ។ ដំណើរការ opencode pair --remote លើកុំព្យូទ័ររបស់អ្នក រួចស្កេនកូដ QR ឬបិទភ្ជាប់តំណដែលវាបង្ហាញ។</string>
     <string name="app_pairing_unusable_address">មិនអាចប្រើ “%1$s” ពីកូដផ្គូផ្គងនេះបានទេ៖ វា%2$s។</string>
     <string name="app_pairing_loopback">ម៉ាស៊ីនមេនោះទទួលការតភ្ជាប់តែលើ localhost ដូច្នេះ %1$s នេះមិនអាចភ្ជាប់ទៅវាបានទេ។ សូមដំណើរការ opencode pair --remote លើកុំព្យូទ័ររបស់អ្នកជំនួសវិញ ដើម្បីភ្ជាប់ពីបណ្តាញណាក៏បាន។</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">បានប្រើចុងក្រោយ</string>
-    <string name="app_server_form_hint_new">បិទភ្ជាប់តំណដែល `opencode pair --remote` បង្ហាញ ដើម្បីផ្គូផ្គង ឬប្រើអាសយដ្ឋាន និងពាក្យសម្ងាត់ដែលម៉ាស៊ីនមេ OpenCode របស់អ្នកប្រើ។ ជាទូទៅ ឈ្មោះអ្នកប្រើគឺ opencode។</string>
+    <string name="app_server_form_hint_new">បិទភ្ជាប់តំណដែល `opencode pair --remote` បង្ហាញ ដើម្បីផ្គូផ្គង ឬប្រើអាសយដ្ឋាន និងពាក្យសម្ងាត់ដែលម៉ាស៊ីនមេ Redcode របស់អ្នកប្រើ។ ជាទូទៅ ឈ្មោះអ្នកប្រើគឺ opencode។</string>
     <string name="app_server_form_hint_edit_paired">ការផ្លាស់ប្តូរនឹងត្រូវបានរក្សាទុក ពេលភ្ជាប់ទៅម៉ាស៊ីនមេនេះបាន។ ម៉ាស៊ីនមេនេះបានផ្គូផ្គងរួច ដូច្នេះពាក្យសម្ងាត់របស់វាជាថូខឹនសម័យ។ សូមស្កេនកូដផ្គូផ្គងថ្មី ជំនួសឱ្យការប្តូរពាក្យសម្ងាត់។</string>
     <string name="app_server_form_hint_edit">ការផ្លាស់ប្តូរនឹងត្រូវបានរក្សាទុក ពេលភ្ជាប់ទៅម៉ាស៊ីនមេនេះបាន។</string>
 </resources>

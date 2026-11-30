@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Избор на агент</string>
     <string name="core_experiment_hide_models_title">Скриване на неизползваните модели</string>
     <string name="core_experiment_background_call_intent_title">Пряк път за фоново обаждане</string>
-    <string name="core_experiment_voice_session_delegator_title">Възлагане на сесии в OpenCode</string>
+    <string name="core_experiment_voice_session_delegator_title">Възлагане на сесии в Redcode</string>
     <string name="core_experiment_share_screen_with_agents_title">Споделяне на екрана с агенти</string>
     <string name="core_experiment_inbox_sidebar_title">Странична лента за входящи</string>
     <string name="core_experiment_session_live_activity_title">Актуализации на сесията на живо</string>

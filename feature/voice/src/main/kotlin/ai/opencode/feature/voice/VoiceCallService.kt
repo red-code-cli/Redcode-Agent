@@ -206,7 +206,7 @@ open class VoiceCallService : Service() {
     }
     private fun notification(state: VoiceCallServiceState): Notification {
         val builder = Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_voice_call_notification)
-            .setContentTitle("OpenCode").setCategory(Notification.CATEGORY_CALL).setOngoing(state.phase != VoiceCallServiceState.Phase.ended)
+            .setContentTitle("Redcode").setCategory(Notification.CATEGORY_CALL).setOngoing(state.phase != VoiceCallServiceState.Phase.ended)
             .setOnlyAlertOnce(true).setVisibility(Notification.VISIBILITY_PUBLIC)
         val text = when (state.phase) {
             VoiceCallServiceState.Phase.connecting -> getString(R.string.voice_notification_connecting)

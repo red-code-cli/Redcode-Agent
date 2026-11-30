@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Εμφανίζει έναν κωδικό για σάρωση ή έναν σύνδεσμο για επικόλληση και λειτουργεί από κάθε δίκτυο.</string>
     <string name="settings_onboarding_other_ways_paste_link">Επικόλληση συνδέσμου ζευγοποίησης</string>
     <string name="settings_onboarding_other_ways_enter_address">Εισαγωγή διεύθυνσης διακομιστή</string>
-    <string name="settings_onboarding_other_ways_install_header">Δεν έχετε ακόμη το OpenCode;</string>
+    <string name="settings_onboarding_other_ways_install_header">Δεν έχετε ακόμη το Redcode;</string>
     <string name="settings_onboarding_other_ways_install">Άλλοι τρόποι εγκατάστασης</string>
     <string name="settings_onboarding_command_copy_description">Αντιγραφή %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Ο κωδικός ζευγοποίησης του OpenCode σε φορητό υπολογιστή και η κάμερα ενός κινητού που τον σαρώνει</string>
-    <string name="settings_onboarding_scene_story_description">Κάποιος υπαγορεύει μια εργασία σε κινητό, το OpenCode την εκτελεί σε φορητό υπολογιστή και τραβά ένα στιγμιότυπο οθόνης, που επιστρέφει στο κινητό</string>
+    <string name="settings_onboarding_scene_pairing_description">Ο κωδικός ζευγοποίησης του Redcode σε φορητό υπολογιστή και η κάμερα ενός κινητού που τον σαρώνει</string>
+    <string name="settings_onboarding_scene_story_description">Κάποιος υπαγορεύει μια εργασία σε κινητό, το Redcode την εκτελεί σε φορητό υπολογιστή και τραβά ένα στιγμιότυπο οθόνης, που επιστρέφει στο κινητό</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Τεκμηρίωση</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Προσθέστε συνέχεια, / για εντολές, @ για πλαίσιο…</string>
     <string name="settings_onboarding_desktop_back_to_app">Επιστροφή στην εφαρμογή</string>
     <string name="settings_onboarding_desktop_pairing_title">Ζευγοποίηση</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Συνδέστε άλλη συσκευή στον διακομιστή OpenCode αυτού του υπολογιστή.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Συνδέστε άλλη συσκευή στον διακομιστή Redcode αυτού του υπολογιστή.</string>
     <string name="settings_onboarding_desktop_pair_device">Ζευγοποίηση συσκευής</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Σαρώστε τον κωδικό με την εφαρμογή OpenCode σε άλλη συσκευή ή αντιγράψτε τον σύνδεσμο.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Σαρώστε τον κωδικό με την εφαρμογή Redcode σε άλλη συσκευή ή αντιγράψτε τον σύνδεσμο.</string>
     <string name="settings_onboarding_desktop_copy_link">Αντιγραφή συνδέσμου</string>
     <string name="settings_onboarding_desktop_pair_expires">Λήγει σε 4:52 · Νέος κωδικός</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Νέο</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nπαντού.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode παντού.</string>
+    <string name="settings_onboarding_headline">Redcode\nπαντού.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode παντού.</string>
     <string name="settings_onboarding_subhead">Ξεκινήστε εργασίες, απαντήστε σε ερωτήσεις και ελέγξτε αλλαγές μακριά από το γραφείο σας.</string>
-    <string name="settings_onboarding_instruction">Στον υπολογιστή σας, ανοίξτε το OpenCode και πηγαίνετε στις Ρυθμίσεις → Ζευγοποίηση.</string>
+    <string name="settings_onboarding_instruction">Στον υπολογιστή σας, ανοίξτε το Redcode και πηγαίνετε στις Ρυθμίσεις → Ζευγοποίηση.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Πρόσθεσε ένα κουμπί λήψης για Android και δείξε μου</string>

@@ -5,7 +5,7 @@
     <string name="system_open_session">სესიის გახსნა</string>
     <string name="widget_start_call_description">იწყებს ხმოვან ზარს არჩეულ ან ბოლოს ნანახ სესიაში.</string>
     <string name="widget_open_session_description">ხსნის არჩეულ სესიას.</string>
-    <string name="widget_new_session_description">ხსნის OpenCode-ის ახალ სესიას.</string>
+    <string name="widget_new_session_description">ხსნის Redcode-ის ახალ სესიას.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">არჩეულია</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">სესია</string>
     <string name="system_project_type_name">პროექტი</string>
-    <string name="system_intent_open_session_description">ხსნის სესიას OpenCode-ში.</string>
-    <string name="system_intent_new_session_description">იწყებს ახალ სესიას OpenCode-ში.</string>
+    <string name="system_intent_open_session_description">ხსნის სესიას Redcode-ში.</string>
+    <string name="system_intent_new_session_description">იწყებს ახალ სესიას Redcode-ში.</string>
     <string name="system_intent_start_voice_call_title">ხმოვანი ზარის დაწყება</string>
-    <string name="system_intent_start_voice_call_description">იწყებს ხმოვან ზარს OpenCode-თან სესიაში. თუ სესია არ არის არჩეული, ზარი იწყება ბოლოს ნანახ სესიაში.</string>
+    <string name="system_intent_start_voice_call_description">იწყებს ხმოვან ზარს Redcode-თან სესიაში. თუ სესია არ არის არჩეული, ზარი იწყება ბოლოს ნანახ სესიაში.</string>
     <string name="system_intent_background_call_title">ხმოვანი ზარის ფონურად დაწყება</string>
-    <string name="system_intent_background_call_description">იწყებს ხმოვან ზარს OpenCode-თან აპის გახსნის გარეშე. ზარი ჩანს სტატუსის ზოლსა და ჩაკეტილ ეკრანზე.</string>
+    <string name="system_intent_background_call_description">იწყებს ხმოვან ზარს Redcode-თან აპის გახსნის გარეშე. ზარი ჩანს სტატუსის ზოლსა და ჩაკეტილ ეკრანზე.</string>
     <string name="system_delivery_type_name">გაგზავნის რეჟიმი</string>
     <string name="system_delivery_steer">მიმართვა</string>
     <string name="system_delivery_queue">რიგში ჩადგომა</string>
-    <string name="system_ask_title">ჰკითხეთ OpenCode-ს</string>
-    <string name="system_ask_description">აგზავნის შეტყობინებას OpenCode-ის სესიაში აპის გახსნის გარეშე.</string>
+    <string name="system_ask_title">ჰკითხეთ Redcode-ს</string>
+    <string name="system_ask_description">აგზავნის შეტყობინებას Redcode-ის სესიაში აპის გახსნის გარეშე.</string>
     <string name="system_ask_message_title">შეტყობინება</string>
-    <string name="system_ask_message_placeholder">რა უნდა გააკეთოს OpenCode-მა?</string>
+    <string name="system_ask_message_placeholder">რა უნდა გააკეთოს Redcode-მა?</string>
     <string name="system_ask_session_title">სესია</string>
     <string name="system_ask_started_new_session">ახალი სესია დაიწყო %1$s-ში</string>
     <string name="system_ask_queued_for">რიგშია სესიისთვის „%1$s“</string>
     <string name="system_ask_sent_to">გაიგზავნა სესიაში „%1$s“</string>
     <string name="system_ask_your_session">თქვენი სესია</string>
-    <string name="system_ask_no_server">ჯერ გახსენით OpenCode და დაუკავშირდით სერვერს.</string>
-    <string name="system_ask_no_project">ჯერ გახსენით OpenCode და დაიწყეთ სესია.</string>
+    <string name="system_ask_no_server">ჯერ გახსენით Redcode და დაუკავშირდით სერვერს.</string>
+    <string name="system_ask_no_project">ჯერ გახსენით Redcode და დაიწყეთ სესია.</string>
     <string name="system_ask_empty_message">გასაგზავნი არაფერია.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">OpenCode-ში გაგზავნა ვერ მოხერხდა. %1$s</string>
+    <string name="system_ask_send_failed">Redcode-ში გაგზავნა ვერ მოხერხდა. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">დადუმებული</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">პასუხი</string>
     <string name="system_push_action_open">გახსნა</string>
     <string name="system_push_hint_answer">აკრიფეთ თქვენი პასუხი</string>
-    <string name="system_push_hint_reply">უპასუხეთ OpenCode-ს</string>
+    <string name="system_push_hint_reply">უპასუხეთ Redcode-ს</string>
     <string name="system_push_send_failed">გაგზავნა ვერ მოხერხდა. შეეხეთ სესიის გასახსნელად.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">შეეხეთ OpenCode-ში გასაგრძელებლად</string>
+    <string name="system_share_continue_notification_body">შეეხეთ Redcode-ში გასაგრძელებლად</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">თქვენი სერვერი</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">%1$s-ზე ფაილების ატვირთვა ვერ მოხერხდა</string>
     <string name="system_share_problem_sign_in">%1$s-ზე შესვლა ვერ მოხერხდა</string>
     <string name="system_share_problem_send">%1$s-ზე გაგზავნა ვერ მოხერხდა</string>
-    <string name="system_share_problem_no_credentials">აქედან გასაგზავნად ერთხელ გახსენით OpenCode</string>
+    <string name="system_share_problem_no_credentials">აქედან გასაგზავნად ერთხელ გახსენით Redcode</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d სურათი</item>
         <item quantity="other">%d სურათი</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d ფაილის დამატება ვერ მოხერხდა</item>
         <item quantity="other">%d ფაილის დამატება ვერ მოხერხდა</item>
     </plurals>
-    <string name="system_share_save_failed_title">OpenCode-სთვის შენახვა ვერ მოხერხდა</string>
-    <string name="system_share_continue_description">OpenCode-ში გაგრძელება</string>
+    <string name="system_share_save_failed_title">Redcode-სთვის შენახვა ვერ მოხერხდა</string>
+    <string name="system_share_continue_description">Redcode-ში გაგრძელება</string>
     <string name="system_share_no_server_title">ჯერ სერვერს დაუკავშირდით</string>
-    <string name="system_share_no_server_message">გახსენით OpenCode და დაუკავშირდით თქვენს კომპიუტერს, შემდეგ ხელახლა გააზიარეთ.</string>
+    <string name="system_share_no_server_message">გახსენით Redcode და დაუკავშირდით თქვენს კომპიუტერს, შემდეგ ხელახლა გააზიარეთ.</string>
     <string name="system_share_send_later">მოგვიანებით გაგზავნა</string>
-    <string name="system_share_saved_continue">შენახულია. გასაგრძელებლად გახსენით OpenCode</string>
+    <string name="system_share_saved_continue">შენახულია. გასაგრძელებლად გახსენით Redcode</string>
     <string name="system_share_loading_description">იტვირთება გაზიარებული ელემენტები</string>
     <string name="system_share_image_description">სურათი</string>
     <string name="system_share_image_position_description">სურათი %1$d / %2$d</string>

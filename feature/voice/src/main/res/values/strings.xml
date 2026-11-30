@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Calls</string>
-    <string name="voice_notification_channel_description">Ongoing OpenCode calls</string>
+    <string name="voice_notification_channel_description">Ongoing Redcode calls</string>
     <string name="voice_notification_connecting">Connecting…</string>
     <string name="voice_notification_reconnecting">Reconnecting…</string>
     <string name="voice_notification_call_ended">Call ended</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Ready</string>
     <string name="voice_provider_state_no_key">No key</string>
-    <string name="voice_provider_state_needs_update">Update OpenCode</string>
+    <string name="voice_provider_state_needs_update">Update Redcode</string>
     <string name="voice_provider_state_offline">Offline</string>
     <string name="voice_provider_place_phone">This Phone</string>
     <string name="voice_provider_brand_openai_account">Your OpenAI Account</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">Key on Your Server</string>
     <string name="voice_key_source_phone_footer">Calls use your own OpenAI or xAI key.</string>
     <string name="voice_key_source_server_footer">Calls use your server’s %1$s key.</string>
-    <string name="voice_key_source_opencode_footer">Calls are billed to your OpenCode Console workspace.</string>
+    <string name="voice_key_source_opencode_footer">Calls are billed to your Redcode Console workspace.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Set Up on This Phone</string>
     <string name="voice_fix_choose_provider">Choose Provider</string>
-    <string name="voice_fix_update_opencode">Update OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s needs a newer OpenCode for voice calls.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Your server needs a newer OpenCode for voice calls.</string>
+    <string name="voice_fix_update_opencode">Update Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s needs a newer Redcode for voice calls.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Your server needs a newer Redcode for voice calls.</string>
     <string name="voice_diagnosis_no_key">%1$s doesn’t have a key for voice calls.</string>
     <string name="voice_diagnosis_your_server_no_key">Your server doesn’t have a key for voice calls.</string>
     <string name="voice_diagnosis_unreachable">Couldn’t reach %1$s.</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">Allow microphone access in Settings to talk to your session.</string>
     <string name="voice_error_audio_format_unavailable">The audio hardware format is not supported.</string>
     <string name="voice_error_audio_engine_rejected">Couldn’t start call audio. Try again in a moment.</string>
-    <string name="voice_error_server_unsupported">This server needs a newer OpenCode for voice calls</string>
+    <string name="voice_error_server_unsupported">This server needs a newer Redcode for voice calls</string>
     <string name="voice_error_invalid_server_url">Couldn’t start voice: Enter a valid HTTP or HTTPS server URL.</string>
     <string name="voice_error_invalid_response">Couldn’t start voice: The server returned an invalid response.</string>
     <string name="voice_error_start_voice_detail">Couldn’t start voice: %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Session</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live delegates straight to the session on screen. Choose an OpenAI Voice Provider to use an OpenCode session.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s delegates straight to the session on screen. Switch Voice Model to GPT-Live to use an OpenCode session.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live delegates straight to the session on screen. Choose an OpenAI Voice Provider to use an Redcode session.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s delegates straight to the session on screen. Switch Voice Model to GPT-Live to use an Redcode session.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$ds</string>

@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">运行后会显示可扫描的配对码或可粘贴的链接，任何网络都能连接。</string>
     <string name="settings_onboarding_other_ways_paste_link">粘贴配对链接</string>
     <string name="settings_onboarding_other_ways_enter_address">输入服务器 URL</string>
-    <string name="settings_onboarding_other_ways_install_header">还没有 OpenCode？</string>
+    <string name="settings_onboarding_other_ways_install_header">还没有 Redcode？</string>
     <string name="settings_onboarding_other_ways_install">其他安装方式</string>
     <string name="settings_onboarding_command_copy_description">复制 %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">笔记本电脑上显示 OpenCode 配对码，手机摄像头正在扫描</string>
-    <string name="settings_onboarding_scene_story_description">有人在手机上口述任务，OpenCode 在笔记本电脑上完成任务并截图，再将截图传回手机</string>
+    <string name="settings_onboarding_scene_pairing_description">笔记本电脑上显示 Redcode 配对码，手机摄像头正在扫描</string>
+    <string name="settings_onboarding_scene_story_description">有人在手机上口述任务，Redcode 在笔记本电脑上完成任务并截图，再将截图传回手机</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">文档</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">继续补充，输入 / 使用命令，@ 添加上下文…</string>
     <string name="settings_onboarding_desktop_back_to_app">返回应用</string>
     <string name="settings_onboarding_desktop_pairing_title">正在配对</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">将另一台设备连接到本机的 OpenCode 服务器。</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">将另一台设备连接到本机的 Redcode 服务器。</string>
     <string name="settings_onboarding_desktop_pair_device">配对设备</string>
-    <string name="settings_onboarding_desktop_pair_device_message">用另一台设备上的 OpenCode 应用扫码，或复制链接。</string>
+    <string name="settings_onboarding_desktop_pair_device_message">用另一台设备上的 Redcode 应用扫码，或复制链接。</string>
     <string name="settings_onboarding_desktop_copy_link">复制链接</string>
     <string name="settings_onboarding_desktop_pair_expires">4:52 后过期 · 生成新码</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">新</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\n随处可用。</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode 随处可用。</string>
+    <string name="settings_onboarding_headline">Redcode\n随处可用。</string>
+    <string name="settings_onboarding_headline_spoken">Redcode 随处可用。</string>
     <string name="settings_onboarding_subhead">离开电脑，也能发起任务、回答问题和审查变更。</string>
-    <string name="settings_onboarding_instruction">在电脑上打开 OpenCode，前往设置 → 正在配对。</string>
+    <string name="settings_onboarding_instruction">在电脑上打开 Redcode，前往设置 → 正在配对。</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">添加一个 Android 下载按钮，给我看看</string>

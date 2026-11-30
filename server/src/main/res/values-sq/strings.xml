@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · duke u përpjekur përsëri</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Nuk u arrit dot serveri OpenCode</string>
+    <string name="server_error_unreachable">Nuk u arrit dot serveri Redcode</string>
     <string name="server_error_folder_gone">Dosja nuk ekziston më</string>
-    <string name="server_error_uploads_unsupported">Ky server nuk mbështet bashkëngjitjen e skedarëve. Përditëso OpenCode në kompjuter.</string>
-    <string name="server_error_archiving_unsupported">Ky server nuk mbështet arkivimin. Përditëso OpenCode në kompjuterin tënd.</string>
+    <string name="server_error_uploads_unsupported">Ky server nuk mbështet bashkëngjitjen e skedarëve. Përditëso Redcode në kompjuter.</string>
+    <string name="server_error_archiving_unsupported">Ky server nuk mbështet arkivimin. Përditëso Redcode në kompjuterin tënd.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode nuk ka leje të lidhet me pajisjet në rrjetin lokal. Aktivizo Pajisjet në afërsi për OpenCode te Cilësimet, pastaj provo sërish.</string>
+    <string name="server_local_network_denied">Redcode nuk ka leje të lidhet me pajisjet në rrjetin lokal. Aktivizo Pajisjet në afërsi për Redcode te Cilësimet, pastaj provo sërish.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesion pa titull</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Ky kod çiftimi ka skaduar ose është përdorur tashmë. Ekzekuto sërish `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ky server nuk mbështet lidhje çiftimi. Përditëso OpenCode në kompjuter ose shto serverin manualisht.</string>
+    <string name="server_error_pairing_unsupported">Ky server nuk mbështet lidhje çiftimi. Përditëso Redcode në kompjuter ose shto serverin manualisht.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Fut një URL të vlefshme HTTP ose HTTPS të serverit.</string>

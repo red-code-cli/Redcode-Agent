@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Рамзеро барои скан ё истинодеро барои часбондан нишон медиҳад ва аз ҳар шабака кор мекунад.</string>
     <string name="settings_onboarding_other_ways_paste_link">Истиноди ҷуфткуниро часбонед</string>
     <string name="settings_onboarding_other_ways_enter_address">Суроғаи серверро ворид кунед</string>
-    <string name="settings_onboarding_other_ways_install_header">Ҳанӯз OpenCode надоред?</string>
+    <string name="settings_onboarding_other_ways_install_header">Ҳанӯз Redcode надоред?</string>
     <string name="settings_onboarding_other_ways_install">Роҳҳои дигари насб</string>
     <string name="settings_onboarding_command_copy_description">%1$s-ро нусхабардорӣ кунед</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Рамзи ҷуфткунии OpenCode дар ноутбук ва камераи телефон, ки онро скан мекунад</string>
-    <string name="settings_onboarding_scene_story_description">Касе дар телефон вазифаро бо овоз мегӯяд, OpenCode онро дар ноутбук иҷро карда, акси экран мегирад ва акс ба телефон бармегардад</string>
+    <string name="settings_onboarding_scene_pairing_description">Рамзи ҷуфткунии Redcode дар ноутбук ва камераи телефон, ки онро скан мекунад</string>
+    <string name="settings_onboarding_scene_story_description">Касе дар телефон вазифаро бо овоз мегӯяд, Redcode онро дар ноутбук иҷро карда, акси экран мегирад ва акс ба телефон бармегардад</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Ҳуҷҷатҳо</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Паёми дигар илова кунед, / барои фармонҳо, @ барои контекст…</string>
     <string name="settings_onboarding_desktop_back_to_app">Бозгашт ба барнома</string>
     <string name="settings_onboarding_desktop_pairing_title">Ҷуфткунӣ</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Дастгоҳи дигарро ба сервери OpenCode-и ин компютер пайваст кунед.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Дастгоҳи дигарро ба сервери Redcode-и ин компютер пайваст кунед.</string>
     <string name="settings_onboarding_desktop_pair_device">Дастгоҳро ҷуфт кунед</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Рамзро бо барномаи OpenCode дар дастгоҳи дигар скан кунед ё истинодро нусхабардорӣ кунед.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Рамзро бо барномаи Redcode дар дастгоҳи дигар скан кунед ё истинодро нусхабардорӣ кунед.</string>
     <string name="settings_onboarding_desktop_copy_link">Истиноди нусхабардорӣ</string>
     <string name="settings_onboarding_desktop_pair_expires">То анҷоми муҳлат 4:52 · Рамзи нав</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Нав</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nдар ҳама ҷо.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode дар ҳама ҷо.</string>
+    <string name="settings_onboarding_headline">Redcode\nдар ҳама ҷо.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode дар ҳама ҷо.</string>
     <string name="settings_onboarding_subhead">Дур аз мизи корӣ вазифаҳоро оғоз кунед, ба саволҳо ҷавоб диҳед ва тағйиротро баррасӣ кунед.</string>
-    <string name="settings_onboarding_instruction">Дар компютер OpenCode-ро кушоед ва ба Танзимотҳо → Ҷуфткунӣ гузаред.</string>
+    <string name="settings_onboarding_instruction">Дар компютер Redcode-ро кушоед ва ба Танзимотҳо → Ҷуфткунӣ гузаред.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Тугмаи боргирӣ барои Android илова карда, ба ман нишон деҳ</string>

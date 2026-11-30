@@ -5,7 +5,7 @@
     <string name="system_open_session">打开会话</string>
     <string name="widget_start_call_description">在所选会话或上次查看的会话中发起语音通话。</string>
     <string name="widget_open_session_description">打开所选会话。</string>
-    <string name="widget_new_session_description">打开一个新的 OpenCode 会话。</string>
+    <string name="widget_new_session_description">打开一个新的 Redcode 会话。</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">已选择</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">会话</string>
     <string name="system_project_type_name">项目</string>
-    <string name="system_intent_open_session_description">在 OpenCode 中打开会话。</string>
-    <string name="system_intent_new_session_description">在 OpenCode 中新建会话。</string>
+    <string name="system_intent_open_session_description">在 Redcode 中打开会话。</string>
+    <string name="system_intent_new_session_description">在 Redcode 中新建会话。</string>
     <string name="system_intent_start_voice_call_title">发起语音通话</string>
-    <string name="system_intent_start_voice_call_description">在会话中与 OpenCode 进行语音通话。未指定会话时，将在上次查看的会话中发起通话。</string>
+    <string name="system_intent_start_voice_call_description">在会话中与 Redcode 进行语音通话。未指定会话时，将在上次查看的会话中发起通话。</string>
     <string name="system_intent_background_call_title">在后台发起语音通话</string>
-    <string name="system_intent_background_call_description">无需打开应用，即可与 OpenCode 进行语音通话。通话会显示在状态栏和锁屏上。</string>
+    <string name="system_intent_background_call_description">无需打开应用，即可与 Redcode 进行语音通话。通话会显示在状态栏和锁屏上。</string>
     <string name="system_delivery_type_name">发送方式</string>
     <string name="system_delivery_steer">引导</string>
     <string name="system_delivery_queue">加入队列</string>
-    <string name="system_ask_title">询问 OpenCode</string>
-    <string name="system_ask_description">无需打开应用，即可向 OpenCode 会话发送消息。</string>
+    <string name="system_ask_title">询问 Redcode</string>
+    <string name="system_ask_description">无需打开应用，即可向 Redcode 会话发送消息。</string>
     <string name="system_ask_message_title">消息</string>
-    <string name="system_ask_message_placeholder">想让 OpenCode 做什么？</string>
+    <string name="system_ask_message_placeholder">想让 Redcode 做什么？</string>
     <string name="system_ask_session_title">会话</string>
     <string name="system_ask_started_new_session">已在 %1$s 中新建会话</string>
     <string name="system_ask_queued_for">已加入“%1$s”的队列</string>
     <string name="system_ask_sent_to">已发送至“%1$s”</string>
     <string name="system_ask_your_session">你的会话</string>
-    <string name="system_ask_no_server">请先打开 OpenCode 并连接服务器。</string>
-    <string name="system_ask_no_project">请先打开 OpenCode 并新建会话。</string>
+    <string name="system_ask_no_server">请先打开 Redcode 并连接服务器。</string>
+    <string name="system_ask_no_project">请先打开 Redcode 并新建会话。</string>
     <string name="system_ask_empty_message">没有可发送的内容。</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">无法发送至 OpenCode。%1$s</string>
+    <string name="system_ask_send_failed">无法发送至 Redcode。%1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">已静音</string>
@@ -133,11 +133,11 @@
     <string name="system_push_action_reply">回复</string>
     <string name="system_push_action_open">打开</string>
     <string name="system_push_hint_answer">输入你的答案</string>
-    <string name="system_push_hint_reply">回复 OpenCode</string>
+    <string name="system_push_hint_reply">回复 Redcode</string>
     <string name="system_push_send_failed">发送失败，点击打开会话。</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">点击在 OpenCode 中继续</string>
+    <string name="system_share_continue_notification_body">点击在 Redcode 中继续</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">你的服务器</string>
@@ -150,7 +150,7 @@
     <string name="system_share_problem_uploads_unsupported">无法上传文件到 %1$s</string>
     <string name="system_share_problem_sign_in">无法登录 %1$s</string>
     <string name="system_share_problem_send">无法发送至 %1$s</string>
-    <string name="system_share_problem_no_credentials">请先打开一次 OpenCode，才能从这里发送</string>
+    <string name="system_share_problem_no_credentials">请先打开一次 Redcode，才能从这里发送</string>
     <plurals name="system_share_image_count">
         <item quantity="other">%d 张图片</item>
     </plurals>
@@ -163,12 +163,12 @@
     <plurals name="system_share_files_skipped">
         <item quantity="other">%d 个文件无法添加</item>
     </plurals>
-    <string name="system_share_save_failed_title">无法为 OpenCode 保存内容</string>
-    <string name="system_share_continue_description">在 OpenCode 中继续</string>
+    <string name="system_share_save_failed_title">无法为 Redcode 保存内容</string>
+    <string name="system_share_continue_description">在 Redcode 中继续</string>
     <string name="system_share_no_server_title">请先连接服务器</string>
-    <string name="system_share_no_server_message">打开 OpenCode 并连接到你的电脑，然后重新分享。</string>
+    <string name="system_share_no_server_message">打开 Redcode 并连接到你的电脑，然后重新分享。</string>
     <string name="system_share_send_later">稍后发送</string>
-    <string name="system_share_saved_continue">已保存。打开 OpenCode 以继续</string>
+    <string name="system_share_saved_continue">已保存。打开 Redcode 以继续</string>
     <string name="system_share_loading_description">正在加载分享的内容</string>
     <string name="system_share_image_description">图片</string>
     <string name="system_share_image_position_description">第 %1$d 张图片，共 %2$d 张</string>

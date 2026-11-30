@@ -55,8 +55,8 @@
     <string name="settings_notifications_level_all">Viss</string>
     <string name="settings_notifications_level_attention">Tikai tad, kad nepieciešama uzmanība</string>
     <string name="settings_notifications_off_footer">Saņem paziņojumu, kad sesija pabeidz darbu, uzdod jautājumu vai prasa atļauju.</string>
-    <string name="settings_notifications_blocked_footer">OpenCode paziņojumi Android iestatījumos ir izslēgti.</string>
-    <string name="settings_notifications_unsupported_footer">Šis serveris neatbalsta paziņojumus. Atjaunini OpenCode savā datorā.</string>
+    <string name="settings_notifications_blocked_footer">Redcode paziņojumi Android iestatījumos ir izslēgti.</string>
+    <string name="settings_notifications_unsupported_footer">Šis serveris neatbalsta paziņojumus. Atjaunini Redcode savā datorā.</string>
     <string name="settings_notifications_open_android_settings">Atvērt Android iestatījumus</string>
 
     <!-- Sessions -->
@@ -79,9 +79,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Deleģētājs</string>
     <string name="settings_delegator_other_server_note">“%1$s” ir citā serverī. Izvēlies kādu šajā serverī vai pārslēdz serveri.</string>
-    <string name="settings_delegator_mode_footer">Iebūvētais darbojas ar OpenAI bez sesijas. OpenCode sesija darbojas tavā serverī.</string>
+    <string name="settings_delegator_mode_footer">Iebūvētais darbojas ar OpenAI bez sesijas. Redcode sesija darbojas tavā serverī.</string>
     <string name="settings_delegator_built_in">Iebūvēts</string>
-    <string name="settings_delegator_opencode_session">OpenCode sesija</string>
+    <string name="settings_delegator_opencode_session">Redcode sesija</string>
     <string name="settings_delegator_target_header">Mērķa sesija</string>
     <string name="settings_delegator_target_footer">Automātiskā izvēle izmanto šī servera sesiju “Voice”. Atvērtās sesijas izvēle izmanto ekrānā redzamo sesiju.</string>
     <string name="settings_delegator_automatic">Automātiski</string>
@@ -215,5 +215,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Starpliktuvē nav saites savienošanai pārī. Nokopē saiti, ko izvada opencode pair, un mēģini vēlreiz.</string>
     <string name="settings_pairing_point_camera">Pavērs kameru pret QR kodu</string>
     <string name="settings_pairing_paste_link">Ielīmēt savienošanas saiti</string>
-    <string name="settings_pairing_computer_hint">Datorā atver OpenCode sadaļu Iestatījumi → Savienošana pārī vai terminālī palaid %1$s.</string>
+    <string name="settings_pairing_computer_hint">Datorā atver Redcode sadaļu Iestatījumi → Savienošana pārī vai terminālī palaid %1$s.</string>
 </resources>

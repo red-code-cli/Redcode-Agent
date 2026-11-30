@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">აგენტის არჩევა</string>
     <string name="core_experiment_hide_models_title">გამოუყენებელი მოდელების დამალვა</string>
     <string name="core_experiment_background_call_intent_title">ფონური ზარის მალსახმობი</string>
-    <string name="core_experiment_voice_session_delegator_title">OpenCode სესიების გადამცემი</string>
+    <string name="core_experiment_voice_session_delegator_title">Redcode სესიების გადამცემი</string>
     <string name="core_experiment_share_screen_with_agents_title">ეკრანის გაზიარება აგენტებთან</string>
     <string name="core_experiment_inbox_sidebar_title">შემოსულების გვერდითი პანელი</string>
     <string name="core_experiment_session_live_activity_title">სესიის განახლებები რეალურ დროში</string>

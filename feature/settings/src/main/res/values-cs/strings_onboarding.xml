@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Zobrazí kód k naskenování nebo odkaz ke vložení a funguje z jakékoli sítě.</string>
     <string name="settings_onboarding_other_ways_paste_link">Vložit párovací odkaz</string>
     <string name="settings_onboarding_other_ways_enter_address">Zadat adresu serveru</string>
-    <string name="settings_onboarding_other_ways_install_header">Ještě nemáte OpenCode?</string>
+    <string name="settings_onboarding_other_ways_install_header">Ještě nemáte Redcode?</string>
     <string name="settings_onboarding_other_ways_install">Další způsoby instalace</string>
     <string name="settings_onboarding_command_copy_description">Kopírovat %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Párovací kód OpenCode na notebooku a fotoaparát telefonu, který ho skenuje</string>
-    <string name="settings_onboarding_scene_story_description">Někdo diktuje úkol do telefonu, OpenCode ho provede na notebooku a pořídí snímek obrazovky, který se zobrazí na telefonu</string>
+    <string name="settings_onboarding_scene_pairing_description">Párovací kód Redcode na notebooku a fotoaparát telefonu, který ho skenuje</string>
+    <string name="settings_onboarding_scene_story_description">Někdo diktuje úkol do telefonu, Redcode ho provede na notebooku a pořídí snímek obrazovky, který se zobrazí na telefonu</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Dokumentace</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Napište další zprávu, / pro příkazy, @ pro kontext…</string>
     <string name="settings_onboarding_desktop_back_to_app">Zpět do aplikace</string>
     <string name="settings_onboarding_desktop_pairing_title">Párování</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Připojte další zařízení k serveru OpenCode na tomto počítači.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Připojte další zařízení k serveru Redcode na tomto počítači.</string>
     <string name="settings_onboarding_desktop_pair_device">Spárovat zařízení</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Naskenujte kód aplikací OpenCode na jiném zařízení nebo zkopírujte odkaz.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Naskenujte kód aplikací Redcode na jiném zařízení nebo zkopírujte odkaz.</string>
     <string name="settings_onboarding_desktop_copy_link">Zkopírujte odkaz</string>
     <string name="settings_onboarding_desktop_pair_expires">Vyprší za 4:52 · Nový kód</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Nové</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nkdekoli.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode kdekoli.</string>
+    <string name="settings_onboarding_headline">Redcode\nkdekoli.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode kdekoli.</string>
     <string name="settings_onboarding_subhead">Zadávejte úkoly, odpovídejte na otázky a kontrolujte změny i mimo pracovní stůl.</string>
-    <string name="settings_onboarding_instruction">Na počítači otevřete OpenCode a přejděte do Nastavení → Párování.</string>
+    <string name="settings_onboarding_instruction">Na počítači otevřete Redcode a přejděte do Nastavení → Párování.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Přidej tlačítko pro stažení pro Android a ukaž mi výsledek</string>

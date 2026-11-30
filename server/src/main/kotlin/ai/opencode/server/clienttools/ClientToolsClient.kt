@@ -92,13 +92,13 @@ enum class ClientTool(val rawValue: String) {
             voiceOpenSession ->
                 "Open a session on the phone during a live voice call. Returns opened only after navigation and drawer closure."
             voiceRequestScreen ->
-                "During a voice call, ask the user to share the OpenCode Android app's screen. They see a card with Share and Not Now; on Share you get a JPEG of the app's own window (never other apps). Refused when they say no, don't answer within a minute, the call ends, or a password, pairing or Settings screen shows."
+                "During a voice call, ask the user to share the Redcode Android app's screen. They see a card with Share and Not Now; on Share you get a JPEG of the app's own window (never other apps). Refused when they say no, don't answer within a minute, the call ends, or a password, pairing or Settings screen shows."
             voicePlayAudio ->
-                "During a live voice call in the OpenCode Android app, play music or a sound clip on the call (MP3, M4A/AAC, WAV, OGG or FLAC, up to 200 MB). The phone downloads the https URL and returns once it is playing, replacing anything already playing; it ducks while anyone speaks and stops when the call ends. For a file on this machine, make it reachable over https first (upload it, or serve it where the phone can reach it). Refused when there's no live call."
+                "During a live voice call in the Redcode Android app, play music or a sound clip on the call (MP3, M4A/AAC, WAV, OGG or FLAC, up to 200 MB). The phone downloads the https URL and returns once it is playing, replacing anything already playing; it ducks while anyone speaks and stops when the call ends. For a file on this machine, make it reachable over https first (upload it, or serve it where the phone can reach it). Refused when there's no live call."
             voiceAudioControl ->
                 "Pause, resume or stop the audio playing on the user's voice call (started with voice_play_audio)."
             voiceOpenURL ->
-                "During a voice call, open a link on the user's Android phone: an https link (app links open their app when it's installed, such as https://m.uber.com/ul/…, else the browser) or an app's own link scheme. They see a card with Open and Not Now; you hear whether it opened. Refused when they say no, don't answer within a minute, the call ends, the phone isn't showing OpenCode (then text them the link), or the link isn't https or an app link (no http, javascript, file, content, intent, data, tel, sms or mailto)."
+                "During a voice call, open a link on the user's Android phone: an https link (app links open their app when it's installed, such as https://m.uber.com/ul/…, else the browser) or an app's own link scheme. They see a card with Open and Not Now; you hear whether it opened. Refused when they say no, don't answer within a minute, the call ends, the phone isn't showing Redcode (then text them the link), or the link isn't https or an app link (no http, javascript, file, content, intent, data, tel, sms or mailto)."
         }
 
     /** MCP hints: only the screen request is read-only. */
@@ -517,7 +517,7 @@ internal object ClientMcpSocket {
     /** A torn-down socket stays this long, so replies already on their way land before the generic refusal. */
     private val closeGrace = 250.milliseconds
 
-    const val REFUSAL = "The OpenCode Android app disconnected before the user answered."
+    const val REFUSAL = "The Redcode Android app disconnected before the user answered."
 
     private const val NORMAL_CLOSURE = 1000
 

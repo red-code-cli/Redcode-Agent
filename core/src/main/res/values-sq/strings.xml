@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Përzgjedhja e agjentit</string>
     <string name="core_experiment_hide_models_title">Fshih modelet e papërdorura</string>
     <string name="core_experiment_background_call_intent_title">Shkurtore për thirrje në sfond</string>
-    <string name="core_experiment_voice_session_delegator_title">Deleguesi i sesioneve OpenCode</string>
+    <string name="core_experiment_voice_session_delegator_title">Deleguesi i sesioneve Redcode</string>
     <string name="core_experiment_share_screen_with_agents_title">Ndaj ekranin me agjentët</string>
     <string name="core_experiment_inbox_sidebar_title">Paneli anësor i mesazheve</string>
     <string name="core_experiment_session_live_activity_title">Përditësime të sesionit në kohë reale</string>

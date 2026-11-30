@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Գործակալի ընտրություն</string>
     <string name="core_experiment_hide_models_title">Թաքցնել չօգտագործվող մոդելները</string>
     <string name="core_experiment_background_call_intent_title">Ֆոնային զանգի դյուրանցում</string>
-    <string name="core_experiment_voice_session_delegator_title">OpenCode նիստերի պատվիրակում</string>
+    <string name="core_experiment_voice_session_delegator_title">Redcode նիստերի պատվիրակում</string>
     <string name="core_experiment_share_screen_with_agents_title">Կիսվել էկրանով գործակալների հետ</string>
     <string name="core_experiment_inbox_sidebar_title">Մուտքայինների կողագոտի</string>
     <string name="core_experiment_session_live_activity_title">Նիստի թարմացումներ իրական ժամանակում</string>

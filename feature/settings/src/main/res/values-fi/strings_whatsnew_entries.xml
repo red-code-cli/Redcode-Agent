@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Sovellustoiminnot ja pikakuvakkeet</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Aloita puhelu tai istunto tai lähetä viesti Google Assistantin App Actions -toiminnoista, sovelluksen pikakuvakkeista tai pika-asetuksista.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Näet viimeaikaiset istunnot pitämällä sovelluskuvaketta painettuna.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Sano ”Hei Google, aloita äänipuhelu OpenCodessa”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Sano ”Hei Google, aloita äänipuhelu Redcodessa”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Tilapallo</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Lähetä jakovalikosta</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Jaa mitä tahansa OpenCode-sovellukseen, valitse istunto, lisää viesti ja lähetä avaamatta sovellusta.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Jaa mitä tahansa Redcode-sovellukseen, valitse istunto, lisää viesti ja lähetä avaamatta sovellusta.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Viimeaikaiset istuntosi näkyvät jakovalikon ylimmällä rivillä.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON-tiedostot ja viennit liitetään tiedostoina alkuperäisillä nimillään.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Jatka OpenCodessa avaa istunnon ja tuo jakamasi sisällön viestikenttään.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Jatka Redcodessa avaa istunnon ja tuo jakamasi sisällön viestikenttään.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Jos lähetys ei onnistu, Lähetä myöhemmin lähettää sisällön, kun seuraavan kerran avaat sovelluksen.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Jaa kuvakaappaus OpenCodeen, kirjoita kysymys ja napauta Lähetä</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Jaa kuvakaappaus Redcodeen, kirjoita kysymys ja napauta Lähetä</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Näppäimistö liukuu sivuvalikon mukana</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Aloita puhelu -painike aloittaa puhelun valitsemassasi tai uudessa istunnossa. Oletuksena se käyttää viimeksi katsomaasi istuntoa.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Valitse kiinnitetyistä ja viimeaikaisista istunnoista. Painikkeessa näkyy istunnon nykyinen otsikko.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Painikkeet vain avaavat sovelluksen: mitään ei lähetetä ennen kuin puhut tai kirjoitat.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Avaa pika-asetukset, napauta Muokkaa ja vedä OpenCoden Avaa istunto -painike paikalleen</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Avaa pika-asetukset, napauta Muokkaa ja vedä Redcoden Avaa istunto -painike paikalleen</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Näppäimistö ei peitä asetuksia</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Avautumisanimaatio</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Kun sovellus käynnistyy alusta, OpenCode-tunnus supistuu ja avautuu istunnoksesi.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Kun sovellus käynnistyy alusta, Redcode-tunnus supistuu ja avautuu istunnoksesi.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Kiinnitä istunto vetämällä</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Jos leikepöytä on liitettäessä tyhjä, siitä kerrotaan Liitä-painikkeen vieressä. Käyttöönotto ei enää lupaa etäyhteyttä puolessa minuutissa.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Laitepari OpenCode-sovelluksesta</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Aloitusnäkymä ohjaa tietokoneen OpenCoden kohtaan Asetukset → Laiteparin muodostus tai terminaalin /pair-komentoon. Mukana on myös asennuskomento, jos OpenCodea ei vielä ole.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Laitepari Redcode-sovelluksesta</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Aloitusnäkymä ohjaa tietokoneen Redcoden kohtaan Asetukset → Laiteparin muodostus tai terminaalin /pair-komentoon. Mukana on myös asennuskomento, jos Redcodea ei vielä ole.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Istuntolinkit</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Kopioi tunnus painamalla sitä pitkään.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Tunnus, jota tämä palvelin ei tunne, näkyy lyhennettynä.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Pyydä agenttia nimeämään toinen istunto sen tunnuksella ja napauta sitten otsikkoa.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Luettele viisi viimeisintä OpenCode-istuntoani ja niiden istuntotunnukset.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Luettele viisi viimeisintä Redcode-istuntoani ja niiden istuntotunnukset.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Useita ikkunoita tabletilla</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Pelkistetty käynnistys</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode avautuu pelkistettyyn näkymään ja siirtyy suoraan istuntoosi heti sen valmistuttua, ilman latausanimaatiota.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode avautuu pelkistettyyn näkymään ja siirtyy suoraan istuntoosi heti sen valmistuttua, ilman latausanimaatiota.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Pehmeämmät puheluäänet</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live-avaimet</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live-puheluissa voi käyttää omaa OpenAI-avaintasi, palvelimen OpenAI-avainta tai sen OpenCode Console -yhteyttä.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live-puheluissa voi käyttää omaa OpenAI-avaintasi, palvelimen OpenAI-avainta tai sen Redcode Console -yhteyttä.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Jatka siitä, mihin jäit</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Aloitusnäkymän esikatselu</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Uusi aloitusnäkymä näyttää OpenCoden työskentelemässä kannettavalla puhelimen ohjaamana ja muodostaa sitten laiteparin yhdellä vaiheella. Ota Aloitusnäkymän esikatselu käyttöön kohdassa Asetukset › Kokeellinen › Sivuvalikko ja napauta Näytä aloitusnäkymä. Sulkeminen palauttaa sinut takaisin.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Uusi aloitusnäkymä näyttää Redcoden työskentelemässä kannettavalla puhelimen ohjaamana ja muodostaa sitten laiteparin yhdellä vaiheella. Ota Aloitusnäkymän esikatselu käyttöön kohdassa Asetukset › Kokeellinen › Sivuvalikko ja napauta Näytä aloitusnäkymä. Sulkeminen palauttaa sinut takaisin.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Tekstin valinta viestikentässä</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Vakaammat palvelinyhteydet</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode kokeilee palvelimen kaikkia osoitteita yhtä aikaa ja käyttää ensimmäisenä vastaavaa. Yhteys palautuu kotoa lähtiessä ilman VPN:n sammuttamista ja käynnistämistä.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode kokeilee palvelimen kaikkia osoitteita yhtä aikaa ja käyttää ensimmäisenä vastaavaa. Yhteys palautuu kotoa lähtiessä ilman VPN:n sammuttamista ja käynnistämistä.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Kotiverkossa toiminutta osoitetta ei enää kokeilla ensimmäisenä kaikkialla muualla.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Lyhyt katkos, puhelimen lukituksen avaaminen tai pika-asetusten avaaminen ei enää väläytä ilmoitusta. Yhdistetään uudelleen näkyy muutaman sekunnin kuluttua ja Ei yhteyttä noin 12 sekunnin kuluttua, tai 4 sekunnin, jos puhelimella ei ole verkkoa.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Avaa istunto Tailscalen kautta paritetulla palvelimella, poista Wi-Fi käytöstä ja jatka työskentelyä</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Puhelut palvelimesi avaimilla</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Palvelimen äänitoiminto on nyt kaikkien käytössä ilman kytkintä. Puhelut voivat käyttää OpenCode-palvelimesi avaimia, joten puhelin ei tarvitse omaa OpenAI-avainta.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Palvelimen äänitoiminto on nyt kaikkien käytössä ilman kytkintä. Puhelut voivat käyttää Redcode-palvelimesi avaimia, joten puhelin ei tarvitse omaa OpenAI-avainta.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Kun Valitse automaattisesti on käytössä, puhelut käyttävät ensin nykyistä palvelinta, sitten puhelimen OpenAI-avainta ja lopuksi toista tallennettua, käyttövalmista palvelinta.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Jos sekä puhelimella että palvelimella on OpenAI-avain, puhelut käyttävät nyt palvelimen avainta. Jos haluat käyttää omaasi, avaa Äänipalveluntarjoaja-kohdasta Oma OpenAI-tili ja napauta Käytä puheluihin.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Myös Gemini Live on nyt palveluntarjoajana palvelimilla, joilla on Gemini-avain.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Uudet istunnot käyttävät oletusmalliasi</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Uudet istunnot alkavat OpenCode-oletusmallillasi ja sille viimeksi valitsemallasi pohdinnan tasolla, eivät edellisen istunnon mallilla.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Uudet istunnot alkavat Redcode-oletusmallillasi ja sille viimeksi valitsemallasi pohdinnan tasolla, eivät edellisen istunnon mallilla.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Avaa vastaus kesken kirjoituksen</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Pysäytä esittelyvideo muutettavan näkymän kohdalle, ympyröi yksityiskohta ja lisää kuva luonnokseesi.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Nimetyt palvelimet OpenCode Console -konsolista</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Console -konsolin kautta pariksi liitetty palvelin saa samalla nimensä, kuten ”Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Nimetyt palvelimet Redcode Console -konsolista</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Redcode Console -konsolin kautta pariksi liitetty palvelin saa samalla nimensä, kuten ”Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Istunnon media</string>

@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">යෙදුම් ක්‍රියා සහ කෙටිමං</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Google Assistant හි යෙදුම් ක්‍රියා, යෙදුම් කෙටිමං හෝ ඉක්මන් සැකසීම් හරහා ඇමතුමක් හෝ සැසියක් අරඹන්න, නැතිනම් පණිවිඩයක් යවන්න.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">මෑත සැසි බැලීමට යෙදුමේ නිරූපකය ඔබාගෙන සිටින්න.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google, start a voice call in OpenCode” කියන්න</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google, start a voice call in Redcode” කියන්න</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">තත්ත්ව ගෝලය</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">බෙදාගැනීමේ පැනලයෙන් යවන්න</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">ඕනෑම දෙයක් OpenCode වෙත බෙදාගෙන, සැසියක් තෝරා, පණිවිඩයක් එකතු කර යෙදුම විවෘත නොකරම යවන්න.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">ඕනෑම දෙයක් Redcode වෙත බෙදාගෙන, සැසියක් තෝරා, පණිවිඩයක් එකතු කර යෙදුම විවෘත නොකරම යවන්න.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">ඔබේ මෑත සැසි බෙදාගැනීමේ පැනලයේ ඉහළ පේළියේ පෙනේ.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON ගොනු සහ අපනයන ඒවායේ නම් නොවෙනස්ව ගොනු ලෙස අමුණයි.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">“OpenCode තුළ දිගටම කරගෙන යන්න” තේරූ විට, ඔබ බෙදාගත් දේ පණිවිඩ කොටුවේ ඇතිව සැසිය විවෘත වේ.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">“Redcode තුළ දිගටම කරගෙන යන්න” තේරූ විට, ඔබ බෙදාගත් දේ පණිවිඩ කොටුවේ ඇතිව සැසිය විවෘත වේ.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">යැවීමට නොහැකි නම්, “පසුව යවන්න” මඟින් ඊළඟ වර යෙදුම විවෘත කරන විට එය යවයි.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">තිර රුවක් OpenCode වෙත බෙදාගෙන, ප්රශ්නයක් ලියා, “යවන්න” තට්ටු කරන්න</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">තිර රුවක් Redcode වෙත බෙදාගෙන, ප්රශ්නයක් ලියා, “යවන්න” තට්ටු කරන්න</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">පැති පැනලය සමඟ යතුරුපුවරුවත් ලිස්සා යයි</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">ඇමතුම අරඹන්න මඟින් තෝරාගත් සැසියකට හෝ නව සැසියකට ඇමතිය හැකියි. ඔබ එය වෙනස් නොකළොත්, අවසන් වරට බැලූ සැසියට අමතයි.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">ඉහළ රඳවා ඇති සහ මෑත සැසි අතරින් තෝරන්න. ටයිල් එකේ සැසියේ වත්මන් මාතෘකාව පෙනේ.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">ටයිල් යෙදුම විවෘත කරනවා පමණයි. ඔබ කතා කරන තුරු හෝ ටයිප් කරන තුරු කිසිවක් යවන්නේ නැත.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">ඉක්මන් සැකසීම් විවෘත කර, සංස්කරණය කරන්න තට්ටු කර, OpenCode හි සැසිය විවෘත කරන්න ටයිල් එක අදාළ තැනට අදින්න</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">ඉක්මන් සැකසීම් විවෘත කර, සංස්කරණය කරන්න තට්ටු කර, Redcode හි සැසිය විවෘත කරන්න ටයිල් එක අදාළ තැනට අදින්න</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">සැකසීම් වසන යතුරුපුවරුවක් නැත</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">විහිදී ඇරඹෙන දසුන</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">යෙදුම මුල සිට අරඹන විට OpenCode ලාංඡනය හැකිළී, ඉන්පසු විහිදෙමින් ඔබේ සැසිය විවෘත වේ.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">යෙදුම මුල සිට අරඹන විට Redcode ලාංඡනය හැකිළී, ඉන්පසු විහිදෙමින් ඔබේ සැසිය විවෘත වේ.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">සැසිය ඇද ඉහළ රඳවන්න</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">පසුරු පුවරුව හිස්ව තිබියදී අලවන්න තට්ටු කළොත්, ඒ බව ‘අලවන්න’ අසල පෙන්වයි. සැකසුම දැන් මිනිත්තු භාගයකින් දුරස්ථ ප්‍රවේශය ලැබෙන බවට පොරොන්දු නොවේ.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">OpenCode යෙදුමෙන් යුගල කරන්න</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">පිළිගැනීමේ තිරය ඔබේ පරිගණකයේ OpenCode හි සැකසීම් → යුගල කිරීම වෙත හෝ පර්යන්තයේ /pair වෙත මඟ පෙන්වයි. තවමත් OpenCode නැති අයට ස්ථාපන විධානයද පෙන්වයි.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Redcode යෙදුමෙන් යුගල කරන්න</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">පිළිගැනීමේ තිරය ඔබේ පරිගණකයේ Redcode හි සැකසීම් → යුගල කිරීම වෙත හෝ පර්යන්තයේ /pair වෙත මඟ පෙන්වයි. තවමත් Redcode නැති අයට ස්ථාපන විධානයද පෙන්වයි.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">සැසි සබැඳි</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">ID එක පිටපත් කිරීමට එය ඔබාගෙන සිටින්න.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">මෙම සේවාදායකය නොහඳුනන ID එකක් කෙටි කර පෙන්වයි.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">වෙනත් සැසියක් එහි ID එකෙන් නම් කරන්නැයි නියෝජිතයාගෙන් ඉල්ලා, මාතෘකාව තට්ටු කරන්න.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">මගේ මෑතම OpenCode සැසි පහ ඒවායේ සැසි ID සමඟ ලැයිස්තුගත කරන්න.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">මගේ මෑතම Redcode සැසි පහ ඒවායේ සැසි ID සමඟ ලැයිස්තුගත කරන්න.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">ටැබ්ලට්වල කවුළු කිහිපයක්</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">සරල ආරම්භයක්</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode සරල තිරයකින් විවෘත වී, සැසිය සූදානම් වූ වහාම එයට මාරු වේ. පූරණ සජීවීකරණයක් නැත.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode සරල තිරයකින් විවෘත වී, සැසිය සූදානම් වූ වහාම එයට මාරු වේ. පූරණ සජීවීකරණයක් නැත.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">මෘදු ඇමතුම් ශබ්ද</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live යතුරු</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live ඇමතුම් සඳහා ඔබේම OpenAI යතුර, සේවාදායකයේ OpenAI යතුර හෝ එහි OpenCode Console සම්බන්ධතාවය භාවිත කළ හැකියි.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live ඇමතුම් සඳහා ඔබේම OpenAI යතුර, සේවාදායකයේ OpenAI යතුර හෝ එහි Redcode Console සම්බන්ධතාවය භාවිත කළ හැකියි.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">නැවැත්වූ තැනින් යළි අරඹන්න</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">පිළිගැනීමේ පෙරදසුන</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">අලුත් ආරම්භක පිළිගැනීමේදී, දුරකථනයකින් මඟ පෙන්වමින් ලැප්ටොප් පරිගණකයක OpenCode වැඩ කරන අයුරු පෙන්වා, එක් පියවරකින් යුගල කරයි. එය බැලීමට සැකසීම් › පර්යේෂණාත්මක › පැති පැනලය හි පිළිගැනීමේ පෙරදසුන සක්‍රිය කර පිළිගැනීම පෙන්වන්න තට්ටු කරන්න. එය වැසූ විට ඔබ නැවත සිටි තැනට එයි.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">අලුත් ආරම්භක පිළිගැනීමේදී, දුරකථනයකින් මඟ පෙන්වමින් ලැප්ටොප් පරිගණකයක Redcode වැඩ කරන අයුරු පෙන්වා, එක් පියවරකින් යුගල කරයි. එය බැලීමට සැකසීම් › පර්යේෂණාත්මක › පැති පැනලය හි පිළිගැනීමේ පෙරදසුන සක්‍රිය කර පිළිගැනීම පෙන්වන්න තට්ටු කරන්න. එය වැසූ විට ඔබ නැවත සිටි තැනට එයි.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">පණිවිඩ සකසනයේ පෙළ තෝරන්න</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">වඩා ස්ථාවර සේවාදායක සම්බන්ධතා</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode සේවාදායකයක සියලු ලිපින එකවර උත්සාහ කර මුලින්ම ප්‍රතිචාර දක්වන ලිපිනය භාවිත කරයි. ඒ නිසා නිවසින් පිටවූ විට VPN අක්‍රිය කර නැවත සක්‍රිය නොකරම යළි සම්බන්ධ වේ.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode සේවාදායකයක සියලු ලිපින එකවර උත්සාහ කර මුලින්ම ප්‍රතිචාර දක්වන ලිපිනය භාවිත කරයි. ඒ නිසා නිවසින් පිටවූ විට VPN අක්‍රිය කර නැවත සක්‍රිය නොකරම යළි සම්බන්ධ වේ.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">නිවසේ ජාලයේ ක්‍රියා කළ ලිපිනය දැන් අනෙක් සෑම තැනකදීම මුලින් උත්සාහ නොකරයි.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">කෙටි විසන්ධි වීමකදී, දුරකථනයේ අගුල ඇරීමේදී හෝ ඉක්මන් සැකසීම් පහළට ඇදීමේදී දැන් බැනරයක් ක්ෂණිකව නොපෙනේ. නැවත සම්බන්ධ වෙමින් යන්න තත්පර කිහිපයකට පසුවත්, නොබැඳි යන්න තත්පර 12කට පමණ පසුවත් පෙනේ. දුරකථනයට ජාලයක් නැති නම් එය තත්පර 4කින් පෙනේ.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale සමඟ යුගල කළ සේවාදායකයක සැසියක් විවෘත කර Wi-Fi අක්‍රිය කර දිගටම වැඩ කරන්න</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">සේවාදායකයේ යතුරුවලින් ඇමතුම්</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">සේවාදායක හඬ දැන් ස්විචයක් නැතිව සැමට සක්‍රියයි. ඇමතුම්වලට ඔබේ OpenCode සේවාදායකයේ යතුරු භාවිත කළ හැකි නිසා මේ දුරකථනයට වෙනම OpenAI යතුරක් අවශ්‍ය නැත.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">සේවාදායක හඬ දැන් ස්විචයක් නැතිව සැමට සක්‍රියයි. ඇමතුම්වලට ඔබේ Redcode සේවාදායකයේ යතුරු භාවිත කළ හැකි නිසා මේ දුරකථනයට වෙනම OpenAI යතුරක් අවශ්‍ය නැත.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">ස්වයංක්‍රීයව තෝරන්න සක්‍රිය විට, ඇමතුම් පළමුව ඔබ සිටින සේවාදායකයත්, ඊළඟට මේ දුරකථනයේ OpenAI යතුරත්, අවසානයේ සූදානම්ව ඇති වෙනත් සුරැකි සේවාදායකයකුත් භාවිත කරයි.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">මේ දුරකථනයේ සහ සේවාදායකයේ දෙකේම OpenAI යතුරක් තිබේ නම් දැන් ඇමතුම් සේවාදායකයේ යතුර භාවිත කරයි. ඔබේ යතුර දිගටම භාවිත කිරීමට හඬ සපයන්නා තුළ ඔබේ OpenAI ගිණුම විවෘත කර ඇමතුම් සඳහා භාවිත කරන්න තට්ටු කරන්න.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini යතුරක් ඇති සේවාදායකවල දැන් Gemini Live ද සපයන්නෙකු ලෙස ඇත.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">නව සැසි ඔබේ පෙරනිමි ආකෘතිය භාවිත කරයි</string>
-    <string name="settings_whatsnew_entry_default_model_summary">නව සැසි දැන් ඇරඹෙන්නේ අවසන් සැසියේ ආකෘතියෙන් නොව, OpenCode හි ඔබ පෙරනිමිය ලෙස සැකසූ ආකෘතියෙන් සහ ඒ සඳහා අවසන් වරට තේරූ සිතීමේ මට්ටමෙනි.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">නව සැසි දැන් ඇරඹෙන්නේ අවසන් සැසියේ ආකෘතියෙන් නොව, Redcode හි ඔබ පෙරනිමිය ලෙස සැකසූ ආකෘතියෙන් සහ ඒ සඳහා අවසන් වරට තේරූ සිතීමේ මට්ටමෙනි.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">ලැබෙමින් පවතින පිළිතුර විවෘත කරන්න</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">වෙනස් කළ යුතු තිරය පෙන්වන තැනදී ආදර්ශ වීඩියෝව විරාම කර, අදාළ කොටස වටා රවුමක් ඇඳ ඔබේ කෙටුම්පතට එකතු කරන්න.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">OpenCode Console වෙතින් නම් කළ සේවාදායකයන්</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Console වෙතින් යුගල කරන සේවාදායකයක් “Anomaly Box” වැනි එහි නම සමඟම එකතු වේ.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Redcode Console වෙතින් නම් කළ සේවාදායකයන්</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Redcode Console වෙතින් යුගල කරන සේවාදායකයක් “Anomaly Box” වැනි එහි නම සමඟම එකතු වේ.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">සැසි මාධ්‍ය</string>

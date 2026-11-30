@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Ամեն ինչ</string>
     <string name="settings_notifications_level_attention">Միայն երբ իմ կարիքն ունի</string>
     <string name="settings_notifications_off_footer">Ստացեք ծանուցում, երբ նիստն ավարտվում է, հարց է տալիս կամ թույլտվություն է պահանջում։</string>
-    <string name="settings_notifications_blocked_footer">Android-ի կարգավորումներում OpenCode-ի ծանուցումներն անջատված են։</string>
-    <string name="settings_notifications_unsupported_footer">Այս սերվերը չի աջակցում ծանուցումներին։ Թարմացրեք OpenCode-ը ձեր համակարգչում։</string>
+    <string name="settings_notifications_blocked_footer">Android-ի կարգավորումներում Redcode-ի ծանուցումներն անջատված են։</string>
+    <string name="settings_notifications_unsupported_footer">Այս սերվերը չի աջակցում ծանուցումներին։ Թարմացրեք Redcode-ը ձեր համակարգչում։</string>
     <string name="settings_notifications_open_android_settings">Բացել Android-ի կարգավորումները</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Պատվիրակող</string>
     <string name="settings_delegator_other_server_note">«%1$s»-ն այլ սերվերում է։ Ընտրեք այս սերվերից կամ փոխեք սերվերը։</string>
-    <string name="settings_delegator_mode_footer">Ներկառուցված տարբերակն աշխատում է OpenAI-ով՝ առանց նիստի։ OpenCode-ի նիստն աշխատում է ձեր սերվերի նիստում։</string>
+    <string name="settings_delegator_mode_footer">Ներկառուցված տարբերակն աշխատում է OpenAI-ով՝ առանց նիստի։ Redcode-ի նիստն աշխատում է ձեր սերվերի նիստում։</string>
     <string name="settings_delegator_built_in">Ներկառուցված</string>
-    <string name="settings_delegator_opencode_session">OpenCode նիստ</string>
+    <string name="settings_delegator_opencode_session">Redcode նիստ</string>
     <string name="settings_delegator_target_header">Թիրախային նիստ</string>
     <string name="settings_delegator_target_footer">«Ավտոմատ»-ն օգտագործում է այս սերվերի «Ձայն» նիստը։ «Դիտվող նիստ»-ն օգտագործում է էկրանին բացվածը։</string>
     <string name="settings_delegator_automatic">Ավտոմատ</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Սեղմատախտակում զուգակցման հղում չկա։ Պատճենեք opencode pair հրամանի ցուցադրած հղումը և կրկին փորձեք։</string>
     <string name="settings_pairing_point_camera">Տեսախցիկն ուղղեք դեպի QR կոդը</string>
     <string name="settings_pairing_paste_link">Տեղադրել զուգակցման հղումը</string>
-    <string name="settings_pairing_computer_hint">Համակարգչում բացեք OpenCode-ի Կարգավորումներ → Զուգակցում բաժինը կամ տերմինալում գործարկեք %1$s։</string>
+    <string name="settings_pairing_computer_hint">Համակարգչում բացեք Redcode-ի Կարգավորումներ → Զուգակցում բաժինը կամ տերմինալում գործարկեք %1$s։</string>
 </resources>

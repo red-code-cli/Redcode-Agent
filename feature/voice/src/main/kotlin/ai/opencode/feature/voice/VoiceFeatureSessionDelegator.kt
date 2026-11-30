@@ -244,7 +244,7 @@ private fun VoiceFeature.startSessionDelegatorAdmission(state: State, index: Int
     val recorder = dependency(VoiceCallLogClient).recorder
     val log = next.callLogID
     if (recorder != null && log != null) {
-        recorder.span(log, VoiceCallLog.Track.delegator, spanID = "sdel-$callID", label = "Sending to OpenCode session")
+        recorder.span(log, VoiceCallLog.Track.delegator, spanID = "sdel-$callID", label = "Sending to Redcode session")
     }
     val delegatorClient = dependency(VoiceSessionDelegator.Client)
     val outbox = dependency(VoiceAdmissionRecorder)

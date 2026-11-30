@@ -5,7 +5,7 @@
     <string name="system_open_session">Ava seanss</string>
     <string name="widget_start_call_description">Alustab häälkõnet valitud või viimati vaadatud seansis.</string>
     <string name="widget_open_session_description">Avab valitud seansi.</string>
-    <string name="widget_new_session_description">Avab uue OpenCode\'i seansi.</string>
+    <string name="widget_new_session_description">Avab uue Redcode\'i seansi.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Valitud</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Seanss</string>
     <string name="system_project_type_name">Projekt</string>
-    <string name="system_intent_open_session_description">Avab seansi rakenduses OpenCode.</string>
-    <string name="system_intent_new_session_description">Alustab uut seanssi rakenduses OpenCode.</string>
+    <string name="system_intent_open_session_description">Avab seansi rakenduses Redcode.</string>
+    <string name="system_intent_new_session_description">Alustab uut seanssi rakenduses Redcode.</string>
     <string name="system_intent_start_voice_call_title">Alusta häälkõnet</string>
-    <string name="system_intent_start_voice_call_description">Alustab seansis häälkõnet OpenCode\'iga. Kui seanssi pole valitud, algab kõne viimati vaadatud seansis.</string>
+    <string name="system_intent_start_voice_call_description">Alustab seansis häälkõnet Redcode\'iga. Kui seanssi pole valitud, algab kõne viimati vaadatud seansis.</string>
     <string name="system_intent_background_call_title">Alusta häälkõnet taustal</string>
-    <string name="system_intent_background_call_description">Alustab häälkõnet OpenCode\'iga rakendust avamata. Kõne kuvatakse olekuribal ja lukustuskuval.</string>
+    <string name="system_intent_background_call_description">Alustab häälkõnet Redcode\'iga rakendust avamata. Kõne kuvatakse olekuribal ja lukustuskuval.</string>
     <string name="system_delivery_type_name">Saatmisviis</string>
     <string name="system_delivery_steer">Suuna</string>
     <string name="system_delivery_queue">Pane järjekorda</string>
-    <string name="system_ask_title">Küsi OpenCode\'ilt</string>
-    <string name="system_ask_description">Saadab sõnumi OpenCode\'i seanssi rakendust avamata.</string>
+    <string name="system_ask_title">Küsi Redcode\'ilt</string>
+    <string name="system_ask_description">Saadab sõnumi Redcode\'i seanssi rakendust avamata.</string>
     <string name="system_ask_message_title">Sõnum</string>
-    <string name="system_ask_message_placeholder">Mida peaks OpenCode tegema?</string>
+    <string name="system_ask_message_placeholder">Mida peaks Redcode tegema?</string>
     <string name="system_ask_session_title">Seanss</string>
     <string name="system_ask_started_new_session">Projektis %1$s alustati uut seanssi</string>
     <string name="system_ask_queued_for">Lisatud seansi „%1$s“ järjekorda</string>
     <string name="system_ask_sent_to">Saadetud seanssi „%1$s“</string>
     <string name="system_ask_your_session">sinu seanss</string>
-    <string name="system_ask_no_server">Ava esmalt OpenCode ja ühendu serveriga.</string>
-    <string name="system_ask_no_project">Ava esmalt OpenCode ja alusta seanssi.</string>
+    <string name="system_ask_no_server">Ava esmalt Redcode ja ühendu serveriga.</string>
+    <string name="system_ask_no_project">Ava esmalt Redcode ja alusta seanssi.</string>
     <string name="system_ask_empty_message">Pole midagi saata.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">OpenCode\'ile saatmine ebaõnnestus. %1$s</string>
+    <string name="system_ask_send_failed">Redcode\'ile saatmine ebaõnnestus. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Vaigistatud</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">Vasta</string>
     <string name="system_push_action_open">Ava</string>
     <string name="system_push_hint_answer">Kirjuta oma vastus</string>
-    <string name="system_push_hint_reply">Vasta OpenCode\'ile</string>
+    <string name="system_push_hint_reply">Vasta Redcode\'ile</string>
     <string name="system_push_send_failed">Saatmine ebaõnnestus. Puuduta seansi avamiseks.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Puuduta, et jätkata OpenCode\'is</string>
+    <string name="system_share_continue_notification_body">Puuduta, et jätkata Redcode\'is</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">sinu server</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">Failide üleslaadimine serverisse %1$s ebaõnnestus</string>
     <string name="system_share_problem_sign_in">Sisselogimine serverisse %1$s ebaõnnestus</string>
     <string name="system_share_problem_send">Saatmine serverisse %1$s ebaõnnestus</string>
-    <string name="system_share_problem_no_credentials">Siit saatmiseks ava OpenCode üks kord</string>
+    <string name="system_share_problem_no_credentials">Siit saatmiseks ava Redcode üks kord</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d pilt</item>
         <item quantity="other">%d pilti</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d fail jäi lisamata</item>
         <item quantity="other">%d faili jäi lisamata</item>
     </plurals>
-    <string name="system_share_save_failed_title">OpenCode\'i jaoks salvestamine ebaõnnestus</string>
-    <string name="system_share_continue_description">Jätka OpenCode\'is</string>
+    <string name="system_share_save_failed_title">Redcode\'i jaoks salvestamine ebaõnnestus</string>
+    <string name="system_share_continue_description">Jätka Redcode\'is</string>
     <string name="system_share_no_server_title">Ühenda esmalt serveriga</string>
-    <string name="system_share_no_server_message">Ava OpenCode ja ühenda oma arvutiga, seejärel jaga uuesti.</string>
+    <string name="system_share_no_server_message">Ava Redcode ja ühenda oma arvutiga, seejärel jaga uuesti.</string>
     <string name="system_share_send_later">Saada hiljem</string>
-    <string name="system_share_saved_continue">Salvestatud. Jätkamiseks ava OpenCode</string>
+    <string name="system_share_saved_continue">Salvestatud. Jätkamiseks ava Redcode</string>
     <string name="system_share_loading_description">Jagatud üksuste laadimine</string>
     <string name="system_share_image_description">Pilt</string>
     <string name="system_share_image_position_description">Pilt %1$d / %2$d</string>

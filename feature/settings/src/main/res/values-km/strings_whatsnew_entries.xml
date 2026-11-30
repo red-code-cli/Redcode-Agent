@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">សកម្មភាពកម្មវិធី និងផ្លូវកាត់</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">ចាប់ផ្តើមការហៅ ឬសម័យ ឬផ្ញើសារ តាម App Actions របស់ Google Assistant ផ្លូវកាត់កម្មវិធី ឬការកំណត់រហ័ស។</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">ចុចរូបតំណាងកម្មវិធីឱ្យជាប់ ដើម្បីមើលសម័យថ្មីៗ។</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">និយាយថា «Hey Google ចាប់ផ្តើមការហៅជាសំឡេងក្នុង OpenCode»</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">និយាយថា «Hey Google ចាប់ផ្តើមការហៅជាសំឡេងក្នុង Redcode»</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">រង្វង់ស្ថានភាព</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">ផ្ញើពីផ្ទាំងចែករំលែក</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">ចែករំលែកអ្វីក៏បានទៅ OpenCode ជ្រើសរើសសម័យ បន្ថែមសារ រួចផ្ញើដោយមិនចាំបាច់បើកកម្មវិធី។</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">ចែករំលែកអ្វីក៏បានទៅ Redcode ជ្រើសរើសសម័យ បន្ថែមសារ រួចផ្ញើដោយមិនចាំបាច់បើកកម្មវិធី។</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">សម័យថ្មីៗរបស់អ្នកបង្ហាញនៅជួរខាងលើនៃផ្ទាំងចែករំលែក។</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">ឯកសារ JSON និងទិន្នន័យនាំចេញត្រូវបានភ្ជាប់ជាឯកសារ ដោយរក្សាឈ្មោះដើមដដែល។</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«បន្តក្នុង OpenCode» បើកសម័យ ដោយដាក់អ្វីដែលអ្នកបានចែករំលែកក្នុងប្រអប់សារ។</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«បន្តក្នុង Redcode» បើកសម័យ ដោយដាក់អ្វីដែលអ្នកបានចែករំលែកក្នុងប្រអប់សារ។</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">បើផ្ញើមិនបាន «ផ្ញើពេលក្រោយ» នឹងផ្ញើវាពេលអ្នកបើកកម្មវិធីលើកក្រោយ។</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">ចែករំលែករូបថតអេក្រង់ទៅ OpenCode វាយសំណួរ រួចប៉ះ «ផ្ញើ»</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">ចែករំលែករូបថតអេក្រង់ទៅ Redcode វាយសំណួរ រួចប៉ះ «ផ្ញើ»</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">ក្ដារចុចរុញតាមផ្ទាំងចំហៀង</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">«ចាប់ផ្ដើមការហៅ» អាចហៅក្នុងសម័យដែលអ្នកជ្រើសរើស ឬសម័យថ្មី។ បើអ្នកមិនប្ដូរទេ វានឹងហៅក្នុងសម័យដែលអ្នកបានមើលចុងក្រោយ។</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">ជ្រើសពីសម័យដែលបានខ្ទាស់ និងសម័យថ្មីៗរបស់អ្នក។ ប៊ូតុងផ្លូវកាត់បង្ហាញចំណងជើងបច្ចុប្បន្នរបស់សម័យ។</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">ប៊ូតុងផ្លូវកាត់គ្រាន់តែបើកកម្មវិធីប៉ុណ្ណោះ៖ គ្មានអ្វីត្រូវបានផ្ញើទេ រហូតដល់អ្នកនិយាយ ឬវាយអក្សរ។</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">បើកការកំណត់រហ័ស ចុច «កែសម្រួល» ហើយអូសប៊ូតុង «បើកសម័យ» របស់ OpenCode ទៅកន្លែងដែលចង់បាន</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">បើកការកំណត់រហ័ស ចុច «កែសម្រួល» ហើយអូសប៊ូតុង «បើកសម័យ» របស់ Redcode ទៅកន្លែងដែលចង់បាន</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">ក្ដារចុចលែងបាំងការកំណត់</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">ចលនារីកពេលបើក</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">ពេលបើកកម្មវិធីពីស្ថានភាពបិទទាំងស្រុង និមិត្តសញ្ញា OpenCode រួមតូច រួចរីកចេញទៅជាសម័យរបស់អ្នក។</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">ពេលបើកកម្មវិធីពីស្ថានភាពបិទទាំងស្រុង និមិត្តសញ្ញា Redcode រួមតូច រួចរីកចេញទៅជាសម័យរបស់អ្នក។</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">អូសសម័យដើម្បីខ្ទាស់</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">បើបិទភ្ជាប់ពេលគ្មានអ្វីក្នុងក្ដារតម្បៀតខ្ទាស់ នឹងមានសារប្រាប់នៅក្បែរ បិទភ្ជាប់។ ការរៀបចំក៏លែងសន្យាថាអាចចូលពីចម្ងាយបានក្នុងកន្លះនាទីដែរ។</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">ផ្គូផ្គងពីកម្មវិធី OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">អេក្រង់ស្វាគមន៍ណែនាំឱ្យចូល ការកំណត់ → កំពុងផ្គូផ្គង ក្នុង OpenCode លើកុំព្យូទ័រ ឬប្រើ /pair ក្នុងស្ថានីយ ហើយមានពាក្យបញ្ជាដំឡើងសម្រាប់អ្នកដែលមិនទាន់មាន OpenCode។</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">ផ្គូផ្គងពីកម្មវិធី Redcode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">អេក្រង់ស្វាគមន៍ណែនាំឱ្យចូល ការកំណត់ → កំពុងផ្គូផ្គង ក្នុង Redcode លើកុំព្យូទ័រ ឬប្រើ /pair ក្នុងស្ថានីយ ហើយមានពាក្យបញ្ជាដំឡើងសម្រាប់អ្នកដែលមិនទាន់មាន Redcode។</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">តំណសម័យ</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">ចុចតំណឱ្យជាប់ដើម្បីចម្លង ID របស់វា។</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">ID ដែលម៉ាស៊ីនមេនេះមិនស្គាល់ បង្ហាញជាទម្រង់ខ្លី។</string>
     <string name="settings_whatsnew_entry_session_id_links_example">សុំឱ្យភ្នាក់ងារបង្ហាញសម័យមួយទៀតតាម ID របស់វា រួចប៉ះចំណងជើង។</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">រាយសម័យ OpenCode ថ្មីៗបំផុតទាំងប្រាំរបស់ខ្ញុំ រួមជាមួយ ID សម័យរបស់វា។</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">រាយសម័យ Redcode ថ្មីៗបំផុតទាំងប្រាំរបស់ខ្ញុំ រួមជាមួយ ID សម័យរបស់វា។</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">បង្អួចច្រើនលើថេប្លេត</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">បើកកម្មវិធីបែបសាមញ្ញ</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode បើកជាមួយអេក្រង់សាមញ្ញ ហើយចូលទៅសម័យរបស់អ្នកភ្លាមពេលរួចរាល់ ដោយគ្មានចលនាពេលផ្ទុក។</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode បើកជាមួយអេក្រង់សាមញ្ញ ហើយចូលទៅសម័យរបស់អ្នកភ្លាមពេលរួចរាល់ ដោយគ្មានចលនាពេលផ្ទុក។</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">សំឡេងការហៅស្រាលជាងមុន</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">សោ GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">ការហៅ GPT-Live អាចប្រើសោ OpenAI ផ្ទាល់ខ្លួនរបស់អ្នក សោ OpenAI របស់ម៉ាស៊ីនមេ ឬការតភ្ជាប់ OpenCode Console របស់វា។</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">ការហៅ GPT-Live អាចប្រើសោ OpenAI ផ្ទាល់ខ្លួនរបស់អ្នក សោ OpenAI របស់ម៉ាស៊ីនមេ ឬការតភ្ជាប់ Redcode Console របស់វា។</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">បន្តពីកន្លែងដែលអ្នកបានឈប់</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">មើលការស្វាគមន៍ជាមុន</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">ការស្វាគមន៍ថ្មីពេលបើកលើកដំបូងបង្ហាញ OpenCode ធ្វើការលើកុំព្យូទ័រយួរដៃ ខណៈទូរសព្ទណែនាំវា រួចផ្គូផ្គងក្នុងមួយជំហាន។ បើក មើលការស្វាគមន៍ជាមុន ក្នុង ការកំណត់ › ពិសោធន៍ › ផ្ទាំងចំហៀង ហើយប៉ះ បង្ហាញការស្វាគមន៍ ដើម្បីមើល។ បិទវាដើម្បីត្រឡប់មកវិញ។</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">ការស្វាគមន៍ថ្មីពេលបើកលើកដំបូងបង្ហាញ Redcode ធ្វើការលើកុំព្យូទ័រយួរដៃ ខណៈទូរសព្ទណែនាំវា រួចផ្គូផ្គងក្នុងមួយជំហាន។ បើក មើលការស្វាគមន៍ជាមុន ក្នុង ការកំណត់ › ពិសោធន៍ › ផ្ទាំងចំហៀង ហើយប៉ះ បង្ហាញការស្វាគមន៍ ដើម្បីមើល។ បិទវាដើម្បីត្រឡប់មកវិញ។</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">ជ្រើសរើសអត្ថបទក្នុងប្រអប់សរសេរ</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">ការតភ្ជាប់ម៉ាស៊ីនមេកាន់តែមានស្ថិរភាព</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode សាកល្បងអាសយដ្ឋានទាំងអស់របស់ម៉ាស៊ីនមេក្នុងពេលតែមួយ ហើយប្រើអាសយដ្ឋានដែលឆ្លើយតបមុនគេ។ ដូច្នេះវាភ្ជាប់ឡើងវិញពេលអ្នកចេញពីផ្ទះ ដោយមិនចាំបាច់បិទបើក VPN ទេ។</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode សាកល្បងអាសយដ្ឋានទាំងអស់របស់ម៉ាស៊ីនមេក្នុងពេលតែមួយ ហើយប្រើអាសយដ្ឋានដែលឆ្លើយតបមុនគេ។ ដូច្នេះវាភ្ជាប់ឡើងវិញពេលអ្នកចេញពីផ្ទះ ដោយមិនចាំបាច់បិទបើក VPN ទេ។</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">អាសយដ្ឋានដែលធ្លាប់ដំណើរការលើបណ្ដាញនៅផ្ទះ លែងត្រូវបានសាកល្បងមុនគេនៅគ្រប់ទីកន្លែងផ្សេងទៀតហើយ។</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">ការដាច់មួយភ្លែត ការដោះសោទូរសព្ទ ឬការអូសផ្ទាំងការកំណត់រហ័សចុះ លែងធ្វើឱ្យផ្ទាំងជូនដំណឹងលេចមួយភ្លែតទៀតហើយ។ «កំពុងភ្ជាប់ឡើងវិញ» បង្ហាញក្រោយពីរបីវិនាទី ហើយ «គ្មានអ៊ីនធឺណិត» បង្ហាញក្រោយប្រហែល 12 វិនាទី ឬ 4 វិនាទី បើទូរសព្ទគ្មានបណ្ដាញ។</string>
     <string name="settings_whatsnew_entry_server_addresses_example">ពេលបើកសម័យលើម៉ាស៊ីនមេដែលផ្គូផ្គងតាម Tailscale សូមបិទ Wi-Fi ហើយបន្តធ្វើការ</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">ហៅដោយប្រើសោម៉ាស៊ីនមេរបស់អ្នក</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">សំឡេងតាមម៉ាស៊ីនមេ ឥឡូវបើកសម្រាប់គ្រប់គ្នា ដោយគ្មានកុងតាក់។ ការហៅអាចប្រើសោរបស់ម៉ាស៊ីនមេ OpenCode ដូច្នេះទូរសព្ទនេះមិនចាំបាច់មានសោ OpenAI ផ្ទាល់ខ្លួនទេ។</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">សំឡេងតាមម៉ាស៊ីនមេ ឥឡូវបើកសម្រាប់គ្រប់គ្នា ដោយគ្មានកុងតាក់។ ការហៅអាចប្រើសោរបស់ម៉ាស៊ីនមេ Redcode ដូច្នេះទូរសព្ទនេះមិនចាំបាច់មានសោ OpenAI ផ្ទាល់ខ្លួនទេ។</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">ពេលបើក «ជ្រើសរើសដោយស្វ័យប្រវត្តិ» ការហៅប្រើម៉ាស៊ីនមេដែលអ្នកកំពុងភ្ជាប់មុន បន្ទាប់មកសោ OpenAI លើទូរសព្ទនេះ រួចម៉ាស៊ីនមេផ្សេងដែលបានរក្សាទុក និងត្រៀមរួចរាល់។</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">បើទាំងទូរសព្ទនេះ និងម៉ាស៊ីនមេមានសោ OpenAI ការហៅឥឡូវប្រើសោរបស់ម៉ាស៊ីនមេ។ ដើម្បីបន្តប្រើសោរបស់អ្នក សូមបើក «គណនី OpenAI របស់អ្នក» ក្នុង «អ្នកផ្តល់សេវាសំឡេង» រួចប៉ះ «ប្រើសម្រាប់ការហៅ»។</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">ឥឡូវ Gemini Live ក៏ជាអ្នកផ្តល់សេវាដែរ លើម៉ាស៊ីនមេដែលមានសោសម្រាប់ Gemini។</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">សម័យថ្មីប្រើម៉ូដែលលំនាំដើមរបស់អ្នក</string>
-    <string name="settings_whatsnew_entry_default_model_summary">សម័យថ្មីចាប់ផ្ដើមដោយប្រើម៉ូដែលលំនាំដើមដែលអ្នកបានកំណត់ក្នុង OpenCode ជាមួយកម្រិតការគិតដែលអ្នកបានជ្រើសរើសចុងក្រោយសម្រាប់វា ជំនួសម៉ូដែលរបស់សម័យមុន។</string>
+    <string name="settings_whatsnew_entry_default_model_summary">សម័យថ្មីចាប់ផ្ដើមដោយប្រើម៉ូដែលលំនាំដើមដែលអ្នកបានកំណត់ក្នុង Redcode ជាមួយកម្រិតការគិតដែលអ្នកបានជ្រើសរើសចុងក្រោយសម្រាប់វា ជំនួសម៉ូដែលរបស់សម័យមុន។</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">បើកការឆ្លើយតបពេលកំពុងទទួល</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">ផ្អាកវីដេអូបង្ហាញត្រង់អេក្រង់ដែលត្រូវកែ គូសរង្វង់ជុំវិញចំណុចនោះ រួចបន្ថែមវាទៅសេចក្តីព្រាងរបស់អ្នក។</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">ម៉ាស៊ីនមេមានឈ្មោះពី OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">ម៉ាស៊ីនមេដែលអ្នកផ្គូផ្គងពី OpenCode Console នឹងមានឈ្មោះមកជាមួយ ដូចជា “Anomaly Box”។</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">ម៉ាស៊ីនមេមានឈ្មោះពី Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">ម៉ាស៊ីនមេដែលអ្នកផ្គូផ្គងពី Redcode Console នឹងមានឈ្មោះមកជាមួយ ដូចជា “Anomaly Box”។</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">មេឌៀក្នុងសម័យ</string>

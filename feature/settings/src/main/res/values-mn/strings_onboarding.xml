@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Сканнердах код эсвэл буулгах холбоос гарч ирнэ. Аль ч сүлжээнээс холбогдоно.</string>
     <string name="settings_onboarding_other_ways_paste_link">Хослуулах холбоосыг буулгах</string>
     <string name="settings_onboarding_other_ways_enter_address">Серверийн хаяг оруулах</string>
-    <string name="settings_onboarding_other_ways_install_header">OpenCode суулгаагүй юу?</string>
+    <string name="settings_onboarding_other_ways_install_header">Redcode суулгаагүй юу?</string>
     <string name="settings_onboarding_other_ways_install">Суулгах бусад арга</string>
     <string name="settings_onboarding_command_copy_description">%1$s хуулах</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Зөөврийн компьютер дээрх OpenCode-ийн хослуулах кодыг утасны камераар сканнердаж байна</string>
-    <string name="settings_onboarding_scene_story_description">Хүн утсандаа даалгавар хэлж өгнө. OpenCode зөөврийн компьютер дээр гүйцэтгэж, дэлгэцийн зураг аваад утас руу илгээнэ</string>
+    <string name="settings_onboarding_scene_pairing_description">Зөөврийн компьютер дээрх Redcode-ийн хослуулах кодыг утасны камераар сканнердаж байна</string>
+    <string name="settings_onboarding_scene_story_description">Хүн утсандаа даалгавар хэлж өгнө. Redcode зөөврийн компьютер дээр гүйцэтгэж, дэлгэцийн зураг аваад утас руу илгээнэ</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Заавар</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Үргэлжлүүлэн бичих, тушаалд /, контекстэд @…</string>
     <string name="settings_onboarding_desktop_back_to_app">Апп руу буцах</string>
     <string name="settings_onboarding_desktop_pairing_title">Хослуулж байна</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Энэ компьютерийн OpenCode серверт өөр төхөөрөмж холбоно уу.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Энэ компьютерийн Redcode серверт өөр төхөөрөмж холбоно уу.</string>
     <string name="settings_onboarding_desktop_pair_device">Төхөөрөмж хослуулах</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Өөр төхөөрөмжийн OpenCode аппаар кодыг сканнердах эсвэл холбоосыг хуулна уу.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Өөр төхөөрөмжийн Redcode аппаар кодыг сканнердах эсвэл холбоосыг хуулна уу.</string>
     <string name="settings_onboarding_desktop_copy_link">Холбоосыг хуулах</string>
     <string name="settings_onboarding_desktop_pair_expires">4:52 дараа хүчингүй болно · Шинэ код</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Шинэ</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nхаана ч.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode хаана ч.</string>
+    <string name="settings_onboarding_headline">Redcode\nхаана ч.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode хаана ч.</string>
     <string name="settings_onboarding_subhead">Ширээнээсээ хол байсан ч даалгавар эхлүүлж, асуултад хариулж, өөрчлөлтүүдийг хянаарай.</string>
-    <string name="settings_onboarding_instruction">Компьютер дээрээ OpenCode-ийг нээгээд Тохиргоо → Хослуулж байна руу орно уу.</string>
+    <string name="settings_onboarding_instruction">Компьютер дээрээ Redcode-ийг нээгээд Тохиргоо → Хослуулж байна руу орно уу.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Android-д татах товч нэмээд харуулаарай</string>

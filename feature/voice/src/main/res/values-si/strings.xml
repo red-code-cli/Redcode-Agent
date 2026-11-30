@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">ඇමතුම්</string>
-    <string name="voice_notification_channel_description">දැනට පවතින OpenCode ඇමතුම්</string>
+    <string name="voice_notification_channel_description">දැනට පවතින Redcode ඇමතුම්</string>
     <string name="voice_notification_connecting">සම්බන්ධ වෙමින්…</string>
     <string name="voice_notification_reconnecting">නැවත සම්බන්ධ වෙමින්…</string>
     <string name="voice_notification_call_ended">ඇමතුම අවසන් විය</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">සූදානම්</string>
     <string name="voice_provider_state_no_key">යතුරක් නැත</string>
-    <string name="voice_provider_state_needs_update">OpenCode යාවත්කාලීන කරන්න</string>
+    <string name="voice_provider_state_needs_update">Redcode යාවත්කාලීන කරන්න</string>
     <string name="voice_provider_state_offline">නොබැඳි</string>
     <string name="voice_provider_place_phone">මෙම දුරකථනය</string>
     <string name="voice_provider_brand_openai_account">ඔබේ OpenAI ගිණුම</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">ඔබේ සේවාදායකයේ යතුර</string>
     <string name="voice_key_source_phone_footer">ඇමතුම් සඳහා ඔබේම OpenAI හෝ xAI යතුර භාවිත කරයි.</string>
     <string name="voice_key_source_server_footer">ඇමතුම් සඳහා ඔබේ සේවාදායකයේ %1$s යතුර භාවිත කරයි.</string>
-    <string name="voice_key_source_opencode_footer">ඇමතුම් ගාස්තු ඔබේ OpenCode Console වැඩබිමට අය කෙරේ.</string>
+    <string name="voice_key_source_opencode_footer">ඇමතුම් ගාස්තු ඔබේ Redcode Console වැඩබිමට අය කෙරේ.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">මෙම දුරකථනයේ සකසන්න</string>
     <string name="voice_fix_choose_provider">සපයන්නා තෝරන්න</string>
-    <string name="voice_fix_update_opencode">OpenCode යාවත්කාලීන කරන්න</string>
-    <string name="voice_diagnosis_needs_update">හඬ ඇමතුම් සඳහා %1$s වෙත වඩා අලුත් OpenCode අනුවාදයක් අවශ්‍යයි.</string>
-    <string name="voice_diagnosis_your_server_needs_update">හඬ ඇමතුම් සඳහා ඔබේ සේවාදායකයට වඩා අලුත් OpenCode අනුවාදයක් අවශ්‍යයි.</string>
+    <string name="voice_fix_update_opencode">Redcode යාවත්කාලීන කරන්න</string>
+    <string name="voice_diagnosis_needs_update">හඬ ඇමතුම් සඳහා %1$s වෙත වඩා අලුත් Redcode අනුවාදයක් අවශ්‍යයි.</string>
+    <string name="voice_diagnosis_your_server_needs_update">හඬ ඇමතුම් සඳහා ඔබේ සේවාදායකයට වඩා අලුත් Redcode අනුවාදයක් අවශ්‍යයි.</string>
     <string name="voice_diagnosis_no_key">%1$s හි හඬ ඇමතුම් සඳහා යතුරක් නැත.</string>
     <string name="voice_diagnosis_your_server_no_key">ඔබේ සේවාදායකයේ හඬ ඇමතුම් සඳහා යතුරක් නැත.</string>
     <string name="voice_diagnosis_unreachable">%1$s වෙත සම්බන්ධ වීමට නොහැකි විය.</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">ඔබේ සැසියට කතා කිරීමට සැකසීම් තුළ මයික්‍රෆෝනය භාවිතයට අවසර දෙන්න.</string>
     <string name="voice_error_audio_format_unavailable">ශ්රව්ය දෘඩාංග ආකෘතියට සහාය නොදක්වයි.</string>
     <string name="voice_error_audio_engine_rejected">ඇමතුමේ ශ්රව්ය ඇරඹීමට නොහැකි විය. මොහොතකින් නැවත උත්සාහ කරන්න.</string>
-    <string name="voice_error_server_unsupported">හඬ ඇමතුම් සඳහා මෙම සේවාදායකයට වඩා අලුත් OpenCode අනුවාදයක් අවශ්‍යයි</string>
+    <string name="voice_error_server_unsupported">හඬ ඇමතුම් සඳහා මෙම සේවාදායකයට වඩා අලුත් Redcode අනුවාදයක් අවශ්‍යයි</string>
     <string name="voice_error_invalid_server_url">හඬ ඇරඹීමට නොහැකි විය: වලංගු HTTP හෝ HTTPS සේවාදායක URL එකක් ඇතුළත් කරන්න.</string>
     <string name="voice_error_invalid_response">හඬ ඇරඹීමට නොහැකි විය: සේවාදායකයෙන් ලැබුණු ප්රතිචාරය වලංගු නැත.</string>
     <string name="voice_error_start_voice_detail">හඬ ඇරඹීමට නොහැකි විය: %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">සැසිය</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live කෙළින්ම තිරයේ ඇති සැසියට වැඩ පවරයි. OpenCode සැසියක් භාවිත කිරීමට OpenAI හඬ සපයන්නෙකු තෝරන්න.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s කෙළින්ම තිරයේ ඇති සැසියට වැඩ පවරයි. OpenCode සැසියක් භාවිත කිරීමට හඬ ආකෘතිය GPT-Live වෙත මාරු කරන්න.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live කෙළින්ම තිරයේ ඇති සැසියට වැඩ පවරයි. Redcode සැසියක් භාවිත කිරීමට OpenAI හඬ සපයන්නෙකු තෝරන්න.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s කෙළින්ම තිරයේ ඇති සැසියට වැඩ පවරයි. Redcode සැසියක් භාවිත කිරීමට හඬ ආකෘතිය GPT-Live වෙත මාරු කරන්න.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">තත්. %1$d</string>

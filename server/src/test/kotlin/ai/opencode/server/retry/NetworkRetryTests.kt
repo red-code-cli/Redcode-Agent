@@ -181,7 +181,7 @@ class RetryPolicyTests {
         }
         // Validation, auth, missing routes, server bugs, and unreadable replies never do.
         for (error in listOf(400, 401, 403, 404, 409, 422, 500, 501).map { status(it) } +
-            listOf(OpenCodeClientError("The transcript does not match the current OpenCode V2 contract."), OpenCodeClientError.uploadsUnsupported)
+            listOf(OpenCodeClientError("The transcript does not match the current Redcode V2 contract."), OpenCodeClientError.uploadsUnsupported)
         ) {
             assertEquals("$error", RetryVerdict.Permanent, error.retryVerdict(RequestIdempotency.Idempotent))
             assertEquals("$error", RetryVerdict.Permanent, error.retryVerdict(RequestIdempotency.Unsafe))
@@ -830,7 +830,7 @@ class NetworkRetryWireTests {
             if (request.route.startsWith("GET")) Reply.Json(200, sessionReply(archived = false)) else Reply.status(204)
         }.use { fixture ->
             val error = runCatching { client.archiveSession(fixture.server, "ses_1") }.exceptionOrNull()
-            assertEquals("This server doesn’t support archiving. Update OpenCode on your computer.", error?.message)
+            assertEquals("This server doesn’t support archiving. Update Redcode on your computer.", error?.message)
         }
     }
 

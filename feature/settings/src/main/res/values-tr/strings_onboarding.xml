@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Tarayabileceğiniz bir kod veya yapıştırabileceğiniz bir bağlantı gösterir ve her ağda çalışır.</string>
     <string name="settings_onboarding_other_ways_paste_link">Eşleştirme bağlantısı yapıştır</string>
     <string name="settings_onboarding_other_ways_enter_address">Sunucu URL\'si gir</string>
-    <string name="settings_onboarding_other_ways_install_header">Henüz OpenCode yok mu?</string>
+    <string name="settings_onboarding_other_ways_install_header">Henüz Redcode yok mu?</string>
     <string name="settings_onboarding_other_ways_install">Diğer kurulum yolları</string>
     <string name="settings_onboarding_command_copy_description">%1$s komutunu kopyala</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Dizüstü bilgisayarda OpenCode eşleştirme kodu ve kodu tarayan bir telefon kamerası</string>
-    <string name="settings_onboarding_scene_story_description">Bir kişi telefona sesle bir görev veriyor, OpenCode dizüstü bilgisayarda görevi yapıp ekran görüntüsü alıyor ve görüntü telefona geliyor</string>
+    <string name="settings_onboarding_scene_pairing_description">Dizüstü bilgisayarda Redcode eşleştirme kodu ve kodu tarayan bir telefon kamerası</string>
+    <string name="settings_onboarding_scene_story_description">Bir kişi telefona sesle bir görev veriyor, Redcode dizüstü bilgisayarda görevi yapıp ekran görüntüsü alıyor ve görüntü telefona geliyor</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Belgeler</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Devam mesajı ekleyin, komutlar için /, bağlam için @…</string>
     <string name="settings_onboarding_desktop_back_to_app">Uygulamaya dön</string>
     <string name="settings_onboarding_desktop_pairing_title">Eşleştirme</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Başka bir cihazı bu bilgisayarın OpenCode sunucusuna bağlayın.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Başka bir cihazı bu bilgisayarın Redcode sunucusuna bağlayın.</string>
     <string name="settings_onboarding_desktop_pair_device">Cihaz eşleştir</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Kodu başka bir cihazdaki OpenCode uygulamasıyla tarayın veya bağlantıyı kopyalayın.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Kodu başka bir cihazdaki Redcode uygulamasıyla tarayın veya bağlantıyı kopyalayın.</string>
     <string name="settings_onboarding_desktop_copy_link">Bağlantıyı kopyala</string>
     <string name="settings_onboarding_desktop_pair_expires">4:52 sonra geçersiz · Yeni kod</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Yeni</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nher yerde.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode her yerde.</string>
+    <string name="settings_onboarding_headline">Redcode\nher yerde.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode her yerde.</string>
     <string name="settings_onboarding_subhead">Masanızdan uzaktayken görev başlatın, soruları yanıtlayın ve değişiklikleri inceleyin.</string>
-    <string name="settings_onboarding_instruction">Bilgisayarınızda OpenCode\'u açıp Ayarlar → Eşleştirme bölümüne gidin.</string>
+    <string name="settings_onboarding_instruction">Bilgisayarınızda Redcode\'u açıp Ayarlar → Eşleştirme bölümüne gidin.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Android için indirme düğmesi ekle ve bana göster</string>

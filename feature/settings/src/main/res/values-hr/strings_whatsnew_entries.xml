@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Radnje aplikacije i prečaci</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Pokrenite poziv ili sesiju ili pošaljite poruku putem radnji aplikacije u Google asistentu, prečaca aplikacije ili brzih postavki.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Zadržite ikonu aplikacije za prikaz nedavnih sesija.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Recite „Hey Google, pokreni glasovni poziv u OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Recite „Hey Google, pokreni glasovni poziv u Redcode”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Kuglica statusa</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Šalji iz izbornika za dijeljenje</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Podijeli bilo što u OpenCode, odaberi sesiju, dodaj poruku i pošalji bez otvaranja aplikacije.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Podijeli bilo što u Redcode, odaberi sesiju, dodaj poruku i pošalji bez otvaranja aplikacije.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Nedavne sesije prikazuju se u gornjem retku izbornika za dijeljenje.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON datoteke i izvezeni sadržaji prilažu se kao datoteke uz očuvanje izvornih naziva.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Nastavi u OpenCode otvara sesiju s podijeljenim sadržajem u polju za poruku.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Nastavi u Redcode otvara sesiju s podijeljenim sadržajem u polju za poruku.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Ako slanje ne uspije, Pošalji kasnije šalje poruku kad sljedeći put otvorite aplikaciju.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Podijelite snimku zaslona u OpenCode, upišite pitanje i dodirnite Pošalji</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Podijelite snimku zaslona u Redcode, upišite pitanje i dodirnite Pošalji</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Tipkovnica klizi s bočnim izbornikom</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Pokreni poziv može započeti poziv u odabranoj ili novoj sesiji. Ako ne promijeniš odabir, koristi zadnju pregledanu sesiju.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Odaberi među prikvačenim i nedavnim sesijama; pločica prikazuje trenutačni naslov sesije.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Pločice samo otvaraju aplikaciju: ništa se ne šalje dok ne progovoriš ili počneš pisati.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Otvori brze postavke, dodirni Uredi i povuci pločicu Otvori sesiju aplikacije OpenCode na željeno mjesto</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Otvori brze postavke, dodirni Uredi i povuci pločicu Otvori sesiju aplikacije Redcode na željeno mjesto</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Postavke bez tipkovnice</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Animacija pri pokretanju</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Pri novom pokretanju aplikacije znak OpenCode sužava se poput udaha, a zatim se širi i otkriva tvoju sesiju.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Pri novom pokretanju aplikacije znak Redcode sužava se poput udaha, a zatim se širi i otkriva tvoju sesiju.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Povuci sesiju za prikvačivanje</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Ako je međuspremnik prazan, to piše uz Zalijepi, a postavljanje više ne obećava udaljeni pristup za pola minute.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Uparivanje iz aplikacije OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Početni zaslon upućuje na Postavke → Uparivanje u aplikaciji OpenCode na računalu ili na /pair u terminalu, uz naredbu za instalaciju ako još nemate OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Uparivanje iz aplikacije Redcode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Početni zaslon upućuje na Postavke → Uparivanje u aplikaciji Redcode na računalu ili na /pair u terminalu, uz naredbu za instalaciju ako još nemate Redcode.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Veze na sesije</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Pritisnite i držite vezu da biste kopirali ID.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">ID koji ovaj poslužitelj ne prepoznaje prikazuje se skraćeno.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Zatražite od agenta da navede drugu sesiju prema njezinu ID-u pa dodirnite naslov.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Navedi mojih pet najnovijih sesija u aplikaciji OpenCode s njihovim ID-ovima.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Navedi mojih pet najnovijih sesija u aplikaciji Redcode s njihovim ID-ovima.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Više prozora na tabletima</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Jednostavno pokretanje</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode se otvara na jednostavnom zaslonu i prelazi izravno na sesiju čim je spremna, bez animacije učitavanja.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode se otvara na jednostavnom zaslonu i prelazi izravno na sesiju čim je spremna, bez animacije učitavanja.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Blaži zvukovi poziva</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">Ključevi za GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live pozivi mogu koristiti tvoj OpenAI ključ, OpenAI ključ poslužitelja ili njegovu vezu s OpenCode Console.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live pozivi mogu koristiti tvoj OpenAI ključ, OpenAI ključ poslužitelja ili njegovu vezu s Redcode Console.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Nastavi gdje si stao</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Pregled dobrodošlice</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Nova dobrodošlica pri prvom pokretanju prikazuje kako OpenCode radi na prijenosnom računalu dok ga telefon usmjerava, a zatim slijedi uparivanje u jednom koraku. Uključite Pregled dobrodošlice u Postavke › Eksperimentalno › Bočni izbornik i dodirnite Prikaži dobrodošlicu; zatvaranje vas vraća natrag.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Nova dobrodošlica pri prvom pokretanju prikazuje kako Redcode radi na prijenosnom računalu dok ga telefon usmjerava, a zatim slijedi uparivanje u jednom koraku. Uključite Pregled dobrodošlice u Postavke › Eksperimentalno › Bočni izbornik i dodirnite Prikaži dobrodošlicu; zatvaranje vas vraća natrag.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Odabir teksta u unosu poruke</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Stabilnije veze s poslužiteljem</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode istodobno pokušava sve adrese poslužitelja i koristi onu koja prva odgovori, pa se ponovno povezuje kad odete od kuće bez isključivanja i uključivanja VPN-a.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode istodobno pokušava sve adrese poslužitelja i koristi onu koja prva odgovori, pa se ponovno povezuje kad odete od kuće bez isključivanja i uključivanja VPN-a.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Adresa koja je radila na kućnoj mreži više se ne isprobava prva na svim drugim mrežama.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Kratak prekid veze, otključavanje telefona ili otvaranje brzih postavki više ne izaziva bljesak obavijesti. Ponovno povezivanje prikazuje se nakon nekoliko sekundi, a Izvan mreže nakon otprilike 12, odnosno 4 ako telefon nema mrežu.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">U otvorenoj sesiji na poslužitelju uparenom putem Tailscalea isključite Wi-Fi i nastavite raditi</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Pozivi s ključevima poslužitelja</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Glas putem poslužitelja sada je uključen svima, bez prekidača. Pozivi mogu koristiti ključeve vašeg OpenCode poslužitelja pa ovom telefonu ne treba vlastiti OpenAI ključ.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Glas putem poslužitelja sada je uključen svima, bez prekidača. Pozivi mogu koristiti ključeve vašeg Redcode poslužitelja pa ovom telefonu ne treba vlastiti OpenAI ključ.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Kad je uključena opcija Odaberi automatski, pozivi prvo koriste trenutačni poslužitelj, zatim OpenAI ključ na ovom telefonu, pa drugi spremljeni poslužitelj koji je spreman.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Ako i telefon i poslužitelj imaju OpenAI ključ, pozivi sada koriste ključ poslužitelja. Za nastavak korištenja ključa s telefona otvorite Vaš OpenAI račun u odjeljku Pružatelj glasovnih usluga i dodirnite Koristi za pozive.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live sada je također pružatelj usluga na poslužiteljima s ključem za Gemini.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Nove sesije koriste vaš zadani model</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Nove sesije počinju s modelom postavljenim kao zadanim u OpenCode, na razini razmišljanja koju ste zadnju odabrali za njega, umjesto s modelom iz zadnje sesije.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Nove sesije počinju s modelom postavljenim kao zadanim u Redcode, na razini razmišljanja koju ste zadnju odabrali za njega, umjesto s modelom iz zadnje sesije.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Otvorite odgovor dok pristiže</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Pauzirajte demonstraciju na zaslonu koji treba izmijeniti, zaokružite detalj i dodajte ga u skicu.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Nazivi poslužitelja iz OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Poslužitelj koji uparite putem OpenCode Console dolazi sa svojim nazivom, primjerice „Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Nazivi poslužitelja iz Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Poslužitelj koji uparite putem Redcode Console dolazi sa svojim nazivom, primjerice „Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Mediji sesije</string>

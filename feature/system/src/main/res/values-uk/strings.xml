@@ -5,7 +5,7 @@
     <string name="system_open_session">Відкрити сесію</string>
     <string name="widget_start_call_description">Починає голосовий дзвінок у вибраній або останній переглянутій сесії.</string>
     <string name="widget_open_session_description">Відкриває вибрану сесію.</string>
-    <string name="widget_new_session_description">Відкриває нову сесію OpenCode.</string>
+    <string name="widget_new_session_description">Відкриває нову сесію Redcode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Вибрано</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Сесія</string>
     <string name="system_project_type_name">Проєкт</string>
-    <string name="system_intent_open_session_description">Відкриває сесію в OpenCode.</string>
-    <string name="system_intent_new_session_description">Починає нову сесію в OpenCode.</string>
+    <string name="system_intent_open_session_description">Відкриває сесію в Redcode.</string>
+    <string name="system_intent_new_session_description">Починає нову сесію в Redcode.</string>
     <string name="system_intent_start_voice_call_title">Почати голосовий дзвінок</string>
-    <string name="system_intent_start_voice_call_description">Починає голосовий дзвінок з OpenCode у сесії. Якщо сесію не вказано, дзвінок почнеться в останній переглянутій.</string>
+    <string name="system_intent_start_voice_call_description">Починає голосовий дзвінок з Redcode у сесії. Якщо сесію не вказано, дзвінок почнеться в останній переглянутій.</string>
     <string name="system_intent_background_call_title">Почати голосовий дзвінок у фоні</string>
-    <string name="system_intent_background_call_description">Починає голосовий дзвінок з OpenCode, не відкриваючи застосунок. Дзвінок відображається в рядку стану та на екрані блокування.</string>
+    <string name="system_intent_background_call_description">Починає голосовий дзвінок з Redcode, не відкриваючи застосунок. Дзвінок відображається в рядку стану та на екрані блокування.</string>
     <string name="system_delivery_type_name">Спосіб надсилання</string>
     <string name="system_delivery_steer">Спрямувати</string>
     <string name="system_delivery_queue">Поставити в чергу</string>
-    <string name="system_ask_title">Запитати OpenCode</string>
-    <string name="system_ask_description">Надсилає повідомлення в сесію OpenCode, не відкриваючи застосунок.</string>
+    <string name="system_ask_title">Запитати Redcode</string>
+    <string name="system_ask_description">Надсилає повідомлення в сесію Redcode, не відкриваючи застосунок.</string>
     <string name="system_ask_message_title">Повідомлення</string>
-    <string name="system_ask_message_placeholder">Що має зробити OpenCode?</string>
+    <string name="system_ask_message_placeholder">Що має зробити Redcode?</string>
     <string name="system_ask_session_title">Сесія</string>
     <string name="system_ask_started_new_session">Розпочато нову сесію в %1$s</string>
     <string name="system_ask_queued_for">Поставлено в чергу для «%1$s»</string>
     <string name="system_ask_sent_to">Надіслано до «%1$s»</string>
     <string name="system_ask_your_session">ваша сесія</string>
-    <string name="system_ask_no_server">Спершу відкрийте OpenCode і підключіться до сервера.</string>
-    <string name="system_ask_no_project">Спершу відкрийте OpenCode і почніть сесію.</string>
+    <string name="system_ask_no_server">Спершу відкрийте Redcode і підключіться до сервера.</string>
+    <string name="system_ask_no_project">Спершу відкрийте Redcode і почніть сесію.</string>
     <string name="system_ask_empty_message">Немає що надсилати.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Не вдалося надіслати до OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Не вдалося надіслати до Redcode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Мікрофон вимкнено</string>
@@ -160,11 +160,11 @@
     <string name="system_push_action_reply">Відповісти</string>
     <string name="system_push_action_open">Відкрити</string>
     <string name="system_push_hint_answer">Введіть свою відповідь</string>
-    <string name="system_push_hint_reply">Відповісти OpenCode</string>
+    <string name="system_push_hint_reply">Відповісти Redcode</string>
     <string name="system_push_send_failed">Не вдалося надіслати. Торкніться, щоб відкрити сесію.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Торкніться, щоб продовжити в OpenCode</string>
+    <string name="system_share_continue_notification_body">Торкніться, щоб продовжити в Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">ваш сервер</string>
@@ -177,7 +177,7 @@
     <string name="system_share_problem_uploads_unsupported">Не вдалося завантажити файли на %1$s</string>
     <string name="system_share_problem_sign_in">Не вдалося ввійти в %1$s</string>
     <string name="system_share_problem_send">Не вдалося надіслати до %1$s</string>
-    <string name="system_share_problem_no_credentials">Відкрийте OpenCode один раз, щоб надсилати звідси</string>
+    <string name="system_share_problem_no_credentials">Відкрийте Redcode один раз, щоб надсилати звідси</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d зображення</item>
         <item quantity="few">%d зображення</item>
@@ -202,12 +202,12 @@
         <item quantity="many">Не вдалося додати %d файлів</item>
         <item quantity="other">Не вдалося додати %d файла</item>
     </plurals>
-    <string name="system_share_save_failed_title">Не вдалося зберегти для OpenCode</string>
-    <string name="system_share_continue_description">Продовжити в OpenCode</string>
+    <string name="system_share_save_failed_title">Не вдалося зберегти для Redcode</string>
+    <string name="system_share_continue_description">Продовжити в Redcode</string>
     <string name="system_share_no_server_title">Спершу підключіться до сервера</string>
-    <string name="system_share_no_server_message">Відкрийте OpenCode й підключіться до свого комп’ютера, а потім поділіться ще раз.</string>
+    <string name="system_share_no_server_message">Відкрийте Redcode й підключіться до свого комп’ютера, а потім поділіться ще раз.</string>
     <string name="system_share_send_later">Надіслати пізніше</string>
-    <string name="system_share_saved_continue">Збережено. Відкрийте OpenCode, щоб продовжити</string>
+    <string name="system_share_saved_continue">Збережено. Відкрийте Redcode, щоб продовжити</string>
     <string name="system_share_loading_description">Завантаження надісланих елементів</string>
     <string name="system_share_image_description">Зображення</string>
     <string name="system_share_image_position_description">Зображення %1$d з %2$d</string>

@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Escanear código de emparejamiento</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">En tu ordenador, abre OpenCode y ve a Ajustes → Emparejamiento, o ejecuta opencode pair --remote en un terminal. Después, escanea el código con este %1$s.</string>
-    <string name="app_setup_install_title">¿Aún no tienes OpenCode?</string>
+    <string name="app_setup_instructions">En tu ordenador, abre Redcode y ve a Ajustes → Emparejamiento, o ejecuta opencode pair --remote en un terminal. Después, escanea el código con este %1$s.</string>
+    <string name="app_setup_install_title">¿Aún no tienes Redcode?</string>
     <string name="app_setup_other_ways_to_install">Otras formas de instalar</string>
     <string name="app_setup_terminal_title">O ejecuta esto en un terminal</string>
     <string name="app_setup_terminal_detail">Funciona desde cualquier red.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">¿Emparejar con %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode probará %1$s y cambiará a la primera dirección que responda.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode se emparejará con %1$s y cambiará a esa dirección.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode probará %1$s y %2$s y cambiará a la primera dirección que responda.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode probará %1$s y %2$s y cambiará a la primera dirección que responda.</string>
+    <string name="app_pairing_confirm_try_one">Redcode probará %1$s y cambiará a la primera dirección que responda.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode se emparejará con %1$s y cambiará a esa dirección.</string>
+    <string name="app_pairing_confirm_try_two">Redcode probará %1$s y %2$s y cambiará a la primera dirección que responda.</string>
+    <string name="app_pairing_confirm_try_many">Redcode probará %1$s y %2$s y cambiará a la primera dirección que responda.</string>
     <string name="app_pairing_confirm_replaces">%1$s Puede que se sustituyan las credenciales guardadas de %2$s.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Conectado a %1$s</string>
-    <string name="app_pairing_invalid_code">Ese no es un código de emparejamiento de OpenCode. Ejecuta opencode pair --remote en tu ordenador y luego escanea el código QR o pega el enlace que aparece.</string>
+    <string name="app_pairing_invalid_code">Ese no es un código de emparejamiento de Redcode. Ejecuta opencode pair --remote en tu ordenador y luego escanea el código QR o pega el enlace que aparece.</string>
     <string name="app_pairing_unusable_address">No se pudo usar «%1$s» de este código de emparejamiento: %2$s.</string>
     <string name="app_pairing_loopback">Ese servidor solo escucha en localhost, así que este %1$s no puede conectarse. Ejecuta opencode pair --remote en tu ordenador para conectarte desde cualquier red.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">último uso</string>
-    <string name="app_server_form_hint_new">Pega el enlace que muestra `opencode pair --remote` para emparejar, o usa la dirección y la contraseña de tu servidor OpenCode. El nombre de usuario suele ser opencode.</string>
+    <string name="app_server_form_hint_new">Pega el enlace que muestra `opencode pair --remote` para emparejar, o usa la dirección y la contraseña de tu servidor Redcode. El nombre de usuario suele ser opencode.</string>
     <string name="app_server_form_hint_edit_paired">Los cambios se guardan al conectarse a este servidor. Este servidor se emparejó, así que su contraseña es un token de sesión; escanea un nuevo código de emparejamiento en vez de cambiarla.</string>
     <string name="app_server_form_hint_edit">Los cambios se guardan al conectarse a este servidor.</string>
 </resources>

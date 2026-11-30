@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Yazımı kontrol edin veya yeni bir arama yapın.</string>
     <string name="composer_model_load_failed_title">Modeller yüklenemedi</string>
     <string name="composer_model_empty_title">Model yok</string>
-    <string name="composer_model_empty_message">Bilgisayarınızdaki OpenCode\'da bir sağlayıcı bağlayıp tekrar deneyin.</string>
+    <string name="composer_model_empty_message">Bilgisayarınızdaki Redcode\'da bir sağlayıcı bağlayıp tekrar deneyin.</string>
     <string name="composer_model_unfavorite">Favorilerden kaldır</string>
     <string name="composer_model_favorite">Favorilere ekle</string>
     <string name="composer_model_choose_description">Model seç</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">Görsel eki %1$d / %2$d</string>
     <string name="composer_photo_viewer_image_format">Görsel</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCode için mikrofon erişimi kapalı. Ayarlardan etkinleştirin.</string>
+    <string name="composer_dictation_microphone_denied">Redcode için mikrofon erişimi kapalı. Ayarlardan etkinleştirin.</string>
     <string name="composer_dictation_locale_unsupported">Dikte henüz dilinizde kullanılamıyor.</string>
     <string name="composer_dictation_audio_unavailable">Dikte için ses oturumu başlatılamadı.</string>
     <string name="composer_dictation_recognizer_failed">Dikte metne dönüştürülemedi (hata %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Neden</string>
     <string name="composer_request_failed">İstek başarısız</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCode için konum erişimi kapalı. Ayarlardan açın.</string>
+    <string name="composer_location_denied">Redcode için konum erişimi kapalı. Ayarlardan açın.</string>
     <string name="composer_location_unavailable">Konumunuz bulunamadı.</string>
     <string name="composer_request_yes">Evet</string>
     <string name="composer_request_no">Hayır</string>

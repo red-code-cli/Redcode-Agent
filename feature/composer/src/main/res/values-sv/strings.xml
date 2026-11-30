@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Kontrollera stavningen eller prova en ny sökning.</string>
     <string name="composer_model_load_failed_title">Kunde inte ladda modeller</string>
     <string name="composer_model_empty_title">Inga modeller</string>
-    <string name="composer_model_empty_message">Anslut en leverantör i OpenCode på datorn och försök igen.</string>
+    <string name="composer_model_empty_message">Anslut en leverantör i Redcode på datorn och försök igen.</string>
     <string name="composer_model_unfavorite">Ta bort favorit</string>
     <string name="composer_model_favorite">Markera som favorit</string>
     <string name="composer_model_choose_description">Välj modell</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">Bildbilaga %1$d av %2$d</string>
     <string name="composer_photo_viewer_image_format">Bild</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Mikrofonåtkomst är avstängd för OpenCode. Aktivera den i inställningarna.</string>
+    <string name="composer_dictation_microphone_denied">Mikrofonåtkomst är avstängd för Redcode. Aktivera den i inställningarna.</string>
     <string name="composer_dictation_locale_unsupported">Diktering är inte tillgänglig på ditt språk än.</string>
     <string name="composer_dictation_audio_unavailable">Dikteringen kunde inte starta en ljudsession.</string>
     <string name="composer_dictation_recognizer_failed">Kunde inte transkribera dikteringen (fel %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Anledning</string>
     <string name="composer_request_failed">Förfrågan misslyckades</string>
     <!-- Location -->
-    <string name="composer_location_denied">Platsåtkomst är avstängd för OpenCode. Aktivera den i inställningarna.</string>
+    <string name="composer_location_denied">Platsåtkomst är avstängd för Redcode. Aktivera den i inställningarna.</string>
     <string name="composer_location_unavailable">Kunde inte hitta din plats.</string>
     <string name="composer_request_yes">Ja</string>
     <string name="composer_request_no">Nej</string>

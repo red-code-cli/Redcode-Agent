@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">བོད་བརྡ་ཚུ།</string>
-    <string name="voice_notification_channel_description">འཕྲོ་མཐུད་ཡོད་པའི་ OpenCode བོད་བརྡ་ཚུ།</string>
+    <string name="voice_notification_channel_description">འཕྲོ་མཐུད་ཡོད་པའི་ Redcode བོད་བརྡ་ཚུ།</string>
     <string name="voice_notification_connecting">མཐུད་དོ…</string>
     <string name="voice_notification_reconnecting">ལོག་མཐུད་དོ…</string>
     <string name="voice_notification_call_ended">བོད་བརྡ་མཇུག་བསྡུ་ཡོདཔ།</string>
@@ -95,7 +95,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">གྲ་སྒྲིག</string>
     <string name="voice_provider_state_no_key">ལྡེ་མིག་མེད།</string>
-    <string name="voice_provider_state_needs_update">OpenCode དུས་མཐུན་བཟོ།</string>
+    <string name="voice_provider_state_needs_update">Redcode དུས་མཐུན་བཟོ།</string>
     <string name="voice_provider_state_offline">མཐུད་ལམ་མེད།</string>
     <string name="voice_provider_place_phone">འགྲུལ་འཕྲིན་འདི།</string>
     <string name="voice_provider_brand_openai_account">ཁྱོད་ཀྱི་ OpenAI རྩིས་ཁྲ།</string>
@@ -108,14 +108,14 @@
     <string name="voice_key_source_server_row_title">ཁྱོད་ཀྱི་སར་བར་གུའི་ལྡེ་མིག།</string>
     <string name="voice_key_source_phone_footer">བོད་བརྡ་ཚུ་གིས་ ཁྱོད་རའི་ OpenAI ཡང་ན་ xAI ལྡེ་མིག་ལག་ལེན་འཐབ་ཨིན།</string>
     <string name="voice_key_source_server_footer">བོད་བརྡ་ཚུ་གིས་ ཁྱོད་ཀྱི་སར་བར་གྱི་ %1$s ལྡེ་མིག་ལག་ལེན་འཐབ་ཨིན།</string>
-    <string name="voice_key_source_opencode_footer">བོད་བརྡའི་འཐུས་ཚུ་ ཁྱོད་ཀྱི་ OpenCode Console ལཱ་གི་ས་སྒོ་ལུ་བཀལཝ་ཨིན།</string>
+    <string name="voice_key_source_opencode_footer">བོད་བརྡའི་འཐུས་ཚུ་ ཁྱོད་ཀྱི་ Redcode Console ལཱ་གི་ས་སྒོ་ལུ་བཀལཝ་ཨིན།</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">འགྲུལ་འཕྲིན་འདི་གུ་གཞི་སྒྲིག་འབད།</string>
     <string name="voice_fix_choose_provider">བྱིན་མི་གདམ་ཁ་རྐྱབས།</string>
-    <string name="voice_fix_update_opencode">OpenCode དུས་མཐུན་བཟོ།</string>
-    <string name="voice_diagnosis_needs_update">%1$s ལུ་ སྐད་ཀྱི་བོད་བརྡའི་དོན་ལུ་ OpenCode གསརཔ་ཅིག་དགོཔ་ཨིན།</string>
-    <string name="voice_diagnosis_your_server_needs_update">ཁྱོད་ཀྱི་སར་བར་ལུ་ སྐད་ཀྱི་བོད་བརྡའི་དོན་ལུ་ OpenCode གསརཔ་ཅིག་དགོཔ་ཨིན།</string>
+    <string name="voice_fix_update_opencode">Redcode དུས་མཐུན་བཟོ།</string>
+    <string name="voice_diagnosis_needs_update">%1$s ལུ་ སྐད་ཀྱི་བོད་བརྡའི་དོན་ལུ་ Redcode གསརཔ་ཅིག་དགོཔ་ཨིན།</string>
+    <string name="voice_diagnosis_your_server_needs_update">ཁྱོད་ཀྱི་སར་བར་ལུ་ སྐད་ཀྱི་བོད་བརྡའི་དོན་ལུ་ Redcode གསརཔ་ཅིག་དགོཔ་ཨིན།</string>
     <string name="voice_diagnosis_no_key">%1$s ལུ་ སྐད་ཀྱི་བོད་བརྡའི་དོན་ལུ་ལྡེ་མིག་མེད།</string>
     <string name="voice_diagnosis_your_server_no_key">ཁྱོད་ཀྱི་སར་བར་ལུ་ སྐད་ཀྱི་བོད་བརྡའི་དོན་ལུ་ལྡེ་མིག་མེད།</string>
     <string name="voice_diagnosis_unreachable">%1$s ལུ་མཐུད་མ་ཚུགས།</string>
@@ -129,7 +129,7 @@
     <string name="voice_error_microphone_denied">ཁྱོད་ཀྱི་ལཱ་ཡུན་དང་ཁ་སླབ་ནི་ལུ་ སྒྲིག་སྟངས་ནང་མའི་ཀྲོ་ཕོན་ལག་ལེན་གྱི་གནང་བ་བྱིན།</string>
     <string name="voice_error_audio_format_unavailable">སྒྲའི་སྲ་ཆས་ཀྱི་རྣམ་གཞག་ལུ་རྒྱབ་སྐྱོར་མེད།</string>
     <string name="voice_error_audio_engine_rejected">བོད་བརྡའི་སྒྲ་འགོ་བཙུགས་མ་ཚུགས། དུམ་གྲ་ཅིག་ལས་ལོག་ཚོད་ལྟ་འབད།</string>
-    <string name="voice_error_server_unsupported">སར་བར་འདི་ལུ་ སྐད་ཀྱི་བོད་བརྡའི་དོན་ལུ་ OpenCode གསརཔ་ཅིག་དགོཔ་ཨིན།</string>
+    <string name="voice_error_server_unsupported">སར་བར་འདི་ལུ་ སྐད་ཀྱི་བོད་བརྡའི་དོན་ལུ་ Redcode གསརཔ་ཅིག་དགོཔ་ཨིན།</string>
     <string name="voice_error_invalid_server_url">སྐད་འགོ་བཙུགས་མ་ཚུགས། ནུས་ཅན་གྱི་ HTTP ཡང་ན་ HTTPS སར་བར་ URL བཙུགས།</string>
     <string name="voice_error_invalid_response">སྐད་འགོ་བཙུགས་མ་ཚུགས། སར་བར་གྱིས་ལན་གསལ་ནུས་མེད་ཅིག་བཏང་ཡོདཔ།</string>
     <string name="voice_error_start_voice_detail">སྐད་འགོ་བཙུགས་མ་ཚུགས། %1$s</string>
@@ -175,8 +175,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">ལཱ་ཡུན།</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live གིས་གསལ་གཞི་གུ་ཡོད་པའི་ལཱ་ཡུན་ལུ་ཐད་ཀར་ལཱ་འགན་སྤྲོདཔ་ཨིན། OpenCode ལཱ་ཡུན་ལག་ལེན་འཐབ་ནི་ལུ་ OpenAI སྐད་བྱིན་མི་གདམ་ཁ་རྐྱབས།</string>
-    <string name="voice_delegator_unavailable_engine">%1$s གིས་གསལ་གཞི་གུ་ཡོད་པའི་ལཱ་ཡུན་ལུ་ཐད་ཀར་ལཱ་འགན་སྤྲོདཔ་ཨིན། OpenCode ལཱ་ཡུན་ལག་ལེན་འཐབ་ནི་ལུ་ སྐད་ཀྱི་དཔེ་ཚད་ GPT-Live ལུ་སོར།</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live གིས་གསལ་གཞི་གུ་ཡོད་པའི་ལཱ་ཡུན་ལུ་ཐད་ཀར་ལཱ་འགན་སྤྲོདཔ་ཨིན། Redcode ལཱ་ཡུན་ལག་ལེན་འཐབ་ནི་ལུ་ OpenAI སྐད་བྱིན་མི་གདམ་ཁ་རྐྱབས།</string>
+    <string name="voice_delegator_unavailable_engine">%1$s གིས་གསལ་གཞི་གུ་ཡོད་པའི་ལཱ་ཡུན་ལུ་ཐད་ཀར་ལཱ་འགན་སྤྲོདཔ་ཨིན། Redcode ལཱ་ཡུན་ལག་ལེན་འཐབ་ནི་ལུ་ སྐད་ཀྱི་དཔེ་ཚད་ GPT-Live ལུ་སོར།</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">སྐར་ཆ་ %1$d</string>

@@ -18,8 +18,8 @@
     <string name="app_connection_scan_pairing_code">Scan Pairing Code</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">On your computer, open OpenCode and go to Settings → Pairing, or run opencode pair --remote in a terminal. Then scan the code with this %1$s.</string>
-    <string name="app_setup_install_title">Don’t have OpenCode yet?</string>
+    <string name="app_setup_instructions">On your computer, open Redcode and go to Settings → Pairing, or run opencode pair --remote in a terminal. Then scan the code with this %1$s.</string>
+    <string name="app_setup_install_title">Don’t have Redcode yet?</string>
     <string name="app_setup_other_ways_to_install">Other ways to install</string>
     <string name="app_setup_terminal_title">Or run this in a terminal</string>
     <string name="app_setup_terminal_detail">It works from any network.</string>
@@ -73,10 +73,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Pair with %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode will try %1$s and switch to the first address that answers.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode will pair with %1$s and switch to it.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode will try %1$s and %2$s and switch to the first that answers.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode will try %1$s, and %2$s and switch to the first that answers.</string>
+    <string name="app_pairing_confirm_try_one">Redcode will try %1$s and switch to the first address that answers.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode will pair with %1$s and switch to it.</string>
+    <string name="app_pairing_confirm_try_two">Redcode will try %1$s and %2$s and switch to the first that answers.</string>
+    <string name="app_pairing_confirm_try_many">Redcode will try %1$s, and %2$s and switch to the first that answers.</string>
     <string name="app_pairing_confirm_replaces">%1$s Saved credentials for %2$s may be replaced.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -98,7 +98,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connected to %1$s</string>
-    <string name="app_pairing_invalid_code">That isn’t an OpenCode pairing code. Run opencode pair --remote on your computer, then scan its QR code or paste the link it prints.</string>
+    <string name="app_pairing_invalid_code">That isn’t an Redcode pairing code. Run opencode pair --remote on your computer, then scan its QR code or paste the link it prints.</string>
     <string name="app_pairing_unusable_address">Couldn’t use “%1$s” from this pairing code: it %2$s.</string>
     <string name="app_pairing_loopback">That server only listens on localhost, so this %1$s can’t reach it. Run opencode pair --remote on your computer instead, which works from any network.</string>
 
@@ -107,7 +107,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">last used</string>
-    <string name="app_server_form_hint_new">Paste the link `opencode pair --remote` prints to pair, or use the address and password your OpenCode server runs with. The username is usually opencode.</string>
+    <string name="app_server_form_hint_new">Paste the link `opencode pair --remote` prints to pair, or use the address and password your Redcode server runs with. The username is usually opencode.</string>
     <string name="app_server_form_hint_edit_paired">Changes are saved once this server connects. This server was paired, so its password is a session token; scan a new pairing code instead of changing it.</string>
     <string name="app_server_form_hint_edit">Changes are saved once this server connects.</string>
 </resources>

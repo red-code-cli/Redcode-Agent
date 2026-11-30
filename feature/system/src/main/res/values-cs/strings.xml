@@ -5,7 +5,7 @@
     <string name="system_open_session">Otevřít relaci</string>
     <string name="widget_start_call_description">Zahájí hlasový hovor ve vybrané nebo naposledy zobrazené relaci.</string>
     <string name="widget_open_session_description">Otevře vybranou relaci.</string>
-    <string name="widget_new_session_description">Otevře novou relaci OpenCode.</string>
+    <string name="widget_new_session_description">Otevře novou relaci Redcode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Vybráno</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Relace</string>
     <string name="system_project_type_name">Projekt</string>
-    <string name="system_intent_open_session_description">Otevře relaci v OpenCode.</string>
-    <string name="system_intent_new_session_description">Spustí novou relaci v OpenCode.</string>
+    <string name="system_intent_open_session_description">Otevře relaci v Redcode.</string>
+    <string name="system_intent_new_session_description">Spustí novou relaci v Redcode.</string>
     <string name="system_intent_start_voice_call_title">Zahájit hlasový hovor</string>
-    <string name="system_intent_start_voice_call_description">Zahájí hlasový hovor s OpenCode v relaci. Pokud relaci nevyberete, hovor začne v naposledy zobrazené relaci.</string>
+    <string name="system_intent_start_voice_call_description">Zahájí hlasový hovor s Redcode v relaci. Pokud relaci nevyberete, hovor začne v naposledy zobrazené relaci.</string>
     <string name="system_intent_background_call_title">Zahájit hlasový hovor na pozadí</string>
-    <string name="system_intent_background_call_description">Zahájí hlasový hovor s OpenCode bez otevření aplikace. Hovor se zobrazí ve stavovém řádku a na zamykací obrazovce.</string>
+    <string name="system_intent_background_call_description">Zahájí hlasový hovor s Redcode bez otevření aplikace. Hovor se zobrazí ve stavovém řádku a na zamykací obrazovce.</string>
     <string name="system_delivery_type_name">Způsob doručení</string>
     <string name="system_delivery_steer">Usměrnit</string>
     <string name="system_delivery_queue">Zařadit do fronty</string>
-    <string name="system_ask_title">Zeptat se OpenCode</string>
-    <string name="system_ask_description">Odešle zprávu do relace OpenCode bez otevření aplikace.</string>
+    <string name="system_ask_title">Zeptat se Redcode</string>
+    <string name="system_ask_description">Odešle zprávu do relace Redcode bez otevření aplikace.</string>
     <string name="system_ask_message_title">Zpráva</string>
-    <string name="system_ask_message_placeholder">Co má OpenCode udělat?</string>
+    <string name="system_ask_message_placeholder">Co má Redcode udělat?</string>
     <string name="system_ask_session_title">Relace</string>
     <string name="system_ask_started_new_session">Nová relace spuštěna v %1$s</string>
     <string name="system_ask_queued_for">Zařazeno do fronty v relaci „%1$s“</string>
     <string name="system_ask_sent_to">Odesláno do relace „%1$s“</string>
     <string name="system_ask_your_session">vaše relace</string>
-    <string name="system_ask_no_server">Nejprve otevřete OpenCode a připojte se k serveru.</string>
-    <string name="system_ask_no_project">Nejprve otevřete OpenCode a spusťte relaci.</string>
+    <string name="system_ask_no_server">Nejprve otevřete Redcode a připojte se k serveru.</string>
+    <string name="system_ask_no_project">Nejprve otevřete Redcode a spusťte relaci.</string>
     <string name="system_ask_empty_message">Není co odeslat.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Odeslání do OpenCode se nezdařilo. %1$s</string>
+    <string name="system_ask_send_failed">Odeslání do Redcode se nezdařilo. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Ztlumeno</string>
@@ -160,11 +160,11 @@
     <string name="system_push_action_reply">Odpovědět</string>
     <string name="system_push_action_open">Otevřít</string>
     <string name="system_push_hint_answer">Napište vlastní odpověď</string>
-    <string name="system_push_hint_reply">Odpovědět OpenCode</string>
+    <string name="system_push_hint_reply">Odpovědět Redcode</string>
     <string name="system_push_send_failed">Nepodařilo se odeslat. Klepnutím otevřete relaci.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Klepnutím pokračujte v OpenCode</string>
+    <string name="system_share_continue_notification_body">Klepnutím pokračujte v Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">váš server</string>
@@ -177,7 +177,7 @@
     <string name="system_share_problem_uploads_unsupported">Nepodařilo se nahrát soubory na %1$s</string>
     <string name="system_share_problem_sign_in">Nepodařilo se přihlásit k %1$s</string>
     <string name="system_share_problem_send">Nepodařilo se odeslat do %1$s</string>
-    <string name="system_share_problem_no_credentials">Pro odesílání odsud nejprve otevřete OpenCode</string>
+    <string name="system_share_problem_no_credentials">Pro odesílání odsud nejprve otevřete Redcode</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d obrázek</item>
         <item quantity="few">%d obrázky</item>
@@ -202,12 +202,12 @@
         <item quantity="many">Nepodařilo se přidat %d souboru</item>
         <item quantity="other">Nepodařilo se přidat %d souborů</item>
     </plurals>
-    <string name="system_share_save_failed_title">Nepodařilo se uložit pro OpenCode</string>
-    <string name="system_share_continue_description">Pokračujte v OpenCode</string>
+    <string name="system_share_save_failed_title">Nepodařilo se uložit pro Redcode</string>
+    <string name="system_share_continue_description">Pokračujte v Redcode</string>
     <string name="system_share_no_server_title">Nejprve se připojte k serveru</string>
-    <string name="system_share_no_server_message">Otevřete OpenCode, připojte se k počítači a zkuste sdílení znovu.</string>
+    <string name="system_share_no_server_message">Otevřete Redcode, připojte se k počítači a zkuste sdílení znovu.</string>
     <string name="system_share_send_later">Odeslat později</string>
-    <string name="system_share_saved_continue">Uloženo. Pokračujte otevřením OpenCode</string>
+    <string name="system_share_saved_continue">Uloženo. Pokračujte otevřením Redcode</string>
     <string name="system_share_loading_description">Načítání sdílených položek</string>
     <string name="system_share_image_description">Obrázek</string>
     <string name="system_share_image_position_description">Obrázek %1$d z %2$d</string>

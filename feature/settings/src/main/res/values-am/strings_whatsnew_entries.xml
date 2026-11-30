@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">የመተግበሪያ እርምጃዎችና አቋራጮች</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">ከGoogle Assistant የመተግበሪያ እርምጃዎች፣ ከመተግበሪያ አቋራጮች ወይም ከፈጣን ቅንብሮች ጥሪ ወይም ክፍለ ጊዜ ይጀምሩ፣ ወይም መልእክት ይላኩ።</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">የቅርብ ጊዜ ክፍለ ጊዜዎችዎን ለማየት የመተግበሪያውን አዶ ተጭነው ይያዙ።</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">«Hey Google፣ በOpenCode የድምፅ ጥሪ ጀምር» ይበሉ</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">«Hey Google፣ በRedcode የድምፅ ጥሪ ጀምር» ይበሉ</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">የሁኔታ ክብ ምልክት</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">ከማጋሪያ ፓነሉ ላክ</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">ማንኛውንም ነገር ወደ OpenCode አጋራ፣ ክፍለ ጊዜ ምረጥ፣ መልእክት ጨምርና መተግበሪያውን ሳትከፍት ላክ።</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">ማንኛውንም ነገር ወደ Redcode አጋራ፣ ክፍለ ጊዜ ምረጥ፣ መልእክት ጨምርና መተግበሪያውን ሳትከፍት ላክ።</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">የቅርብ ጊዜ ክፍለ-ጊዜዎችህ በማጋሪያ ፓነሉ የላይኛው ረድፍ ላይ ይታያሉ።</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">የJSON ፋይሎችና ወደ ውጭ የተላኩ ይዘቶች ስማቸው ሳይቀየር እንደ ፋይል ይያያዛሉ።</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«በOpenCode ቀጥል» ያጋሩትን በመልእክት ሳጥኑ ውስጥ አስቀምጦ ክፍለ ጊዜውን ይከፍታል።</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«በRedcode ቀጥል» ያጋሩትን በመልእክት ሳጥኑ ውስጥ አስቀምጦ ክፍለ ጊዜውን ይከፍታል።</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">መላክ ካልተቻለ፣ «በኋላ ላክ» በሚቀጥለው ጊዜ መተግበሪያውን ሲከፍቱ ይልከዋል።</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">የማያ ገጽ ፎቶ ለOpenCode ያጋሩ፣ ጥያቄ ይጻፉና «ላክ» የሚለውን ይንኩ</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">የማያ ገጽ ፎቶ ለRedcode ያጋሩ፣ ጥያቄ ይጻፉና «ላክ» የሚለውን ይንኩ</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">የቁልፍ ሰሌዳው ከጎን ምናሌው ጋር ይንሸራተታል</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">«ጥሪ ጀምር» በመረጡት ወይም በአዲስ ክፍለ ጊዜ ጥሪ ሊጀምር ይችላል። ካልቀየሩት፣ ለመጨረሻ ጊዜ ባዩት ክፍለ ጊዜ ይደውላል።</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">ከተሰኩና ከቅርብ ጊዜ ክፍለ-ጊዜዎችዎ ይምረጡ፤ አቋራጩ የክፍለ ጊዜውን ወቅታዊ ርዕስ ያሳያል።</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">አቋራጮቹ መተግበሪያውን ብቻ ይከፍታሉ፤ እስኪናገሩ ወይም እስኪጽፉ ድረስ ምንም አይላክም።</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">ፈጣን ቅንብሮችን ይክፈቱ፣ «አርትዕ» ይንኩና የOpenCode «ክፍለ ጊዜ ክፈት» አቋራጭን ወደሚፈልጉት ቦታ ይጎትቱ</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">ፈጣን ቅንብሮችን ይክፈቱ፣ «አርትዕ» ይንኩና የRedcode «ክፍለ ጊዜ ክፈት» አቋራጭን ወደሚፈልጉት ቦታ ይጎትቱ</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">ቅንብሮችን የማይሸፍን ቁልፍ ሰሌዳ</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">ሲከፈት የሚዘረጋ እይታ</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">መተግበሪያው ከተዘጋ በኋላ ሲከፈት፣ የOpenCode ምልክት ወደ ውስጥ ተሰብስቦ ወደ ክፍለ ጊዜህ ይዘረጋል።</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">መተግበሪያው ከተዘጋ በኋላ ሲከፈት፣ የRedcode ምልክት ወደ ውስጥ ተሰብስቦ ወደ ክፍለ ጊዜህ ይዘረጋል።</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">ክፍለ ጊዜን ጎትተህ ሰካ</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">ቅንጥብ ሰሌዳው ባዶ ሆኖ ለመለጠፍ ሲሞክሩ፣ ከ«ለጥፍ» አጠገብ ይነግርዎታል። ማዋቀሩም በግማሽ ደቂቃ የርቀት መዳረሻ እንደሚዘጋጅ ከእንግዲህ ቃል አይገባም።</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">ከOpenCode መተግበሪያ አጣምር</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">የእንኳን ደህና መጡ ማያ ገጽ በኮምፒውተርዎ ያለውን OpenCode ቅንብሮች → ማጣመር፣ ወይም በተርሚናል /pair እንዲከፍቱ ይመራዎታል። OpenCode ለሌላቸውም የመጫኛ ትዕዛዙን ያሳያል።</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">ከRedcode መተግበሪያ አጣምር</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">የእንኳን ደህና መጡ ማያ ገጽ በኮምፒውተርዎ ያለውን Redcode ቅንብሮች → ማጣመር፣ ወይም በተርሚናል /pair እንዲከፍቱ ይመራዎታል። Redcode ለሌላቸውም የመጫኛ ትዕዛዙን ያሳያል።</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">የክፍለ ጊዜ አገናኞች</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">IDውን ኮፒ ለማድረግ ተጭነው ይያዙት።</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">ይህ አገልጋይ የማያውቀው ID ባጭሩ ይታያል።</string>
     <string name="settings_whatsnew_entry_session_id_links_example">ወኪሉ ሌላ ክፍለ ጊዜን በIDው እንዲጠቅስ ይጠይቁ፣ ከዚያ ርዕሱን መታ ያድርጉ።</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">አምስቱን የቅርብ ጊዜ የOpenCode ክፍለ ጊዜዎቼን ከክፍለ ጊዜ IDዎቻቸው ጋር ዘርዝር።</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">አምስቱን የቅርብ ጊዜ የRedcode ክፍለ ጊዜዎቼን ከክፍለ ጊዜ IDዎቻቸው ጋር ዘርዝር።</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">በታብሌት ላይ ብዙ መስኮቶች</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">ቀላል አጀማመር</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode በቀላል ማያ ገጽ ይከፈታል። ክፍለ ጊዜዎ እንደተዘጋጀ የመጫን እንቅስቃሴ ሳያሳይ በቀጥታ ወደ እሱ ይሸጋገራል።</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode በቀላል ማያ ገጽ ይከፈታል። ክፍለ ጊዜዎ እንደተዘጋጀ የመጫን እንቅስቃሴ ሳያሳይ በቀጥታ ወደ እሱ ይሸጋገራል።</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">ለስላሳ የጥሪ ድምፆች</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">የGPT-Live ቁልፎች</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">የGPT-Live ጥሪዎች የእርስዎን የOpenAI ቁልፍ፣ የአገልጋይዎን የOpenAI ቁልፍ ወይም የOpenCode Console ግንኙነቱን ሊጠቀሙ ይችላሉ።</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">የGPT-Live ጥሪዎች የእርስዎን የOpenAI ቁልፍ፣ የአገልጋይዎን የOpenAI ቁልፍ ወይም የRedcode Console ግንኙነቱን ሊጠቀሙ ይችላሉ።</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">ካቆሙበት ይቀጥሉ</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">የእንኳን ደህና መጡ ቅድመ እይታ</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">አዲሱ የመጀመሪያ ጊዜ መግቢያ፣ OpenCode በላፕቶፕ ሲሠራ ስልክ አቅጣጫ ሲሰጠው ያሳያል፣ ከዚያም በአንድ ደረጃ ያጣምራል። ለማየት በቅንብሮች › ሙከራዊ › የጎን ምናሌ ውስጥ የእንኳን ደህና መጡ ቅድመ እይታን ያብሩና «እንኳን ደህና መጡን አሳይ» ይንኩ፤ ሲዘጉት ወደነበሩበት ይመለሳሉ።</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">አዲሱ የመጀመሪያ ጊዜ መግቢያ፣ Redcode በላፕቶፕ ሲሠራ ስልክ አቅጣጫ ሲሰጠው ያሳያል፣ ከዚያም በአንድ ደረጃ ያጣምራል። ለማየት በቅንብሮች › ሙከራዊ › የጎን ምናሌ ውስጥ የእንኳን ደህና መጡ ቅድመ እይታን ያብሩና «እንኳን ደህና መጡን አሳይ» ይንኩ፤ ሲዘጉት ወደነበሩበት ይመለሳሉ።</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">በመጻፊያው ውስጥ ጽሑፍ ምረጥ</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">የተረጋጉ የአገልጋይ ግንኙነቶች</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode ሁሉንም የአገልጋዩን አድራሻዎች በአንድ ጊዜ ይሞክራል፣ መጀመሪያ ምላሽ የሰጠውንም ይጠቀማል። ስለዚህ ከቤት ሲወጡ VPNዎን አጥፍተው ማብራት ሳያስፈልግ እንደገና ይገናኛል።</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode ሁሉንም የአገልጋዩን አድራሻዎች በአንድ ጊዜ ይሞክራል፣ መጀመሪያ ምላሽ የሰጠውንም ይጠቀማል። ስለዚህ ከቤት ሲወጡ VPNዎን አጥፍተው ማብራት ሳያስፈልግ እንደገና ይገናኛል።</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">በቤትዎ አውታረ መረብ ላይ የሠራ አድራሻ ከእንግዲህ በሌላ ቦታ ሁሉ ቀድሞ አይሞከርም።</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">አጭር የግንኙነት መቋረጥ፣ የስልክዎን መቆለፊያ መክፈት ወይም ፈጣን ቅንብሮችን ወደ ታች መሳብ ከእንግዲህ ማሳወቂያ ብልጭ አያደርግም። «እንደገና በመገናኘት ላይ» ከጥቂት ሰከንዶች በኋላ፣ «ከመስመር ውጭ» ደግሞ ከ12 ሰከንድ ገደማ በኋላ ይታያል፤ ስልክዎ አውታረ መረብ ከሌለው ግን ከ4 ሰከንድ በኋላ ይታያል።</string>
     <string name="settings_whatsnew_entry_server_addresses_example">በTailscale በተጣመረ አገልጋይ ላይ ክፍለ ጊዜ ከፍተው፣ Wi-Fiን ያጥፉና ሥራዎን ይቀጥሉ</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">በአገልጋይዎ ቁልፎች መደወል</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">የአገልጋይ ድምፅ አሁን ለሁሉም በርቷል፤ ማብሪያ የለውም። ጥሪዎች የOpenCode አገልጋይዎን ቁልፎች ሊጠቀሙ ስለሚችሉ፣ ይህ ስልክ የራሱ የOpenAI ቁልፍ አያስፈልገውም።</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">የአገልጋይ ድምፅ አሁን ለሁሉም በርቷል፤ ማብሪያ የለውም። ጥሪዎች የRedcode አገልጋይዎን ቁልፎች ሊጠቀሙ ስለሚችሉ፣ ይህ ስልክ የራሱ የOpenAI ቁልፍ አያስፈልገውም።</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">ራስ-ሰር ምረጥ ሲበራ፣ ጥሪዎች መጀመሪያ የተገናኙበትን አገልጋይ፣ ቀጥሎ በዚህ ስልክ ያለውን የOpenAI ቁልፍዎን፣ ከዚያም ሌላ ዝግጁ የሆነ የተቀመጠ አገልጋይ ይጠቀማሉ።</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">ይህ ስልክና አገልጋይዎ ሁለቱም የOpenAI ቁልፍ ካላቸው፣ ጥሪዎች አሁን የአገልጋዩን ይጠቀማሉ። የእርስዎን መጠቀም ለመቀጠል፣ በድምፅ አቅራቢ ውስጥ «የእርስዎ የOpenAI መለያ»ን ይክፈቱና «ለጥሪዎች ተጠቀም»ን ይንኩ።</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">የGemini ቁልፍ ባላቸው አገልጋዮች ላይ፣ Gemini Live አሁን እንደ አቅራቢ ይገኛል።</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">አዲስ ክፍለ ጊዜዎች ነባሪ ሞዴልዎን ይጠቀማሉ</string>
-    <string name="settings_whatsnew_entry_default_model_summary">አዲስ ክፍለ ጊዜዎች ባለፈው ክፍለ ጊዜ ሞዴል ፈንታ፣ በOpenCode ነባሪ ባደረጉት ሞዴልና ለዚያ ሞዴል ለመጨረሻ ጊዜ በመረጡት የማሰብ ደረጃ ይጀምራሉ።</string>
+    <string name="settings_whatsnew_entry_default_model_summary">አዲስ ክፍለ ጊዜዎች ባለፈው ክፍለ ጊዜ ሞዴል ፈንታ፣ በRedcode ነባሪ ባደረጉት ሞዴልና ለዚያ ሞዴል ለመጨረሻ ጊዜ በመረጡት የማሰብ ደረጃ ይጀምራሉ።</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">ምላሹ እየመጣ ሳለ ክፈት</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">የማሳያ ቪዲዮን መቀየር ያለበት ማያ ገጽ ላይ ለአፍታ ያቁሙ፣ ዝርዝሩን በክብ ያመልክቱና ወደ ረቂቅዎ ያክሉት።</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">ከOpenCode Console በስም የሚመጡ አገልጋዮች</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">ከOpenCode Console የሚያጣምሩት አገልጋይ እንደ “Anomaly Box” ካለ ስሙ ጋር ይመጣል።</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">ከRedcode Console በስም የሚመጡ አገልጋዮች</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">ከRedcode Console የሚያጣምሩት አገልጋይ እንደ “Anomaly Box” ካለ ስሙ ጋር ይመጣል።</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">የክፍለ ጊዜ ሚዲያ</string>

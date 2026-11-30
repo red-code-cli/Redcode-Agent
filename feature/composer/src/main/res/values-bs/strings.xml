@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Provjeri unos ili pokušaj novu pretragu.</string>
     <string name="composer_model_load_failed_title">Nije moguće učitati modele</string>
     <string name="composer_model_empty_title">Nema modela</string>
-    <string name="composer_model_empty_message">Poveži provajdera u aplikaciji OpenCode na računaru, pa pokušaj ponovo.</string>
+    <string name="composer_model_empty_message">Poveži provajdera u aplikaciji Redcode na računaru, pa pokušaj ponovo.</string>
     <string name="composer_model_unfavorite">Ukloni iz omiljenih</string>
     <string name="composer_model_favorite">Dodaj u omiljene</string>
     <string name="composer_model_choose_description">Odaberi model</string>
@@ -182,7 +182,7 @@
     <string name="composer_photo_viewer_image_label">Priložena slika %1$d od %2$d</string>
     <string name="composer_photo_viewer_image_format">Slika</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Pristup mikrofonu je isključen za OpenCode. Omogući ga u postavkama.</string>
+    <string name="composer_dictation_microphone_denied">Pristup mikrofonu je isključen za Redcode. Omogući ga u postavkama.</string>
     <string name="composer_dictation_locale_unsupported">Diktiranje još nije dostupno za tvoj jezik.</string>
     <string name="composer_dictation_audio_unavailable">Nije moguće pokrenuti zvučnu sesiju za diktiranje.</string>
     <string name="composer_dictation_recognizer_failed">Nije moguće pretvoriti diktiranje u tekst (greška %1$d)</string>
@@ -201,7 +201,7 @@
     <string name="composer_request_reason_description">Razlog</string>
     <string name="composer_request_failed">Zahtjev nije uspio</string>
     <!-- Location -->
-    <string name="composer_location_denied">Pristup lokaciji je isključen za OpenCode. Uključi ga u postavkama.</string>
+    <string name="composer_location_denied">Pristup lokaciji je isključen za Redcode. Uključi ga u postavkama.</string>
     <string name="composer_location_unavailable">Nije moguće pronaći tvoju lokaciju.</string>
     <string name="composer_request_yes">Da</string>
     <string name="composer_request_no">Ne</string>

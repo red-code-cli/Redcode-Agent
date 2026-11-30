@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Lệnh hiển thị mã để quét hoặc liên kết để dán, dùng được trên mọi mạng.</string>
     <string name="settings_onboarding_other_ways_paste_link">Dán liên kết ghép cặp</string>
     <string name="settings_onboarding_other_ways_enter_address">Nhập địa chỉ máy chủ</string>
-    <string name="settings_onboarding_other_ways_install_header">Chưa có OpenCode?</string>
+    <string name="settings_onboarding_other_ways_install_header">Chưa có Redcode?</string>
     <string name="settings_onboarding_other_ways_install">Cách cài đặt khác</string>
     <string name="settings_onboarding_command_copy_description">Sao chép %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Mã ghép cặp OpenCode trên máy tính xách tay và camera điện thoại đang quét mã</string>
-    <string name="settings_onboarding_scene_story_description">Một người nói nhiệm vụ vào điện thoại, OpenCode thực hiện trên máy tính xách tay rồi chụp màn hình và gửi ảnh về điện thoại</string>
+    <string name="settings_onboarding_scene_pairing_description">Mã ghép cặp Redcode trên máy tính xách tay và camera điện thoại đang quét mã</string>
+    <string name="settings_onboarding_scene_story_description">Một người nói nhiệm vụ vào điện thoại, Redcode thực hiện trên máy tính xách tay rồi chụp màn hình và gửi ảnh về điện thoại</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Tài liệu</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Thêm yêu cầu tiếp, / để dùng lệnh, @ để thêm ngữ cảnh…</string>
     <string name="settings_onboarding_desktop_back_to_app">Quay lại ứng dụng</string>
     <string name="settings_onboarding_desktop_pairing_title">Ghép cặp</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Kết nối thiết bị khác với máy chủ OpenCode trên máy này.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Kết nối thiết bị khác với máy chủ Redcode trên máy này.</string>
     <string name="settings_onboarding_desktop_pair_device">Ghép cặp thiết bị</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Quét mã bằng ứng dụng OpenCode trên thiết bị khác hoặc sao chép liên kết.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Quét mã bằng ứng dụng Redcode trên thiết bị khác hoặc sao chép liên kết.</string>
     <string name="settings_onboarding_desktop_copy_link">Sao chép liên kết</string>
     <string name="settings_onboarding_desktop_pair_expires">Hết hạn sau 4:52 · Mã mới</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Mới</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nở mọi nơi.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode ở mọi nơi.</string>
+    <string name="settings_onboarding_headline">Redcode\nở mọi nơi.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode ở mọi nơi.</string>
     <string name="settings_onboarding_subhead">Bắt đầu nhiệm vụ, trả lời câu hỏi và xem lại thay đổi ngay cả khi không ngồi ở bàn.</string>
-    <string name="settings_onboarding_instruction">Trên máy tính, mở OpenCode rồi vào Cài đặt → Ghép cặp.</string>
+    <string name="settings_onboarding_instruction">Trên máy tính, mở Redcode rồi vào Cài đặt → Ghép cặp.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Thêm nút tải xuống cho Android rồi cho tôi xem</string>

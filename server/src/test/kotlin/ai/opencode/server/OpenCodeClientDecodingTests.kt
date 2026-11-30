@@ -787,7 +787,7 @@ class OpenCodeClientDecodingTests {
         for ((route, reply, message) in listOf(
             Triple("GET /api/form", Reply.status(401), "The server rejected these credentials."),
             Triple("GET /api/form", Reply.status(500), "The server returned HTTP 500."),
-            Triple("GET /api/form", Reply.Json(200, """{"data":[{"id":"frm_bad"}]}"""), "The server response does not match the current OpenCode V2 contract."),
+            Triple("GET /api/form", Reply.Json(200, """{"data":[{"id":"frm_bad"}]}"""), "The server response does not match the current Redcode V2 contract."),
             Triple("GET /api/permission/request", Reply.status(404), "The server returned HTTP 404."),
         )) {
             val fixture = pendingRequestsFixture(mapOf(route to reply))

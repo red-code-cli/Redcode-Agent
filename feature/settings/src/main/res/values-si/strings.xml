@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">සියල්ල</string>
     <string name="settings_notifications_level_attention">මගේ අවධානය අවශ්‍ය විට පමණි</string>
     <string name="settings_notifications_off_footer">සැසියක් අවසන් වූ විට, ප්‍රශ්නයක් ඇසූ විට හෝ අවසරය අවශ්‍ය වූ විට දැනුම්දීමක් ලබාගන්න.</string>
-    <string name="settings_notifications_blocked_footer">Android සැකසීම් තුළ OpenCode සඳහා දැනුම්දීම් අක්‍රිය කර ඇත.</string>
-    <string name="settings_notifications_unsupported_footer">මෙම සේවාදායකය දැනුම්දීම්වලට සහය නොදක්වයි. ඔබේ පරිගණකයේ OpenCode යාවත්කාලීන කරන්න.</string>
+    <string name="settings_notifications_blocked_footer">Android සැකසීම් තුළ Redcode සඳහා දැනුම්දීම් අක්‍රිය කර ඇත.</string>
+    <string name="settings_notifications_unsupported_footer">මෙම සේවාදායකය දැනුම්දීම්වලට සහය නොදක්වයි. ඔබේ පරිගණකයේ Redcode යාවත්කාලීන කරන්න.</string>
     <string name="settings_notifications_open_android_settings">Android සැකසුම් විවෘත කරන්න</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">වැඩ පවරන්නා</string>
     <string name="settings_delegator_other_server_note">“%1$s” ඇත්තේ වෙනත් සේවාදායකයකයි. මෙම සේවාදායකයෙන් එකක් තෝරන්න, නැත්නම් සේවාදායකය මාරු කරන්න.</string>
-    <string name="settings_delegator_mode_footer">යෙදුමට ඇතුළත් විකල්පය සැසියක් නොමැතිව OpenAI මත ක්‍රියාත්මක වේ. OpenCode සැසිය ඔබේ සේවාදායකයේ සැසියක් තුළ ක්‍රියාත්මක වේ.</string>
+    <string name="settings_delegator_mode_footer">යෙදුමට ඇතුළත් විකල්පය සැසියක් නොමැතිව OpenAI මත ක්‍රියාත්මක වේ. Redcode සැසිය ඔබේ සේවාදායකයේ සැසියක් තුළ ක්‍රියාත්මක වේ.</string>
     <string name="settings_delegator_built_in">යෙදුමට ඇතුළත්</string>
-    <string name="settings_delegator_opencode_session">OpenCode සැසිය</string>
+    <string name="settings_delegator_opencode_session">Redcode සැසිය</string>
     <string name="settings_delegator_target_header">භාවිත කරන සැසිය</string>
     <string name="settings_delegator_target_footer">ස්වයංක්‍රීය තේරීම මෙම සේවාදායකයේ “Voice” සැසියක් භාවිත කරයි. බලන සැසිය තේරුවොත් තිරයේ ඇති සැසිය භාවිත කරයි.</string>
     <string name="settings_delegator_automatic">ස්වයංක්‍රීය</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">පසුරු පුවරුවේ යුගල කිරීමේ සබැඳියක් නැත. opencode pair පෙන්වන සබැඳිය පිටපත් කර නැවත උත්සාහ කරන්න.</string>
     <string name="settings_pairing_point_camera">කැමරාව QR කේතය වෙත යොමු කරන්න</string>
     <string name="settings_pairing_paste_link">යුගල කිරීමේ සබැඳිය අලවන්න</string>
-    <string name="settings_pairing_computer_hint">ඔබේ පරිගණකයේ OpenCode හි සැකසීම් → යුගල කිරීම විවෘත කරන්න, නැතහොත් පර්යන්තයක %1$s ධාවනය කරන්න.</string>
+    <string name="settings_pairing_computer_hint">ඔබේ පරිගණකයේ Redcode හි සැකසීම් → යුගල කිරීම විවෘත කරන්න, නැතහොත් පර්යන්තයක %1$s ධාවනය කරන්න.</string>
 </resources>

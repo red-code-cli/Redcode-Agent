@@ -301,7 +301,7 @@ class VoiceScreenshotClient(
                 noWindow -> "Couldn’t take a screenshot: the app has no window on screen."
                 background -> "Couldn’t take a screenshot: the app isn’t in the foreground."
                 credentials -> "Couldn’t take a screenshot: a password or pairing screen is showing."
-                severalWindows -> "Couldn’t take a screenshot: more than one OpenCode window is open."
+                severalWindows -> "Couldn’t take a screenshot: more than one Redcode window is open."
                 tooLarge -> "Couldn’t take a screenshot: the image came out too large."
             }
     }

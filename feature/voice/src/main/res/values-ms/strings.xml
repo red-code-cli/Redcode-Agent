@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Panggilan</string>
-    <string name="voice_notification_channel_description">Panggilan OpenCode yang sedang berlangsung</string>
+    <string name="voice_notification_channel_description">Panggilan Redcode yang sedang berlangsung</string>
     <string name="voice_notification_connecting">Menyambung…</string>
     <string name="voice_notification_reconnecting">Menyambung semula…</string>
     <string name="voice_notification_call_ended">Panggilan tamat</string>
@@ -95,7 +95,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Sedia</string>
     <string name="voice_provider_state_no_key">Tiada kunci</string>
-    <string name="voice_provider_state_needs_update">Kemas kini OpenCode</string>
+    <string name="voice_provider_state_needs_update">Kemas kini Redcode</string>
     <string name="voice_provider_state_offline">Luar talian</string>
     <string name="voice_provider_place_phone">Telefon ini</string>
     <string name="voice_provider_brand_openai_account">Akaun OpenAI anda</string>
@@ -108,14 +108,14 @@
     <string name="voice_key_source_server_row_title">Kunci pada pelayan anda</string>
     <string name="voice_key_source_phone_footer">Panggilan menggunakan kunci OpenAI atau xAI anda sendiri.</string>
     <string name="voice_key_source_server_footer">Panggilan menggunakan kunci %1$s pada pelayan anda.</string>
-    <string name="voice_key_source_opencode_footer">Caj panggilan dibilkan kepada ruang kerja OpenCode Console anda.</string>
+    <string name="voice_key_source_opencode_footer">Caj panggilan dibilkan kepada ruang kerja Redcode Console anda.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Sediakan pada telefon ini</string>
     <string name="voice_fix_choose_provider">Pilih penyedia</string>
-    <string name="voice_fix_update_opencode">Kemas kini OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s memerlukan OpenCode yang lebih baharu untuk panggilan suara.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Pelayan anda memerlukan OpenCode yang lebih baharu untuk panggilan suara.</string>
+    <string name="voice_fix_update_opencode">Kemas kini Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s memerlukan Redcode yang lebih baharu untuk panggilan suara.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Pelayan anda memerlukan Redcode yang lebih baharu untuk panggilan suara.</string>
     <string name="voice_diagnosis_no_key">%1$s tiada kunci untuk panggilan suara.</string>
     <string name="voice_diagnosis_your_server_no_key">Pelayan anda tiada kunci untuk panggilan suara.</string>
     <string name="voice_diagnosis_unreachable">Tidak dapat menghubungi %1$s.</string>
@@ -129,7 +129,7 @@
     <string name="voice_error_microphone_denied">Benarkan akses mikrofon dalam Tetapan untuk berbual dengan sesi anda.</string>
     <string name="voice_error_audio_format_unavailable">Format perkakasan audio tidak disokong.</string>
     <string name="voice_error_audio_engine_rejected">Tidak dapat memulakan audio panggilan. Cuba lagi sebentar nanti.</string>
-    <string name="voice_error_server_unsupported">Pelayan ini memerlukan OpenCode yang lebih baharu untuk panggilan suara</string>
+    <string name="voice_error_server_unsupported">Pelayan ini memerlukan Redcode yang lebih baharu untuk panggilan suara</string>
     <string name="voice_error_invalid_server_url">Tidak dapat memulakan suara: Masukkan URL pelayan HTTP atau HTTPS yang sah.</string>
     <string name="voice_error_invalid_response">Tidak dapat memulakan suara: Pelayan memberikan maklum balas yang tidak sah.</string>
     <string name="voice_error_start_voice_detail">Tidak dapat memulakan suara: %1$s</string>
@@ -175,8 +175,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Sesi</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live menyerahkan tugas terus kepada sesi pada skrin. Pilih penyedia suara OpenAI untuk menggunakan sesi OpenCode.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s menyerahkan tugas terus kepada sesi pada skrin. Tukar model suara kepada GPT-Live untuk menggunakan sesi OpenCode.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live menyerahkan tugas terus kepada sesi pada skrin. Pilih penyedia suara OpenAI untuk menggunakan sesi Redcode.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s menyerahkan tugas terus kepada sesi pada skrin. Tukar model suara kepada GPT-Live untuk menggunakan sesi Redcode.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>

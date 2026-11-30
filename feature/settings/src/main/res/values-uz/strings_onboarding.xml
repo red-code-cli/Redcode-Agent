@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Skanerlash uchun kod yoki joylashtirish uchun havola ko‘rsatiladi. Istalgan tarmoqda ishlaydi.</string>
     <string name="settings_onboarding_other_ways_paste_link">Juftlash havolasini joylashtirish</string>
     <string name="settings_onboarding_other_ways_enter_address">Server manzilini kiritish</string>
-    <string name="settings_onboarding_other_ways_install_header">Hali OpenCode yo‘qmi?</string>
+    <string name="settings_onboarding_other_ways_install_header">Hali Redcode yo‘qmi?</string>
     <string name="settings_onboarding_other_ways_install">O‘rnatishning boshqa usullari</string>
     <string name="settings_onboarding_command_copy_description">%1$s ni nusxalash</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Noutbukda OpenCode juftlash kodi, telefon kamerasi uni skanerlamoqda</string>
-    <string name="settings_onboarding_scene_story_description">Kimdir telefonda vazifani aytmoqda, OpenCode uni noutbukda bajarib, ekran tasvirini olmoqda va tasvir telefonga qaytmoqda</string>
+    <string name="settings_onboarding_scene_pairing_description">Noutbukda Redcode juftlash kodi, telefon kamerasi uni skanerlamoqda</string>
+    <string name="settings_onboarding_scene_story_description">Kimdir telefonda vazifani aytmoqda, Redcode uni noutbukda bajarib, ekran tasvirini olmoqda va tasvir telefonga qaytmoqda</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Hujjatlar</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Qo‘shimcha yozing, buyruqlar uchun /, kontekst uchun @…</string>
     <string name="settings_onboarding_desktop_back_to_app">Ilovaga qaytish</string>
     <string name="settings_onboarding_desktop_pairing_title">Juftlanmoqda</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Boshqa qurilmani bu kompyuterdagi OpenCode serveriga ulang.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Boshqa qurilmani bu kompyuterdagi Redcode serveriga ulang.</string>
     <string name="settings_onboarding_desktop_pair_device">Qurilmani juftlash</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Kodni boshqa qurilmadagi OpenCode ilovasida skanerlang yoki havolani nusxalang.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Kodni boshqa qurilmadagi Redcode ilovasida skanerlang yoki havolani nusxalang.</string>
     <string name="settings_onboarding_desktop_copy_link">Havolani nusxalash</string>
     <string name="settings_onboarding_desktop_pair_expires">4:52 dan so‘ng eskiradi · Yangi kod</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Yangi</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nhamma joyda.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode hamma joyda.</string>
+    <string name="settings_onboarding_headline">Redcode\nhamma joyda.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode hamma joyda.</string>
     <string name="settings_onboarding_subhead">Kompyuterdan uzoqda ham vazifalarni boshlang, savollarga javob bering va o‘zgarishlarni ko‘rib chiqing.</string>
-    <string name="settings_onboarding_instruction">Kompyuterda OpenCode ilovasini oching va Sozlamalar → Juftlanmoqda bo‘limiga o‘ting.</string>
+    <string name="settings_onboarding_instruction">Kompyuterda Redcode ilovasini oching va Sozlamalar → Juftlanmoqda bo‘limiga o‘ting.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Android uchun yuklab olish tugmasini qo‘shib, menga ko‘rsat</string>

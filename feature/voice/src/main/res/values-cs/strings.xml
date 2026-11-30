@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Hovory</string>
-    <string name="voice_notification_channel_description">Probíhající hovory OpenCode</string>
+    <string name="voice_notification_channel_description">Probíhající hovory Redcode</string>
     <string name="voice_notification_connecting">Připojování…</string>
     <string name="voice_notification_reconnecting">Opětovné připojování…</string>
     <string name="voice_notification_call_ended">Hovor ukončen</string>
@@ -101,7 +101,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Připraveno</string>
     <string name="voice_provider_state_no_key">Chybí klíč</string>
-    <string name="voice_provider_state_needs_update">Aktualizovat OpenCode</string>
+    <string name="voice_provider_state_needs_update">Aktualizovat Redcode</string>
     <string name="voice_provider_state_offline">Bez připojení</string>
     <string name="voice_provider_place_phone">Tento telefon</string>
     <string name="voice_provider_brand_openai_account">Váš účet OpenAI</string>
@@ -114,14 +114,14 @@
     <string name="voice_key_source_server_row_title">Klíč na vašem serveru</string>
     <string name="voice_key_source_phone_footer">Hovory používají váš vlastní klíč OpenAI nebo xAI.</string>
     <string name="voice_key_source_server_footer">Hovory používají klíč %1$s z vašeho serveru.</string>
-    <string name="voice_key_source_opencode_footer">Hovory se účtují vašemu pracovnímu prostoru v OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Hovory se účtují vašemu pracovnímu prostoru v Redcode Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Nastavit na tomto telefonu</string>
     <string name="voice_fix_choose_provider">Vybrat poskytovatele</string>
-    <string name="voice_fix_update_opencode">Aktualizovat OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s potřebuje pro hlasové hovory novější verzi OpenCode.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Váš server potřebuje pro hlasové hovory novější verzi OpenCode.</string>
+    <string name="voice_fix_update_opencode">Aktualizovat Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s potřebuje pro hlasové hovory novější verzi Redcode.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Váš server potřebuje pro hlasové hovory novější verzi Redcode.</string>
     <string name="voice_diagnosis_no_key">%1$s nemá klíč pro hlasové hovory.</string>
     <string name="voice_diagnosis_your_server_no_key">Váš server nemá klíč pro hlasové hovory.</string>
     <string name="voice_diagnosis_unreachable">Nepodařilo se připojit k %1$s.</string>
@@ -135,7 +135,7 @@
     <string name="voice_error_microphone_denied">Chcete-li mluvit se svou relací, povolte v nastavení přístup k mikrofonu.</string>
     <string name="voice_error_audio_format_unavailable">Zvukový formát zařízení není podporován.</string>
     <string name="voice_error_audio_engine_rejected">Nepodařilo se spustit zvuk hovoru. Zkuste to za chvíli znovu.</string>
-    <string name="voice_error_server_unsupported">Tento server potřebuje pro hlasové hovory novější verzi OpenCode</string>
+    <string name="voice_error_server_unsupported">Tento server potřebuje pro hlasové hovory novější verzi Redcode</string>
     <string name="voice_error_invalid_server_url">Nepodařilo se spustit hlasový hovor: Zadejte platnou URL serveru s HTTP nebo HTTPS.</string>
     <string name="voice_error_invalid_response">Nepodařilo se spustit hlasový hovor: Server vrátil neplatnou odpověď.</string>
     <string name="voice_error_start_voice_detail">Nepodařilo se spustit hlasový hovor: %1$s</string>
@@ -181,8 +181,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Relace</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live předává úkoly přímo relaci na obrazovce. Chcete-li použít relaci OpenCode, vyberte OpenAI jako poskytovatele hlasu.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s předává úkoly přímo relaci na obrazovce. Chcete-li použít relaci OpenCode, změňte hlasový model na GPT-Live.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live předává úkoly přímo relaci na obrazovce. Chcete-li použít relaci Redcode, vyberte OpenAI jako poskytovatele hlasu.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s předává úkoly přímo relaci na obrazovce. Chcete-li použít relaci Redcode, změňte hlasový model na GPT-Live.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>

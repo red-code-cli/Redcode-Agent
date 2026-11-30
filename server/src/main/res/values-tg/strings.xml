@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · дубора кӯшиш кардан</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Ба сервери OpenCode пайваст шудан нашуд</string>
+    <string name="server_error_unreachable">Ба сервери Redcode пайваст шудан нашуд</string>
     <string name="server_error_folder_gone">Папка дигар вуҷуд надорад</string>
-    <string name="server_error_uploads_unsupported">Ин сервер замимаи файлҳоро дастгирӣ намекунад. OpenCode-ро дар компютератон навсозӣ кунед.</string>
-    <string name="server_error_archiving_unsupported">Ин сервер архивкуниро дастгирӣ намекунад. OpenCode-ро дар компютери худ навсозӣ кунед.</string>
+    <string name="server_error_uploads_unsupported">Ин сервер замимаи файлҳоро дастгирӣ намекунад. Redcode-ро дар компютератон навсозӣ кунед.</string>
+    <string name="server_error_archiving_unsupported">Ин сервер архивкуниро дастгирӣ намекунад. Redcode-ро дар компютери худ навсозӣ кунед.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode барои дастрасӣ ба дастгоҳҳои шабакаи маҳаллии шумо иҷозат надорад. Дар танзимотҳо «Дастгоҳҳои наздик»-ро барои OpenCode фаъол кунед ва аз нав кӯшиш кунед.</string>
+    <string name="server_local_network_denied">Redcode барои дастрасӣ ба дастгоҳҳои шабакаи маҳаллии шумо иҷозат надорад. Дар танзимотҳо «Дастгоҳҳои наздик»-ро барои Redcode фаъол кунед ва аз нав кӯшиш кунед.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Сессияи беном</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Муҳлати ин рамзи ҷуфткунӣ гузаштааст ё он аллакай истифода шудааст. `opencode pair --remote`-ро аз нав иҷро кунед.</string>
-    <string name="server_error_pairing_unsupported">Ин сервер истинодҳои ҷуфткуниро дастгирӣ намекунад. OpenCode-ро дар компютери худ навсозӣ кунед ё серверро дастӣ ворид кунед.</string>
+    <string name="server_error_pairing_unsupported">Ин сервер истинодҳои ҷуфткуниро дастгирӣ намекунад. Redcode-ро дар компютери худ навсозӣ кунед ё серверро дастӣ ворид кунед.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">URL-и дурусти HTTP ё HTTPS-и серверро ворид кунед.</string>

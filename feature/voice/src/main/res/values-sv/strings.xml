@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Samtal</string>
-    <string name="voice_notification_channel_description">Pågående OpenCode-samtal</string>
+    <string name="voice_notification_channel_description">Pågående Redcode-samtal</string>
     <string name="voice_notification_connecting">Ansluter…</string>
     <string name="voice_notification_reconnecting">Återansluter…</string>
     <string name="voice_notification_call_ended">Samtalet avslutades</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Redo</string>
     <string name="voice_provider_state_no_key">Ingen nyckel</string>
-    <string name="voice_provider_state_needs_update">Uppdatera OpenCode</string>
+    <string name="voice_provider_state_needs_update">Uppdatera Redcode</string>
     <string name="voice_provider_state_offline">Offline</string>
     <string name="voice_provider_place_phone">Den här telefonen</string>
     <string name="voice_provider_brand_openai_account">Ditt OpenAI-konto</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">Nyckel på din server</string>
     <string name="voice_key_source_phone_footer">Samtal använder din egen OpenAI- eller xAI-nyckel.</string>
     <string name="voice_key_source_server_footer">Samtal använder din servers %1$s-nyckel.</string>
-    <string name="voice_key_source_opencode_footer">Samtal debiteras din arbetsyta i OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Samtal debiteras din arbetsyta i Redcode Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Konfigurera på den här telefonen</string>
     <string name="voice_fix_choose_provider">Välj leverantör</string>
-    <string name="voice_fix_update_opencode">Uppdatera OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s behöver en nyare version av OpenCode för röstsamtal.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Din server behöver en nyare version av OpenCode för röstsamtal.</string>
+    <string name="voice_fix_update_opencode">Uppdatera Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s behöver en nyare version av Redcode för röstsamtal.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Din server behöver en nyare version av Redcode för röstsamtal.</string>
     <string name="voice_diagnosis_no_key">%1$s saknar en nyckel för röstsamtal.</string>
     <string name="voice_diagnosis_your_server_no_key">Din server saknar en nyckel för röstsamtal.</string>
     <string name="voice_diagnosis_unreachable">Kunde inte nå %1$s.</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">Tillåt mikrofonåtkomst i inställningarna för att prata med din session.</string>
     <string name="voice_error_audio_format_unavailable">Ljudenhetens format stöds inte.</string>
     <string name="voice_error_audio_engine_rejected">Kunde inte starta samtalsljudet. Försök igen om en stund.</string>
-    <string name="voice_error_server_unsupported">Den här servern behöver en nyare version av OpenCode för röstsamtal</string>
+    <string name="voice_error_server_unsupported">Den här servern behöver en nyare version av Redcode för röstsamtal</string>
     <string name="voice_error_invalid_server_url">Kunde inte starta röstsamtal: Ange en giltig HTTP- eller HTTPS-URL till servern.</string>
     <string name="voice_error_invalid_response">Kunde inte starta röstsamtal: Servern gav ett ogiltigt svar.</string>
     <string name="voice_error_start_voice_detail">Kunde inte starta röstsamtal: %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Session</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live delegerar direkt till sessionen på skärmen. Välj OpenAI som röstleverantör för att använda en OpenCode-session.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s delegerar direkt till sessionen på skärmen. Byt röstmodell till GPT-Live för att använda en OpenCode-session.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live delegerar direkt till sessionen på skärmen. Välj OpenAI som röstleverantör för att använda en Redcode-session.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s delegerar direkt till sessionen på skärmen. Byt röstmodell till GPT-Live för att använda en Redcode-session.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>

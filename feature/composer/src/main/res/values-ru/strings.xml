@@ -112,7 +112,7 @@
     <string name="composer_model_no_results_message">Проверьте написание или измените запрос.</string>
     <string name="composer_model_load_failed_title">Не удалось загрузить модели</string>
     <string name="composer_model_empty_title">Нет моделей</string>
-    <string name="composer_model_empty_message">Подключите провайдера в OpenCode на компьютере и попробуйте снова.</string>
+    <string name="composer_model_empty_message">Подключите провайдера в Redcode на компьютере и попробуйте снова.</string>
     <string name="composer_model_unfavorite">Из избранного</string>
     <string name="composer_model_favorite">В избранное</string>
     <string name="composer_model_choose_description">Выбрать модель</string>
@@ -185,7 +185,7 @@
     <string name="composer_photo_viewer_image_label">Вложенное изображение %1$d из %2$d</string>
     <string name="composer_photo_viewer_image_format">Изображение</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Доступ к микрофону для OpenCode отключён. Включите его в настройках.</string>
+    <string name="composer_dictation_microphone_denied">Доступ к микрофону для Redcode отключён. Включите его в настройках.</string>
     <string name="composer_dictation_locale_unsupported">Диктовка пока недоступна для вашего языка.</string>
     <string name="composer_dictation_audio_unavailable">Не удалось начать запись для диктовки.</string>
     <string name="composer_dictation_recognizer_failed">Не удалось распознать диктовку (ошибка %1$d)</string>
@@ -204,7 +204,7 @@
     <string name="composer_request_reason_description">Причина</string>
     <string name="composer_request_failed">Запрос не выполнен</string>
     <!-- Location -->
-    <string name="composer_location_denied">Доступ к местоположению для OpenCode отключён. Включите его в настройках.</string>
+    <string name="composer_location_denied">Доступ к местоположению для Redcode отключён. Включите его в настройках.</string>
     <string name="composer_location_unavailable">Не удалось определить ваше местоположение.</string>
     <string name="composer_request_yes">Да</string>
     <string name="composer_request_no">Нет</string>

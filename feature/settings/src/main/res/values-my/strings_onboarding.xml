@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">စကင်ဖတ်ရန် ကုဒ် သို့မဟုတ် ကူးထည့်ရန် လင့်ခ်ကို ပြပေးပြီး မည်သည့်ကွန်ရက်မှမဆို ချိတ်ဆက်နိုင်သည်။</string>
     <string name="settings_onboarding_other_ways_paste_link">တွဲချိတ်လင့်ခ်ကို ကူးထည့်ပါ</string>
     <string name="settings_onboarding_other_ways_enter_address">ဆာဗာလိပ်စာ ရိုက်ထည့်ပါ</string>
-    <string name="settings_onboarding_other_ways_install_header">OpenCode မရှိသေးဘူးလား</string>
+    <string name="settings_onboarding_other_ways_install_header">Redcode မရှိသေးဘူးလား</string>
     <string name="settings_onboarding_other_ways_install">အခြား ထည့်သွင်းနည်းများ</string>
     <string name="settings_onboarding_command_copy_description">%1$s ကို ကူးယူပါ</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">လက်ပ်တော့ပေါ်ရှိ OpenCode တွဲချိတ်ကုဒ်ကို ဖုန်းကင်မရာဖြင့် စကင်ဖတ်နေသည်</string>
-    <string name="settings_onboarding_scene_story_description">ဖုန်းတွင် လုပ်ဆောင်စရာတစ်ခုကို အသံဖြင့် ပြောခိုင်းပြီး OpenCode က လက်ပ်တော့တွင် လုပ်ဆောင်ကာ ဖန်သားပြင်ပုံရိုက်၍ ဖုန်းသို့ ပြန်ပို့ပေးသည်</string>
+    <string name="settings_onboarding_scene_pairing_description">လက်ပ်တော့ပေါ်ရှိ Redcode တွဲချိတ်ကုဒ်ကို ဖုန်းကင်မရာဖြင့် စကင်ဖတ်နေသည်</string>
+    <string name="settings_onboarding_scene_story_description">ဖုန်းတွင် လုပ်ဆောင်စရာတစ်ခုကို အသံဖြင့် ပြောခိုင်းပြီး Redcode က လက်ပ်တော့တွင် လုပ်ဆောင်ကာ ဖန်သားပြင်ပုံရိုက်၍ ဖုန်းသို့ ပြန်ပို့ပေးသည်</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">လမ်းညွှန်</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">ဆက်ပြောပါ၊ အမိန့်များအတွက် /၊ ဆက်စပ်အကြောင်းအရာအတွက် @…</string>
     <string name="settings_onboarding_desktop_back_to_app">အက်ပ်သို့ ပြန်သွားပါ</string>
     <string name="settings_onboarding_desktop_pairing_title">တွဲချိတ်နေသည်</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">အခြားစက်တစ်ခုကို ဤစက်၏ OpenCode ဆာဗာနှင့် ချိတ်ဆက်ပါ။</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">အခြားစက်တစ်ခုကို ဤစက်၏ Redcode ဆာဗာနှင့် ချိတ်ဆက်ပါ။</string>
     <string name="settings_onboarding_desktop_pair_device">စက်တစ်ခုကို တွဲချိတ်ပါ</string>
-    <string name="settings_onboarding_desktop_pair_device_message">အခြားစက်ရှိ OpenCode အက်ပ်ဖြင့် ကုဒ်ကို စကင်ဖတ်ပါ သို့မဟုတ် လင့်ခ်ကို ကူးယူပါ။</string>
+    <string name="settings_onboarding_desktop_pair_device_message">အခြားစက်ရှိ Redcode အက်ပ်ဖြင့် ကုဒ်ကို စကင်ဖတ်ပါ သို့မဟုတ် လင့်ခ်ကို ကူးယူပါ။</string>
     <string name="settings_onboarding_desktop_copy_link">လင့်ခ်ကို ကူးယူပါ။</string>
     <string name="settings_onboarding_desktop_pair_expires">4:52 အကြာတွင် သက်တမ်းကုန်မည် · ကုဒ်အသစ်</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">အသစ်</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nနေရာမရွေး။</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode နေရာမရွေး။</string>
+    <string name="settings_onboarding_headline">Redcode\nနေရာမရွေး။</string>
+    <string name="settings_onboarding_headline_spoken">Redcode နေရာမရွေး။</string>
     <string name="settings_onboarding_subhead">စားပွဲမှာ မရှိချိန်လည်း လုပ်ဆောင်စရာများ စတင်ပါ၊ မေးခွန်းများ ဖြေပါ၊ အပြောင်းအလဲများ ပြန်လည်သုံးသပ်ပါ။</string>
-    <string name="settings_onboarding_instruction">ကွန်ပျူတာတွင် OpenCode ကိုဖွင့်ပြီး ဆက်တင်များ → တွဲချိတ်နေသည် သို့ သွားပါ။</string>
+    <string name="settings_onboarding_instruction">ကွန်ပျူတာတွင် Redcode ကိုဖွင့်ပြီး ဆက်တင်များ → တွဲချိတ်နေသည် သို့ သွားပါ။</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Android ဒေါင်းလုဒ်ခလုတ်တစ်ခု ထည့်ပြီး ပြပေးပါ</string>

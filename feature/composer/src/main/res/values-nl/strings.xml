@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Controleer de spelling of zoek iets anders.</string>
     <string name="composer_model_load_failed_title">Modellen laden mislukt</string>
     <string name="composer_model_empty_title">Geen modellen</string>
-    <string name="composer_model_empty_message">Verbind een aanbieder in OpenCode op je computer en probeer het opnieuw.</string>
+    <string name="composer_model_empty_message">Verbind een aanbieder in Redcode op je computer en probeer het opnieuw.</string>
     <string name="composer_model_unfavorite">Favoriet verwijderen</string>
     <string name="composer_model_favorite">Favoriet maken</string>
     <string name="composer_model_choose_description">Model kiezen</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">Afbeeldingsbijlage %1$d van %2$d</string>
     <string name="composer_photo_viewer_image_format">Afbeelding</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Microfoontoegang staat uit voor OpenCode. Schakel deze in via Instellingen.</string>
+    <string name="composer_dictation_microphone_denied">Microfoontoegang staat uit voor Redcode. Schakel deze in via Instellingen.</string>
     <string name="composer_dictation_locale_unsupported">Dicteren is nog niet beschikbaar voor je taal.</string>
     <string name="composer_dictation_audio_unavailable">Dicteren kon geen audiosessie starten.</string>
     <string name="composer_dictation_recognizer_failed">Dicteren omzetten naar tekst mislukt (fout %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Reden</string>
     <string name="composer_request_failed">Verzoek mislukt</string>
     <!-- Location -->
-    <string name="composer_location_denied">Locatietoegang staat uit voor OpenCode. Schakel deze in via Instellingen.</string>
+    <string name="composer_location_denied">Locatietoegang staat uit voor Redcode. Schakel deze in via Instellingen.</string>
     <string name="composer_location_unavailable">Je locatie vinden mislukt.</string>
     <string name="composer_request_yes">Ja</string>
     <string name="composer_request_no">Nee</string>

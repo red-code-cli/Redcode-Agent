@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Hər şey</string>
     <string name="settings_notifications_level_attention">Yalnız mənə ehtiyac olanda</string>
     <string name="settings_notifications_off_footer">Sessiya bitəndə, sual verəndə və ya icazə lazım olanda bildiriş alın.</string>
-    <string name="settings_notifications_blocked_footer">Android tənzimləmələrində OpenCode üçün bildirişlər söndürülüb.</string>
-    <string name="settings_notifications_unsupported_footer">Bu server bildirişləri dəstəkləmir. Kompüterinizdə OpenCode-u yeniləyin.</string>
+    <string name="settings_notifications_blocked_footer">Android tənzimləmələrində Redcode üçün bildirişlər söndürülüb.</string>
+    <string name="settings_notifications_unsupported_footer">Bu server bildirişləri dəstəkləmir. Kompüterinizdə Redcode-u yeniləyin.</string>
     <string name="settings_notifications_open_android_settings">Android tənzimləmələrini aç</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Həvaləçi</string>
     <string name="settings_delegator_other_server_note">“%1$s” başqa serverdədir. Bu serverdən birini seçin və ya serveri dəyişin.</string>
-    <string name="settings_delegator_mode_footer">Daxili rejim OpenAI üzərində sessiyasız işləyir. OpenCode sessiyası isə serverinizdəki sessiyada işləyir.</string>
+    <string name="settings_delegator_mode_footer">Daxili rejim OpenAI üzərində sessiyasız işləyir. Redcode sessiyası isə serverinizdəki sessiyada işləyir.</string>
     <string name="settings_delegator_built_in">Daxili</string>
-    <string name="settings_delegator_opencode_session">OpenCode sessiyası</string>
+    <string name="settings_delegator_opencode_session">Redcode sessiyası</string>
     <string name="settings_delegator_target_header">Hədəf sessiya</string>
     <string name="settings_delegator_target_footer">Avtomatik seçim bu serverdəki “Voice” sessiyasından istifadə edir. Baxılan sessiya seçimi ekrandakı sessiyadan istifadə edir.</string>
     <string name="settings_delegator_automatic">Avtomatik</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Buferdə cütləşdirmə linki yoxdur. opencode pair əmrinin göstərdiyi linki kopyalayıb yenidən cəhd edin.</string>
     <string name="settings_pairing_point_camera">Kameranı QR koda yönəldin</string>
     <string name="settings_pairing_paste_link">Cütləşdirmə linkini yapışdır</string>
-    <string name="settings_pairing_computer_hint">Kompüterinizdə OpenCode tətbiqində Tənzimləmələr → Cütləşdirmə bölməsini açın və ya terminalda %1$s əmrini işlədin.</string>
+    <string name="settings_pairing_computer_hint">Kompüterinizdə Redcode tətbiqində Tənzimləmələr → Cütləşdirmə bölməsini açın və ya terminalda %1$s əmrini işlədin.</string>
 </resources>

@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · qayta urinish</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode serveriga ulanib bo‘lmadi</string>
+    <string name="server_error_unreachable">Redcode serveriga ulanib bo‘lmadi</string>
     <string name="server_error_folder_gone">Jild endi mavjud emas</string>
-    <string name="server_error_uploads_unsupported">Bu server fayl biriktirishni qo‘llamaydi. Kompyuteringizdagi OpenCode ilovasini yangilang.</string>
-    <string name="server_error_archiving_unsupported">Bu server arxivlashni qo‘llab-quvvatlamaydi. Kompyuteringizda OpenCode’ni yangilang.</string>
+    <string name="server_error_uploads_unsupported">Bu server fayl biriktirishni qo‘llamaydi. Kompyuteringizdagi Redcode ilovasini yangilang.</string>
+    <string name="server_error_archiving_unsupported">Bu server arxivlashni qo‘llab-quvvatlamaydi. Kompyuteringizda Redcode’ni yangilang.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode mahalliy tarmog‘ingizdagi qurilmalarga ulanishga ruxsati yo‘q. Sozlamalarda OpenCode uchun Yaqin-atrofdagi qurilmalar ruxsatini yoqing va qayta urinib ko‘ring.</string>
+    <string name="server_local_network_denied">Redcode mahalliy tarmog‘ingizdagi qurilmalarga ulanishga ruxsati yo‘q. Sozlamalarda Redcode uchun Yaqin-atrofdagi qurilmalar ruxsatini yoqing va qayta urinib ko‘ring.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Nomsiz sessiya</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Bu ulash kodining muddati tugagan yoki u allaqachon ishlatilgan. `opencode pair --remote` buyrug‘ini qayta ishga tushiring.</string>
-    <string name="server_error_pairing_unsupported">Bu server ulash havolalarini qo‘llamaydi. Kompyuteringizdagi OpenCode ilovasini yangilang yoki serverni qo‘lda kiriting.</string>
+    <string name="server_error_pairing_unsupported">Bu server ulash havolalarini qo‘llamaydi. Kompyuteringizdagi Redcode ilovasini yangilang yoki serverni qo‘lda kiriting.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Serverning yaroqli HTTP yoki HTTPS URL manzilini kiriting.</string>

@@ -5,7 +5,7 @@
     <string name="system_open_session">開啟工作階段</string>
     <string name="widget_start_call_description">在你選擇或上次檢視的工作階段中開始語音通話。</string>
     <string name="widget_open_session_description">開啟你選擇的工作階段。</string>
-    <string name="widget_new_session_description">開啟新的 OpenCode 工作階段。</string>
+    <string name="widget_new_session_description">開啟新的 Redcode 工作階段。</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">已選取</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">工作階段</string>
     <string name="system_project_type_name">專案</string>
-    <string name="system_intent_open_session_description">在 OpenCode 中開啟工作階段。</string>
-    <string name="system_intent_new_session_description">在 OpenCode 中開始新的工作階段。</string>
+    <string name="system_intent_open_session_description">在 Redcode 中開啟工作階段。</string>
+    <string name="system_intent_new_session_description">在 Redcode 中開始新的工作階段。</string>
     <string name="system_intent_start_voice_call_title">開始語音通話</string>
-    <string name="system_intent_start_voice_call_description">在工作階段中與 OpenCode 開始語音通話。未指定工作階段時，會使用上次檢視的工作階段。</string>
+    <string name="system_intent_start_voice_call_description">在工作階段中與 Redcode 開始語音通話。未指定工作階段時，會使用上次檢視的工作階段。</string>
     <string name="system_intent_background_call_title">在背景開始語音通話</string>
-    <string name="system_intent_background_call_description">不開啟應用程式，直接與 OpenCode 開始語音通話。通話會顯示在狀態列和鎖定畫面上。</string>
+    <string name="system_intent_background_call_description">不開啟應用程式，直接與 Redcode 開始語音通話。通話會顯示在狀態列和鎖定畫面上。</string>
     <string name="system_delivery_type_name">傳送方式</string>
     <string name="system_delivery_steer">引導</string>
     <string name="system_delivery_queue">排入佇列</string>
-    <string name="system_ask_title">詢問 OpenCode</string>
-    <string name="system_ask_description">不開啟應用程式，直接傳送訊息至 OpenCode 工作階段。</string>
+    <string name="system_ask_title">詢問 Redcode</string>
+    <string name="system_ask_description">不開啟應用程式，直接傳送訊息至 Redcode 工作階段。</string>
     <string name="system_ask_message_title">訊息</string>
-    <string name="system_ask_message_placeholder">想讓 OpenCode 做什麼？</string>
+    <string name="system_ask_message_placeholder">想讓 Redcode 做什麼？</string>
     <string name="system_ask_session_title">工作階段</string>
     <string name="system_ask_started_new_session">已在 %1$s 中開始新的工作階段</string>
     <string name="system_ask_queued_for">已加入「%1$s」的佇列</string>
     <string name="system_ask_sent_to">已傳送至「%1$s」</string>
     <string name="system_ask_your_session">你的工作階段</string>
-    <string name="system_ask_no_server">請先開啟 OpenCode 並連線至伺服器。</string>
-    <string name="system_ask_no_project">請先開啟 OpenCode 並開始工作階段。</string>
+    <string name="system_ask_no_server">請先開啟 Redcode 並連線至伺服器。</string>
+    <string name="system_ask_no_project">請先開啟 Redcode 並開始工作階段。</string>
     <string name="system_ask_empty_message">沒有可傳送的內容。</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">無法傳送至 OpenCode。%1$s</string>
+    <string name="system_ask_send_failed">無法傳送至 Redcode。%1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">已靜音</string>
@@ -133,11 +133,11 @@
     <string name="system_push_action_reply">回覆</string>
     <string name="system_push_action_open">開啟</string>
     <string name="system_push_hint_answer">輸入你自己的答案</string>
-    <string name="system_push_hint_reply">回覆 OpenCode</string>
+    <string name="system_push_hint_reply">回覆 Redcode</string>
     <string name="system_push_send_failed">無法傳送。點一下以開啟工作階段。</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">點一下以在 OpenCode 中繼續</string>
+    <string name="system_share_continue_notification_body">點一下以在 Redcode 中繼續</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">你的伺服器</string>
@@ -150,7 +150,7 @@
     <string name="system_share_problem_uploads_unsupported">無法將檔案上傳至 %1$s</string>
     <string name="system_share_problem_sign_in">無法登入 %1$s</string>
     <string name="system_share_problem_send">無法傳送至 %1$s</string>
-    <string name="system_share_problem_no_credentials">請先開啟一次 OpenCode，才能從這裡傳送</string>
+    <string name="system_share_problem_no_credentials">請先開啟一次 Redcode，才能從這裡傳送</string>
     <plurals name="system_share_image_count">
         <item quantity="other">%d 張圖片</item>
     </plurals>
@@ -163,12 +163,12 @@
     <plurals name="system_share_files_skipped">
         <item quantity="other">%d 個檔案無法新增</item>
     </plurals>
-    <string name="system_share_save_failed_title">無法為 OpenCode 儲存</string>
-    <string name="system_share_continue_description">在 OpenCode 中繼續</string>
+    <string name="system_share_save_failed_title">無法為 Redcode 儲存</string>
+    <string name="system_share_continue_description">在 Redcode 中繼續</string>
     <string name="system_share_no_server_title">請先連線至伺服器</string>
-    <string name="system_share_no_server_message">請開啟 OpenCode 並連線至你的電腦，再重新分享。</string>
+    <string name="system_share_no_server_message">請開啟 Redcode 並連線至你的電腦，再重新分享。</string>
     <string name="system_share_send_later">稍後傳送</string>
-    <string name="system_share_saved_continue">已儲存。請開啟 OpenCode 以繼續</string>
+    <string name="system_share_saved_continue">已儲存。請開啟 Redcode 以繼續</string>
     <string name="system_share_loading_description">正在載入分享的項目</string>
     <string name="system_share_image_description">圖片</string>
     <string name="system_share_image_position_description">第 %1$d 張圖片，共 %2$d 張</string>

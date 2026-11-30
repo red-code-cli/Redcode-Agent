@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">វាបង្ហាញកូដសម្រាប់ស្កេន ឬតំណសម្រាប់បិទភ្ជាប់ ហើយប្រើបានពីគ្រប់បណ្តាញ។</string>
     <string name="settings_onboarding_other_ways_paste_link">បិទភ្ជាប់តំណផ្គូផ្គង</string>
     <string name="settings_onboarding_other_ways_enter_address">បញ្ចូលអាសយដ្ឋានម៉ាស៊ីនមេ</string>
-    <string name="settings_onboarding_other_ways_install_header">មិនទាន់មាន OpenCode មែនទេ?</string>
+    <string name="settings_onboarding_other_ways_install_header">មិនទាន់មាន Redcode មែនទេ?</string>
     <string name="settings_onboarding_other_ways_install">វិធីដំឡើងផ្សេងទៀត</string>
     <string name="settings_onboarding_command_copy_description">ចម្លង %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">កូដផ្គូផ្គងរបស់ OpenCode លើកុំព្យូទ័រយួរដៃ និងកាមេរ៉ាទូរសព្ទកំពុងស្កេនកូដនោះ</string>
-    <string name="settings_onboarding_scene_story_description">មនុស្សម្នាក់និយាយបញ្ជាកិច្ចការតាមទូរសព្ទ រួច OpenCode ធ្វើវាលើកុំព្យូទ័រយួរដៃ និងថតអេក្រង់ ហើយរូបថតអេក្រង់ត្រូវបានផ្ញើត្រឡប់មកទូរសព្ទ</string>
+    <string name="settings_onboarding_scene_pairing_description">កូដផ្គូផ្គងរបស់ Redcode លើកុំព្យូទ័រយួរដៃ និងកាមេរ៉ាទូរសព្ទកំពុងស្កេនកូដនោះ</string>
+    <string name="settings_onboarding_scene_story_description">មនុស្សម្នាក់និយាយបញ្ជាកិច្ចការតាមទូរសព្ទ រួច Redcode ធ្វើវាលើកុំព្យូទ័រយួរដៃ និងថតអេក្រង់ ហើយរូបថតអេក្រង់ត្រូវបានផ្ញើត្រឡប់មកទូរសព្ទ</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">ឯកសារ</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">បន្ថែមសារបន្ត / សម្រាប់ពាក្យបញ្ជា @ សម្រាប់បរិបទ…</string>
     <string name="settings_onboarding_desktop_back_to_app">ត្រឡប់ទៅកម្មវិធី</string>
     <string name="settings_onboarding_desktop_pairing_title">កំពុងផ្គូផ្គង</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">ភ្ជាប់ឧបករណ៍មួយទៀតទៅម៉ាស៊ីនមេ OpenCode លើកុំព្យូទ័រនេះ។</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">ភ្ជាប់ឧបករណ៍មួយទៀតទៅម៉ាស៊ីនមេ Redcode លើកុំព្យូទ័រនេះ។</string>
     <string name="settings_onboarding_desktop_pair_device">ផ្គូផ្គងឧបករណ៍</string>
-    <string name="settings_onboarding_desktop_pair_device_message">ស្កេនកូដដោយប្រើកម្មវិធី OpenCode លើឧបករណ៍មួយទៀត ឬចម្លងតំណ។</string>
+    <string name="settings_onboarding_desktop_pair_device_message">ស្កេនកូដដោយប្រើកម្មវិធី Redcode លើឧបករណ៍មួយទៀត ឬចម្លងតំណ។</string>
     <string name="settings_onboarding_desktop_copy_link">ចម្លងតំណ</string>
     <string name="settings_onboarding_desktop_pair_expires">ផុតកំណត់ក្នុង 4:52 · កូដថ្មី</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">ថ្មី</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nគ្រប់ទីកន្លែង។</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode គ្រប់ទីកន្លែង។</string>
+    <string name="settings_onboarding_headline">Redcode\nគ្រប់ទីកន្លែង។</string>
+    <string name="settings_onboarding_headline_spoken">Redcode គ្រប់ទីកន្លែង។</string>
     <string name="settings_onboarding_subhead">ចាប់ផ្តើមកិច្ចការ ឆ្លើយសំណួរ និងពិនិត្យការផ្លាស់ប្តូរ ទោះនៅឆ្ងាយពីតុធ្វើការក៏ដោយ។</string>
-    <string name="settings_onboarding_instruction">លើកុំព្យូទ័ររបស់អ្នក បើក OpenCode រួចចូលទៅ ការកំណត់ → កំពុងផ្គូផ្គង។</string>
+    <string name="settings_onboarding_instruction">លើកុំព្យូទ័ររបស់អ្នក បើក Redcode រួចចូលទៅ ការកំណត់ → កំពុងផ្គូផ្គង។</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">បន្ថែមប៊ូតុងទាញយកសម្រាប់ Android ហើយបង្ហាញខ្ញុំផង</string>

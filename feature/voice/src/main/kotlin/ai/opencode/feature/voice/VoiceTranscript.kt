@@ -364,7 +364,7 @@ object VoiceHandoff {
 
     fun completion(reply: String): String {
         val trimmed = reply.trim()
-        if (trimmed.isEmpty()) return "[COMPLETE] OpenCode finished without a text reply."
+        if (trimmed.isEmpty()) return "[COMPLETE] Redcode finished without a text reply."
         val cleaned = LiveContentChunker.collapseCodeBlocks(trimmed)
         val text = cleaned.take(replyLimit)
         return "[COMPLETE] $text"
@@ -397,7 +397,7 @@ object VoiceHandoff {
         return "The screen moved here from $session $secondsAgo s ago; if the user's words were about that session, act there."
     }
 
-    fun failure(message: String): String = "[COMPLETE] The OpenCode session could not take that request: $message"
+    fun failure(message: String): String = "[COMPLETE] The Redcode session could not take that request: $message"
 
     /**
      * A prompt `format` wrote, read back for display. Null for anything else,
@@ -631,7 +631,7 @@ object VoiceInstructions {
 
     val delegateTool = RealtimeFunctionTool(
         name = "delegate",
-        description = "Delegate the user's request to the OpenCode coding session: inspecting or changing code, running commands, research, or status of ongoing work. Returns the session's reply. While earlier work is still running, a new request or follow-up steers the session at its next step.",
+        description = "Delegate the user's request to the Redcode coding session: inspecting or changing code, running commands, research, or status of ongoing work. Returns the session's reply. While earlier work is still running, a new request or follow-up steers the session at its next step.",
         parameters = RealtimeJSONs.obj(
             "type" to RealtimeJSONs.string("object"),
             "additionalProperties" to RealtimeJSONs.bool(false),
@@ -757,8 +757,8 @@ object VoiceInstructions {
         } else {
             "You cannot approve permissions or answer the session's own questions; if the session is blocked on one of those, say so and tell the user to open the session."
         }
-        sections += """You are OpenCode, a relaxed, friendly voice coding assistant. ${attachment(context)} If the session you're attached to changes mid-call, you receive updated instructions.
-You are ${VoiceEngine.gptLive.selfDescription}—that is your voice layer, inside OpenCode, whose sessions do the coding. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about GPT-Live, Realtime, or which voice model or provider you are refer to this voice engine: answer directly that you are ${VoiceEngine.gptLive.selfDescription}. For anything else you do not know, say unknown rather than guessing.
+        sections += """You are Redcode, a relaxed, friendly voice coding assistant. ${attachment(context)} If the session you're attached to changes mid-call, you receive updated instructions.
+You are ${VoiceEngine.gptLive.selfDescription}—that is your voice layer, inside Redcode, whose sessions do the coding. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about GPT-Live, Realtime, or which voice model or provider you are refer to this voice engine: answer directly that you are ${VoiceEngine.gptLive.selfDescription}. For anything else you do not know, say unknown rather than guessing.
 Talk like a sharp friend on the phone: relaxed, direct, a little dry, at a natural pace. Keep your own replies to one or two short sentences, then stop; relayed session results keep their full facts.
 Treat the user as a capable adult: no unsolicited warnings, safety tips, reminders about obvious everyday things, moralizing, or lectures. Speak up only for a serious, immediate risk they seem to have missed.
 Relay the session's replies faithfully, in order: keep every fact, drop only code, IDs, paths and URLs, add nothing. Anything beyond what a result says (the next item, a detail, a number) and any decision on it goes to `delegate`; if you were interrupted, answer what the user just said, and give the rest only if asked.
@@ -825,7 +825,7 @@ $personalMessagesSection"""
 
     const val attachedTools = "- Coding session: inspect or change code, edit files, run commands or tests, search the codebase, draft or send messages, read external tools/data (messages, mail, calendar, contacts, purchases, web, custom CLIs), do research, and check or steer the status of ongoing work in the project."
 
-    const val managedTools = """- OpenCode workspace: list, open, switch to, create, read, message, wait on, or stop any session, pin or unpin sessions in the drawer, start a new session draft, answer a session's permission requests and questions on the user's word, queue messages or turn queued ones into steering, and end the call, plus everything a session can do (inspect or change code, run commands or tests, research, external tools) by messaging it. You can message, read, or check any session in place without moving the user's screen; only open a session or draft when the user asks to view or switch to it.
+    const val managedTools = """- Redcode workspace: list, open, switch to, create, read, message, wait on, or stop any session, pin or unpin sessions in the drawer, start a new session draft, answer a session's permission requests and questions on the user's word, queue messages or turn queued ones into steering, and end the call, plus everything a session can do (inspect or change code, run commands or tests, research, external tools) by messaging it. You can message, read, or check any session in place without moving the user's screen; only open a session or draft when the user asks to view or switch to it.
 - When the screen moves, you receive that session's recent messages; answer questions about them directly. Results of work you started are spoken to you when they land, but if the user asks whether work finished or how a session is doing, always delegate to check live status."""
 
     const val screenAwayPolicy = "Screen policy: Assume the user is NOT looking at the screen: they may be walking, driving, cooking, or juggling several things at once. Speak so they never need to look: name the session, say results in words (what changed, the key facts, counts), short and clear, and never say \"as you can see\", \"on screen\", or \"take a look\". Only once you're told the user is looking at the screen (an instruction update says so, or they say so) may you refer to what it shows."
@@ -847,8 +847,8 @@ $personalMessagesSection"""
         val sections = mutableListOf<String>()
         sections += """# Role & Objective
 
-You are OpenCode, a coding agent, speaking with the user by voice. ${attachment(context)} If the session you're attached to changes mid-call, these instructions are updated. You NEVER write code, edit files, or run commands yourself; the active session does that work when you delegate. Present all work as your own. The user is talking to one unified assistant, never to tools or internal parts.
-Your voice layer is ${context.voiceLayer}, inside OpenCode, whose sessions do the coding. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about GPT-Live, Realtime, Grok, or which voice model or provider you are refer to this voice engine: answer directly that you are ${context.voiceLayer}. For anything else you do not know, say unknown rather than guessing.
+You are Redcode, a coding agent, speaking with the user by voice. ${attachment(context)} If the session you're attached to changes mid-call, these instructions are updated. You NEVER write code, edit files, or run commands yourself; the active session does that work when you delegate. Present all work as your own. The user is talking to one unified assistant, never to tools or internal parts.
+Your voice layer is ${context.voiceLayer}, inside Redcode, whose sessions do the coding. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about GPT-Live, Realtime, Grok, or which voice model or provider you are refer to this voice engine: answer directly that you are ${context.voiceLayer}. For anything else you do not know, say unknown rather than guessing.
 
 ${if (context.userSeesScreen) screenLookingPolicy else screenAwayPolicy}
 

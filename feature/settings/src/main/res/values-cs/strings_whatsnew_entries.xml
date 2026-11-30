@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Akce aplikace a zkratky</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Zahajte hovor či relaci nebo odešlete zprávu pomocí akcí aplikace v Asistentovi Google, zkratek aplikace nebo rychlého nastavení.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Podržením ikony aplikace zobrazíte nedávné relace.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Řekněte „Hey Google, zahaj hlasový hovor v OpenCode“</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Řekněte „Hey Google, zahaj hlasový hovor v Redcode“</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Stavová koule</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Odesílání z nabídky sdílení</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Sdílejte cokoli do OpenCode, vyberte relaci, přidejte zprávu a odešlete ji bez otevření aplikace.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Sdílejte cokoli do Redcode, vyberte relaci, přidejte zprávu a odešlete ji bez otevření aplikace.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Nedávné relace se zobrazují v horním řádku nabídky sdílení.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">Soubory JSON a exporty se přiloží jako soubory s původními názvy.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Volba Pokračovat v OpenCode otevře relaci se sdíleným obsahem v poli zprávy.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Volba Pokračovat v Redcode otevře relaci se sdíleným obsahem v poli zprávy.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Pokud se odeslání nezdaří, volba Odeslat později zprávu odešle při příštím otevření aplikace.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Sdílejte snímek obrazovky do OpenCode, napište otázku a klepněte na Odeslat</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Sdílejte snímek obrazovky do Redcode, napište otázku a klepněte na Odeslat</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Klávesnice se posouvá s panelem</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Dlaždice Zahájit hovor spustí hovor ve vybrané nebo nové relaci. Pokud nastavení nezměníte, použije naposledy zobrazenou relaci.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Vybírejte z připnutých a nedávných relací. Dlaždice zobrazuje aktuální název relace.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Dlaždice jen otevřou aplikaci. Nic se neodešle, dokud nezačnete mluvit nebo psát.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Otevřete rychlé nastavení, klepněte na Upravit a přetáhněte dlaždici Otevřít relaci od OpenCode na požadované místo</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Otevřete rychlé nastavení, klepněte na Upravit a přetáhněte dlaždici Otevřít relaci od Redcode na požadované místo</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Nastavení bez klávesnice</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Animace při spuštění</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Při spuštění vypnuté aplikace se logo OpenCode stáhne a pak rozvine do vaší relace.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Při spuštění vypnuté aplikace se logo Redcode stáhne a pak rozvine do vaší relace.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Připnutí relace přetažením</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Při vkládání z prázdné schránky se vedle volby Vložit objeví upozornění. Nastavení už neslibuje vzdálený přístup za půl minuty.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Párování z aplikace OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Úvodní obrazovka vás navede do Nastavení → Párování v OpenCode na počítači nebo na /pair v terminálu. Kdo OpenCode ještě nemá, najde tu i instalační příkaz.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Párování z aplikace Redcode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Úvodní obrazovka vás navede do Nastavení → Párování v Redcode na počítači nebo na /pair v terminálu. Kdo Redcode ještě nemá, najde tu i instalační příkaz.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Odkazy na relace</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Podržením odkazu zkopírujete ID.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">ID, které tento server nezná, se zobrazí zkráceně.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Požádejte agenta, aby zmínil jinou relaci pomocí jejího ID, a pak klepněte na název.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Vypiš mých pět nejnovějších relací OpenCode včetně jejich ID.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Vypiš mých pět nejnovějších relací Redcode včetně jejich ID.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Více oken na tabletech</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Jednoduché spuštění</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode se otevře na prosté obrazovce a hned po načtení přejde do relace, bez animace načítání.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode se otevře na prosté obrazovce a hned po načtení přejde do relace, bez animace načítání.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Jemnější zvuky hovorů</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">Klíče pro GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Hovory GPT-Live mohou používat váš vlastní klíč OpenAI, klíč OpenAI ze serveru nebo jeho připojení k OpenCode Console.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Hovory GPT-Live mohou používat váš vlastní klíč OpenAI, klíč OpenAI ze serveru nebo jeho připojení k Redcode Console.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Pokračujte, kde jste skončili</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Náhled uvítání</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Nové úvodní uvítání ukazuje OpenCode při práci na notebooku, který ovládáte telefonem, a pak vás v jednom kroku provede párováním. Zapněte Náhled uvítání v Nastavení › Experimentální › Výsuvný panel a klepněte na Zobrazit uvítání. Po zavření se vrátíte zpět.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Nové úvodní uvítání ukazuje Redcode při práci na notebooku, který ovládáte telefonem, a pak vás v jednom kroku provede párováním. Zapněte Náhled uvítání v Nastavení › Experimentální › Výsuvný panel a klepněte na Zobrazit uvítání. Po zavření se vrátíte zpět.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Výběr textu v editoru zpráv</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Spolehlivější připojení k serverům</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode zkouší všechny adresy serveru najednou a použije tu, která odpoví první. Po odchodu z domova se tak znovu připojí bez vypínání a zapínání VPN.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode zkouší všechny adresy serveru najednou a použije tu, která odpoví první. Po odchodu z domova se tak znovu připojí bez vypínání a zapínání VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Adresa, která fungovala v domácí síti, už jinde nemá při připojování přednost.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Krátký výpadek, odemknutí telefonu ani stažení rychlého nastavení už nezpůsobí probliknutí oznámení. Obnovování připojení se zobrazí po pár sekundách a Bez připojení asi po 12, nebo po 4, pokud telefon nemá síť.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">V otevřené relaci na serveru spárovaném přes Tailscale vypněte Wi-Fi a pokračujte v práci</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Hovory s klíči serveru</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Hlas přes server je teď zapnutý pro všechny, bez přepínače. Hovory mohou používat klíče vašeho serveru OpenCode, takže telefon nepotřebuje vlastní klíč OpenAI.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Hlas přes server je teď zapnutý pro všechny, bez přepínače. Hovory mohou používat klíče vašeho serveru Redcode, takže telefon nepotřebuje vlastní klíč OpenAI.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Při zapnuté volbě Vybrat automaticky hovory použijí aktuální server, pak váš klíč OpenAI v telefonu a nakonec jiný připravený uložený server.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Pokud mají telefon i server klíč OpenAI, hovory teď používají ten ze serveru. Chcete-li dál používat svůj, otevřete Váš účet OpenAI v nabídce Poskytovatel hlasu a klepněte na Použít pro hovory.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Na serverech s klíčem pro Gemini je teď mezi poskytovateli i Gemini Live.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Nové relace používají výchozí model</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Nové relace začínají s výchozím modelem nastaveným v OpenCode a s úrovní myšlení, kterou jste pro něj naposledy vybrali, místo modelu z poslední relace.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Nové relace začínají s výchozím modelem nastaveným v Redcode a s úrovní myšlení, kterou jste pro něj naposledy vybrali, místo modelu z poslední relace.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Otevření rozepsané odpovědi</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Pozastavte ukázku na obrazovce, kterou je třeba změnit, zakroužkujte detail a přidejte snímek do konceptu.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Pojmenované servery z OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Server spárovaný přes OpenCode Console se přidá i se svým názvem, například „Anomaly Box“.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Pojmenované servery z Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Server spárovaný přes Redcode Console se přidá i se svým názvem, například „Anomaly Box“.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Média relace</string>

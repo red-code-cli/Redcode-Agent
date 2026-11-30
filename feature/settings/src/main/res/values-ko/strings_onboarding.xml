@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">스캔할 코드나 붙여넣을 링크가 표시되며, 어느 네트워크에서나 연결할 수 있어요.</string>
     <string name="settings_onboarding_other_ways_paste_link">페어링 링크 붙여넣기</string>
     <string name="settings_onboarding_other_ways_enter_address">서버 URL 입력</string>
-    <string name="settings_onboarding_other_ways_install_header">아직 OpenCode가 없나요?</string>
+    <string name="settings_onboarding_other_ways_install_header">아직 Redcode가 없나요?</string>
     <string name="settings_onboarding_other_ways_install">다른 설치 방법</string>
     <string name="settings_onboarding_command_copy_description">%1$s 복사</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">노트북에 표시된 OpenCode 페어링 코드를 휴대폰 카메라로 스캔하는 모습</string>
-    <string name="settings_onboarding_scene_story_description">휴대폰에 말로 작업을 지시하면 OpenCode가 노트북에서 작업하고 스크린샷을 찍어 휴대폰으로 보내는 모습</string>
+    <string name="settings_onboarding_scene_pairing_description">노트북에 표시된 Redcode 페어링 코드를 휴대폰 카메라로 스캔하는 모습</string>
+    <string name="settings_onboarding_scene_story_description">휴대폰에 말로 작업을 지시하면 Redcode가 노트북에서 작업하고 스크린샷을 찍어 휴대폰으로 보내는 모습</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">문서</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">이어서 입력하세요. /로 명령어, @로 컨텍스트 추가…</string>
     <string name="settings_onboarding_desktop_back_to_app">앱으로 돌아가기</string>
     <string name="settings_onboarding_desktop_pairing_title">페어링</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">다른 기기를 이 컴퓨터의 OpenCode 서버에 연결하세요.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">다른 기기를 이 컴퓨터의 Redcode 서버에 연결하세요.</string>
     <string name="settings_onboarding_desktop_pair_device">기기 페어링</string>
-    <string name="settings_onboarding_desktop_pair_device_message">다른 기기의 OpenCode 앱으로 코드를 스캔하거나 링크를 복사하세요.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">다른 기기의 Redcode 앱으로 코드를 스캔하거나 링크를 복사하세요.</string>
     <string name="settings_onboarding_desktop_copy_link">링크 복사</string>
     <string name="settings_onboarding_desktop_pair_expires">4:52 후 만료 · 새 코드</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">새 소식</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode를\n어디서나.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode를 어디서나.</string>
+    <string name="settings_onboarding_headline">Redcode를\n어디서나.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode를 어디서나.</string>
     <string name="settings_onboarding_subhead">자리를 비워도 작업을 시작하고, 질문에 답하고, 변경 사항을 검토하세요.</string>
-    <string name="settings_onboarding_instruction">컴퓨터에서 OpenCode를 열고 설정 → 페어링으로 이동하세요.</string>
+    <string name="settings_onboarding_instruction">컴퓨터에서 Redcode를 열고 설정 → 페어링으로 이동하세요.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Android 다운로드 버튼을 추가해서 보여줘</string>

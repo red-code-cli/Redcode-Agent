@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Всичко</string>
     <string name="settings_notifications_level_attention">Само когато се нуждае от мен</string>
     <string name="settings_notifications_off_footer">Получавайте известие, когато сесия завърши, зададе въпрос или изисква разрешение.</string>
-    <string name="settings_notifications_blocked_footer">Известията за OpenCode са изключени в настройките на Android.</string>
-    <string name="settings_notifications_unsupported_footer">Този сървър не поддържа известия. Актуализирайте OpenCode на компютъра си.</string>
+    <string name="settings_notifications_blocked_footer">Известията за Redcode са изключени в настройките на Android.</string>
+    <string name="settings_notifications_unsupported_footer">Този сървър не поддържа известия. Актуализирайте Redcode на компютъра си.</string>
     <string name="settings_notifications_open_android_settings">Отворете настройките на Android</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Делегатор</string>
     <string name="settings_delegator_other_server_note">„%1$s“ е на друг сървър. Изберете агент на този сървър или сменете сървъра.</string>
-    <string name="settings_delegator_mode_footer">Вграденият режим използва OpenAI без сесия. Режимът „Сесия в OpenCode“ работи в сесия на вашия сървър.</string>
+    <string name="settings_delegator_mode_footer">Вграденият режим използва OpenAI без сесия. Режимът „Сесия в Redcode“ работи в сесия на вашия сървър.</string>
     <string name="settings_delegator_built_in">Вграден</string>
-    <string name="settings_delegator_opencode_session">Сесия в OpenCode</string>
+    <string name="settings_delegator_opencode_session">Сесия в Redcode</string>
     <string name="settings_delegator_target_header">Целева сесия</string>
     <string name="settings_delegator_target_footer">„Автоматично“ използва сесия „Voice“ на този сървър. „Текуща сесия“ използва тази на екрана.</string>
     <string name="settings_delegator_automatic">Автоматично</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">В клипборда няма връзка за сдвояване. Копирайте връзката, която opencode pair показва, и опитайте отново.</string>
     <string name="settings_pairing_point_camera">Насочете камерата към QR кода</string>
     <string name="settings_pairing_paste_link">Поставяне на връзка за сдвояване</string>
-    <string name="settings_pairing_computer_hint">На компютъра отворете Настройки → Сдвояване в OpenCode или изпълнете %1$s в терминал.</string>
+    <string name="settings_pairing_computer_hint">На компютъра отворете Настройки → Сдвояване в Redcode или изпълнете %1$s в терминал.</string>
 </resources>

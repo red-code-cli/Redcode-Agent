@@ -5,7 +5,7 @@
     <string name="system_open_session">ክፍለ ጊዜውን ክፈት</string>
     <string name="widget_start_call_description">በመረጡት ወይም ለመጨረሻ ጊዜ ባዩት ክፍለ ጊዜ የድምፅ ጥሪ ይጀምራል።</string>
     <string name="widget_open_session_description">የመረጡትን ክፍለ ጊዜ ይከፍታል።</string>
-    <string name="widget_new_session_description">አዲስ የOpenCode ክፍለ ጊዜ ይከፍታል።</string>
+    <string name="widget_new_session_description">አዲስ የRedcode ክፍለ ጊዜ ይከፍታል።</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">ተመርጧል</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">ክፍለ ጊዜ</string>
     <string name="system_project_type_name">ፕሮጀክት</string>
-    <string name="system_intent_open_session_description">በOpenCode ክፍለ ጊዜ ይከፍታል።</string>
-    <string name="system_intent_new_session_description">በOpenCode አዲስ ክፍለ ጊዜ ይጀምራል።</string>
+    <string name="system_intent_open_session_description">በRedcode ክፍለ ጊዜ ይከፍታል።</string>
+    <string name="system_intent_new_session_description">በRedcode አዲስ ክፍለ ጊዜ ይጀምራል።</string>
     <string name="system_intent_start_voice_call_title">የድምፅ ጥሪ ጀምር</string>
-    <string name="system_intent_start_voice_call_description">በክፍለ ጊዜ ውስጥ ከOpenCode ጋር የድምፅ ጥሪ ይጀምራል። ክፍለ ጊዜ ካልመረጡ፣ ጥሪው ለመጨረሻ ጊዜ ባዩት ክፍለ ጊዜ ይጀምራል።</string>
+    <string name="system_intent_start_voice_call_description">በክፍለ ጊዜ ውስጥ ከRedcode ጋር የድምፅ ጥሪ ይጀምራል። ክፍለ ጊዜ ካልመረጡ፣ ጥሪው ለመጨረሻ ጊዜ ባዩት ክፍለ ጊዜ ይጀምራል።</string>
     <string name="system_intent_background_call_title">በዳራ የድምፅ ጥሪ ጀምር</string>
-    <string name="system_intent_background_call_description">መተግበሪያውን ሳይከፍት ከOpenCode ጋር የድምፅ ጥሪ ይጀምራል። ጥሪው በሁኔታ አሞሌው እና በመቆለፊያ ማያ ገጹ ላይ ይታያል።</string>
+    <string name="system_intent_background_call_description">መተግበሪያውን ሳይከፍት ከRedcode ጋር የድምፅ ጥሪ ይጀምራል። ጥሪው በሁኔታ አሞሌው እና በመቆለፊያ ማያ ገጹ ላይ ይታያል።</string>
     <string name="system_delivery_type_name">የመላኪያ ዘዴ</string>
     <string name="system_delivery_steer">አቅጣጫ ስጥ</string>
     <string name="system_delivery_queue">ወረፋ</string>
-    <string name="system_ask_title">OpenCodeን ጠይቅ</string>
-    <string name="system_ask_description">መተግበሪያውን ሳይከፍት ወደ OpenCode ክፍለ ጊዜ መልእክት ይልካል።</string>
+    <string name="system_ask_title">Redcodeን ጠይቅ</string>
+    <string name="system_ask_description">መተግበሪያውን ሳይከፍት ወደ Redcode ክፍለ ጊዜ መልእክት ይልካል።</string>
     <string name="system_ask_message_title">መልእክት</string>
-    <string name="system_ask_message_placeholder">OpenCode ምን ያድርግ?</string>
+    <string name="system_ask_message_placeholder">Redcode ምን ያድርግ?</string>
     <string name="system_ask_session_title">ክፍለ ጊዜ</string>
     <string name="system_ask_started_new_session">በ%1$s አዲስ ክፍለ ጊዜ ተጀምሯል</string>
     <string name="system_ask_queued_for">ለ“%1$s” ወረፋ ላይ ገብቷል</string>
     <string name="system_ask_sent_to">ወደ “%1$s” ተልኳል</string>
     <string name="system_ask_your_session">የእርስዎ ክፍለ ጊዜ</string>
-    <string name="system_ask_no_server">መጀመሪያ OpenCodeን ከፍተው ከአገልጋይ ጋር ይገናኙ።</string>
-    <string name="system_ask_no_project">መጀመሪያ OpenCodeን ከፍተው ክፍለ ጊዜ ይጀምሩ።</string>
+    <string name="system_ask_no_server">መጀመሪያ Redcodeን ከፍተው ከአገልጋይ ጋር ይገናኙ።</string>
+    <string name="system_ask_no_project">መጀመሪያ Redcodeን ከፍተው ክፍለ ጊዜ ይጀምሩ።</string>
     <string name="system_ask_empty_message">የሚላክ ምንም የለም።</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">ወደ OpenCode መላክ አልተቻለም። %1$s</string>
+    <string name="system_ask_send_failed">ወደ Redcode መላክ አልተቻለም። %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">ድምፀ ከል የተደረገ</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">ምላሽ ስጥ</string>
     <string name="system_push_action_open">ክፈት</string>
     <string name="system_push_hint_answer">የራስዎን መልስ ይጻፉ</string>
-    <string name="system_push_hint_reply">ለOpenCode ምላሽ ስጥ</string>
+    <string name="system_push_hint_reply">ለRedcode ምላሽ ስጥ</string>
     <string name="system_push_send_failed">መላክ አልተቻለም። ክፍለ ጊዜውን ለመክፈት መታ ያድርጉ።</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">በOpenCode ለመቀጠል መታ ያድርጉ</string>
+    <string name="system_share_continue_notification_body">በRedcode ለመቀጠል መታ ያድርጉ</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">የእርስዎ አገልጋይ</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">ፋይሎችን ወደ %1$s መስቀል አልተቻለም</string>
     <string name="system_share_problem_sign_in">ወደ %1$s መግባት አልተቻለም</string>
     <string name="system_share_problem_send">ወደ %1$s መላክ አልተቻለም</string>
-    <string name="system_share_problem_no_credentials">ከዚህ ለመላክ OpenCodeን አንድ ጊዜ ክፈት</string>
+    <string name="system_share_problem_no_credentials">ከዚህ ለመላክ Redcodeን አንድ ጊዜ ክፈት</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d ምስል</item>
         <item quantity="other">%d ምስሎች</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d ፋይል መጨመር አልተቻለም</item>
         <item quantity="other">%d ፋይሎችን መጨመር አልተቻለም</item>
     </plurals>
-    <string name="system_share_save_failed_title">ለOpenCode ማስቀመጥ አልተቻለም</string>
-    <string name="system_share_continue_description">በOpenCode ቀጥል</string>
+    <string name="system_share_save_failed_title">ለRedcode ማስቀመጥ አልተቻለም</string>
+    <string name="system_share_continue_description">በRedcode ቀጥል</string>
     <string name="system_share_no_server_title">መጀመሪያ ከአገልጋይ ጋር ተገናኝ</string>
-    <string name="system_share_no_server_message">OpenCodeን ክፈትና ከኮምፒውተርህ ጋር ተገናኝ፣ ከዚያ እንደገና አጋራ።</string>
+    <string name="system_share_no_server_message">Redcodeን ክፈትና ከኮምፒውተርህ ጋር ተገናኝ፣ ከዚያ እንደገና አጋራ።</string>
     <string name="system_share_send_later">በኋላ ላክ</string>
-    <string name="system_share_saved_continue">ተቀምጧል። ለመቀጠል OpenCodeን ክፈት</string>
+    <string name="system_share_saved_continue">ተቀምጧል። ለመቀጠል Redcodeን ክፈት</string>
     <string name="system_share_loading_description">የተጋሩ ንጥሎችን በመጫን ላይ</string>
     <string name="system_share_image_description">ምስል</string>
     <string name="system_share_image_position_description">ምስል %1$d ከ%2$d</string>

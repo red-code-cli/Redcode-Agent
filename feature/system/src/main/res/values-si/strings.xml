@@ -5,7 +5,7 @@
     <string name="system_open_session">සැසිය විවෘත කරන්න</string>
     <string name="widget_start_call_description">ඔබ තෝරන හෝ අවසන් වරට බැලූ සැසියේ හඬ ඇමතුමක් අරඹයි.</string>
     <string name="widget_open_session_description">ඔබ තෝරන සැසියක් විවෘත කරයි.</string>
-    <string name="widget_new_session_description">නව OpenCode සැසියක් විවෘත කරයි.</string>
+    <string name="widget_new_session_description">නව Redcode සැසියක් විවෘත කරයි.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">තෝරා ඇත</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">සැසිය</string>
     <string name="system_project_type_name">ව්යාපෘතිය</string>
-    <string name="system_intent_open_session_description">OpenCode තුළ සැසියක් විවෘත කරයි.</string>
-    <string name="system_intent_new_session_description">OpenCode තුළ නව සැසියක් අරඹයි.</string>
+    <string name="system_intent_open_session_description">Redcode තුළ සැසියක් විවෘත කරයි.</string>
+    <string name="system_intent_new_session_description">Redcode තුළ නව සැසියක් අරඹයි.</string>
     <string name="system_intent_start_voice_call_title">හඬ ඇමතුමක් අරඹන්න</string>
-    <string name="system_intent_start_voice_call_description">සැසියක OpenCode සමඟ හඬ ඇමතුමක් අරඹයි. සැසියක් තෝරා නැත්නම්, අවසන් වරට බැලූ සැසියේ ඇමතුම අරඹයි.</string>
+    <string name="system_intent_start_voice_call_description">සැසියක Redcode සමඟ හඬ ඇමතුමක් අරඹයි. සැසියක් තෝරා නැත්නම්, අවසන් වරට බැලූ සැසියේ ඇමතුම අරඹයි.</string>
     <string name="system_intent_background_call_title">පසුබිමේ හඬ ඇමතුමක් අරඹන්න</string>
-    <string name="system_intent_background_call_description">යෙදුම විවෘත නොකර OpenCode සමඟ හඬ ඇමතුමක් අරඹයි. ඇමතුම තත්ත්ව තීරුවේ සහ අගුළු තිරයේ පෙන්වයි.</string>
+    <string name="system_intent_background_call_description">යෙදුම විවෘත නොකර Redcode සමඟ හඬ ඇමතුමක් අරඹයි. ඇමතුම තත්ත්ව තීරුවේ සහ අගුළු තිරයේ පෙන්වයි.</string>
     <string name="system_delivery_type_name">යවන ආකාරය</string>
     <string name="system_delivery_steer">මඟ පෙන්වන්න</string>
     <string name="system_delivery_queue">පෝලිම්ගත කරන්න</string>
-    <string name="system_ask_title">OpenCode වෙතින් අසන්න</string>
-    <string name="system_ask_description">යෙදුම විවෘත නොකර OpenCode සැසියකට පණිවිඩයක් යවයි.</string>
+    <string name="system_ask_title">Redcode වෙතින් අසන්න</string>
+    <string name="system_ask_description">යෙදුම විවෘත නොකර Redcode සැසියකට පණිවිඩයක් යවයි.</string>
     <string name="system_ask_message_title">පණිවිඩය</string>
-    <string name="system_ask_message_placeholder">OpenCode කුමක් කළ යුතුද?</string>
+    <string name="system_ask_message_placeholder">Redcode කුමක් කළ යුතුද?</string>
     <string name="system_ask_session_title">සැසිය</string>
     <string name="system_ask_started_new_session">%1$s තුළ නව සැසියක් ඇරඹුවා</string>
     <string name="system_ask_queued_for">“%1$s” සඳහා පෝලිම්ගත කළා</string>
     <string name="system_ask_sent_to">“%1$s” වෙත යැව්වා</string>
     <string name="system_ask_your_session">ඔබේ සැසිය</string>
-    <string name="system_ask_no_server">පළමුව OpenCode විවෘත කර සේවාදායකයකට සම්බන්ධ වන්න.</string>
-    <string name="system_ask_no_project">පළමුව OpenCode විවෘත කර සැසියක් අරඹන්න.</string>
+    <string name="system_ask_no_server">පළමුව Redcode විවෘත කර සේවාදායකයකට සම්බන්ධ වන්න.</string>
+    <string name="system_ask_no_project">පළමුව Redcode විවෘත කර සැසියක් අරඹන්න.</string>
     <string name="system_ask_empty_message">යවන්න කිසිවක් නැත.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">OpenCode වෙත යැවීමට නොහැකි විය. %1$s</string>
+    <string name="system_ask_send_failed">Redcode වෙත යැවීමට නොහැකි විය. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">නිහඬ කළ</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">පිළිතුරු දෙන්න</string>
     <string name="system_push_action_open">විවෘත කරන්න</string>
     <string name="system_push_hint_answer">ඔබේම පිළිතුරක් ලියන්න</string>
-    <string name="system_push_hint_reply">OpenCode වෙත පිළිතුරු දෙන්න</string>
+    <string name="system_push_hint_reply">Redcode වෙත පිළිතුරු දෙන්න</string>
     <string name="system_push_send_failed">යැවීමට නොහැකි විය. සැසිය විවෘත කිරීමට තට්ටු කරන්න.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">OpenCode තුළ දිගටම කරගෙන යාමට තට්ටු කරන්න</string>
+    <string name="system_share_continue_notification_body">Redcode තුළ දිගටම කරගෙන යාමට තට්ටු කරන්න</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">ඔබේ සේවාදායකය</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">%1$s වෙත ගොනු උඩුගත කිරීමට නොහැකි විය</string>
     <string name="system_share_problem_sign_in">%1$s වෙත පිවිසීමට නොහැකි විය</string>
     <string name="system_share_problem_send">%1$s වෙත යැවීමට නොහැකි විය</string>
-    <string name="system_share_problem_no_credentials">මෙතැනින් යැවීමට OpenCode එක් වරක් විවෘත කරන්න</string>
+    <string name="system_share_problem_no_credentials">මෙතැනින් යැවීමට Redcode එක් වරක් විවෘත කරන්න</string>
     <plurals name="system_share_image_count">
         <item quantity="one">රූප %dක්</item>
         <item quantity="other">රූප %dක්</item>
@@ -176,12 +176,12 @@
         <item quantity="one">ගොනු %dක් එකතු කිරීමට නොහැකි විය</item>
         <item quantity="other">ගොනු %dක් එකතු කිරීමට නොහැකි විය</item>
     </plurals>
-    <string name="system_share_save_failed_title">OpenCode සඳහා සුරැකීමට නොහැකි විය</string>
-    <string name="system_share_continue_description">OpenCode තුළ දිගටම කරගෙන යන්න</string>
+    <string name="system_share_save_failed_title">Redcode සඳහා සුරැකීමට නොහැකි විය</string>
+    <string name="system_share_continue_description">Redcode තුළ දිගටම කරගෙන යන්න</string>
     <string name="system_share_no_server_title">පළමුව සේවාදායකයකට සම්බන්ධ වන්න</string>
-    <string name="system_share_no_server_message">OpenCode විවෘත කර ඔබේ පරිගණකයට සම්බන්ධ වන්න. ඉන්පසු නැවත බෙදාගන්න.</string>
+    <string name="system_share_no_server_message">Redcode විවෘත කර ඔබේ පරිගණකයට සම්බන්ධ වන්න. ඉන්පසු නැවත බෙදාගන්න.</string>
     <string name="system_share_send_later">පසුව යවන්න</string>
-    <string name="system_share_saved_continue">සුරැකුවා. දිගටම කරගෙන යාමට OpenCode විවෘත කරන්න</string>
+    <string name="system_share_saved_continue">සුරැකුවා. දිගටම කරගෙන යාමට Redcode විවෘත කරන්න</string>
     <string name="system_share_loading_description">බෙදාගත් අයිතම පූරණය කරමින්</string>
     <string name="system_share_image_description">රූපය</string>
     <string name="system_share_image_position_description">රූප %2$dන් %1$dවන රූපය</string>

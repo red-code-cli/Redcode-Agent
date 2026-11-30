@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Избор на агент</string>
     <string name="core_experiment_hide_models_title">Сокриј некористени модели</string>
     <string name="core_experiment_background_call_intent_title">Кратенка за повик во позадина</string>
-    <string name="core_experiment_voice_session_delegator_title">Делегатор на сесии на OpenCode</string>
+    <string name="core_experiment_voice_session_delegator_title">Делегатор на сесии на Redcode</string>
     <string name="core_experiment_share_screen_with_agents_title">Сподели екран со агенти</string>
     <string name="core_experiment_inbox_sidebar_title">Странична лента за дојдовни пораки</string>
     <string name="core_experiment_session_live_activity_title">Ажурирања на сесијата во живо</string>

@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">選擇代理程式</string>
     <string name="core_experiment_hide_models_title">隱藏未使用的模型</string>
     <string name="core_experiment_background_call_intent_title">背景通話捷徑</string>
-    <string name="core_experiment_voice_session_delegator_title">OpenCode 工作階段委派工具</string>
+    <string name="core_experiment_voice_session_delegator_title">Redcode 工作階段委派工具</string>
     <string name="core_experiment_share_screen_with_agents_title">與代理程式分享螢幕</string>
     <string name="core_experiment_inbox_sidebar_title">收件匣側邊欄</string>
     <string name="core_experiment_session_live_activity_title">工作階段即時更新</string>

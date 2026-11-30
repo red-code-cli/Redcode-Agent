@@ -5,7 +5,7 @@
     <string name="system_open_session">စက်ရှင်ကို ဖွင့်ပါ</string>
     <string name="widget_start_call_description">သင်ရွေးထားသော စက်ရှင် သို့မဟုတ် နောက်ဆုံးကြည့်ခဲ့သော စက်ရှင်တွင် အသံခေါ်ဆိုမှု စတင်ပါမည်။</string>
     <string name="widget_open_session_description">သင်ရွေးထားသော စက်ရှင်ကို ဖွင့်ပါမည်။</string>
-    <string name="widget_new_session_description">OpenCode စက်ရှင်အသစ်ကို ဖွင့်ပါမည်။</string>
+    <string name="widget_new_session_description">Redcode စက်ရှင်အသစ်ကို ဖွင့်ပါမည်။</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">ရွေးထားသည်</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">စက်ရှင်</string>
     <string name="system_project_type_name">ပရောဂျက်</string>
-    <string name="system_intent_open_session_description">OpenCode တွင် စက်ရှင်တစ်ခုကို ဖွင့်ပါမည်။</string>
-    <string name="system_intent_new_session_description">OpenCode တွင် စက်ရှင်အသစ် စတင်ပါမည်။</string>
+    <string name="system_intent_open_session_description">Redcode တွင် စက်ရှင်တစ်ခုကို ဖွင့်ပါမည်။</string>
+    <string name="system_intent_new_session_description">Redcode တွင် စက်ရှင်အသစ် စတင်ပါမည်။</string>
     <string name="system_intent_start_voice_call_title">အသံခေါ်ဆိုမှု စတင်ပါ</string>
-    <string name="system_intent_start_voice_call_description">စက်ရှင်တစ်ခုတွင် OpenCode နှင့် အသံခေါ်ဆိုမှု စတင်ပါမည်။ စက်ရှင် မရွေးထားလျှင် နောက်ဆုံးကြည့်ခဲ့သော စက်ရှင်တွင် စတင်ပါမည်။</string>
+    <string name="system_intent_start_voice_call_description">စက်ရှင်တစ်ခုတွင် Redcode နှင့် အသံခေါ်ဆိုမှု စတင်ပါမည်။ စက်ရှင် မရွေးထားလျှင် နောက်ဆုံးကြည့်ခဲ့သော စက်ရှင်တွင် စတင်ပါမည်။</string>
     <string name="system_intent_background_call_title">နောက်ခံတွင် အသံခေါ်ဆိုမှု စတင်ပါ</string>
-    <string name="system_intent_background_call_description">အက်ပ်ကို မဖွင့်ဘဲ OpenCode နှင့် အသံခေါ်ဆိုမှု စတင်ပါမည်။ ခေါ်ဆိုမှုကို အခြေအနေပြဘားနှင့် လော့ခ်မျက်နှာပြင်တွင် ပြပါမည်။</string>
+    <string name="system_intent_background_call_description">အက်ပ်ကို မဖွင့်ဘဲ Redcode နှင့် အသံခေါ်ဆိုမှု စတင်ပါမည်။ ခေါ်ဆိုမှုကို အခြေအနေပြဘားနှင့် လော့ခ်မျက်နှာပြင်တွင် ပြပါမည်။</string>
     <string name="system_delivery_type_name">ပို့နည်း</string>
     <string name="system_delivery_steer">လမ်းညွှန်ပါ</string>
     <string name="system_delivery_queue">တန်းစီပါ</string>
-    <string name="system_ask_title">OpenCode ကို မေးပါ</string>
-    <string name="system_ask_description">အက်ပ်ကို မဖွင့်ဘဲ OpenCode စက်ရှင်သို့ မက်ဆေ့ဂျ် ပို့ပါမည်။</string>
+    <string name="system_ask_title">Redcode ကို မေးပါ</string>
+    <string name="system_ask_description">အက်ပ်ကို မဖွင့်ဘဲ Redcode စက်ရှင်သို့ မက်ဆေ့ဂျ် ပို့ပါမည်။</string>
     <string name="system_ask_message_title">မက်ဆေ့ဂျ်</string>
-    <string name="system_ask_message_placeholder">OpenCode ကို ဘာလုပ်စေချင်ပါသလဲ။</string>
+    <string name="system_ask_message_placeholder">Redcode ကို ဘာလုပ်စေချင်ပါသလဲ။</string>
     <string name="system_ask_session_title">စက်ရှင်</string>
     <string name="system_ask_started_new_session">%1$s တွင် စက်ရှင်အသစ် စတင်ပြီးပါပြီ</string>
     <string name="system_ask_queued_for">“%1$s” အတွက် တန်းစီထားသည်။</string>
     <string name="system_ask_sent_to">“%1$s” သို့ ပို့ပြီးပါပြီ</string>
     <string name="system_ask_your_session">သင့်စက်ရှင်</string>
-    <string name="system_ask_no_server">OpenCode ကို ဖွင့်ပြီး ဆာဗာတစ်ခုသို့ အရင်ချိတ်ဆက်ပါ။</string>
-    <string name="system_ask_no_project">OpenCode ကို ဖွင့်ပြီး စက်ရှင်တစ်ခု အရင်စတင်ပါ။</string>
+    <string name="system_ask_no_server">Redcode ကို ဖွင့်ပြီး ဆာဗာတစ်ခုသို့ အရင်ချိတ်ဆက်ပါ။</string>
+    <string name="system_ask_no_project">Redcode ကို ဖွင့်ပြီး စက်ရှင်တစ်ခု အရင်စတင်ပါ။</string>
     <string name="system_ask_empty_message">ပို့စရာ မရှိပါ။</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">OpenCode သို့ မပို့နိုင်ပါ။ %1$s</string>
+    <string name="system_ask_send_failed">Redcode သို့ မပို့နိုင်ပါ။ %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">အသံပိတ်ထားသည်</string>
@@ -133,11 +133,11 @@
     <string name="system_push_action_reply">ပြန်ဖြေပါ</string>
     <string name="system_push_action_open">ဖွင့်ပါ။</string>
     <string name="system_push_hint_answer">ကိုယ်ပိုင်အဖြေ ရိုက်ထည့်ပါ</string>
-    <string name="system_push_hint_reply">OpenCode ကို ပြန်ဖြေပါ</string>
+    <string name="system_push_hint_reply">Redcode ကို ပြန်ဖြေပါ</string>
     <string name="system_push_send_failed">မပို့နိုင်ပါ။ စက်ရှင်ကို ဖွင့်ရန် နှိပ်ပါ။</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">OpenCode တွင် ဆက်လုပ်ရန် နှိပ်ပါ</string>
+    <string name="system_share_continue_notification_body">Redcode တွင် ဆက်လုပ်ရန် နှိပ်ပါ</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">သင့်ဆာဗာ</string>
@@ -150,7 +150,7 @@
     <string name="system_share_problem_uploads_unsupported">%1$s သို့ ဖိုင်များ အပ်လုဒ်မလုပ်နိုင်ပါ</string>
     <string name="system_share_problem_sign_in">%1$s သို့ အကောင့်မဝင်နိုင်ပါ</string>
     <string name="system_share_problem_send">%1$s သို့ မပို့နိုင်ပါ</string>
-    <string name="system_share_problem_no_credentials">ဤနေရာမှ ပို့ရန် OpenCode ကို တစ်ကြိမ်ဖွင့်ပါ</string>
+    <string name="system_share_problem_no_credentials">ဤနေရာမှ ပို့ရန် Redcode ကို တစ်ကြိမ်ဖွင့်ပါ</string>
     <plurals name="system_share_image_count">
         <item quantity="other">ပုံ %d ပုံ</item>
     </plurals>
@@ -163,12 +163,12 @@
     <plurals name="system_share_files_skipped">
         <item quantity="other">ဖိုင် %d ဖိုင်ကို မထည့်နိုင်ပါ</item>
     </plurals>
-    <string name="system_share_save_failed_title">OpenCode အတွက် မသိမ်းနိုင်ပါ</string>
-    <string name="system_share_continue_description">OpenCode တွင် ဆက်လုပ်ပါ</string>
+    <string name="system_share_save_failed_title">Redcode အတွက် မသိမ်းနိုင်ပါ</string>
+    <string name="system_share_continue_description">Redcode တွင် ဆက်လုပ်ပါ</string>
     <string name="system_share_no_server_title">ဆာဗာကို အရင်ချိတ်ဆက်ပါ</string>
-    <string name="system_share_no_server_message">OpenCode ကိုဖွင့်ပြီး သင့်ကွန်ပျူတာနှင့် ချိတ်ဆက်ပါ။ ထို့နောက် ပြန်မျှဝေပါ။</string>
+    <string name="system_share_no_server_message">Redcode ကိုဖွင့်ပြီး သင့်ကွန်ပျူတာနှင့် ချိတ်ဆက်ပါ။ ထို့နောက် ပြန်မျှဝေပါ။</string>
     <string name="system_share_send_later">နောက်မှ ပို့ပါ</string>
-    <string name="system_share_saved_continue">သိမ်းပြီးပါပြီ။ ဆက်လုပ်ရန် OpenCode ကို ဖွင့်ပါ</string>
+    <string name="system_share_saved_continue">သိမ်းပြီးပါပြီ။ ဆက်လုပ်ရန် Redcode ကို ဖွင့်ပါ</string>
     <string name="system_share_loading_description">မျှဝေထားသော အရာများကို တင်နေသည်</string>
     <string name="system_share_image_description">ပုံ</string>
     <string name="system_share_image_position_description">ပုံ %2$d ပုံအနက် %1$d ပုံမြောက်</string>

@@ -95,7 +95,7 @@ internal inline fun <reified T> encodedBody(value: T, name: String = "request"):
 /** Decodes with a JSON-element walker; any shape mismatch is the V2-contract error. */
 internal fun <T> decoded(data: ByteArray, name: String = "server response", decode: (JsonElement) -> T): T =
     try { decode(WireJson.parseToJsonElement(data.decodeToString())) } catch (_: Exception) {
-        throw OpenCodeClientError("The $name does not match the current OpenCode V2 contract.")
+        throw OpenCodeClientError("The $name does not match the current Redcode V2 contract.")
     }
 
 internal fun <T> decoded(data: ByteArray, serializer: KSerializer<T>, name: String = "server response"): T =

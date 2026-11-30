@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">アプリアクションとショートカット</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Google アシスタントのアプリアクション、アプリのショートカット、クイック設定から、通話やセッションの開始、メッセージの送信ができます。</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">アプリアイコンを長押しすると、最近のセッションが表示されます。</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">「OK Google、OpenCodeで音声通話を始めて」と話しかける</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">「OK Google、Redcodeで音声通話を始めて」と話しかける</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">状態を示すオーブ</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">共有シートから送信</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">OpenCodeに共有してセッションを選び、メッセージを添えて送信できます。アプリを開く必要はありません。</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Redcodeに共有してセッションを選び、メッセージを添えて送信できます。アプリを開く必要はありません。</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">最近使ったセッションが共有シートの一番上の行に表示されます。</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSONファイルやエクスポートしたデータは、名前を変えずにファイルとして添付されます。</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">「OpenCodeで続行」でセッションを開くと、共有した内容がメッセージ欄に入ります。</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">「Redcodeで続行」でセッションを開くと、共有した内容がメッセージ欄に入ります。</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">送信できない場合は「後で送信」を選ぶと、次にアプリを開いたときに送信します。</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">スクリーンショットをOpenCodeに共有し、質問を入力して「送信」をタップ</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">スクリーンショットをRedcodeに共有し、質問を入力して「送信」をタップ</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">ドロワーと一緒に動くキーボード</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">「通話を開始」では、指定したセッションや新しいセッションで通話できます。設定を変えなければ、最後に表示したセッションで通話を始めます。</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">ピン留め済みや最近使用したセッションから選べます。タイルにはセッションの現在のタイトルが表示されます。</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">タイルはアプリを開くだけです。話すか入力するまで、何も送信されません。</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">クイック設定を開いて「編集」をタップし、OpenCodeの「セッションを開く」タイルをドラッグして配置</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">クイック設定を開いて「編集」をタップし、Redcodeの「セッションを開く」タイルをドラッグして配置</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">設定ではキーボードを非表示に</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">起動時のアニメーション</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">アプリを新たに起動すると、OpenCodeのマークがすっと縮み、花開くようにセッションが現れます。</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">アプリを新たに起動すると、Redcodeのマークがすっと縮み、花開くようにセッションが現れます。</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">セッションをドラッグしてピン留め</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">クリップボードが空の状態で貼り付けると、「貼り付け」の横にその旨を表示します。設定時に「30秒でリモートアクセス」と案内する表現もなくしました。</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">OpenCodeアプリからペアリング</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">ようこそ画面で、パソコンのOpenCodeの「設定 → ペアリング」またはターミナルの/pairを案内します。まだOpenCodeを使っていない方向けに、インストールコマンドも表示します。</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Redcodeアプリからペアリング</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">ようこそ画面で、パソコンのRedcodeの「設定 → ペアリング」またはターミナルの/pairを案内します。まだRedcodeを使っていない方向けに、インストールコマンドも表示します。</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">セッションリンク</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">長押しするとIDをコピーできます。</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">このサーバーにないIDは短縮して表示されます。</string>
     <string name="settings_whatsnew_entry_session_id_links_example">エージェントに別のセッションをID付きで挙げてもらい、タイトルをタップしてみましょう。</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">最近のOpenCodeセッションを5件、セッションID付きで一覧にしてください。</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">最近のRedcodeセッションを5件、セッションID付きで一覧にしてください。</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">タブレットで複数ウィンドウ</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">シンプルな起動画面</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCodeはシンプルな画面で起動し、準備ができ次第、セッションに切り替わります。読み込みアニメーションは表示しません。</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcodeはシンプルな画面で起動し、準備ができ次第、セッションに切り替わります。読み込みアニメーションは表示しません。</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">やさしい通話音</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Liveのキー</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Liveの通話に、自分のOpenAIキー、サーバーのOpenAIキー、またはサーバーのOpenCode Console接続を使えます。</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Liveの通話に、自分のOpenAIキー、サーバーのOpenAIキー、またはサーバーのRedcode Console接続を使えます。</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">前回の続きから再開</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">ようこそ画面のプレビュー</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">新しい初回案内では、ノートパソコンで動くOpenCodeをスマホから操作する様子を紹介し、そのままワンステップでペアリングできます。設定 › 実験的 › ドロワーで「ようこそ画面のプレビュー」をオンにし、「ようこそ画面を表示」をタップすると確認できます。閉じると元の画面に戻ります。</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">新しい初回案内では、ノートパソコンで動くRedcodeをスマホから操作する様子を紹介し、そのままワンステップでペアリングできます。設定 › 実験的 › ドロワーで「ようこそ画面のプレビュー」をオンにし、「ようこそ画面を表示」をタップすると確認できます。閉じると元の画面に戻ります。</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">入力欄でテキストを選択</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">サーバー接続を安定化</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCodeはサーバーの全アドレスに同時に接続を試み、最初に応答したものを使います。外出時もVPNをオフ・オンせずに再接続できます。</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcodeはサーバーの全アドレスに同時に接続を試み、最初に応答したものを使います。外出時もVPNをオフ・オンせずに再接続できます。</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">自宅のネットワークで使えたアドレスを、外出先でも優先して試すことはなくなりました。</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">短い切断、スマホのロック解除、クイック設定を開く操作でバナーが一瞬表示されることはなくなりました。数秒後に「再接続中」、約12秒後に「オフライン」と表示します。スマホがネットワーク未接続なら約4秒後です。</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscaleでペアリングしたサーバーのセッションを開き、Wi-Fiをオフにして作業を続けてみよう</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">サーバーのキーで通話</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">サーバー経由の音声通話が全員に有効になり、切り替えスイッチはなくなりました。OpenCodeサーバーのキーを使えるので、このスマホにOpenAIキーを用意する必要はありません。</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">サーバー経由の音声通話が全員に有効になり、切り替えスイッチはなくなりました。Redcodeサーバーのキーを使えるので、このスマホにOpenAIキーを用意する必要はありません。</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">「自動で選択」がオンの場合、接続中のサーバー、このスマホのOpenAIキー、利用可能な別の保存済みサーバーの順に使います。</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">スマホとサーバーの両方にOpenAIキーがある場合、サーバーのキーを使うようになりました。スマホのキーを使い続けるには、「音声プロバイダー」で「自分のOpenAIアカウント」を開き、「通話に使用」をタップしてください。</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Geminiのキーがあるサーバーでは、Gemini Liveもプロバイダーとして使えるようになりました。</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">新しいセッションはデフォルトのモデルで</string>
-    <string name="settings_whatsnew_entry_default_model_summary">新しいセッションは、前のセッションのモデルではなく、OpenCodeでデフォルトに設定したモデルで始まります。思考レベルは、そのモデルで最後に選んだものが使われます。</string>
+    <string name="settings_whatsnew_entry_default_model_summary">新しいセッションは、前のセッションのモデルではなく、Redcodeでデフォルトに設定したモデルで始まります。思考レベルは、そのモデルで最後に選んだものが使われます。</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">返信を生成途中から読む</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">デモ動画の変更したい画面で一時停止し、該当箇所を丸で囲んで下書きに追加してみましょう。</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">OpenCode Consoleからサーバー名も引き継ぎ</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Consoleからペアリングしたサーバーは、「Anomaly Box」などの名前も引き継ぎます。</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Redcode Consoleからサーバー名も引き継ぎ</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Redcode Consoleからペアリングしたサーバーは、「Anomaly Box」などの名前も引き継ぎます。</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">セッションのメディア</string>

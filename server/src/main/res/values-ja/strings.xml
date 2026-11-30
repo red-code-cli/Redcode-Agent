@@ -49,13 +49,13 @@
     <string name="server_run_retry_now">%1$s · 再試行中</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCodeサーバーに接続できませんでした</string>
+    <string name="server_error_unreachable">Redcodeサーバーに接続できませんでした</string>
     <string name="server_error_folder_gone">フォルダが見つかりません</string>
-    <string name="server_error_uploads_unsupported">このサーバーはファイルの添付に対応していません。パソコンのOpenCodeを更新してください。</string>
-    <string name="server_error_archiving_unsupported">このサーバーはアーカイブに対応していません。コンピューターのOpenCodeを更新してください。</string>
+    <string name="server_error_uploads_unsupported">このサーバーはファイルの添付に対応していません。パソコンのRedcodeを更新してください。</string>
+    <string name="server_error_archiving_unsupported">このサーバーはアーカイブに対応していません。コンピューターのRedcodeを更新してください。</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCodeにはローカルネットワーク上のデバイスへの接続が許可されていません。設定でOpenCodeの「付近のデバイス」を許可してから、もう一度試してください。</string>
+    <string name="server_local_network_denied">Redcodeにはローカルネットワーク上のデバイスへの接続が許可されていません。設定でRedcodeの「付近のデバイス」を許可してから、もう一度試してください。</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">無題のセッション</string>
@@ -100,7 +100,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">このペアリングコードは期限切れか、使用済みです。`opencode pair --remote`をもう一度実行してください。</string>
-    <string name="server_error_pairing_unsupported">このサーバーはペアリングリンクに対応していません。パソコンのOpenCodeを更新するか、サーバーを手動で入力してください。</string>
+    <string name="server_error_pairing_unsupported">このサーバーはペアリングリンクに対応していません。パソコンのRedcodeを更新するか、サーバーを手動で入力してください。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">有効なHTTPまたはHTTPSのサーバーURLを入力してください。</string>

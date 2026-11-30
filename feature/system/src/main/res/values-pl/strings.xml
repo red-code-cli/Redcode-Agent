@@ -5,7 +5,7 @@
     <string name="system_open_session">Otwórz sesję</string>
     <string name="widget_start_call_description">Rozpoczyna rozmowę głosową w wybranej lub ostatnio wyświetlanej sesji.</string>
     <string name="widget_open_session_description">Otwiera wybraną sesję.</string>
-    <string name="widget_new_session_description">Otwiera nową sesję OpenCode.</string>
+    <string name="widget_new_session_description">Otwiera nową sesję Redcode.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Wybrana</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Sesja</string>
     <string name="system_project_type_name">Projekt</string>
-    <string name="system_intent_open_session_description">Otwiera sesję w OpenCode.</string>
-    <string name="system_intent_new_session_description">Rozpoczyna nową sesję w OpenCode.</string>
+    <string name="system_intent_open_session_description">Otwiera sesję w Redcode.</string>
+    <string name="system_intent_new_session_description">Rozpoczyna nową sesję w Redcode.</string>
     <string name="system_intent_start_voice_call_title">Rozpocznij rozmowę głosową</string>
-    <string name="system_intent_start_voice_call_description">Rozpoczyna rozmowę głosową z OpenCode w sesji. Jeśli nie wybierzesz sesji, rozmowa rozpocznie się w ostatnio wyświetlanej.</string>
+    <string name="system_intent_start_voice_call_description">Rozpoczyna rozmowę głosową z Redcode w sesji. Jeśli nie wybierzesz sesji, rozmowa rozpocznie się w ostatnio wyświetlanej.</string>
     <string name="system_intent_background_call_title">Rozpocznij rozmowę głosową w tle</string>
-    <string name="system_intent_background_call_description">Rozpoczyna rozmowę głosową z OpenCode bez otwierania aplikacji. Rozmowa jest widoczna na pasku stanu i ekranie blokady.</string>
+    <string name="system_intent_background_call_description">Rozpoczyna rozmowę głosową z Redcode bez otwierania aplikacji. Rozmowa jest widoczna na pasku stanu i ekranie blokady.</string>
     <string name="system_delivery_type_name">Sposób wysyłania</string>
     <string name="system_delivery_steer">Steruj</string>
     <string name="system_delivery_queue">Dodaj do kolejki</string>
-    <string name="system_ask_title">Zapytaj OpenCode</string>
-    <string name="system_ask_description">Wysyła wiadomość do sesji OpenCode bez otwierania aplikacji.</string>
+    <string name="system_ask_title">Zapytaj Redcode</string>
+    <string name="system_ask_description">Wysyła wiadomość do sesji Redcode bez otwierania aplikacji.</string>
     <string name="system_ask_message_title">Wiadomość</string>
-    <string name="system_ask_message_placeholder">Co ma zrobić OpenCode?</string>
+    <string name="system_ask_message_placeholder">Co ma zrobić Redcode?</string>
     <string name="system_ask_session_title">Sesja</string>
     <string name="system_ask_started_new_session">Rozpoczęto nową sesję w %1$s</string>
     <string name="system_ask_queued_for">Dodano do kolejki w sesji „%1$s”</string>
     <string name="system_ask_sent_to">Wysłano do sesji „%1$s”</string>
     <string name="system_ask_your_session">twoja sesja</string>
-    <string name="system_ask_no_server">Najpierw otwórz OpenCode i połącz się z serwerem.</string>
-    <string name="system_ask_no_project">Najpierw otwórz OpenCode i rozpocznij sesję.</string>
+    <string name="system_ask_no_server">Najpierw otwórz Redcode i połącz się z serwerem.</string>
+    <string name="system_ask_no_project">Najpierw otwórz Redcode i rozpocznij sesję.</string>
     <string name="system_ask_empty_message">Nie ma nic do wysłania.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Nie udało się wysłać do OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Nie udało się wysłać do Redcode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Wyciszone</string>
@@ -160,11 +160,11 @@
     <string name="system_push_action_reply">Odpowiedz</string>
     <string name="system_push_action_open">Otwórz</string>
     <string name="system_push_hint_answer">Wpisz własną odpowiedź</string>
-    <string name="system_push_hint_reply">Odpowiedz OpenCode</string>
+    <string name="system_push_hint_reply">Odpowiedz Redcode</string>
     <string name="system_push_send_failed">Nie udało się wysłać. Dotknij, aby otworzyć sesję.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Dotknij, aby kontynuować w OpenCode</string>
+    <string name="system_share_continue_notification_body">Dotknij, aby kontynuować w Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">twój serwer</string>
@@ -177,7 +177,7 @@
     <string name="system_share_problem_uploads_unsupported">Nie udało się przesłać plików do %1$s</string>
     <string name="system_share_problem_sign_in">Nie udało się zalogować do %1$s</string>
     <string name="system_share_problem_send">Nie udało się wysłać do %1$s</string>
-    <string name="system_share_problem_no_credentials">Otwórz raz OpenCode, aby móc wysyłać stąd</string>
+    <string name="system_share_problem_no_credentials">Otwórz raz Redcode, aby móc wysyłać stąd</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d obraz</item>
         <item quantity="few">%d obrazy</item>
@@ -202,12 +202,12 @@
         <item quantity="many">Nie udało się dodać %d plików</item>
         <item quantity="other">Nie udało się dodać %d pliku</item>
     </plurals>
-    <string name="system_share_save_failed_title">Nie udało się zapisać dla OpenCode</string>
-    <string name="system_share_continue_description">Kontynuuj w OpenCode</string>
+    <string name="system_share_save_failed_title">Nie udało się zapisać dla Redcode</string>
+    <string name="system_share_continue_description">Kontynuuj w Redcode</string>
     <string name="system_share_no_server_title">Najpierw połącz się z serwerem</string>
-    <string name="system_share_no_server_message">Otwórz OpenCode i połącz się ze swoim komputerem, a potem udostępnij ponownie.</string>
+    <string name="system_share_no_server_message">Otwórz Redcode i połącz się ze swoim komputerem, a potem udostępnij ponownie.</string>
     <string name="system_share_send_later">Wyślij później</string>
-    <string name="system_share_saved_continue">Zapisano. Otwórz OpenCode, aby kontynuować</string>
+    <string name="system_share_saved_continue">Zapisano. Otwórz Redcode, aby kontynuować</string>
     <string name="system_share_loading_description">Ładowanie udostępnionych elementów</string>
     <string name="system_share_image_description">Obraz</string>
     <string name="system_share_image_position_description">Obraz %1$d z %2$d</string>

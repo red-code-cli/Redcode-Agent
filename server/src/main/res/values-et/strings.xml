@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · uuesti proovimine</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode\'i serveriga ei saanud ühendust</string>
+    <string name="server_error_unreachable">Redcode\'i serveriga ei saanud ühendust</string>
     <string name="server_error_folder_gone">Kausta pole enam</string>
-    <string name="server_error_uploads_unsupported">See server ei toeta failimanuseid. Uuenda arvutis OpenCode\'i.</string>
-    <string name="server_error_archiving_unsupported">See server ei toeta arhiveerimist. Uuenda OpenCode\'i oma arvutis.</string>
+    <string name="server_error_uploads_unsupported">See server ei toeta failimanuseid. Uuenda arvutis Redcode\'i.</string>
+    <string name="server_error_archiving_unsupported">See server ei toeta arhiveerimist. Uuenda Redcode\'i oma arvutis.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode\'il pole luba kohaliku võrgu seadmetega ühendust luua. Luba seadetes OpenCode\'ile juurdepääs läheduses olevatele seadmetele ja proovi uuesti.</string>
+    <string name="server_local_network_denied">Redcode\'il pole luba kohaliku võrgu seadmetega ühendust luua. Luba seadetes Redcode\'ile juurdepääs läheduses olevatele seadmetele ja proovi uuesti.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Pealkirjata seanss</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">See sidumiskood on aegunud või juba kasutatud. Käivita uuesti `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">See server ei toeta sidumislinke. Uuenda arvutis OpenCode\'i või sisesta server käsitsi.</string>
+    <string name="server_error_pairing_unsupported">See server ei toeta sidumislinke. Uuenda arvutis Redcode\'i või sisesta server käsitsi.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Sisesta kehtiv serveri HTTP- või HTTPS-URL.</string>

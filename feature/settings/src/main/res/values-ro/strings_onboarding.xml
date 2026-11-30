@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Afișează un cod de scanat sau un link de lipit și funcționează din orice rețea.</string>
     <string name="settings_onboarding_other_ways_paste_link">Lipește un link de asociere</string>
     <string name="settings_onboarding_other_ways_enter_address">Introdu adresa unui server</string>
-    <string name="settings_onboarding_other_ways_install_header">Nu ai încă OpenCode?</string>
+    <string name="settings_onboarding_other_ways_install_header">Nu ai încă Redcode?</string>
     <string name="settings_onboarding_other_ways_install">Alte moduri de instalare</string>
     <string name="settings_onboarding_command_copy_description">Copiază %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Codul de asociere OpenCode pe un laptop și camera unui telefon care îl scanează</string>
-    <string name="settings_onboarding_scene_story_description">Cineva dictează o sarcină pe telefon, OpenCode o execută pe laptop și face o captură de ecran, iar captura ajunge pe telefon</string>
+    <string name="settings_onboarding_scene_pairing_description">Codul de asociere Redcode pe un laptop și camera unui telefon care îl scanează</string>
+    <string name="settings_onboarding_scene_story_description">Cineva dictează o sarcină pe telefon, Redcode o execută pe laptop și face o captură de ecran, iar captura ajunge pe telefon</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Documentație</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Adaugă detalii, / pentru comenzi, @ pentru context…</string>
     <string name="settings_onboarding_desktop_back_to_app">Înapoi la aplicație</string>
     <string name="settings_onboarding_desktop_pairing_title">Asociere</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Conectează alt dispozitiv la serverul OpenCode de pe acest computer.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Conectează alt dispozitiv la serverul Redcode de pe acest computer.</string>
     <string name="settings_onboarding_desktop_pair_device">Asociază un dispozitiv</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Scanează codul cu aplicația OpenCode de pe alt dispozitiv sau copiază linkul.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Scanează codul cu aplicația Redcode de pe alt dispozitiv sau copiază linkul.</string>
     <string name="settings_onboarding_desktop_copy_link">Copiază linkul</string>
     <string name="settings_onboarding_desktop_pair_expires">Expiră în 4:52 · Cod nou</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Nou</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\noriunde.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode oriunde.</string>
+    <string name="settings_onboarding_headline">Redcode\noriunde.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode oriunde.</string>
     <string name="settings_onboarding_subhead">Pornește sarcini, răspunde la întrebări și revizuiește modificări fără să stai la birou.</string>
-    <string name="settings_onboarding_instruction">Pe computer, deschide OpenCode și mergi la Setări → Asociere.</string>
+    <string name="settings_onboarding_instruction">Pe computer, deschide Redcode și mergi la Setări → Asociere.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Adaugă un buton de descărcare pentru Android și arată-mi</string>

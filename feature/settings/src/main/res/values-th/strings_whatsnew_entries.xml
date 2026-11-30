@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">การทำงานของแอปและทางลัด</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">เริ่มการโทรหรือเซสชัน หรือส่งข้อความผ่าน App Actions ของ Google Assistant ทางลัดแอป หรือการตั้งค่าด่วน</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">กดไอคอนแอปค้างเพื่อดูเซสชันล่าสุด</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">พูดว่า “Hey Google เริ่มโทรด้วยเสียงใน OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">พูดว่า “Hey Google เริ่มโทรด้วยเสียงใน Redcode”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">ลูกแก้วสถานะ</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">ส่งจากแผงแชร์</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">แชร์สิ่งต่างๆ ไปยัง OpenCode เลือกเซสชัน เพิ่มข้อความ แล้วส่งได้โดยไม่ต้องเปิดแอป</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">แชร์สิ่งต่างๆ ไปยัง Redcode เลือกเซสชัน เพิ่มข้อความ แล้วส่งได้โดยไม่ต้องเปิดแอป</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">เซสชันล่าสุดจะแสดงในแถวบนสุดของแผงแชร์</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">ไฟล์ JSON และไฟล์ส่งออกจะแนบเป็นไฟล์โดยคงชื่อเดิมไว้</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">ดำเนินการต่อใน OpenCode จะเปิดเซสชันพร้อมสิ่งที่คุณแชร์ในช่องข้อความ</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">ดำเนินการต่อใน Redcode จะเปิดเซสชันพร้อมสิ่งที่คุณแชร์ในช่องข้อความ</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">หากส่งไม่ได้ ส่งภายหลังจะส่งให้เมื่อคุณเปิดแอปครั้งถัดไป</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">แชร์ภาพหน้าจอไปยัง OpenCode พิมพ์คำถาม แล้วแตะส่ง</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">แชร์ภาพหน้าจอไปยัง Redcode พิมพ์คำถาม แล้วแตะส่ง</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">คีย์บอร์ดเลื่อนตามแถบด้านข้าง</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">เริ่มโทรใช้โทรในเซสชันที่เลือกหรือเซสชันใหม่ได้ หากไม่ได้เปลี่ยน จะโทรในเซสชันที่คุณดูล่าสุด</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">เลือกจากเซสชันที่ปักหมุดและเซสชันล่าสุด โดยไทล์จะแสดงชื่อปัจจุบันของเซสชัน</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">ไทล์แค่เปิดแอป จะไม่มีการส่งอะไรจนกว่าคุณจะพูดหรือพิมพ์</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">เปิดการตั้งค่าด่วน แตะแก้ไข แล้วลากไทล์เปิดเซสชันของ OpenCode ไปวาง</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">เปิดการตั้งค่าด่วน แตะแก้ไข แล้วลากไทล์เปิดเซสชันของ Redcode ไปวาง</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">แป้นพิมพ์ไม่บังการตั้งค่า</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">แอนิเมชันบานเมื่อเปิดแอป</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">เมื่อเริ่มเปิดแอปใหม่ โลโก้ OpenCode จะหดเข้าแล้วบานออกเข้าสู่เซสชันของคุณ</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">เมื่อเริ่มเปิดแอปใหม่ โลโก้ Redcode จะหดเข้าแล้วบานออกเข้าสู่เซสชันของคุณ</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">ลากเซสชันเพื่อปักหมุด</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">หากแตะวางตอนคลิปบอร์ดว่าง จะมีข้อความแจ้งข้างปุ่มวาง และหน้าตั้งค่าจะไม่บอกอีกต่อไปว่าเข้าถึงจากระยะไกลได้ภายในครึ่งนาที</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">จับคู่จากแอป OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">หน้าต้อนรับแนะนำให้ไปที่ การตั้งค่า → การจับคู่ ใน OpenCode บนคอมพิวเตอร์ หรือใช้ /pair ในเทอร์มินัล พร้อมคำสั่งติดตั้งสำหรับผู้ที่ยังไม่มี OpenCode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">จับคู่จากแอป Redcode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">หน้าต้อนรับแนะนำให้ไปที่ การตั้งค่า → การจับคู่ ใน Redcode บนคอมพิวเตอร์ หรือใช้ /pair ในเทอร์มินัล พร้อมคำสั่งติดตั้งสำหรับผู้ที่ยังไม่มี Redcode</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">ลิงก์เซสชัน</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">กดค้างเพื่อคัดลอก ID</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">ID ที่เซิร์ฟเวอร์นี้ไม่รู้จักจะแสดงแบบย่อ</string>
     <string name="settings_whatsnew_entry_session_id_links_example">ขอให้เอเจนต์ระบุเซสชันอื่นด้วย ID แล้วแตะชื่อเซสชัน</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">แสดงเซสชัน OpenCode ล่าสุดของฉันห้าเซสชันพร้อม ID เซสชัน</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">แสดงเซสชัน Redcode ล่าสุดของฉันห้าเซสชันพร้อม ID เซสชัน</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">หลายหน้าต่างบนแท็บเล็ต</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">เปิดแอปแบบเรียบง่าย</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode เปิดด้วยหน้าจอเรียบๆ แล้วไปยังเซสชันทันทีที่พร้อม โดยไม่มีภาพเคลื่อนไหวขณะโหลด</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode เปิดด้วยหน้าจอเรียบๆ แล้วไปยังเซสชันทันทีที่พร้อม โดยไม่มีภาพเคลื่อนไหวขณะโหลด</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">เสียงการโทรที่นุ่มนวลขึ้น</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">คีย์ GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">การโทร GPT-Live ใช้คีย์ OpenAI ของคุณ คีย์ OpenAI ของเซิร์ฟเวอร์ หรือการเชื่อมต่อ OpenCode Console ของเซิร์ฟเวอร์ได้</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">การโทร GPT-Live ใช้คีย์ OpenAI ของคุณ คีย์ OpenAI ของเซิร์ฟเวอร์ หรือการเชื่อมต่อ Redcode Console ของเซิร์ฟเวอร์ได้</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">ทำต่อจากที่ค้างไว้</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">ดูตัวอย่างหน้าต้อนรับ</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">หน้าต้อนรับครั้งแรกแบบใหม่แสดง OpenCode ทำงานบนแล็ปท็อปโดยมีมือถือคอยชี้นำ แล้วจับคู่ได้ในขั้นตอนเดียว เปิดดูตัวอย่างหน้าต้อนรับใน การตั้งค่า › การทดลอง › แถบด้านข้าง แล้วแตะแสดงหน้าต้อนรับเพื่อดู ปิดแล้วจะกลับมาที่เดิม</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">หน้าต้อนรับครั้งแรกแบบใหม่แสดง Redcode ทำงานบนแล็ปท็อปโดยมีมือถือคอยชี้นำ แล้วจับคู่ได้ในขั้นตอนเดียว เปิดดูตัวอย่างหน้าต้อนรับใน การตั้งค่า › การทดลอง › แถบด้านข้าง แล้วแตะแสดงหน้าต้อนรับเพื่อดู ปิดแล้วจะกลับมาที่เดิม</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">เลือกข้อความในช่องเขียนข้อความ</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">เชื่อมต่อเซิร์ฟเวอร์ได้เสถียรขึ้น</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode จะลองทุกที่อยู่ของเซิร์ฟเวอร์พร้อมกัน แล้วใช้ที่อยู่ที่ตอบก่อน จึงเชื่อมต่อใหม่ได้เมื่อคุณออกจากบ้าน โดยไม่ต้องปิดแล้วเปิด VPN</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode จะลองทุกที่อยู่ของเซิร์ฟเวอร์พร้อมกัน แล้วใช้ที่อยู่ที่ตอบก่อน จึงเชื่อมต่อใหม่ได้เมื่อคุณออกจากบ้าน โดยไม่ต้องปิดแล้วเปิด VPN</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">ที่อยู่ที่เคยใช้ได้บนเครือข่ายที่บ้านจะไม่ถูกลองก่อนเสมอเมื่ออยู่ที่อื่นอีกแล้ว</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">การหลุดชั่วครู่ ปลดล็อกมือถือ หรือดึงแผงการตั้งค่าด่วนลงมา จะไม่ทำให้แบนเนอร์กะพริบอีก สถานะกำลังเชื่อมต่อใหม่จะแสดงหลังผ่านไปไม่กี่วินาที และออฟไลน์หลังประมาณ 12 วินาที หรือ 4 วินาทีหากมือถือไม่มีเครือข่าย</string>
     <string name="settings_whatsnew_entry_server_addresses_example">เปิดเซสชันบนเซิร์ฟเวอร์ที่จับคู่ผ่าน Tailscale แล้วปิด Wi-Fi และทำงานต่อได้เลย</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">โทรด้วยคีย์ของเซิร์ฟเวอร์</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">การโทรผ่านเซิร์ฟเวอร์เปิดให้ทุกคนใช้แล้วโดยไม่มีสวิตช์ การโทรใช้คีย์ของเซิร์ฟเวอร์ OpenCode ได้ มือถือเครื่องนี้จึงไม่ต้องมีคีย์ OpenAI ของตัวเอง</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">การโทรผ่านเซิร์ฟเวอร์เปิดให้ทุกคนใช้แล้วโดยไม่มีสวิตช์ การโทรใช้คีย์ของเซิร์ฟเวอร์ Redcode ได้ มือถือเครื่องนี้จึงไม่ต้องมีคีย์ OpenAI ของตัวเอง</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">เมื่อเปิดเลือกอัตโนมัติ การโทรจะใช้เซิร์ฟเวอร์ที่คุณใช้อยู่ก่อน ตามด้วยคีย์ OpenAI บนมือถือเครื่องนี้ แล้วจึงใช้เซิร์ฟเวอร์อื่นที่บันทึกไว้และพร้อมใช้งาน</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">หากทั้งมือถือและเซิร์ฟเวอร์มีคีย์ OpenAI ตอนนี้การโทรจะใช้คีย์ของเซิร์ฟเวอร์ หากต้องการใช้คีย์บนมือถือต่อ ให้เปิดบัญชี OpenAI ของคุณในผู้ให้บริการเสียง แล้วแตะใช้สำหรับการโทร</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">ตอนนี้เลือก Gemini Live เป็นผู้ให้บริการได้ด้วย บนเซิร์ฟเวอร์ที่มีคีย์สำหรับ Gemini</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">เซสชันใหม่ใช้โมเดลเริ่มต้นของคุณ</string>
-    <string name="settings_whatsnew_entry_default_model_summary">เซสชันใหม่จะใช้โมเดลที่ตั้งเป็นค่าเริ่มต้นใน OpenCode พร้อมระดับการคิดที่คุณเลือกล่าสุดสำหรับโมเดลนั้น แทนโมเดลจากเซสชันล่าสุด</string>
+    <string name="settings_whatsnew_entry_default_model_summary">เซสชันใหม่จะใช้โมเดลที่ตั้งเป็นค่าเริ่มต้นใน Redcode พร้อมระดับการคิดที่คุณเลือกล่าสุดสำหรับโมเดลนั้น แทนโมเดลจากเซสชันล่าสุด</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">เปิดอ่านคำตอบระหว่างส่ง</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">หยุดวิดีโอสาธิตไว้ที่หน้าจอที่ต้องแก้ไข วงจุดที่ต้องการ แล้วเพิ่มลงในฉบับร่าง</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">เซิร์ฟเวอร์พร้อมชื่อจาก OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">เซิร์ฟเวอร์ที่จับคู่จาก OpenCode Console จะมาพร้อมชื่อ เช่น “Anomaly Box”</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">เซิร์ฟเวอร์พร้อมชื่อจาก Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">เซิร์ฟเวอร์ที่จับคู่จาก Redcode Console จะมาพร้อมชื่อ เช่น “Anomaly Box”</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">สื่อในเซสชัน</string>

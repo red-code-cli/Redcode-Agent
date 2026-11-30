@@ -156,7 +156,7 @@ class ServerVoiceTests {
     @Test fun serverVoiceErrorMappingFormatsMissingServerKeyAnd404Fallback() {
         val notFound = ServerVoiceError.fromHTTPResponse(statusCode = 404, data = "Not Found".toByteArray())
         assertEquals(ServerVoiceError.UnsupportedRoute, notFound)
-        assertEquals("This server needs a newer OpenCode for voice calls", notFound.errorDescription)
+        assertEquals("This server needs a newer Redcode for voice calls", notFound.errorDescription)
 
         val missingOpenAIKeyBody = """
             {

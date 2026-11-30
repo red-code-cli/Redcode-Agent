@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Alles</string>
     <string name="settings_notifications_level_attention">Alleen als ik nodig ben</string>
     <string name="settings_notifications_off_footer">Ontvang een melding als een sessie klaar is, een vraag stelt of toestemming nodig heeft.</string>
-    <string name="settings_notifications_blocked_footer">Meldingen voor OpenCode staan uit in de Android-instellingen.</string>
-    <string name="settings_notifications_unsupported_footer">Deze server ondersteunt geen meldingen. Werk OpenCode bij op je computer.</string>
+    <string name="settings_notifications_blocked_footer">Meldingen voor Redcode staan uit in de Android-instellingen.</string>
+    <string name="settings_notifications_unsupported_footer">Deze server ondersteunt geen meldingen. Werk Redcode bij op je computer.</string>
     <string name="settings_notifications_open_android_settings">Android-instellingen openen</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">“%1$s” staat op een andere server. Kies er een op deze server of wissel van server.</string>
-    <string name="settings_delegator_mode_footer">Ingebouwd werkt via OpenAI, zonder sessie. OpenCode-sessie werkt in een sessie op je server.</string>
+    <string name="settings_delegator_mode_footer">Ingebouwd werkt via OpenAI, zonder sessie. Redcode-sessie werkt in een sessie op je server.</string>
     <string name="settings_delegator_built_in">Ingebouwd</string>
-    <string name="settings_delegator_opencode_session">OpenCode-sessie</string>
+    <string name="settings_delegator_opencode_session">Redcode-sessie</string>
     <string name="settings_delegator_target_header">Doelsessie</string>
     <string name="settings_delegator_target_footer">Automatisch gebruikt een sessie met de naam “Voice” op deze server. Huidige sessie gebruikt de sessie op het scherm.</string>
     <string name="settings_delegator_automatic">Automatisch</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Er staat geen koppellink op je klembord. Kopieer de link die opencode pair toont en probeer het opnieuw.</string>
     <string name="settings_pairing_point_camera">Richt je camera op de QR-code</string>
     <string name="settings_pairing_paste_link">Koppellink plakken</string>
-    <string name="settings_pairing_computer_hint">Open op je computer Instellingen → Koppelen in OpenCode, of voer %1$s uit in een terminal.</string>
+    <string name="settings_pairing_computer_hint">Open op je computer Instellingen → Koppelen in Redcode, of voer %1$s uit in een terminal.</string>
 </resources>

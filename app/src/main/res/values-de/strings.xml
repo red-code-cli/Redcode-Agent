@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Kopplungscode scannen</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Öffne OpenCode auf deinem Computer und gehe zu Einstellungen → Kopplung oder führe opencode pair --remote im Terminal aus. Scanne dann den Code mit diesem %1$s.</string>
-    <string name="app_setup_install_title">Noch kein OpenCode?</string>
+    <string name="app_setup_instructions">Öffne Redcode auf deinem Computer und gehe zu Einstellungen → Kopplung oder führe opencode pair --remote im Terminal aus. Scanne dann den Code mit diesem %1$s.</string>
+    <string name="app_setup_install_title">Noch kein Redcode?</string>
     <string name="app_setup_other_ways_to_install">Weitere Installationsmöglichkeiten</string>
     <string name="app_setup_terminal_title">Oder führe dies im Terminal aus</string>
     <string name="app_setup_terminal_detail">Funktioniert in jedem Netzwerk.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Mit %1$s koppeln?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode versucht %1$s und wechselt zur ersten Adresse, die antwortet.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode koppelt sich mit %1$s und wechselt dorthin.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode versucht %1$s und %2$s und wechselt zur ersten Adresse, die antwortet.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode versucht %1$s und %2$s und wechselt zur ersten Adresse, die antwortet.</string>
+    <string name="app_pairing_confirm_try_one">Redcode versucht %1$s und wechselt zur ersten Adresse, die antwortet.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode koppelt sich mit %1$s und wechselt dorthin.</string>
+    <string name="app_pairing_confirm_try_two">Redcode versucht %1$s und %2$s und wechselt zur ersten Adresse, die antwortet.</string>
+    <string name="app_pairing_confirm_try_many">Redcode versucht %1$s und %2$s und wechselt zur ersten Adresse, die antwortet.</string>
     <string name="app_pairing_confirm_replaces">%1$s Gespeicherte Zugangsdaten für %2$s werden möglicherweise ersetzt.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Mit %1$s verbunden</string>
-    <string name="app_pairing_invalid_code">Das ist kein OpenCode-Kopplungscode. Führe opencode pair --remote auf deinem Computer aus. Scanne dann den QR-Code oder füge den ausgegebenen Link ein.</string>
+    <string name="app_pairing_invalid_code">Das ist kein Redcode-Kopplungscode. Führe opencode pair --remote auf deinem Computer aus. Scanne dann den QR-Code oder füge den ausgegebenen Link ein.</string>
     <string name="app_pairing_unusable_address">„%1$s“ aus diesem Kopplungscode konnte nicht verwendet werden: Die Adresse %2$s.</string>
     <string name="app_pairing_loopback">Dieser Server lauscht nur auf localhost und ist daher von diesem %1$s aus nicht erreichbar. Führe stattdessen opencode pair --remote auf deinem Computer aus. Das funktioniert aus jedem Netzwerk.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">zuletzt verwendet</string>
-    <string name="app_server_form_hint_new">Füge zum Koppeln den Link ein, den `opencode pair --remote` ausgibt, oder nutze die Adresse und das Passwort deines OpenCode-Servers. Der Benutzername ist meist opencode.</string>
+    <string name="app_server_form_hint_new">Füge zum Koppeln den Link ein, den `opencode pair --remote` ausgibt, oder nutze die Adresse und das Passwort deines Redcode-Servers. Der Benutzername ist meist opencode.</string>
     <string name="app_server_form_hint_edit_paired">Änderungen werden gespeichert, sobald die Verbindung steht. Dieser Server wurde gekoppelt, daher ist sein Passwort ein Sitzungstoken. Scanne einen neuen Kopplungscode, statt es zu ändern.</string>
     <string name="app_server_form_hint_edit">Änderungen werden gespeichert, sobald die Verbindung steht.</string>
 </resources>

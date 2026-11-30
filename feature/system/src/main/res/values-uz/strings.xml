@@ -5,7 +5,7 @@
     <string name="system_open_session">Sessiyani ochish</string>
     <string name="widget_start_call_description">Siz tanlagan yoki oxirgi ko‘rgan sessiyada ovozli qo‘ng‘iroqni boshlaydi.</string>
     <string name="widget_open_session_description">Siz tanlagan sessiyani ochadi.</string>
-    <string name="widget_new_session_description">Yangi OpenCode sessiyasini ochadi.</string>
+    <string name="widget_new_session_description">Yangi Redcode sessiyasini ochadi.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Tanlangan</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Sessiya</string>
     <string name="system_project_type_name">Loyiha</string>
-    <string name="system_intent_open_session_description">OpenCode’da sessiyani ochadi.</string>
-    <string name="system_intent_new_session_description">OpenCode’da yangi sessiyani boshlaydi.</string>
+    <string name="system_intent_open_session_description">Redcode’da sessiyani ochadi.</string>
+    <string name="system_intent_new_session_description">Redcode’da yangi sessiyani boshlaydi.</string>
     <string name="system_intent_start_voice_call_title">Ovozli qo‘ng‘iroqni boshlash</string>
-    <string name="system_intent_start_voice_call_description">Sessiyada OpenCode bilan ovozli qo‘ng‘iroqni boshlaydi. Sessiya tanlanmasa, qo‘ng‘iroq oxirgi ko‘rgan sessiyangizda boshlanadi.</string>
+    <string name="system_intent_start_voice_call_description">Sessiyada Redcode bilan ovozli qo‘ng‘iroqni boshlaydi. Sessiya tanlanmasa, qo‘ng‘iroq oxirgi ko‘rgan sessiyangizda boshlanadi.</string>
     <string name="system_intent_background_call_title">Fonda ovozli qo‘ng‘iroqni boshlash</string>
-    <string name="system_intent_background_call_description">Ilovani ochmasdan OpenCode bilan ovozli qo‘ng‘iroqni boshlaydi. Qo‘ng‘iroq holat satrida va qulflangan ekranda ko‘rinadi.</string>
+    <string name="system_intent_background_call_description">Ilovani ochmasdan Redcode bilan ovozli qo‘ng‘iroqni boshlaydi. Qo‘ng‘iroq holat satrida va qulflangan ekranda ko‘rinadi.</string>
     <string name="system_delivery_type_name">Yuborish usuli</string>
     <string name="system_delivery_steer">Yo‘naltirish</string>
     <string name="system_delivery_queue">Navbatga qo‘yish</string>
-    <string name="system_ask_title">OpenCode’dan so‘rash</string>
-    <string name="system_ask_description">Ilovani ochmasdan OpenCode sessiyasiga xabar yuboradi.</string>
+    <string name="system_ask_title">Redcode’dan so‘rash</string>
+    <string name="system_ask_description">Ilovani ochmasdan Redcode sessiyasiga xabar yuboradi.</string>
     <string name="system_ask_message_title">Xabar</string>
-    <string name="system_ask_message_placeholder">OpenCode nima qilsin?</string>
+    <string name="system_ask_message_placeholder">Redcode nima qilsin?</string>
     <string name="system_ask_session_title">Sessiya</string>
     <string name="system_ask_started_new_session">%1$s loyihasida yangi sessiya boshlandi</string>
     <string name="system_ask_queued_for">“%1$s” uchun navbatga qo‘yildi</string>
     <string name="system_ask_sent_to">“%1$s”ga yuborildi</string>
     <string name="system_ask_your_session">sessiyangiz</string>
-    <string name="system_ask_no_server">Avval OpenCode’ni ochib, serverga ulaning.</string>
-    <string name="system_ask_no_project">Avval OpenCode’ni ochib, sessiya boshlang.</string>
+    <string name="system_ask_no_server">Avval Redcode’ni ochib, serverga ulaning.</string>
+    <string name="system_ask_no_project">Avval Redcode’ni ochib, sessiya boshlang.</string>
     <string name="system_ask_empty_message">Yuborish uchun hech narsa yo‘q.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">OpenCode’ga yuborib bo‘lmadi. %1$s</string>
+    <string name="system_ask_send_failed">Redcode’ga yuborib bo‘lmadi. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Ovozi o‘chirilgan</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">Javob berish</string>
     <string name="system_push_action_open">Ochish</string>
     <string name="system_push_hint_answer">O‘z javobingizni yozing</string>
-    <string name="system_push_hint_reply">OpenCode’ga javob yozing</string>
+    <string name="system_push_hint_reply">Redcode’ga javob yozing</string>
     <string name="system_push_send_failed">Yuborib bo‘lmadi. Sessiyani ochish uchun bosing.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">OpenCode’da davom etish uchun bosing</string>
+    <string name="system_share_continue_notification_body">Redcode’da davom etish uchun bosing</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">serveringiz</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">%1$s’ga fayllarni yuklab bo‘lmadi</string>
     <string name="system_share_problem_sign_in">%1$s’ga kirib bo‘lmadi</string>
     <string name="system_share_problem_send">%1$s’ga yuborib bo‘lmadi</string>
-    <string name="system_share_problem_no_credentials">Bu yerdan yuborish uchun OpenCode’ni bir marta oching</string>
+    <string name="system_share_problem_no_credentials">Bu yerdan yuborish uchun Redcode’ni bir marta oching</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d ta rasm</item>
         <item quantity="other">%d ta rasm</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d ta faylni qo‘shib bo‘lmadi</item>
         <item quantity="other">%d ta faylni qo‘shib bo‘lmadi</item>
     </plurals>
-    <string name="system_share_save_failed_title">OpenCode uchun saqlab bo‘lmadi</string>
-    <string name="system_share_continue_description">OpenCode’da davom eting</string>
+    <string name="system_share_save_failed_title">Redcode uchun saqlab bo‘lmadi</string>
+    <string name="system_share_continue_description">Redcode’da davom eting</string>
     <string name="system_share_no_server_title">Avval serverga ulaning</string>
-    <string name="system_share_no_server_message">OpenCode’ni ochib, kompyuteringizga ulaning, keyin qayta ulashing.</string>
+    <string name="system_share_no_server_message">Redcode’ni ochib, kompyuteringizga ulaning, keyin qayta ulashing.</string>
     <string name="system_share_send_later">Keyinroq yuborish</string>
-    <string name="system_share_saved_continue">Saqlandi. Davom etish uchun OpenCode’ni oching</string>
+    <string name="system_share_saved_continue">Saqlandi. Davom etish uchun Redcode’ni oching</string>
     <string name="system_share_loading_description">Ulashilgan elementlar yuklanmoqda</string>
     <string name="system_share_image_description">Rasm</string>
     <string name="system_share_image_position_description">%2$d ta rasmdan %1$d-si</string>

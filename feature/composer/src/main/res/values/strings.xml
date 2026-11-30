@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Check the spelling or try a new search.</string>
     <string name="composer_model_load_failed_title">Couldn’t Load Models</string>
     <string name="composer_model_empty_title">No Models</string>
-    <string name="composer_model_empty_message">Connect a provider in OpenCode on your computer, then try again.</string>
+    <string name="composer_model_empty_message">Connect a provider in Redcode on your computer, then try again.</string>
     <string name="composer_model_unfavorite">Unfavorite</string>
     <string name="composer_model_favorite">Favorite</string>
     <string name="composer_model_choose_description">Choose model</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">Image attachment %1$d of %2$d</string>
     <string name="composer_photo_viewer_image_format">Image</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Microphone access is off for OpenCode. Enable it in Settings.</string>
+    <string name="composer_dictation_microphone_denied">Microphone access is off for Redcode. Enable it in Settings.</string>
     <string name="composer_dictation_locale_unsupported">Dictation isn’t available for your language yet.</string>
     <string name="composer_dictation_audio_unavailable">Dictation couldn’t start an audio session.</string>
     <string name="composer_dictation_recognizer_failed">Couldn’t transcribe dictation (error %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Reason</string>
     <string name="composer_request_failed">The request failed</string>
     <!-- Location -->
-    <string name="composer_location_denied">Location access is off for OpenCode. Turn it on in Settings.</string>
+    <string name="composer_location_denied">Location access is off for Redcode. Turn it on in Settings.</string>
     <string name="composer_location_unavailable">Couldn’t find your location.</string>
     <string name="composer_request_yes">Yes</string>
     <string name="composer_request_no">No</string>

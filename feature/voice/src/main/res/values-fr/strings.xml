@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Appels</string>
-    <string name="voice_notification_channel_description">Appels OpenCode en cours</string>
+    <string name="voice_notification_channel_description">Appels Redcode en cours</string>
     <string name="voice_notification_connecting">Connexion en cours…</string>
     <string name="voice_notification_reconnecting">Reconnexion en cours…</string>
     <string name="voice_notification_call_ended">Appel terminé</string>
@@ -99,7 +99,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Prêt</string>
     <string name="voice_provider_state_no_key">Aucune clé</string>
-    <string name="voice_provider_state_needs_update">Mettre à jour OpenCode</string>
+    <string name="voice_provider_state_needs_update">Mettre à jour Redcode</string>
     <string name="voice_provider_state_offline">Hors ligne</string>
     <string name="voice_provider_place_phone">Ce téléphone</string>
     <string name="voice_provider_brand_openai_account">Votre compte OpenAI</string>
@@ -112,14 +112,14 @@
     <string name="voice_key_source_server_row_title">Clé sur votre serveur</string>
     <string name="voice_key_source_phone_footer">Les appels utilisent votre propre clé OpenAI ou xAI.</string>
     <string name="voice_key_source_server_footer">Les appels utilisent la clé %1$s de votre serveur.</string>
-    <string name="voice_key_source_opencode_footer">Les appels sont facturés à votre espace de travail OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Les appels sont facturés à votre espace de travail Redcode Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Configurer sur ce téléphone</string>
     <string name="voice_fix_choose_provider">Choisir un fournisseur</string>
-    <string name="voice_fix_update_opencode">Mettre à jour OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s nécessite une version plus récente d’OpenCode pour les appels vocaux.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Votre serveur nécessite une version plus récente d’OpenCode pour les appels vocaux.</string>
+    <string name="voice_fix_update_opencode">Mettre à jour Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s nécessite une version plus récente d’Redcode pour les appels vocaux.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Votre serveur nécessite une version plus récente d’Redcode pour les appels vocaux.</string>
     <string name="voice_diagnosis_no_key">%1$s n’a pas de clé pour les appels vocaux.</string>
     <string name="voice_diagnosis_your_server_no_key">Votre serveur n’a pas de clé pour les appels vocaux.</string>
     <string name="voice_diagnosis_unreachable">Impossible de joindre %1$s.</string>
@@ -133,7 +133,7 @@
     <string name="voice_error_microphone_denied">Autorisez l’accès au micro dans les paramètres pour parler à votre session.</string>
     <string name="voice_error_audio_format_unavailable">Le format audio du matériel n’est pas pris en charge.</string>
     <string name="voice_error_audio_engine_rejected">Impossible de démarrer l’audio de l’appel. Réessayez dans un instant.</string>
-    <string name="voice_error_server_unsupported">Ce serveur nécessite une version plus récente d’OpenCode pour les appels vocaux</string>
+    <string name="voice_error_server_unsupported">Ce serveur nécessite une version plus récente d’Redcode pour les appels vocaux</string>
     <string name="voice_error_invalid_server_url">Impossible de démarrer la voix : saisissez une URL de serveur HTTP ou HTTPS valide.</string>
     <string name="voice_error_invalid_response">Impossible de démarrer la voix : le serveur a renvoyé une réponse invalide.</string>
     <string name="voice_error_start_voice_detail">Impossible de démarrer la voix : %1$s</string>
@@ -179,8 +179,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Session</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live délègue directement à la session affichée. Choisissez un fournisseur vocal OpenAI pour utiliser une session OpenCode.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s délègue directement à la session affichée. Choisissez GPT-Live comme modèle vocal pour utiliser une session OpenCode.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live délègue directement à la session affichée. Choisissez un fournisseur vocal OpenAI pour utiliser une session Redcode.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s délègue directement à la session affichée. Choisissez GPT-Live comme modèle vocal pour utiliser une session Redcode.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>

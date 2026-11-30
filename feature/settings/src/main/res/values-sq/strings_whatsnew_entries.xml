@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Veprime dhe shkurtore</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Nis një thirrje a sesion ose dërgo një mesazh nga veprimet e aplikacionit në Google Assistant, shkurtoret e aplikacionit ose cilësimet e shpejta.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Mbaje shtypur ikonën e aplikacionit për të parë sesionet e fundit.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Thuaj “Hey Google, nis një thirrje zanore në OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Thuaj “Hey Google, nis një thirrje zanore në Redcode”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Sfera e statusit</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Dërgo nga paneli i ndarjes</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Ndaj çfarëdo në OpenCode, zgjidh një sesion, shto një mesazh dhe dërgoje pa hapur aplikacionin.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Ndaj çfarëdo në Redcode, zgjidh një sesion, shto një mesazh dhe dërgoje pa hapur aplikacionin.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Sesionet e tua të fundit shfaqen në rreshtin e sipërm të panelit të ndarjes.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">Skedarët JSON dhe eksportet bashkëngjiten si skedarë me emrat e tyre të pandryshuar.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Vazhdo në OpenCode hap sesionin me përmbajtjen që ndave në kutinë e mesazhit.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Vazhdo në Redcode hap sesionin me përmbajtjen që ndave në kutinë e mesazhit.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Nëse dërgimi dështon, Dërgo më vonë e dërgon herën tjetër që hap aplikacionin.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Ndaj një pamje ekrani me OpenCode, shkruaj një pyetje dhe prek Dërgo</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Ndaj një pamje ekrani me Redcode, shkruaj një pyetje dhe prek Dërgo</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Tastiera rrëshqet me panelin anësor</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Nis thirrjen mund të nisë një thirrje në një sesion që zgjedh ose në një sesion të ri. Nëse nuk e ndryshon, përdor sesionin që pe së fundi.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Zgjidh nga sesionet e fiksuara dhe të fundit; butoni tregon titullin aktual të sesionit.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Butonat vetëm hapin aplikacionin: asgjë nuk dërgohet derisa të flasësh ose të shkruash.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Hap Cilësimet e shpejta, prek Redakto dhe tërhiq në vend butonin Hap sesionin të OpenCode</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Hap Cilësimet e shpejta, prek Redakto dhe tërhiq në vend butonin Hap sesionin të Redcode</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Tastiera nuk mbulon cilësimet</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Animacion hapjeje</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Kur aplikacioni hapet nga e para, logoja e OpenCode tkurret e më pas zgjerohet për të shfaqur sesionin tënd.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Kur aplikacioni hapet nga e para, logoja e Redcode tkurret e më pas zgjerohet për të shfaqur sesionin tënd.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Tërhiq një sesion për ta fiksuar</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Nëse provon të ngjitësh kur kujtesa e kopjimit është bosh, kjo tregohet pranë Ngjit. Konfigurimi nuk premton më qasje në distancë për gjysmë minute.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Çifto nga aplikacioni OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Ekrani i mirëseardhjes të drejton te Cilësimet → Po çiftohet në OpenCode në kompjuter, ose te /pair në terminal, me komandën e instalimit për këdo që ende nuk ka OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Çifto nga aplikacioni Redcode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Ekrani i mirëseardhjes të drejton te Cilësimet → Po çiftohet në Redcode në kompjuter, ose te /pair në terminal, me komandën e instalimit për këdo që ende nuk ka Redcode.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Lidhjet e sesioneve</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Mbaje shtypur për t\'i kopjuar ID-në.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Një ID që ky server nuk e njeh shfaqet e shkurtuar.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Kërkoji agjentit të përmendë një sesion tjetër me ID-në e tij, pastaj prek titullin.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Rendit pesë sesionet e mia më të fundit në OpenCode me ID-të e tyre.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Rendit pesë sesionet e mia më të fundit në Redcode me ID-të e tyre.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Disa dritare në tablet</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Nisje e thjeshtë</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode hapet me një ekran të thjeshtë dhe kalon drejt te sesioni yt sapo të jetë gati, pa animacion ngarkimi.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode hapet me një ekran të thjeshtë dhe kalon drejt te sesioni yt sapo të jetë gati, pa animacion ngarkimi.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Tinguj më të butë thirrjeje</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">Tastet e GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Thirrjet GPT-Live mund të përdorin tastin tënd OpenAI, tastin OpenAI të serverit ose lidhjen e tij me OpenCode Console.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Thirrjet GPT-Live mund të përdorin tastin tënd OpenAI, tastin OpenAI të serverit ose lidhjen e tij me Redcode Console.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Vazhdo aty ku e le</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Pamja paraprake e mirëseardhjes</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Mirëseardhja e re në hapjen e parë tregon OpenCode duke punuar në një laptop, ndërsa një telefon e drejton, pastaj kryen çiftimin me një hap. Aktivizo Pamjen paraprake të mirëseardhjes te Cilësimet › Eksperimentale › Paneli anësor dhe prek Trego mirëseardhjen për ta parë; mbylle për t’u kthyer.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Mirëseardhja e re në hapjen e parë tregon Redcode duke punuar në një laptop, ndërsa një telefon e drejton, pastaj kryen çiftimin me një hap. Aktivizo Pamjen paraprake të mirëseardhjes te Cilësimet › Eksperimentale › Paneli anësor dhe prek Trego mirëseardhjen për ta parë; mbylle për t’u kthyer.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Zgjidh tekst në fushën e shkrimit</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Lidhje më të qëndrueshme me serverin</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode provon njëkohësisht të gjitha adresat e serverit dhe përdor të parën që përgjigjet, që të rilidhet kur del nga shtëpia pa pasur nevojë të fikësh e të ndezësh VPN-në.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode provon njëkohësisht të gjitha adresat e serverit dhe përdor të parën që përgjigjet, që të rilidhet kur del nga shtëpia pa pasur nevojë të fikësh e të ndezësh VPN-në.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Një adresë që funksionoi në rrjetin e shtëpisë nuk provohet më e para kudo tjetër.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Një ndërprerje e shkurtër, zhbllokimi i telefonit ose hapja e Cilësimeve të shpejta nuk shfaq më njoftim për një çast. Po rilidhet shfaqet pas disa sekondash dhe Jashtë linje pas rreth 12 sekondash, ose 4 kur telefoni nuk ka rrjet.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Me një sesion të hapur në një server të çiftuar me Tailscale, fik Wi-Fi dhe vazhdo punën</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Thirrje me tastet e serverit</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Zëri përmes serverit tani është aktiv për të gjithë, pa çelës. Thirrjet mund të përdorin tastet e serverit tënd OpenCode, ndaj këtij telefoni nuk i duhet një tast OpenAI më vete.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Zëri përmes serverit tani është aktiv për të gjithë, pa çelës. Thirrjet mund të përdorin tastet e serverit tënd Redcode, ndaj këtij telefoni nuk i duhet një tast OpenAI më vete.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Me Zgjidh automatikisht të aktivizuar, thirrjet përdorin serverin ku je lidhur, pastaj tastin tënd OpenAI në këtë telefon, e më pas një server tjetër të ruajtur që është gati.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Nëse telefoni dhe serveri yt kanë secili një tast OpenAI, thirrjet tani përdorin atë të serverit. Për të vazhduar me tëndin, hap Llogaria jote OpenAI te Ofruesi i zërit dhe prek Përdor për thirrje.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live tani është gjithashtu ofrues, në serverët me një tast për Gemini.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Sesionet e reja përdorin modelin tënd të paracaktuar</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Sesionet e reja nisin me modelin e paracaktuar në OpenCode dhe nivelin e fundit të arsyetimit që zgjodhe për të, jo me modelin e sesionit të fundit.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Sesionet e reja nisin me modelin e paracaktuar në Redcode dhe nivelin e fundit të arsyetimit që zgjodhe për të, jo me modelin e sesionit të fundit.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Hap përgjigjen ndërsa vjen</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Ndalo përkohësisht një demonstrim te ekrani që duhet ndryshuar, rretho detajin dhe shtoje te drafti yt.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Serverë me emër nga OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Një server që çifton nga OpenCode Console vjen me emrin e vet, si “Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Serverë me emër nga Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Një server që çifton nga Redcode Console vjen me emrin e vet, si “Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Media e sesionit</string>

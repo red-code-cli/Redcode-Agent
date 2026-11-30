@@ -53,8 +53,8 @@
     <string name="settings_notifications_level_all">Semuanya</string>
     <string name="settings_notifications_level_attention">Hanya apabila perlukan saya</string>
     <string name="settings_notifications_off_footer">Terima notifikasi apabila sesi selesai, bertanya soalan atau memerlukan kebenaran.</string>
-    <string name="settings_notifications_blocked_footer">Notifikasi dimatikan untuk OpenCode dalam tetapan Android.</string>
-    <string name="settings_notifications_unsupported_footer">Pelayan ini tidak menyokong notifikasi. Kemas kini OpenCode pada komputer anda.</string>
+    <string name="settings_notifications_blocked_footer">Notifikasi dimatikan untuk Redcode dalam tetapan Android.</string>
+    <string name="settings_notifications_unsupported_footer">Pelayan ini tidak menyokong notifikasi. Kemas kini Redcode pada komputer anda.</string>
     <string name="settings_notifications_open_android_settings">Buka tetapan Android</string>
 
     <!-- Sessions -->
@@ -77,9 +77,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Pendelegasi</string>
     <string name="settings_delegator_other_server_note">“%1$s” berada pada pelayan lain. Pilih yang ada pada pelayan ini, atau tukar pelayan.</string>
-    <string name="settings_delegator_mode_footer">Terbina dalam berjalan pada OpenAI, tanpa sesi. Sesi OpenCode berfungsi dalam sesi pada pelayan anda.</string>
+    <string name="settings_delegator_mode_footer">Terbina dalam berjalan pada OpenAI, tanpa sesi. Sesi Redcode berfungsi dalam sesi pada pelayan anda.</string>
     <string name="settings_delegator_built_in">Terbina dalam</string>
-    <string name="settings_delegator_opencode_session">Sesi OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sesi Redcode</string>
     <string name="settings_delegator_target_header">Sesi sasaran</string>
     <string name="settings_delegator_target_footer">Automatik menggunakan sesi “Voice” pada pelayan ini. Sesi dipaparkan menggunakan sesi pada skrin.</string>
     <string name="settings_delegator_automatic">Automatik</string>
@@ -209,5 +209,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Tiada pautan pemasangan dalam papan klip anda. Salin pautan yang dipaparkan oleh opencode pair, kemudian cuba lagi.</string>
     <string name="settings_pairing_point_camera">Halakan kamera anda ke kod QR</string>
     <string name="settings_pairing_paste_link">Tampal pautan pemasangan</string>
-    <string name="settings_pairing_computer_hint">Pada komputer anda, buka Tetapan → Memasangkan dalam OpenCode, atau jalankan %1$s dalam terminal.</string>
+    <string name="settings_pairing_computer_hint">Pada komputer anda, buka Tetapan → Memasangkan dalam Redcode, atau jalankan %1$s dalam terminal.</string>
 </resources>

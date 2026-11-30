@@ -53,8 +53,8 @@
     <string name="settings_notifications_level_all">អ្វីគ្រប់យ៉ាង</string>
     <string name="settings_notifications_level_attention">តែពេលត្រូវការខ្ញុំ</string>
     <string name="settings_notifications_off_footer">ទទួលការជូនដំណឹងនៅពេលសម័យបញ្ចប់ សួរសំណួរ ឬត្រូវការការអនុញ្ញាត។</string>
-    <string name="settings_notifications_blocked_footer">ការជូនដំណឹងត្រូវបានបិទសម្រាប់ OpenCode នៅក្នុងការកំណត់ Android។</string>
-    <string name="settings_notifications_unsupported_footer">ម៉ាស៊ីនមេនេះមិនគាំទ្រការជូនដំណឹងទេ។ ធ្វើបច្ចុប្បន្នភាព OpenCode នៅលើកុំព្យូទ័ររបស់អ្នក។</string>
+    <string name="settings_notifications_blocked_footer">ការជូនដំណឹងត្រូវបានបិទសម្រាប់ Redcode នៅក្នុងការកំណត់ Android។</string>
+    <string name="settings_notifications_unsupported_footer">ម៉ាស៊ីនមេនេះមិនគាំទ្រការជូនដំណឹងទេ។ ធ្វើបច្ចុប្បន្នភាព Redcode នៅលើកុំព្យូទ័ររបស់អ្នក។</string>
     <string name="settings_notifications_open_android_settings">បើកការកំណត់ Android</string>
 
     <!-- Sessions -->
@@ -77,9 +77,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">អ្នកផ្ទេរការងារ</string>
     <string name="settings_delegator_other_server_note">“%1$s” នៅលើម៉ាស៊ីនមេផ្សេង។ ជ្រើសរើសមួយនៅលើម៉ាស៊ីនមេនេះ ឬប្តូរម៉ាស៊ីនមេ។</string>
-    <string name="settings_delegator_mode_footer">មុខងារដែលមានស្រាប់ដំណើរការលើ OpenAI ដោយមិនប្រើសម័យ។ សម័យ OpenCode ដំណើរការក្នុងសម័យនៅលើម៉ាស៊ីនមេរបស់អ្នក។</string>
+    <string name="settings_delegator_mode_footer">មុខងារដែលមានស្រាប់ដំណើរការលើ OpenAI ដោយមិនប្រើសម័យ។ សម័យ Redcode ដំណើរការក្នុងសម័យនៅលើម៉ាស៊ីនមេរបស់អ្នក។</string>
     <string name="settings_delegator_built_in">មានស្រាប់</string>
-    <string name="settings_delegator_opencode_session">សម័យ OpenCode</string>
+    <string name="settings_delegator_opencode_session">សម័យ Redcode</string>
     <string name="settings_delegator_target_header">សម័យគោលដៅ</string>
     <string name="settings_delegator_target_footer">ស្វ័យប្រវត្តិប្រើសម័យ «សំឡេង» លើម៉ាស៊ីនមេនេះ។ សម័យកំពុងមើលប្រើសម័យនៅលើអេក្រង់។</string>
     <string name="settings_delegator_automatic">ស្វ័យប្រវត្តិ</string>
@@ -209,5 +209,5 @@
     <string name="settings_pairing_nothing_to_paste_message">ក្ដារតម្បៀតខ្ទាស់របស់អ្នកគ្មានតំណផ្គូផ្គងទេ។ ចម្លងតំណដែល opencode pair បង្ហាញ រួចព្យាយាមម្តងទៀត។</string>
     <string name="settings_pairing_point_camera">តម្រង់កាមេរ៉ាទៅកូដ QR</string>
     <string name="settings_pairing_paste_link">បិទភ្ជាប់តំណផ្គូផ្គង</string>
-    <string name="settings_pairing_computer_hint">នៅលើកុំព្យូទ័រ បើកការកំណត់ → កំពុងផ្គូផ្គង របស់ OpenCode ឬដំណើរការ %1$s ក្នុងស្ថានីយ។</string>
+    <string name="settings_pairing_computer_hint">នៅលើកុំព្យូទ័រ បើកការកំណត់ → កំពុងផ្គូផ្គង របស់ Redcode ឬដំណើរការ %1$s ក្នុងស្ថានីយ។</string>
 </resources>

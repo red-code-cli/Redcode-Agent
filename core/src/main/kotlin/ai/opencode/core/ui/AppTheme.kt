@@ -23,7 +23,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 enum class AppTheme(val rawValue: String, private val brandTitle: String?) {
     @SerialName("system") System("system", null),
-    @SerialName("oc-2") OpenCode("oc-2", "OpenCode"),
+    @SerialName("oc-2") OpenCode("oc-2", "Redcode"),
     @SerialName("tokyonight") TokyoNight("tokyonight", "Tokyo Night"),
     @SerialName("catppuccin") Catppuccin("catppuccin", "Catppuccin"),
     @SerialName("dracula") Dracula("dracula", "Dracula"),

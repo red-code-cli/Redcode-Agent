@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Ilova amallari va yorliqlar</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Google Assistant ilova amallari, ilova yorliqlari yoki tezkor sozlamalar orqali qo‘ng‘iroq yoki sessiya boshlang, yoxud xabar yuboring.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Oxirgi sessiyalarni ko‘rish uchun ilova belgisini bosib turing.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google, OpenCode’da ovozli qo‘ng‘iroq boshla” deb ayting</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google, Redcode’da ovozli qo‘ng‘iroq boshla” deb ayting</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Holat sharchasi</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Ulashish panelidan yuboring</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Istalgan narsani OpenCode bilan ulashing, sessiyani tanlang, xabar qo‘shing va ilovani ochmasdan yuboring.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Istalgan narsani Redcode bilan ulashing, sessiyani tanlang, xabar qo‘shing va ilovani ochmasdan yuboring.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Oxirgi seanslaringiz ulashish panelining yuqori qatorida ko‘rinadi.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON fayllari va eksportlar o‘z nomlari saqlangan holda fayl sifatida biriktiriladi.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«OpenCode’da davom etish» sessiyani ochib, ulashgan narsangizni xabar maydoniga joylaydi.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«Redcode’da davom etish» sessiyani ochib, ulashgan narsangizni xabar maydoniga joylaydi.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Yuborib bo‘lmasa, «Keyinroq yuborish» uni ilovani keyingi ochganingizda yuboradi.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Ekran tasvirini OpenCode’ga ulashing, savol yozing va «Yuborish»ni bosing</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Ekran tasvirini Redcode’ga ulashing, savol yozing va «Yuborish»ni bosing</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Klaviatura yon panel bilan siljiydi</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Qo‘ng‘iroqni boshlash tugmasi tanlangan yoki yangi sessiyada qo‘ng‘iroq boshlaydi. Uni o‘zgartirmasangiz, oxirgi ko‘rgan sessiyangizga qo‘ng‘iroq qiladi.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Mahkamlangan va oxirgi seanslaringizdan tanlang; tugmada sessiyaning joriy sarlavhasi ko‘rinadi.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Tugmalar faqat ilovani ochadi: gapirmaguningizcha yoki yozmaguningizcha hech narsa yuborilmaydi.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Tezkor sozlamalarni oching, Tahrirlashni bosing va OpenCode’ning Sessiyani ochish tugmasini kerakli joyga torting</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Tezkor sozlamalarni oching, Tahrirlashni bosing va Redcode’ning Sessiyani ochish tugmasini kerakli joyga torting</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Sozlamalarni klaviatura to‘smaydi</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Ochilish animatsiyasi</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Ilova yangidan ishga tushganda OpenCode belgisi ichkariga tortilib, sessiyangizga yoyilib ochiladi.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Ilova yangidan ishga tushganda Redcode belgisi ichkariga tortilib, sessiyangizga yoyilib ochiladi.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Sessiyani sudrab mahkamlang</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Bufer bo‘sh bo‘lsa, bu «Joylashtirish» yonida aytiladi. Sozlash endi yarim daqiqada masofadan kirishni va’da qilmaydi.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">OpenCode ilovasidan juftlash</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Boshlang‘ich ekran kompyuterdagi OpenCode ilovasining Sozlamalar → Juftlash bo‘limiga yoki terminaldagi /pair buyrug‘iga yo‘naltiradi. OpenCode hali o‘rnatilmagan bo‘lsa, o‘rnatish buyrug‘i ham beriladi.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Redcode ilovasidan juftlash</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Boshlang‘ich ekran kompyuterdagi Redcode ilovasining Sozlamalar → Juftlash bo‘limiga yoki terminaldagi /pair buyrug‘iga yo‘naltiradi. Redcode hali o‘rnatilmagan bo‘lsa, o‘rnatish buyrug‘i ham beriladi.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Sessiya havolalari</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">ID-ni nusxalash uchun uni bosib turing.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Bu serverga noma’lum ID qisqartirib ko‘rsatiladi.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Agentdan boshqa sessiyani ID-si bilan ko‘rsatishni so‘rang, so‘ng sarlavhani bosing.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Eng oxirgi beshta OpenCode sessiyamni ID-lari bilan sanab bering.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Eng oxirgi beshta Redcode sessiyamni ID-lari bilan sanab bering.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Planshetda bir nechta oyna</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Oddiy ochilish</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode oddiy ekran bilan ochiladi va sessiya tayyor bo‘lishi bilan yuklanish animatsiyasisiz unga o‘tadi.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode oddiy ekran bilan ochiladi va sessiya tayyor bo‘lishi bilan yuklanish animatsiyasisiz unga o‘tadi.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Mayinroq qo‘ng‘iroq ovozlari</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live kalitlari</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live qo‘ng‘iroqlari shaxsiy OpenAI kalitingiz, serveringizdagi OpenAI kaliti yoki uning OpenCode Console ulanishidan foydalanishi mumkin.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live qo‘ng‘iroqlari shaxsiy OpenAI kalitingiz, serveringizdagi OpenAI kaliti yoki uning Redcode Console ulanishidan foydalanishi mumkin.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Qolgan joyingizdan davom eting</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Salomlashuvni oldindan ko‘rish</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Yangi ilk salomlashuvda OpenCode noutbukda ishlashi va telefon uni boshqarishi ko‘rsatiladi, keyin bir qadamda juftlanadi. Ko‘rish uchun Sozlamalar › Tajriba › Yon panel ichida Salomlashuvni oldindan ko‘rishni yoqing va Salomlashuvni ko‘rsatishni bosing. Yopsangiz, avvalgi ekranga qaytasiz.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Yangi ilk salomlashuvda Redcode noutbukda ishlashi va telefon uni boshqarishi ko‘rsatiladi, keyin bir qadamda juftlanadi. Ko‘rish uchun Sozlamalar › Tajriba › Yon panel ichida Salomlashuvni oldindan ko‘rishni yoqing va Salomlashuvni ko‘rsatishni bosing. Yopsangiz, avvalgi ekranga qaytasiz.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Yozish maydonida matn tanlash</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Barqarorroq server ulanishlari</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode serverning barcha manzillarini bir vaqtda sinab, birinchi javob berganiga ulanadi. Uydan chiqqaningizda VPNni o‘chirib-yoqmasdan qayta ulanadi.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode serverning barcha manzillarini bir vaqtda sinab, birinchi javob berganiga ulanadi. Uydan chiqqaningizda VPNni o‘chirib-yoqmasdan qayta ulanadi.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Uy tarmog‘ida ishlagan manzil endi boshqa joylarda ham birinchi bo‘lib sinalmaydi.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Qisqa uzilishda, telefon qulfini ochganda yoki tezkor sozlamalarni pastga tortganda banner endi miltillamaydi. Qayta ulanmoqda bir necha soniyadan keyin, Oflayn esa taxminan 12 soniyada, telefon tarmoqqa ulanmagan bo‘lsa 4 soniyada chiqadi.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale orqali juftlangan serverda seansni ochib, Wi-Fi’ni o‘chiring va ishlashda davom eting</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Server kalitlari bilan qo‘ng‘iroqlar</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Server ovozi endi hamma uchun yoqilgan, alohida tugmasi yo‘q. Qo‘ng‘iroqlar OpenCode serveringiz kalitlaridan foydalanishi mumkin, shuning uchun telefonga alohida OpenAI kaliti kerak emas.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Server ovozi endi hamma uchun yoqilgan, alohida tugmasi yo‘q. Qo‘ng‘iroqlar Redcode serveringiz kalitlaridan foydalanishi mumkin, shuning uchun telefonga alohida OpenAI kaliti kerak emas.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Avtomatik tanlash yoqilgan bo‘lsa, qo‘ng‘iroqlar avval joriy serverdan, keyin telefondagi OpenAI kalitidan, so‘ng tayyor turgan boshqa saqlangan serverdan foydalanadi.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Telefonda ham, serverda ham OpenAI kaliti bo‘lsa, endi server kaliti ishlatiladi. Telefon kalitidan foydalanishda davom etish uchun Ovoz provayderi ichida OpenAI hisobingizni ochib, Qo‘ng‘iroqlar uchun foydalanish tugmasini bosing.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini kaliti bor serverlarda Gemini Live ham endi provayder sifatida mavjud.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Yangi sessiyalar standart modelingizdan foydalanadi</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Yangi sessiyalar oxirgi sessiyadagi model bilan emas, OpenCode’da standart qilib belgilangan model va u uchun oxirgi tanlangan fikrlash darajasi bilan boshlanadi.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Yangi sessiyalar oxirgi sessiyadagi model bilan emas, Redcode’da standart qilib belgilangan model va u uchun oxirgi tanlangan fikrlash darajasi bilan boshlanadi.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Javobni yozilayotganida ochish</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Namoyish videosini o‘zgartirish kerak bo‘lgan ekranda pauzalang, tafsilotni doiraga oling va qoralamangizga qo‘shing.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">OpenCode Console’dan nomlangan serverlar</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Console orqali juftlangan server o‘z nomi bilan qo‘shiladi, masalan, “Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Redcode Console’dan nomlangan serverlar</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Redcode Console orqali juftlangan server o‘z nomi bilan qo‘shiladi, masalan, “Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Sessiya mediasi</string>

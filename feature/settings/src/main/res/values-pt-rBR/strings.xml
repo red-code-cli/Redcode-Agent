@@ -55,8 +55,8 @@
     <string name="settings_notifications_level_all">Tudo</string>
     <string name="settings_notifications_level_attention">Só quando precisar de mim</string>
     <string name="settings_notifications_off_footer">Receba uma notificação quando uma sessão terminar, fizer uma pergunta ou precisar de permissão.</string>
-    <string name="settings_notifications_blocked_footer">As notificações do OpenCode estão desativadas nas configurações do Android.</string>
-    <string name="settings_notifications_unsupported_footer">Este servidor não tem suporte a notificações. Atualize o OpenCode no seu computador.</string>
+    <string name="settings_notifications_blocked_footer">As notificações do Redcode estão desativadas nas configurações do Android.</string>
+    <string name="settings_notifications_unsupported_footer">Este servidor não tem suporte a notificações. Atualize o Redcode no seu computador.</string>
     <string name="settings_notifications_open_android_settings">Abrir configurações do Android</string>
 
     <!-- Sessions -->
@@ -79,9 +79,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegador</string>
     <string name="settings_delegator_other_server_note">“%1$s” está em outro servidor. Escolha uma opção neste servidor ou troque de servidor.</string>
-    <string name="settings_delegator_mode_footer">O modo integrado usa a OpenAI, sem uma sessão. O modo Sessão do OpenCode funciona em uma sessão no seu servidor.</string>
+    <string name="settings_delegator_mode_footer">O modo integrado usa a OpenAI, sem uma sessão. O modo Sessão do Redcode funciona em uma sessão no seu servidor.</string>
     <string name="settings_delegator_built_in">Integrado</string>
-    <string name="settings_delegator_opencode_session">Sessão do OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sessão do Redcode</string>
     <string name="settings_delegator_target_header">Sessão de destino</string>
     <string name="settings_delegator_target_footer">Automático usa uma sessão “Voz” neste servidor. Sessão em exibição usa a que está na tela.</string>
     <string name="settings_delegator_automatic">Automático</string>
@@ -215,5 +215,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Não há link de emparelhamento na área de transferência. Copie o link que opencode pair exibe e tente novamente.</string>
     <string name="settings_pairing_point_camera">Aponte a câmera para o código QR</string>
     <string name="settings_pairing_paste_link">Colar link de emparelhamento</string>
-    <string name="settings_pairing_computer_hint">No computador, abra Configurações → Emparelhamento no OpenCode ou execute %1$s em um terminal.</string>
+    <string name="settings_pairing_computer_hint">No computador, abra Configurações → Emparelhamento no Redcode ou execute %1$s em um terminal.</string>
 </resources>

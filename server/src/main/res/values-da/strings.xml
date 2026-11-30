@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · prøver igen</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Kunne ikke få forbindelse til OpenCode-serveren</string>
+    <string name="server_error_unreachable">Kunne ikke få forbindelse til Redcode-serveren</string>
     <string name="server_error_folder_gone">Mappen findes ikke længere</string>
-    <string name="server_error_uploads_unsupported">Denne server understøtter ikke vedhæftede filer. Opdater OpenCode på din computer.</string>
-    <string name="server_error_archiving_unsupported">Denne server understøtter ikke arkivering. Opdater OpenCode på din computer.</string>
+    <string name="server_error_uploads_unsupported">Denne server understøtter ikke vedhæftede filer. Opdater Redcode på din computer.</string>
+    <string name="server_error_archiving_unsupported">Denne server understøtter ikke arkivering. Opdater Redcode på din computer.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode har ikke tilladelse til at kontakte enheder på dit lokale netværk. Slå Enheder i nærheden til for OpenCode i Indstillinger, og prøv igen.</string>
+    <string name="server_local_network_denied">Redcode har ikke tilladelse til at kontakte enheder på dit lokale netværk. Slå Enheder i nærheden til for Redcode i Indstillinger, og prøv igen.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Unavngiven session</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Denne parringskode er udløbet eller allerede brugt. Kør `opencode pair --remote` igen.</string>
-    <string name="server_error_pairing_unsupported">Denne server understøtter ikke parringslinks. Opdater OpenCode på din computer, eller tilføj serveren manuelt.</string>
+    <string name="server_error_pairing_unsupported">Denne server understøtter ikke parringslinks. Opdater Redcode på din computer, eller tilføj serveren manuelt.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Indtast en gyldig HTTP- eller HTTPS-URL til serveren.</string>

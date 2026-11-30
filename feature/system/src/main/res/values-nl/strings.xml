@@ -5,7 +5,7 @@
     <string name="system_open_session">Sessie openen</string>
     <string name="widget_start_call_description">Start een spraakoproep in een sessie die je kiest, of de laatst bekeken sessie.</string>
     <string name="widget_open_session_description">Opent een sessie die je kiest.</string>
-    <string name="widget_new_session_description">Opent een nieuwe OpenCode-sessie.</string>
+    <string name="widget_new_session_description">Opent een nieuwe Redcode-sessie.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Geselecteerd</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Sessie</string>
     <string name="system_project_type_name">Project</string>
-    <string name="system_intent_open_session_description">Opent een sessie in OpenCode.</string>
-    <string name="system_intent_new_session_description">Start een nieuwe sessie in OpenCode.</string>
+    <string name="system_intent_open_session_description">Opent een sessie in Redcode.</string>
+    <string name="system_intent_new_session_description">Start een nieuwe sessie in Redcode.</string>
     <string name="system_intent_start_voice_call_title">Spraakoproep starten</string>
-    <string name="system_intent_start_voice_call_description">Start een spraakoproep met OpenCode in een sessie. Zonder gekozen sessie start de oproep in de laatst bekeken sessie.</string>
+    <string name="system_intent_start_voice_call_description">Start een spraakoproep met Redcode in een sessie. Zonder gekozen sessie start de oproep in de laatst bekeken sessie.</string>
     <string name="system_intent_background_call_title">Spraakoproep op de achtergrond starten</string>
-    <string name="system_intent_background_call_description">Start een spraakoproep met OpenCode zonder de app te openen. De oproep verschijnt in de statusbalk en op het vergrendelscherm.</string>
+    <string name="system_intent_background_call_description">Start een spraakoproep met Redcode zonder de app te openen. De oproep verschijnt in de statusbalk en op het vergrendelscherm.</string>
     <string name="system_delivery_type_name">Verzendwijze</string>
     <string name="system_delivery_steer">Bijsturen</string>
     <string name="system_delivery_queue">In wachtrij plaatsen</string>
-    <string name="system_ask_title">Vraag OpenCode</string>
-    <string name="system_ask_description">Verzendt een bericht naar een OpenCode-sessie zonder de app te openen.</string>
+    <string name="system_ask_title">Vraag Redcode</string>
+    <string name="system_ask_description">Verzendt een bericht naar een Redcode-sessie zonder de app te openen.</string>
     <string name="system_ask_message_title">Bericht</string>
-    <string name="system_ask_message_placeholder">Wat moet OpenCode doen?</string>
+    <string name="system_ask_message_placeholder">Wat moet Redcode doen?</string>
     <string name="system_ask_session_title">Sessie</string>
     <string name="system_ask_started_new_session">Nieuwe sessie gestart in %1$s</string>
     <string name="system_ask_queued_for">In de wachtrij voor “%1$s”</string>
     <string name="system_ask_sent_to">Verzonden naar “%1$s”</string>
     <string name="system_ask_your_session">je sessie</string>
-    <string name="system_ask_no_server">Open eerst OpenCode en maak verbinding met een server.</string>
-    <string name="system_ask_no_project">Open eerst OpenCode en start een sessie.</string>
+    <string name="system_ask_no_server">Open eerst Redcode en maak verbinding met een server.</string>
+    <string name="system_ask_no_project">Open eerst Redcode en start een sessie.</string>
     <string name="system_ask_empty_message">Er is niets om te verzenden.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Verzenden naar OpenCode mislukt. %1$s</string>
+    <string name="system_ask_send_failed">Verzenden naar Redcode mislukt. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Gedempt</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">Beantwoorden</string>
     <string name="system_push_action_open">Openen</string>
     <string name="system_push_hint_answer">Typ je eigen antwoord</string>
-    <string name="system_push_hint_reply">Reageer op OpenCode</string>
+    <string name="system_push_hint_reply">Reageer op Redcode</string>
     <string name="system_push_send_failed">Verzenden mislukt. Tik om de sessie te openen.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Tik om door te gaan in OpenCode</string>
+    <string name="system_share_continue_notification_body">Tik om door te gaan in Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">je server</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">Bestanden uploaden naar %1$s mislukt</string>
     <string name="system_share_problem_sign_in">Aanmelden bij %1$s mislukt</string>
     <string name="system_share_problem_send">Verzenden naar %1$s mislukt</string>
-    <string name="system_share_problem_no_credentials">Open OpenCode een keer om vanaf hier te verzenden</string>
+    <string name="system_share_problem_no_credentials">Open Redcode een keer om vanaf hier te verzenden</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d afbeelding</item>
         <item quantity="other">%d afbeeldingen</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d bestand kon niet worden toegevoegd</item>
         <item quantity="other">%d bestanden konden niet worden toegevoegd</item>
     </plurals>
-    <string name="system_share_save_failed_title">Opslaan voor OpenCode mislukt</string>
-    <string name="system_share_continue_description">Doorgaan in OpenCode</string>
+    <string name="system_share_save_failed_title">Opslaan voor Redcode mislukt</string>
+    <string name="system_share_continue_description">Doorgaan in Redcode</string>
     <string name="system_share_no_server_title">Maak eerst verbinding met een server</string>
-    <string name="system_share_no_server_message">Open OpenCode en maak verbinding met je computer. Deel daarna opnieuw.</string>
+    <string name="system_share_no_server_message">Open Redcode en maak verbinding met je computer. Deel daarna opnieuw.</string>
     <string name="system_share_send_later">Later verzenden</string>
-    <string name="system_share_saved_continue">Opgeslagen. Open OpenCode om door te gaan</string>
+    <string name="system_share_saved_continue">Opgeslagen. Open Redcode om door te gaan</string>
     <string name="system_share_loading_description">Gedeelde items laden</string>
     <string name="system_share_image_description">Afbeelding</string>
     <string name="system_share_image_position_description">Afbeelding %1$d van %2$d</string>

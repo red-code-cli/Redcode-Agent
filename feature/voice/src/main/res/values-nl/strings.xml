@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Oproepen</string>
-    <string name="voice_notification_channel_description">Lopende OpenCode-oproepen</string>
+    <string name="voice_notification_channel_description">Lopende Redcode-oproepen</string>
     <string name="voice_notification_connecting">Verbinding maken…</string>
     <string name="voice_notification_reconnecting">Opnieuw verbinden…</string>
     <string name="voice_notification_call_ended">Oproep beëindigd</string>
@@ -97,7 +97,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Klaar</string>
     <string name="voice_provider_state_no_key">Geen sleutel</string>
-    <string name="voice_provider_state_needs_update">OpenCode bijwerken</string>
+    <string name="voice_provider_state_needs_update">Redcode bijwerken</string>
     <string name="voice_provider_state_offline">Offline</string>
     <string name="voice_provider_place_phone">Deze telefoon</string>
     <string name="voice_provider_brand_openai_account">Je OpenAI-account</string>
@@ -110,14 +110,14 @@
     <string name="voice_key_source_server_row_title">Sleutel op je server</string>
     <string name="voice_key_source_phone_footer">Oproepen gebruiken je eigen OpenAI- of xAI-sleutel.</string>
     <string name="voice_key_source_server_footer">Oproepen gebruiken de %1$s-sleutel op je server.</string>
-    <string name="voice_key_source_opencode_footer">Oproepen worden gefactureerd aan je OpenCode Console-werkruimte.</string>
+    <string name="voice_key_source_opencode_footer">Oproepen worden gefactureerd aan je Redcode Console-werkruimte.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Instellen op deze telefoon</string>
     <string name="voice_fix_choose_provider">Aanbieder kiezen</string>
-    <string name="voice_fix_update_opencode">OpenCode bijwerken</string>
-    <string name="voice_diagnosis_needs_update">%1$s heeft een nieuwere versie van OpenCode nodig voor spraakoproepen.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Je server heeft een nieuwere versie van OpenCode nodig voor spraakoproepen.</string>
+    <string name="voice_fix_update_opencode">Redcode bijwerken</string>
+    <string name="voice_diagnosis_needs_update">%1$s heeft een nieuwere versie van Redcode nodig voor spraakoproepen.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Je server heeft een nieuwere versie van Redcode nodig voor spraakoproepen.</string>
     <string name="voice_diagnosis_no_key">%1$s heeft geen sleutel voor spraakoproepen.</string>
     <string name="voice_diagnosis_your_server_no_key">Je server heeft geen sleutel voor spraakoproepen.</string>
     <string name="voice_diagnosis_unreachable">%1$s is niet bereikbaar.</string>
@@ -131,7 +131,7 @@
     <string name="voice_error_microphone_denied">Sta microfoontoegang toe in Instellingen om met je sessie te praten.</string>
     <string name="voice_error_audio_format_unavailable">Het audioformaat van de hardware wordt niet ondersteund.</string>
     <string name="voice_error_audio_engine_rejected">Oproepaudio starten mislukt. Probeer het zo opnieuw.</string>
-    <string name="voice_error_server_unsupported">Deze server heeft een nieuwere versie van OpenCode nodig voor spraakoproepen</string>
+    <string name="voice_error_server_unsupported">Deze server heeft een nieuwere versie van Redcode nodig voor spraakoproepen</string>
     <string name="voice_error_invalid_server_url">Spraak starten mislukt: voer een geldige HTTP- of HTTPS-server-URL in.</string>
     <string name="voice_error_invalid_response">Spraak starten mislukt: de server gaf een ongeldig antwoord.</string>
     <string name="voice_error_start_voice_detail">Spraak starten mislukt: %1$s</string>
@@ -177,8 +177,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Sessie</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live delegeert direct naar de huidige sessie. Kies een OpenAI-spraakaanbieder om een OpenCode-sessie te gebruiken.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s delegeert direct naar de huidige sessie. Wijzig het spraakmodel naar GPT-Live om een OpenCode-sessie te gebruiken.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live delegeert direct naar de huidige sessie. Kies een OpenAI-spraakaanbieder om een Redcode-sessie te gebruiken.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s delegeert direct naar de huidige sessie. Wijzig het spraakmodel naar GPT-Live om een Redcode-sessie te gebruiken.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$ds</string>

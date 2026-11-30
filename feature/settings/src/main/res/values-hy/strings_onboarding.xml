@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Ցույց է տալիս սկանավորվող կոդ կամ տեղադրվող հղում և աշխատում է ցանկացած ցանցից։</string>
     <string name="settings_onboarding_other_ways_paste_link">Տեղադրել զուգակցման հղումը</string>
     <string name="settings_onboarding_other_ways_enter_address">Մուտքագրել սերվերի հասցեն</string>
-    <string name="settings_onboarding_other_ways_install_header">Դեռ չունե՞ք OpenCode</string>
+    <string name="settings_onboarding_other_ways_install_header">Դեռ չունե՞ք Redcode</string>
     <string name="settings_onboarding_other_ways_install">Տեղադրման այլ եղանակներ</string>
     <string name="settings_onboarding_command_copy_description">Պատճենել %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">OpenCode-ի զուգակցման կոդը նոթբուքում և այն սկանավորող հեռախոսի տեսախցիկը</string>
-    <string name="settings_onboarding_scene_story_description">Մարդը հեռախոսով թելադրում է առաջադրանք, OpenCode-ը կատարում է այն նոթբուքում և էկրանակադր անում, որն ուղարկվում է հեռախոսին</string>
+    <string name="settings_onboarding_scene_pairing_description">Redcode-ի զուգակցման կոդը նոթբուքում և այն սկանավորող հեռախոսի տեսախցիկը</string>
+    <string name="settings_onboarding_scene_story_description">Մարդը հեռախոսով թելադրում է առաջադրանք, Redcode-ը կատարում է այն նոթբուքում և էկրանակադր անում, որն ուղարկվում է հեռախոսին</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Փաստաթղթեր</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Ավելացրեք շարունակություն, /՝ հրամանների, @՝ համատեքստի համար…</string>
     <string name="settings_onboarding_desktop_back_to_app">Վերադառնալ հավելված</string>
     <string name="settings_onboarding_desktop_pairing_title">Զուգակցվում է</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Այլ սարք կապեք այս համակարգչի OpenCode սերվերին։</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Այլ սարք կապեք այս համակարգչի Redcode սերվերին։</string>
     <string name="settings_onboarding_desktop_pair_device">Զուգակցել սարք</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Սկանավորեք կոդը մեկ այլ սարքի OpenCode հավելվածով կամ պատճենեք հղումը։</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Սկանավորեք կոդը մեկ այլ սարքի Redcode հավելվածով կամ պատճենեք հղումը։</string>
     <string name="settings_onboarding_desktop_copy_link">Պատճենել հղումը</string>
     <string name="settings_onboarding_desktop_pair_expires">Ուժի մեջ է ևս 4:52 · Նոր կոդ</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Նոր</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode՝\nամենուր։</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode՝ ամենուր։</string>
+    <string name="settings_onboarding_headline">Redcode՝\nամենուր։</string>
+    <string name="settings_onboarding_headline_spoken">Redcode՝ ամենուր։</string>
     <string name="settings_onboarding_subhead">Սկսեք առաջադրանքներ, պատասխանեք հարցերին և վերանայեք փոփոխությունները՝ համակարգչից հեռու։</string>
-    <string name="settings_onboarding_instruction">Համակարգչում բացեք OpenCode-ը և անցեք Կարգավորումներ → Զուգակցվում է։</string>
+    <string name="settings_onboarding_instruction">Համակարգչում բացեք Redcode-ը և անցեք Կարգավորումներ → Զուգակցվում է։</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Ավելացրու Android-ի ներբեռնման կոճակ և ցույց տուր</string>

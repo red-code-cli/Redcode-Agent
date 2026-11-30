@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Mindenről</string>
     <string name="settings_notifications_level_attention">Csak ha rám van szükség</string>
     <string name="settings_notifications_off_footer">Értesítést kap, ha egy munkamenet befejeződik, kérdést tesz fel vagy engedélyt kér.</string>
-    <string name="settings_notifications_blocked_footer">Az OpenCode értesítései ki vannak kapcsolva az Android beállításaiban.</string>
-    <string name="settings_notifications_unsupported_footer">Ez a kiszolgáló nem támogatja az értesítéseket. Frissítse az OpenCode-ot a számítógépén.</string>
+    <string name="settings_notifications_blocked_footer">Az Redcode értesítései ki vannak kapcsolva az Android beállításaiban.</string>
+    <string name="settings_notifications_unsupported_footer">Ez a kiszolgáló nem támogatja az értesítéseket. Frissítse az Redcode-ot a számítógépén.</string>
     <string name="settings_notifications_open_android_settings">Android-beállítások megnyitása</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegáló</string>
     <string name="settings_delegator_other_server_note">„%1$s” egy másik kiszolgálón van. Válasszon egyet ezen a kiszolgálón, vagy váltson kiszolgálót.</string>
-    <string name="settings_delegator_mode_footer">A beépített mód az OpenAI-t használja, munkamenet nélkül. Az OpenCode-munkamenet a saját kiszolgálóján, egy munkamenetben működik.</string>
+    <string name="settings_delegator_mode_footer">A beépített mód az OpenAI-t használja, munkamenet nélkül. Az Redcode-munkamenet a saját kiszolgálóján, egy munkamenetben működik.</string>
     <string name="settings_delegator_built_in">Beépített</string>
-    <string name="settings_delegator_opencode_session">OpenCode-munkamenet</string>
+    <string name="settings_delegator_opencode_session">Redcode-munkamenet</string>
     <string name="settings_delegator_target_header">Célmunkamenet</string>
     <string name="settings_delegator_target_footer">Az Automatikus a kiszolgáló „Voice” nevű munkamenetét használja. A Megnyitott munkamenet a képernyőn láthatót.</string>
     <string name="settings_delegator_automatic">Automatikus</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">A vágólapon nincs párosítási link. Másolja ki az opencode pair által kiírt linket, majd próbálja újra.</string>
     <string name="settings_pairing_point_camera">Irányítsa a kamerát a QR-kódra</string>
     <string name="settings_pairing_paste_link">Párosítási link beillesztése</string>
-    <string name="settings_pairing_computer_hint">A számítógépen nyissa meg az OpenCode Beállítások → Párosítás menüjét, vagy futtassa a terminálban: %1$s.</string>
+    <string name="settings_pairing_computer_hint">A számítógépen nyissa meg az Redcode Beállítások → Párosítás menüjét, vagy futtassa a terminálban: %1$s.</string>
 </resources>

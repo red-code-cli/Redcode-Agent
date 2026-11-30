@@ -105,7 +105,7 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
             get() {
                 when (val source = keySource) {
                     is VoiceKeySource.Server -> return VoiceKeyStatus.OnServer(source.providerName)
-                    VoiceKeySource.OpenCode -> return VoiceKeyStatus.OnServer("OpenCode")
+                    VoiceKeySource.OpenCode -> return VoiceKeyStatus.OnServer("Redcode")
                     is VoiceKeySource.Phone -> Unit
                 }
                 if (activeAPIKey.isEmpty()) return VoiceKeyStatus.Missing

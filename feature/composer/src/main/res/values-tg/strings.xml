@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Имлоро санҷед ё ҷустуҷӯи нав кунед.</string>
     <string name="composer_model_load_failed_title">Бор кардани моделҳо нашуд</string>
     <string name="composer_model_empty_title">Моделҳо нестанд</string>
-    <string name="composer_model_empty_message">Дар OpenCode дар компютери худ таъминкунандаро пайваст кунед ва аз нав кӯшиш кунед.</string>
+    <string name="composer_model_empty_message">Дар Redcode дар компютери худ таъминкунандаро пайваст кунед ва аз нав кӯшиш кунед.</string>
     <string name="composer_model_unfavorite">Аз баргузидаҳо хориҷ кунед</string>
     <string name="composer_model_favorite">Ба баргузидаҳо илова кунед</string>
     <string name="composer_model_choose_description">Модели интихоб кунед</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">Замимаи тасвирии %1$d аз %2$d</string>
     <string name="composer_photo_viewer_image_format">Тасвир</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Дастрасӣ ба микрофон барои OpenCode хомӯш аст. Онро дар танзимот фаъол кунед.</string>
+    <string name="composer_dictation_microphone_denied">Дастрасӣ ба микрофон барои Redcode хомӯш аст. Онро дар танзимот фаъол кунед.</string>
     <string name="composer_dictation_locale_unsupported">Дикта ҳанӯз барои забони шумо дастрас нест.</string>
     <string name="composer_dictation_audio_unavailable">Дикта сессияи аудиоиро оғоз карда натавонист.</string>
     <string name="composer_dictation_recognizer_failed">Ба матн табдил додани дикта нашуд (хатогии %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Сабаб</string>
     <string name="composer_request_failed">Дархост иҷро нашуд</string>
     <!-- Location -->
-    <string name="composer_location_denied">Дастрасӣ ба ҷойгиршавӣ барои OpenCode хомӯш аст. Онро дар танзимот фаъол кунед.</string>
+    <string name="composer_location_denied">Дастрасӣ ба ҷойгиршавӣ барои Redcode хомӯш аст. Онро дар танзимот фаъол кунед.</string>
     <string name="composer_location_unavailable">Муайян кардани ҷойгиршавии шумо нашуд.</string>
     <string name="composer_request_yes">Ҳа</string>
     <string name="composer_request_no">Не</string>

@@ -413,7 +413,7 @@ class ShareCompositionTests {
         assertEquals(ShareComposition.Problem("Couldn’t reach Studio", canRetry = true), ShareComposition.problem(ShareSendFailure.Unreachable, serverName = "Studio"))
         assertFalse(ShareComposition.problem(ShareSendFailure.Rejected(401), serverName = "Studio").canRetry)
         assertFalse(ShareComposition.problem(ShareSendFailure.TooLarge, serverName = "Studio").canRetry)
-        assertEquals("Open OpenCode once to send from here", ShareComposition.problem(null, serverName = "Studio").message)
+        assertEquals("Open Redcode once to send from here", ShareComposition.problem(null, serverName = "Studio").message)
     }
 
     @Test

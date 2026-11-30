@@ -53,8 +53,8 @@
     <string name="settings_notifications_level_all">အရာအားလုံး</string>
     <string name="settings_notifications_level_attention">မိမိကို လိုအပ်သည့်အခါမှသာ</string>
     <string name="settings_notifications_off_footer">စက်ရှင်တစ်ခု ပြီးဆုံးသည့်အခါ၊ မေးခွန်းမေးသည့်အခါ သို့မဟုတ် ခွင့်ပြုချက် လိုအပ်သည့်အခါ အကြောင်းကြားချက် ရယူပါ။</string>
-    <string name="settings_notifications_blocked_footer">Android ဆက်တင်များတွင် OpenCode အတွက် အကြောင်းကြားချက်များကို ပိတ်ထားသည်။</string>
-    <string name="settings_notifications_unsupported_footer">ဤဆာဗာသည် အကြောင်းကြားချက်များကို မပံ့ပိုးပါ။ သင့်ကွန်ပျူတာတွင် OpenCode ကို အပ်ဒိတ်လုပ်ပါ။</string>
+    <string name="settings_notifications_blocked_footer">Android ဆက်တင်များတွင် Redcode အတွက် အကြောင်းကြားချက်များကို ပိတ်ထားသည်။</string>
+    <string name="settings_notifications_unsupported_footer">ဤဆာဗာသည် အကြောင်းကြားချက်များကို မပံ့ပိုးပါ။ သင့်ကွန်ပျူတာတွင် Redcode ကို အပ်ဒိတ်လုပ်ပါ။</string>
     <string name="settings_notifications_open_android_settings">Android ဆက်တင်များကို ဖွင့်ပါ</string>
 
     <!-- Sessions -->
@@ -77,9 +77,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">အလုပ်လွှဲအပ်သူ</string>
     <string name="settings_delegator_other_server_note">“%1$s” က အခြားဆာဗာမှာ ရှိနေပါတယ်။ ဒီဆာဗာပေါ်က တစ်ခုကို ရွေးပါ၊ ဒါမှမဟုတ် ဆာဗာပြောင်းပါ။</string>
-    <string name="settings_delegator_mode_footer">အသင့်ပါစနစ်က စက်ရှင်မလိုဘဲ OpenAI ပေါ်မှာ အလုပ်လုပ်ပါတယ်။ OpenCode စက်ရှင်က သင့်ဆာဗာပေါ်ရှိ စက်ရှင်တစ်ခုမှာ အလုပ်လုပ်ပါတယ်။</string>
+    <string name="settings_delegator_mode_footer">အသင့်ပါစနစ်က စက်ရှင်မလိုဘဲ OpenAI ပေါ်မှာ အလုပ်လုပ်ပါတယ်။ Redcode စက်ရှင်က သင့်ဆာဗာပေါ်ရှိ စက်ရှင်တစ်ခုမှာ အလုပ်လုပ်ပါတယ်။</string>
     <string name="settings_delegator_built_in">အသင့်ပါ</string>
-    <string name="settings_delegator_opencode_session">OpenCode စက်ရှင်</string>
+    <string name="settings_delegator_opencode_session">Redcode စက်ရှင်</string>
     <string name="settings_delegator_target_header">အသုံးပြုမည့် စက်ရှင်</string>
     <string name="settings_delegator_target_footer">အလိုအလျောက်ဆိုလျှင် ဤဆာဗာရှိ “Voice” စက်ရှင်ကို သုံးသည်။ ကြည့်နေသော စက်ရှင်ဆိုလျှင် မျက်နှာပြင်ပေါ်ရှိ စက်ရှင်ကို သုံးသည်။</string>
     <string name="settings_delegator_automatic">အလိုအလျောက်</string>
@@ -209,5 +209,5 @@
     <string name="settings_pairing_nothing_to_paste_message">ကလစ်ဘုတ်တွင် တွဲချိတ်လင့်ခ် မရှိပါ။ opencode pair က ပြသသော လင့်ခ်ကို ကူးယူပြီး ပြန်ကြိုးစားပါ။</string>
     <string name="settings_pairing_point_camera">ကင်မရာကို QR ကုဒ်ဆီ ချိန်ပါ</string>
     <string name="settings_pairing_paste_link">တွဲချိတ်လင့်ခ်ကို ကူးထည့်ပါ</string>
-    <string name="settings_pairing_computer_hint">ကွန်ပျူတာတွင် OpenCode ၏ ဆက်တင်များ → တွဲချိတ်ခြင်းကို ဖွင့်ပါ၊ သို့မဟုတ် terminal တွင် %1$s ကို လုပ်ဆောင်ပါ။</string>
+    <string name="settings_pairing_computer_hint">ကွန်ပျူတာတွင် Redcode ၏ ဆက်တင်များ → တွဲချိတ်ခြင်းကို ဖွင့်ပါ၊ သို့မဟုတ် terminal တွင် %1$s ကို လုပ်ဆောင်ပါ။</string>
 </resources>

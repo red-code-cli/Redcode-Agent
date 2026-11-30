@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Skanirlemek üçin kod ýa-da goýmak üçin baglanyşyk görkezýär we islendik torda işleýär.</string>
     <string name="settings_onboarding_other_ways_paste_link">Jübütleşdiriş baglanyşygyny goý</string>
     <string name="settings_onboarding_other_ways_enter_address">Serwer salgysyny giriziň</string>
-    <string name="settings_onboarding_other_ways_install_header">Entek OpenCode ýokmy?</string>
+    <string name="settings_onboarding_other_ways_install_header">Entek Redcode ýokmy?</string>
     <string name="settings_onboarding_other_ways_install">Gurnamagyň beýleki ýollary</string>
     <string name="settings_onboarding_command_copy_description">%1$s göçüriň</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Noutbukdaky OpenCode jübütleşdiriş kody we ony skanirleýän telefon kamerasy</string>
-    <string name="settings_onboarding_scene_story_description">Biri telefona wezipäni aýdýar, OpenCode ony noutbukda ýerine ýetirip, ekranyň suratyny alýar we surat telefona gelýär</string>
+    <string name="settings_onboarding_scene_pairing_description">Noutbukdaky Redcode jübütleşdiriş kody we ony skanirleýän telefon kamerasy</string>
+    <string name="settings_onboarding_scene_story_description">Biri telefona wezipäni aýdýar, Redcode ony noutbukda ýerine ýetirip, ekranyň suratyny alýar we surat telefona gelýär</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Resminamalar</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Dowamyny ýazyň, buýruklar üçin /, kontekst üçin @…</string>
     <string name="settings_onboarding_desktop_back_to_app">Programma dolan</string>
     <string name="settings_onboarding_desktop_pairing_title">Jübütleşdirilýär</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Başga enjamy bu kompýuteriň OpenCode serwerine birikdiriň.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Başga enjamy bu kompýuteriň Redcode serwerine birikdiriň.</string>
     <string name="settings_onboarding_desktop_pair_device">Enjamy jübütleşdir</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Başga enjamdaky OpenCode programmasy bilen kody skanirläň ýa-da baglanyşygy göçüriň.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Başga enjamdaky Redcode programmasy bilen kody skanirläň ýa-da baglanyşygy göçüriň.</string>
     <string name="settings_onboarding_desktop_copy_link">Baglanyşygy göçüriň</string>
     <string name="settings_onboarding_desktop_pair_expires">4:52 soň möhleti gutarýar · Täze kod</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Täze</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nislendik ýerde.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode islendik ýerde.</string>
+    <string name="settings_onboarding_headline">Redcode\nislendik ýerde.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode islendik ýerde.</string>
     <string name="settings_onboarding_subhead">Kompýuteriň başynda bolmasaňyz hem wezipeleri başladyň, soraglara jogap beriň we üýtgeşmeleri gözden geçiriň.</string>
-    <string name="settings_onboarding_instruction">Kompýuteriňizde OpenCode açyň we Sazlamalar → Jübütleşdirilýär bölümine geçiň.</string>
+    <string name="settings_onboarding_instruction">Kompýuteriňizde Redcode açyň we Sazlamalar → Jübütleşdirilýär bölümine geçiň.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Android üçin ýükläp alyş düwmesini goş we maňa görkez</string>

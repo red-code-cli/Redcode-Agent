@@ -55,8 +55,8 @@
     <string name="settings_notifications_level_all">Sve</string>
     <string name="settings_notifications_level_attention">Samo kad zahtijeva pažnju</string>
     <string name="settings_notifications_off_footer">Primaj obavještenja kad sesija završi, postavi pitanje ili zatraži dozvolu.</string>
-    <string name="settings_notifications_blocked_footer">Obavještenja za OpenCode su isključena u postavkama Androida.</string>
-    <string name="settings_notifications_unsupported_footer">Ovaj server ne podržava obavještenja. Ažuriraj OpenCode na svom računaru.</string>
+    <string name="settings_notifications_blocked_footer">Obavještenja za Redcode su isključena u postavkama Androida.</string>
+    <string name="settings_notifications_unsupported_footer">Ovaj server ne podržava obavještenja. Ažuriraj Redcode na svom računaru.</string>
     <string name="settings_notifications_open_android_settings">Otvori Android postavke</string>
 
     <!-- Sessions -->
@@ -79,9 +79,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">„%1$s“ je na drugom serveru. Odaberi jednu na ovom serveru ili promijeni server.</string>
-    <string name="settings_delegator_mode_footer">Ugrađeni radi putem OpenAI, bez sesije. OpenCode sesija radi u sesiji na tvom serveru.</string>
+    <string name="settings_delegator_mode_footer">Ugrađeni radi putem OpenAI, bez sesije. Redcode sesija radi u sesiji na tvom serveru.</string>
     <string name="settings_delegator_built_in">Ugrađeni</string>
-    <string name="settings_delegator_opencode_session">OpenCode sesija</string>
+    <string name="settings_delegator_opencode_session">Redcode sesija</string>
     <string name="settings_delegator_target_header">Ciljna sesija</string>
     <string name="settings_delegator_target_footer">Opcija „Automatski“ koristi sesiju „Glas“ na ovom serveru. Opcija „Prikazana sesija“ koristi onu na ekranu.</string>
     <string name="settings_delegator_automatic">Automatski</string>
@@ -215,5 +215,5 @@
     <string name="settings_pairing_nothing_to_paste_message">U međuspremniku nema linka za uparivanje. Kopiraj link koji opencode pair ispiše, pa pokušaj ponovo.</string>
     <string name="settings_pairing_point_camera">Usmjeri kameru prema QR kodu</string>
     <string name="settings_pairing_paste_link">Zalijepi link za uparivanje</string>
-    <string name="settings_pairing_computer_hint">Na računaru otvori Postavke → Uparivanje u aplikaciji OpenCode ili pokreni %1$s u terminalu.</string>
+    <string name="settings_pairing_computer_hint">Na računaru otvori Postavke → Uparivanje u aplikaciji Redcode ili pokreni %1$s u terminalu.</string>
 </resources>

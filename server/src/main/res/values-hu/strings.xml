@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · újrapróbálkozás</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Az OpenCode-kiszolgáló nem érhető el</string>
+    <string name="server_error_unreachable">Az Redcode-kiszolgáló nem érhető el</string>
     <string name="server_error_folder_gone">A mappa már nem létezik</string>
-    <string name="server_error_uploads_unsupported">Ez a kiszolgáló nem támogatja a fájlmellékleteket. Frissítse az OpenCode-ot a számítógépén.</string>
-    <string name="server_error_archiving_unsupported">Ez a kiszolgáló nem támogatja az archiválást. Frissítse az OpenCode-ot a számítógépén.</string>
+    <string name="server_error_uploads_unsupported">Ez a kiszolgáló nem támogatja a fájlmellékleteket. Frissítse az Redcode-ot a számítógépén.</string>
+    <string name="server_error_archiving_unsupported">Ez a kiszolgáló nem támogatja az archiválást. Frissítse az Redcode-ot a számítógépén.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">Az OpenCode nem férhet hozzá a helyi hálózat eszközeihez. Engedélyezze a Közeli eszközök hozzáférést az OpenCode számára a Beállításokban, majd próbálja újra.</string>
+    <string name="server_local_network_denied">Az Redcode nem férhet hozzá a helyi hálózat eszközeihez. Engedélyezze a Közeli eszközök hozzáférést az Redcode számára a Beállításokban, majd próbálja újra.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Névtelen munkamenet</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Ez a párosítási kód lejárt, vagy már felhasználták. Futtassa újra az `opencode pair --remote` parancsot.</string>
-    <string name="server_error_pairing_unsupported">Ez a kiszolgáló nem támogatja a párosítási linkeket. Frissítse az OpenCode alkalmazást a számítógépén, vagy adja meg kézzel a kiszolgálót.</string>
+    <string name="server_error_pairing_unsupported">Ez a kiszolgáló nem támogatja a párosítási linkeket. Frissítse az Redcode alkalmazást a számítógépén, vagy adja meg kézzel a kiszolgálót.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Adjon meg egy érvényes HTTP vagy HTTPS kiszolgáló-URL-t.</string>

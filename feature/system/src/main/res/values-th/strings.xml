@@ -5,7 +5,7 @@
     <string name="system_open_session">เปิดเซสชัน</string>
     <string name="widget_start_call_description">เริ่มโทรด้วยเสียงในเซสชันที่เลือก หรือเซสชันที่คุณดูล่าสุด</string>
     <string name="widget_open_session_description">เปิดเซสชันที่คุณเลือก</string>
-    <string name="widget_new_session_description">เปิดเซสชัน OpenCode ใหม่</string>
+    <string name="widget_new_session_description">เปิดเซสชัน Redcode ใหม่</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">เลือกแล้ว</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">เซสชัน</string>
     <string name="system_project_type_name">โปรเจกต์</string>
-    <string name="system_intent_open_session_description">เปิดเซสชันใน OpenCode</string>
-    <string name="system_intent_new_session_description">เริ่มเซสชันใหม่ใน OpenCode</string>
+    <string name="system_intent_open_session_description">เปิดเซสชันใน Redcode</string>
+    <string name="system_intent_new_session_description">เริ่มเซสชันใหม่ใน Redcode</string>
     <string name="system_intent_start_voice_call_title">เริ่มโทรด้วยเสียง</string>
-    <string name="system_intent_start_voice_call_description">เริ่มโทรด้วยเสียงกับ OpenCode ในเซสชัน หากไม่ได้เลือกเซสชัน จะใช้เซสชันที่คุณดูล่าสุด</string>
+    <string name="system_intent_start_voice_call_description">เริ่มโทรด้วยเสียงกับ Redcode ในเซสชัน หากไม่ได้เลือกเซสชัน จะใช้เซสชันที่คุณดูล่าสุด</string>
     <string name="system_intent_background_call_title">เริ่มโทรด้วยเสียงเบื้องหลัง</string>
-    <string name="system_intent_background_call_description">เริ่มโทรด้วยเสียงกับ OpenCode โดยไม่เปิดแอป การโทรจะแสดงในแถบสถานะและหน้าจอล็อก</string>
+    <string name="system_intent_background_call_description">เริ่มโทรด้วยเสียงกับ Redcode โดยไม่เปิดแอป การโทรจะแสดงในแถบสถานะและหน้าจอล็อก</string>
     <string name="system_delivery_type_name">วิธีส่ง</string>
     <string name="system_delivery_steer">ชี้นำ</string>
     <string name="system_delivery_queue">เข้าคิว</string>
-    <string name="system_ask_title">ถาม OpenCode</string>
-    <string name="system_ask_description">ส่งข้อความไปยังเซสชัน OpenCode โดยไม่เปิดแอป</string>
+    <string name="system_ask_title">ถาม Redcode</string>
+    <string name="system_ask_description">ส่งข้อความไปยังเซสชัน Redcode โดยไม่เปิดแอป</string>
     <string name="system_ask_message_title">ข้อความ</string>
-    <string name="system_ask_message_placeholder">อยากให้ OpenCode ทำอะไร?</string>
+    <string name="system_ask_message_placeholder">อยากให้ Redcode ทำอะไร?</string>
     <string name="system_ask_session_title">เซสชัน</string>
     <string name="system_ask_started_new_session">เริ่มเซสชันใหม่ใน %1$s แล้ว</string>
     <string name="system_ask_queued_for">เข้าคิวสำหรับ “%1$s” แล้ว</string>
     <string name="system_ask_sent_to">ส่งไปยัง “%1$s” แล้ว</string>
     <string name="system_ask_your_session">เซสชันของคุณ</string>
-    <string name="system_ask_no_server">เปิด OpenCode แล้วเชื่อมต่อกับเซิร์ฟเวอร์ก่อน</string>
-    <string name="system_ask_no_project">เปิด OpenCode แล้วเริ่มเซสชันก่อน</string>
+    <string name="system_ask_no_server">เปิด Redcode แล้วเชื่อมต่อกับเซิร์ฟเวอร์ก่อน</string>
+    <string name="system_ask_no_project">เปิด Redcode แล้วเริ่มเซสชันก่อน</string>
     <string name="system_ask_empty_message">ไม่มีข้อความที่จะส่ง</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">ส่งไปยัง OpenCode ไม่ได้ %1$s</string>
+    <string name="system_ask_send_failed">ส่งไปยัง Redcode ไม่ได้ %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">ปิดเสียงแล้ว</string>
@@ -133,11 +133,11 @@
     <string name="system_push_action_reply">ตอบกลับ</string>
     <string name="system_push_action_open">เปิด</string>
     <string name="system_push_hint_answer">พิมพ์คำตอบของคุณ</string>
-    <string name="system_push_hint_reply">ตอบกลับ OpenCode</string>
+    <string name="system_push_hint_reply">ตอบกลับ Redcode</string>
     <string name="system_push_send_failed">ส่งไม่ได้ แตะเพื่อเปิดเซสชัน</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">แตะเพื่อดำเนินการต่อใน OpenCode</string>
+    <string name="system_share_continue_notification_body">แตะเพื่อดำเนินการต่อใน Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">เซิร์ฟเวอร์ของคุณ</string>
@@ -150,7 +150,7 @@
     <string name="system_share_problem_uploads_unsupported">อัปโหลดไฟล์ไปยัง %1$s ไม่ได้</string>
     <string name="system_share_problem_sign_in">ลงชื่อเข้าใช้ %1$s ไม่ได้</string>
     <string name="system_share_problem_send">ส่งไปยัง %1$s ไม่ได้</string>
-    <string name="system_share_problem_no_credentials">เปิด OpenCode สักครั้งเพื่อส่งจากที่นี่</string>
+    <string name="system_share_problem_no_credentials">เปิด Redcode สักครั้งเพื่อส่งจากที่นี่</string>
     <plurals name="system_share_image_count">
         <item quantity="other">รูปภาพ %d รูป</item>
     </plurals>
@@ -163,12 +163,12 @@
     <plurals name="system_share_files_skipped">
         <item quantity="other">เพิ่มไฟล์ %d ไฟล์ไม่ได้</item>
     </plurals>
-    <string name="system_share_save_failed_title">บันทึกไว้สำหรับ OpenCode ไม่ได้</string>
-    <string name="system_share_continue_description">ดำเนินการต่อใน OpenCode</string>
+    <string name="system_share_save_failed_title">บันทึกไว้สำหรับ Redcode ไม่ได้</string>
+    <string name="system_share_continue_description">ดำเนินการต่อใน Redcode</string>
     <string name="system_share_no_server_title">เชื่อมต่อเซิร์ฟเวอร์ก่อน</string>
-    <string name="system_share_no_server_message">เปิด OpenCode แล้วเชื่อมต่อกับคอมพิวเตอร์ของคุณ จากนั้นแชร์อีกครั้ง</string>
+    <string name="system_share_no_server_message">เปิด Redcode แล้วเชื่อมต่อกับคอมพิวเตอร์ของคุณ จากนั้นแชร์อีกครั้ง</string>
     <string name="system_share_send_later">ส่งภายหลัง</string>
-    <string name="system_share_saved_continue">บันทึกแล้ว เปิด OpenCode เพื่อดำเนินการต่อ</string>
+    <string name="system_share_saved_continue">บันทึกแล้ว เปิด Redcode เพื่อดำเนินการต่อ</string>
     <string name="system_share_loading_description">กำลังโหลดรายการที่แชร์</string>
     <string name="system_share_image_description">รูปภาพ</string>
     <string name="system_share_image_position_description">รูปภาพ %1$d จาก %2$d</string>

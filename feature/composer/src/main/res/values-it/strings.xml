@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Controlla l\'ortografia o prova una nuova ricerca.</string>
     <string name="composer_model_load_failed_title">Impossibile caricare i modelli</string>
     <string name="composer_model_empty_title">Nessun modello</string>
-    <string name="composer_model_empty_message">Connetti un provider in OpenCode sul computer, poi riprova.</string>
+    <string name="composer_model_empty_message">Connetti un provider in Redcode sul computer, poi riprova.</string>
     <string name="composer_model_unfavorite">Rimuovi dai preferiti</string>
     <string name="composer_model_favorite">Aggiungi ai preferiti</string>
     <string name="composer_model_choose_description">Scegli modello</string>
@@ -182,7 +182,7 @@
     <string name="composer_photo_viewer_image_label">Immagine allegata %1$d di %2$d</string>
     <string name="composer_photo_viewer_image_format">Immagine</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">L\'accesso al microfono è disattivato per OpenCode. Abilitalo nelle impostazioni.</string>
+    <string name="composer_dictation_microphone_denied">L\'accesso al microfono è disattivato per Redcode. Abilitalo nelle impostazioni.</string>
     <string name="composer_dictation_locale_unsupported">La dettatura non è ancora disponibile per la tua lingua.</string>
     <string name="composer_dictation_audio_unavailable">Impossibile avviare una sessione audio per la dettatura.</string>
     <string name="composer_dictation_recognizer_failed">Impossibile trascrivere la dettatura (errore %1$d)</string>
@@ -201,7 +201,7 @@
     <string name="composer_request_reason_description">Motivo</string>
     <string name="composer_request_failed">Richiesta non riuscita</string>
     <!-- Location -->
-    <string name="composer_location_denied">L\'accesso alla posizione è disattivato per OpenCode. Attivalo nelle impostazioni.</string>
+    <string name="composer_location_denied">L\'accesso alla posizione è disattivato per Redcode. Attivalo nelle impostazioni.</string>
     <string name="composer_location_unavailable">Impossibile trovare la tua posizione.</string>
     <string name="composer_request_yes">Sì</string>
     <string name="composer_request_no">No</string>

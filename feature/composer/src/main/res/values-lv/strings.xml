@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Pārbaudi pareizrakstību vai meklē ko citu.</string>
     <string name="composer_model_load_failed_title">Neizdevās ielādēt modeļus</string>
     <string name="composer_model_empty_title">Nav modeļu</string>
-    <string name="composer_model_empty_message">Pievieno nodrošinātāju OpenCode datorā un mēģini vēlreiz.</string>
+    <string name="composer_model_empty_message">Pievieno nodrošinātāju Redcode datorā un mēģini vēlreiz.</string>
     <string name="composer_model_unfavorite">Noņemt no izlases</string>
     <string name="composer_model_favorite">Pievienot izlasei</string>
     <string name="composer_model_choose_description">Izvēlies modeli</string>
@@ -182,7 +182,7 @@
     <string name="composer_photo_viewer_image_label">Attēla pielikums %1$d no %2$d</string>
     <string name="composer_photo_viewer_image_format">Attēls</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCode piekļuve mikrofonam ir izslēgta. Iespējo to iestatījumos.</string>
+    <string name="composer_dictation_microphone_denied">Redcode piekļuve mikrofonam ir izslēgta. Iespējo to iestatījumos.</string>
     <string name="composer_dictation_locale_unsupported">Diktēšana tavā valodā vēl nav pieejama.</string>
     <string name="composer_dictation_audio_unavailable">Neizdevās sākt audio sesiju diktēšanai.</string>
     <string name="composer_dictation_recognizer_failed">Neizdevās pārvērst diktēto tekstā (kļūda %1$d)</string>
@@ -201,7 +201,7 @@
     <string name="composer_request_reason_description">Iemesls</string>
     <string name="composer_request_failed">Pieprasījums neizdevās</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCode piekļuve atrašanās vietai ir izslēgta. Ieslēdz to iestatījumos.</string>
+    <string name="composer_location_denied">Redcode piekļuve atrašanās vietai ir izslēgta. Ieslēdz to iestatījumos.</string>
     <string name="composer_location_unavailable">Neizdevās noteikt tavu atrašanās vietu.</string>
     <string name="composer_request_yes">Jā</string>
     <string name="composer_request_no">Nē</string>

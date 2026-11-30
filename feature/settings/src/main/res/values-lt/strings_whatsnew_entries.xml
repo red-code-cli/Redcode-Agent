@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Programos veiksmai ir nuorodos</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Pradėkite skambutį ar seansą arba siųskite žinutę per Google Assistant programos veiksmus, programos nuorodas ar sparčiuosius nustatymus.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Palaikykite programos piktogramą, kad pamatytumėte naujausius seansus.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Pasakykite „Hey Google, start a voice call in OpenCode“</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Pasakykite „Hey Google, start a voice call in Redcode“</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Būsenos rutuliukas</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Siųskite iš bendrinimo lango</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Bendrinkite bet ką į OpenCode, pasirinkite seansą, pridėkite žinutę ir siųskite neatidarę programos.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Bendrinkite bet ką į Redcode, pasirinkite seansą, pridėkite žinutę ir siųskite neatidarę programos.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Naujausi seansai rodomi viršutinėje bendrinimo lango eilutėje.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON failai ir eksportuoti duomenys pridedami kaip failai išlaikant jų pavadinimus.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">„Tęsti OpenCode“ atidaro seansą ir į žinutės lauką įdeda tai, ką bendrinote.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">„Tęsti Redcode“ atidaro seansą ir į žinutės lauką įdeda tai, ką bendrinote.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Jei išsiųsti nepavyksta, „Siųsti vėliau“ išsiųs kitą kartą atidarius programą.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Bendrinkite ekrano kopiją su OpenCode, įrašykite klausimą ir palieskite „Siųsti“</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Bendrinkite ekrano kopiją su Redcode, įrašykite klausimą ir palieskite „Siųsti“</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Klaviatūra slenka kartu su šoniniu skydeliu</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">„Pradėti skambutį“ leidžia skambinti pasirinktame arba naujame seanse. Jei nepakeisite, bus skambinama paskutiniame peržiūrėtame seanse.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Rinkitės iš prisegtų ir naujausių seansų. Plytelėje rodomas dabartinis seanso pavadinimas.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Plytelės tik atidaro programą: niekas nesiunčiama, kol nepradedate kalbėti ar rašyti.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Atidarykite greituosius nustatymus, palieskite „Redaguoti“ ir nutempkite OpenCode plytelę „Atidaryti seansą“ į norimą vietą</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Atidarykite greituosius nustatymus, palieskite „Redaguoti“ ir nutempkite Redcode plytelę „Atidaryti seansą“ į norimą vietą</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Klaviatūra neuždengia nustatymų</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Išsiskleidimas paleidžiant</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Paleidžiant programą iš naujo, OpenCode ženklas susitraukia ir išsiskleidžia į jūsų seansą.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Paleidžiant programą iš naujo, Redcode ženklas susitraukia ir išsiskleidžia į jūsų seansą.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Vilkite seansą, kad prisegtumėte</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Bandant įklijuoti iš tuščios iškarpinės, apie tai pranešama šalia „Įklijuoti“, o sąranka nebežada nuotolinės prieigos per pusę minutės.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Susiekite iš OpenCode programos</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Pradžios ekranas nurodo kompiuterio OpenCode programoje atverti „Nustatymai → Susiejimas“ arba terminale įvesti /pair. Dar neturintiems OpenCode pateikiama diegimo komanda.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Susiekite iš Redcode programos</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Pradžios ekranas nurodo kompiuterio Redcode programoje atverti „Nustatymai → Susiejimas“ arba terminale įvesti /pair. Dar neturintiems Redcode pateikiama diegimo komanda.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Seansų nuorodos</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Palaikykite nuspaudę, kad nukopijuotumėte ID.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Šiam serveriui nežinomas ID rodomas sutrumpintas.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Paprašykite agento nurodyti kitą seansą pagal jo ID, tada palieskite pavadinimą.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Išvardyk penkis naujausius mano OpenCode seansus su jų ID.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Išvardyk penkis naujausius mano Redcode seansus su jų ID.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Keli langai planšetėje</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Paprastas paleidimas</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode atidaroma paprastu ekranu ir iškart pereina į paruoštą seansą, be įkėlimo animacijos.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode atidaroma paprastu ekranu ir iškart pereina į paruoštą seansą, be įkėlimo animacijos.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Švelnesni skambučių garsai</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live raktai</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live skambučiams galima naudoti savo OpenAI raktą, serverio OpenAI raktą arba jo OpenCode Console jungtį.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live skambučiams galima naudoti savo OpenAI raktą, serverio OpenAI raktą arba jo Redcode Console jungtį.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Tęskite ten, kur baigėte</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Pasveikinimo peržiūra</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Naujame pirmojo paleidimo pasveikinime rodoma, kaip telefone valdoma nešiojamajame kompiuteryje veikianti OpenCode, o tada susiejama vienu žingsniu. Nustatymuose › Eksperimentinis › Šoninis skydelis įjunkite „Pasveikinimo peržiūra“ ir palieskite „Rodyti pasveikinimą“; uždarę grįšite atgal.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Naujame pirmojo paleidimo pasveikinime rodoma, kaip telefone valdoma nešiojamajame kompiuteryje veikianti Redcode, o tada susiejama vienu žingsniu. Nustatymuose › Eksperimentinis › Šoninis skydelis įjunkite „Pasveikinimo peržiūra“ ir palieskite „Rodyti pasveikinimą“; uždarę grįšite atgal.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Teksto žymėjimas rašymo lauke</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Stabilesnis ryšys su serveriu</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode vienu metu bando visus serverio adresus ir naudoja pirmą atsakiusį, todėl išėjus iš namų prisijungia iš naujo be VPN išjungimo ir įjungimo.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode vienu metu bando visus serverio adresus ir naudoja pirmą atsakiusį, todėl išėjus iš namų prisijungia iš naujo be VPN išjungimo ir įjungimo.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Namų tinkle veikęs adresas kituose tinkluose nebebandomas pirmiausia.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Trumpam nutrūkus ryšiui, atrakinus telefoną ar nuleidus sparčiuosius nustatymus, pranešimas nebemirksi. „Jungiamasi iš naujo“ pasirodo po kelių sekundžių, o „Neprisijungęs“ – maždaug po 12 arba po 4, jei telefonas neturi tinklo ryšio.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Atidarę seansą per Tailscale susietame serveryje, išjunkite Wi-Fi ir dirbkite toliau</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Skambučiai su serverio raktais</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Balso funkcija per serverį dabar įjungta visiems, be jungiklio. Skambučiams galima naudoti OpenCode serverio raktus, tad šiam telefonui atskiro OpenAI rakto nereikia.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Balso funkcija per serverį dabar įjungta visiems, be jungiklio. Skambučiams galima naudoti Redcode serverio raktus, tad šiam telefonui atskiro OpenAI rakto nereikia.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Įjungus „Pasirinkti automatiškai“, skambučiams pirmiausia naudojamas dabartinis serveris, tada OpenAI raktas šiame telefone, galiausiai – kitas paruoštas išsaugotas serveris.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Jei ir telefonas, ir serveris turi OpenAI raktą, skambučiams dabar naudojamas serverio raktas. Norėdami toliau naudoti telefono raktą, skiltyje „Balso teikėjas“ atidarykite „Jūsų OpenAI paskyra“ ir palieskite „Naudoti skambučiams“.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live dabar taip pat galima rinktis kaip teikėją serveriuose, turinčiuose Gemini raktą.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Nauji seansai naudoja jūsų numatytąjį modelį</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Nauji seansai pradedami su OpenCode numatytuoju modeliu ir paskutiniu jam pasirinktu mąstymo lygiu, o ne su ankstesnio seanso modeliu.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Nauji seansai pradedami su Redcode numatytuoju modeliu ir paskutiniu jam pasirinktu mąstymo lygiu, o ne su ankstesnio seanso modeliu.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Atidaryti dar rašomą atsakymą</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Pristabdykite demonstracinį įrašą ties keistinu ekranu, apibraukite detalę ir pridėkite kadrą prie juodraščio.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Serverių pavadinimai iš OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Per OpenCode Console susietas serveris pridedamas su savo pavadinimu, pavyzdžiui, „Anomaly Box“.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Serverių pavadinimai iš Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Per Redcode Console susietas serveris pridedamas su savo pavadinimu, pavyzdžiui, „Anomaly Box“.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Seanso medija</string>

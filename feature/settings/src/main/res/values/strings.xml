@@ -56,8 +56,8 @@
     <string name="settings_notifications_level_all">Everything</string>
     <string name="settings_notifications_level_attention">Only When It Needs Me</string>
     <string name="settings_notifications_off_footer">Get a notification when a session finishes, asks a question or needs permission.</string>
-    <string name="settings_notifications_blocked_footer">Notifications are turned off for OpenCode in Android settings.</string>
-    <string name="settings_notifications_unsupported_footer">This server doesn’t support notifications. Update OpenCode on your computer.</string>
+    <string name="settings_notifications_blocked_footer">Notifications are turned off for Redcode in Android settings.</string>
+    <string name="settings_notifications_unsupported_footer">This server doesn’t support notifications. Update Redcode on your computer.</string>
     <string name="settings_notifications_open_android_settings">Open Android Settings</string>
 
     <!-- Sessions -->
@@ -82,9 +82,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">“%1$s” is on another server. Pick one on this server, or switch servers.</string>
-    <string name="settings_delegator_mode_footer">Built-in runs on OpenAI, without a session. OpenCode Session works in a session on your server.</string>
+    <string name="settings_delegator_mode_footer">Built-in runs on OpenAI, without a session. Redcode Session works in a session on your server.</string>
     <string name="settings_delegator_built_in">Built-in</string>
-    <string name="settings_delegator_opencode_session">OpenCode Session</string>
+    <string name="settings_delegator_opencode_session">Redcode Session</string>
     <string name="settings_delegator_target_header">Session Target</string>
     <string name="settings_delegator_target_footer">Automatic uses a “Voice” session on this server. Viewed Session uses the one on screen.</string>
     <string name="settings_delegator_automatic">Automatic</string>
@@ -222,5 +222,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Your clipboard doesn’t have a pairing link. Copy the link that opencode pair prints, then try again.</string>
     <string name="settings_pairing_point_camera">Point your camera at the QR code</string>
     <string name="settings_pairing_paste_link">Paste Pairing Link</string>
-    <string name="settings_pairing_computer_hint">On your computer, open OpenCode’s Settings → Pairing, or run %1$s in a terminal.</string>
+    <string name="settings_pairing_computer_hint">On your computer, open Redcode’s Settings → Pairing, or run %1$s in a terminal.</string>
 </resources>

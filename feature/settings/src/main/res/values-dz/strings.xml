@@ -53,8 +53,8 @@
     <string name="settings_notifications_level_all">ག་ར།</string>
     <string name="settings_notifications_level_attention">ང་དགོཔ་ད་རྐྱངམ་ཅིག</string>
     <string name="settings_notifications_off_footer">ལཱ་ཡུན་མཇུག་བསྡུཝ་ད་ དྲི་བ་འདྲིཝ་ད་ ཡང་ན་གནང་བ་དགོཔ་ད་ བརྡ་བསྐུལ་ཐོབ་ཨིན།</string>
-    <string name="settings_notifications_blocked_footer">Android སྒྲིག་སྟངས་ནང་ OpenCode གི་བརྡ་བསྐུལ་ཚུ་ཁ་བསྡམས་ཡོདཔ་ཨིན།</string>
-    <string name="settings_notifications_unsupported_footer">སར་བར་འདི་གིས་བརྡ་བསྐུལ་ཚུ་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་ཀྱི་གློག་རིག་གུ་ OpenCode དུས་མཐུན་བཟོ།</string>
+    <string name="settings_notifications_blocked_footer">Android སྒྲིག་སྟངས་ནང་ Redcode གི་བརྡ་བསྐུལ་ཚུ་ཁ་བསྡམས་ཡོདཔ་ཨིན།</string>
+    <string name="settings_notifications_unsupported_footer">སར་བར་འདི་གིས་བརྡ་བསྐུལ་ཚུ་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་ཀྱི་གློག་རིག་གུ་ Redcode དུས་མཐུན་བཟོ།</string>
     <string name="settings_notifications_open_android_settings">Android སྒྲིག་སྟངས་ཁ་ཕྱེ།</string>
 
     <!-- Sessions -->
@@ -77,9 +77,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">ལཱ་འགན་སྤྲོད་མི།</string>
     <string name="settings_delegator_other_server_note">“%1$s” སར་བར་གཞན་ཅིག་ནང་ཡོད། སར་བར་འདི་ནང་ལས་གཅིག་གདམ་ཁ་རྐྱབས་ ཡང་ན་སར་བར་སོར།</string>
-    <string name="settings_delegator_mode_footer">ནང་ཚུད་ཡོད་མི་དེ་ ལཱ་ཡུན་མེད་པར་ OpenAI གུ་གཡོག་བཀོལཝ་ཨིན། OpenCode ལཱ་ཡུན་དེ་ ཁྱོད་ཀྱི་སར་བར་གུ་ལཱ་ཡུན་ཅིག་ནང་ལཱ་འབདཝ་ཨིན།</string>
+    <string name="settings_delegator_mode_footer">ནང་ཚུད་ཡོད་མི་དེ་ ལཱ་ཡུན་མེད་པར་ OpenAI གུ་གཡོག་བཀོལཝ་ཨིན། Redcode ལཱ་ཡུན་དེ་ ཁྱོད་ཀྱི་སར་བར་གུ་ལཱ་ཡུན་ཅིག་ནང་ལཱ་འབདཝ་ཨིན།</string>
     <string name="settings_delegator_built_in">ནང་ཚུད་ཡོདཔ།</string>
-    <string name="settings_delegator_opencode_session">OpenCode ལཱ་ཡུན།</string>
+    <string name="settings_delegator_opencode_session">Redcode ལཱ་ཡུན།</string>
     <string name="settings_delegator_target_header">ལཱ་ཡུན་དམིགས་ཡུལ།</string>
     <string name="settings_delegator_target_footer">རང་བཞིན་གྱིས་སར་བར་འདི་ནང་ “སྐད་” ལཱ་ཡུན་ལག་ལེན་འཐབ་ཨིན། བལྟ་བའི་ལཱ་ཡུན་གྱིས་གསལ་གཞི་གུ་ཡོད་མི་འདི་ལག་ལེན་འཐབ་ཨིན།</string>
     <string name="settings_delegator_automatic">རང་བཞིན།</string>
@@ -209,5 +209,5 @@
     <string name="settings_pairing_nothing_to_paste_message">ཁྱོད་ཀྱི་འཛིན་པང་ནང་ཆ་སྒྲིག་འབྲེལ་མཐུད་མེད། opencode pair གིས་སྟོན་པའི་འབྲེལ་མཐུད་འདྲ་བཤུས་འབད་དེ་ ལོག་ཚོད་ལྟ་འབད།</string>
     <string name="settings_pairing_point_camera">པར་ཆས་ QR གསང་གྲངས་ལུ་གཏད།</string>
     <string name="settings_pairing_paste_link">ཆ་སྒྲིག་འབྲེལ་མཐུད་སྦྱར།</string>
-    <string name="settings_pairing_computer_hint">ཁྱོད་ཀྱི་གློག་རིག་གུ་ OpenCode གི་སྒྲིག་སྟངས་ → ཆ་སྒྲིག་ ཁ་ཕྱེ། ཡང་ན་ ཊར་མི་ནཱལ་ནང་ %1$s གཡོག་བཀོལ།</string>
+    <string name="settings_pairing_computer_hint">ཁྱོད་ཀྱི་གློག་རིག་གུ་ Redcode གི་སྒྲིག་སྟངས་ → ཆ་སྒྲིག་ ཁ་ཕྱེ། ཡང་ན་ ཊར་མི་ནཱལ་ནང་ %1$s གཡོག་བཀོལ།</string>
 </resources>

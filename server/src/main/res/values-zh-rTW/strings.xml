@@ -49,13 +49,13 @@
     <string name="server_run_retry_now">%1$s · 重試中</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">無法連線至 OpenCode 伺服器</string>
+    <string name="server_error_unreachable">無法連線至 Redcode 伺服器</string>
     <string name="server_error_folder_gone">資料夾已不存在</string>
-    <string name="server_error_uploads_unsupported">此伺服器不支援檔案附件。請更新電腦上的 OpenCode。</string>
-    <string name="server_error_archiving_unsupported">此伺服器不支援封存。請更新電腦上的 OpenCode。</string>
+    <string name="server_error_uploads_unsupported">此伺服器不支援檔案附件。請更新電腦上的 Redcode。</string>
+    <string name="server_error_archiving_unsupported">此伺服器不支援封存。請更新電腦上的 Redcode。</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode 未獲准存取區域網路上的裝置。請在設定中開啟 OpenCode 的「附近的裝置」權限，然後再試一次。</string>
+    <string name="server_local_network_denied">Redcode 未獲准存取區域網路上的裝置。請在設定中開啟 Redcode 的「附近的裝置」權限，然後再試一次。</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">未命名工作階段</string>
@@ -100,7 +100,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">此配對碼已過期或已使用。請重新執行 `opencode pair --remote`。</string>
-    <string name="server_error_pairing_unsupported">此伺服器不支援配對連結。請更新電腦上的 OpenCode，或手動輸入伺服器資訊。</string>
+    <string name="server_error_pairing_unsupported">此伺服器不支援配對連結。請更新電腦上的 Redcode，或手動輸入伺服器資訊。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">請輸入有效的 HTTP 或 HTTPS 伺服器 URL。</string>

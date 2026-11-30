@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Val á fulltrúa</string>
     <string name="core_experiment_hide_models_title">Fela ónotaðar fyrirmyndir</string>
     <string name="core_experiment_background_call_intent_title">Flýtileið í bakgrunnssímtal</string>
-    <string name="core_experiment_voice_session_delegator_title">Setuúthlutari OpenCode</string>
+    <string name="core_experiment_voice_session_delegator_title">Setuúthlutari Redcode</string>
     <string name="core_experiment_share_screen_with_agents_title">Deila skjá með fulltrúum</string>
     <string name="core_experiment_inbox_sidebar_title">Innhólf í hliðarstiku</string>
     <string name="core_experiment_session_live_activity_title">Beinar uppfærslur setu</string>

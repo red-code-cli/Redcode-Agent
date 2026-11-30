@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Вибір агента</string>
     <string name="core_experiment_hide_models_title">Приховати невикористовувані моделі</string>
     <string name="core_experiment_background_call_intent_title">Ярлик фонового дзвінка</string>
-    <string name="core_experiment_voice_session_delegator_title">Делегування сесій OpenCode</string>
+    <string name="core_experiment_voice_session_delegator_title">Делегування сесій Redcode</string>
     <string name="core_experiment_share_screen_with_agents_title">Показувати екран агентам</string>
     <string name="core_experiment_inbox_sidebar_title">Бічна панель вхідних</string>
     <string name="core_experiment_session_live_activity_title">Оновлення сесії наживо</string>

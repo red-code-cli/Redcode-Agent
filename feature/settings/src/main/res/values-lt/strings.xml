@@ -56,8 +56,8 @@
     <string name="settings_notifications_level_all">Viskas</string>
     <string name="settings_notifications_level_attention">Tik kai manęs reikia</string>
     <string name="settings_notifications_off_footer">Gaukite pranešimą, kai seansas baigia darbą, užduoda klausimą arba jam reikia leidimo.</string>
-    <string name="settings_notifications_blocked_footer">OpenCode pranešimai išjungti Android nustatymuose.</string>
-    <string name="settings_notifications_unsupported_footer">Šis serveris nepalaiko pranešimų. Atnaujinkite OpenCode savo kompiuteryje.</string>
+    <string name="settings_notifications_blocked_footer">Redcode pranešimai išjungti Android nustatymuose.</string>
+    <string name="settings_notifications_unsupported_footer">Šis serveris nepalaiko pranešimų. Atnaujinkite Redcode savo kompiuteryje.</string>
     <string name="settings_notifications_open_android_settings">Atidaryti Android nustatymus</string>
 
     <!-- Sessions -->
@@ -80,9 +80,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Deleguotojas</string>
     <string name="settings_delegator_other_server_note">„%1$s“ yra kitame serveryje. Pasirinkite šiame serveryje esantį arba perjunkite serverį.</string>
-    <string name="settings_delegator_mode_footer">Integruotas veikia per OpenAI, be seanso. OpenCode seansas veikia jūsų serverio seanse.</string>
+    <string name="settings_delegator_mode_footer">Integruotas veikia per OpenAI, be seanso. Redcode seansas veikia jūsų serverio seanse.</string>
     <string name="settings_delegator_built_in">Integruotas</string>
-    <string name="settings_delegator_opencode_session">OpenCode seansas</string>
+    <string name="settings_delegator_opencode_session">Redcode seansas</string>
     <string name="settings_delegator_target_header">Tikslinis seansas</string>
     <string name="settings_delegator_target_footer">Pasirinkus „Automatiškai“, naudojamas šio serverio seansas „Voice“. Pasirinkus „Peržiūrimas seansas“, naudojamas ekrane rodomas seansas.</string>
     <string name="settings_delegator_automatic">Automatiškai</string>
@@ -218,5 +218,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Mainų srityje nėra susiejimo nuorodos. Nukopijuokite nuorodą, kurią pateikia opencode pair, ir bandykite dar kartą.</string>
     <string name="settings_pairing_point_camera">Nukreipkite kamerą į QR kodą</string>
     <string name="settings_pairing_paste_link">Įklijuoti susiejimo nuorodą</string>
-    <string name="settings_pairing_computer_hint">Kompiuteryje atidarykite OpenCode nustatymus → Susiejimas arba terminale paleiskite %1$s.</string>
+    <string name="settings_pairing_computer_hint">Kompiuteryje atidarykite Redcode nustatymus → Susiejimas arba terminale paleiskite %1$s.</string>
 </resources>

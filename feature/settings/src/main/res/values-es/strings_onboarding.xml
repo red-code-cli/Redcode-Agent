@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Muestra un código para escanear o un enlace para pegar y funciona desde cualquier red.</string>
     <string name="settings_onboarding_other_ways_paste_link">Pegar enlace de emparejamiento</string>
     <string name="settings_onboarding_other_ways_enter_address">Introducir URL del servidor</string>
-    <string name="settings_onboarding_other_ways_install_header">¿Aún no tienes OpenCode?</string>
+    <string name="settings_onboarding_other_ways_install_header">¿Aún no tienes Redcode?</string>
     <string name="settings_onboarding_other_ways_install">Otras formas de instalar</string>
     <string name="settings_onboarding_command_copy_description">Copiar %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Código de emparejamiento de OpenCode en un portátil y la cámara de un teléfono escaneándolo</string>
-    <string name="settings_onboarding_scene_story_description">Alguien dicta una tarea en un teléfono, OpenCode la realiza en un portátil y hace una captura de pantalla que se envía al teléfono</string>
+    <string name="settings_onboarding_scene_pairing_description">Código de emparejamiento de Redcode en un portátil y la cámara de un teléfono escaneándolo</string>
+    <string name="settings_onboarding_scene_story_description">Alguien dicta una tarea en un teléfono, Redcode la realiza en un portátil y hace una captura de pantalla que se envía al teléfono</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Documentación</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Añade algo más, / para comandos, @ para contexto…</string>
     <string name="settings_onboarding_desktop_back_to_app">Volver a la aplicación</string>
     <string name="settings_onboarding_desktop_pairing_title">Emparejamiento</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Conecta otro dispositivo al servidor de OpenCode de este equipo.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Conecta otro dispositivo al servidor de Redcode de este equipo.</string>
     <string name="settings_onboarding_desktop_pair_device">Emparejar un dispositivo</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Escanea el código con la aplicación OpenCode en otro dispositivo o copia el enlace.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Escanea el código con la aplicación Redcode en otro dispositivo o copia el enlace.</string>
     <string name="settings_onboarding_desktop_copy_link">Copiar enlace</string>
     <string name="settings_onboarding_desktop_pair_expires">Caduca en 4:52 · Nuevo código</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Nuevo</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\ndonde quieras.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode donde quieras.</string>
+    <string name="settings_onboarding_headline">Redcode\ndonde quieras.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode donde quieras.</string>
     <string name="settings_onboarding_subhead">Inicia tareas, responde preguntas y revisa cambios sin estar en tu escritorio.</string>
-    <string name="settings_onboarding_instruction">En tu ordenador, abre OpenCode y ve a Ajustes → Emparejamiento.</string>
+    <string name="settings_onboarding_instruction">En tu ordenador, abre Redcode y ve a Ajustes → Emparejamiento.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Añade un botón de descarga para Android y enséñamelo</string>

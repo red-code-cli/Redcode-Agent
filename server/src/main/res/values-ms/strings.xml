@@ -49,13 +49,13 @@
     <string name="server_run_retry_now">%1$s · cuba semula</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Tidak dapat menghubungi pelayan OpenCode</string>
+    <string name="server_error_unreachable">Tidak dapat menghubungi pelayan Redcode</string>
     <string name="server_error_folder_gone">Folder sudah tiada</string>
-    <string name="server_error_uploads_unsupported">Pelayan ini tidak menyokong lampiran fail. Kemas kini OpenCode pada komputer anda.</string>
-    <string name="server_error_archiving_unsupported">Pelayan ini tidak menyokong pengarkiban. Kemas kini OpenCode pada komputer anda.</string>
+    <string name="server_error_uploads_unsupported">Pelayan ini tidak menyokong lampiran fail. Kemas kini Redcode pada komputer anda.</string>
+    <string name="server_error_archiving_unsupported">Pelayan ini tidak menyokong pengarkiban. Kemas kini Redcode pada komputer anda.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode tidak dibenarkan mengakses peranti pada rangkaian setempat anda. Hidupkan Peranti berdekatan untuk OpenCode dalam Tetapan, kemudian cuba lagi.</string>
+    <string name="server_local_network_denied">Redcode tidak dibenarkan mengakses peranti pada rangkaian setempat anda. Hidupkan Peranti berdekatan untuk Redcode dalam Tetapan, kemudian cuba lagi.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesi tanpa tajuk</string>
@@ -100,7 +100,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Kod pemasangan ini telah tamat tempoh atau sudah digunakan. Jalankan `opencode pair --remote` sekali lagi.</string>
-    <string name="server_error_pairing_unsupported">Pelayan ini tidak menyokong pautan pemasangan. Kemas kini OpenCode pada komputer anda, atau masukkan pelayan secara manual.</string>
+    <string name="server_error_pairing_unsupported">Pelayan ini tidak menyokong pautan pemasangan. Kemas kini Redcode pada komputer anda, atau masukkan pelayan secara manual.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Masukkan URL pelayan HTTP atau HTTPS yang sah.</string>

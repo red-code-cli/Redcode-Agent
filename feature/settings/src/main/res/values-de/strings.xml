@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Alles</string>
     <string name="settings_notifications_level_attention">Nur wenn ich gebraucht werde</string>
     <string name="settings_notifications_off_footer">Erhalte eine Benachrichtigung, wenn eine Sitzung abgeschlossen ist, eine Frage stellt oder eine Berechtigung benötigt.</string>
-    <string name="settings_notifications_blocked_footer">Benachrichtigungen für OpenCode sind in den Android-Einstellungen ausgeschaltet.</string>
-    <string name="settings_notifications_unsupported_footer">Dieser Server unterstützt keine Benachrichtigungen. Aktualisiere OpenCode auf deinem Computer.</string>
+    <string name="settings_notifications_blocked_footer">Benachrichtigungen für Redcode sind in den Android-Einstellungen ausgeschaltet.</string>
+    <string name="settings_notifications_unsupported_footer">Dieser Server unterstützt keine Benachrichtigungen. Aktualisiere Redcode auf deinem Computer.</string>
     <string name="settings_notifications_open_android_settings">Android-Einstellungen öffnen</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">„%1$s“ ist auf einem anderen Server. Wähle eine auf diesem Server oder wechsle den Server.</string>
-    <string name="settings_delegator_mode_footer">Die integrierte Variante läuft über OpenAI, ohne Sitzung. OpenCode-Sitzung arbeitet in einer Sitzung auf deinem Server.</string>
+    <string name="settings_delegator_mode_footer">Die integrierte Variante läuft über OpenAI, ohne Sitzung. Redcode-Sitzung arbeitet in einer Sitzung auf deinem Server.</string>
     <string name="settings_delegator_built_in">Integriert</string>
-    <string name="settings_delegator_opencode_session">OpenCode-Sitzung</string>
+    <string name="settings_delegator_opencode_session">Redcode-Sitzung</string>
     <string name="settings_delegator_target_header">Zielsitzung</string>
     <string name="settings_delegator_target_footer">Automatisch nutzt eine „Voice“-Sitzung auf diesem Server. Angezeigte Sitzung nutzt die Sitzung auf dem Bildschirm.</string>
     <string name="settings_delegator_automatic">Automatisch</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Die Zwischenablage enthält keinen Kopplungslink. Kopiere den Link, den opencode pair ausgibt, und versuche es erneut.</string>
     <string name="settings_pairing_point_camera">Richte die Kamera auf den QR-Code</string>
     <string name="settings_pairing_paste_link">Kopplungslink einfügen</string>
-    <string name="settings_pairing_computer_hint">Öffne auf deinem Computer in OpenCode Einstellungen → Kopplung oder führe %1$s in einem Terminal aus.</string>
+    <string name="settings_pairing_computer_hint">Öffne auf deinem Computer in Redcode Einstellungen → Kopplung oder führe %1$s in einem Terminal aus.</string>
 </resources>

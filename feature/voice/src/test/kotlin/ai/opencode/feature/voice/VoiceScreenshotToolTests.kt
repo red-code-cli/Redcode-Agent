@@ -234,7 +234,7 @@ class VoiceScreenshotToolTests {
 
         val result = result(tools, """{"text":"Look at this"}""")
 
-        assertEquals("Couldn’t reach the OpenCode server", result.string("error"))
+        assertEquals("Couldn’t reach the Redcode server", result.string("error"))
         assertNull(result["screenshot_attached"])
     }
 

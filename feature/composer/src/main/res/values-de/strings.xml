@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Prüfe die Schreibweise oder suche nach etwas anderem.</string>
     <string name="composer_model_load_failed_title">Modelle konnten nicht geladen werden</string>
     <string name="composer_model_empty_title">Keine Modelle</string>
-    <string name="composer_model_empty_message">Verbinde einen Anbieter in OpenCode auf deinem Computer und versuche es erneut.</string>
+    <string name="composer_model_empty_message">Verbinde einen Anbieter in Redcode auf deinem Computer und versuche es erneut.</string>
     <string name="composer_model_unfavorite">Favorit entfernen</string>
     <string name="composer_model_favorite">Als Favorit markieren</string>
     <string name="composer_model_choose_description">Modell auswählen</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">Bildanhang %1$d von %2$d</string>
     <string name="composer_photo_viewer_image_format">Bild</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Der Mikrofonzugriff für OpenCode ist deaktiviert. Aktiviere ihn in den Einstellungen.</string>
+    <string name="composer_dictation_microphone_denied">Der Mikrofonzugriff für Redcode ist deaktiviert. Aktiviere ihn in den Einstellungen.</string>
     <string name="composer_dictation_locale_unsupported">Die Diktierfunktion ist für deine Sprache noch nicht verfügbar.</string>
     <string name="composer_dictation_audio_unavailable">Die Diktierfunktion konnte keine Audiositzung starten.</string>
     <string name="composer_dictation_recognizer_failed">Diktat konnte nicht transkribiert werden (Fehler %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Grund</string>
     <string name="composer_request_failed">Die Anfrage ist fehlgeschlagen</string>
     <!-- Location -->
-    <string name="composer_location_denied">Der Standortzugriff für OpenCode ist deaktiviert. Aktiviere ihn in den Einstellungen.</string>
+    <string name="composer_location_denied">Der Standortzugriff für Redcode ist deaktiviert. Aktiviere ihn in den Einstellungen.</string>
     <string name="composer_location_unavailable">Dein Standort konnte nicht ermittelt werden.</string>
     <string name="composer_request_yes">Ja</string>
     <string name="composer_request_no">Nein</string>

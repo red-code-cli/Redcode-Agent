@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">ყველაფერი</string>
     <string name="settings_notifications_level_attention">მხოლოდ როცა ვჭირდები</string>
     <string name="settings_notifications_off_footer">მიიღეთ შეტყობინება, როცა სესია დასრულდება, კითხვას დასვამს ან ნებართვა დასჭირდება.</string>
-    <string name="settings_notifications_blocked_footer">OpenCode-ის შეტყობინებები გამორთულია Android-ის პარამეტრებში.</string>
-    <string name="settings_notifications_unsupported_footer">ამ სერვერს შეტყობინებების მხარდაჭერა არ აქვს. განაახლეთ OpenCode თქვენს კომპიუტერზე.</string>
+    <string name="settings_notifications_blocked_footer">Redcode-ის შეტყობინებები გამორთულია Android-ის პარამეტრებში.</string>
+    <string name="settings_notifications_unsupported_footer">ამ სერვერს შეტყობინებების მხარდაჭერა არ აქვს. განაახლეთ Redcode თქვენს კომპიუტერზე.</string>
     <string name="settings_notifications_open_android_settings">Android პარამეტრების გახსნა</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">დელეგატორი</string>
     <string name="settings_delegator_other_server_note">„%1$s“ სხვა სერვერზეა. აირჩიეთ ამ სერვერზე არსებული ან შეცვალეთ სერვერი.</string>
-    <string name="settings_delegator_mode_footer">ჩაშენებული რეჟიმი მუშაობს OpenAI-ზე, სესიის გარეშე. OpenCode-ის სესიის რეჟიმი მუშაობს თქვენს სერვერზე გახსნილ სესიაში.</string>
+    <string name="settings_delegator_mode_footer">ჩაშენებული რეჟიმი მუშაობს OpenAI-ზე, სესიის გარეშე. Redcode-ის სესიის რეჟიმი მუშაობს თქვენს სერვერზე გახსნილ სესიაში.</string>
     <string name="settings_delegator_built_in">ჩაშენებული</string>
-    <string name="settings_delegator_opencode_session">OpenCode სესია</string>
+    <string name="settings_delegator_opencode_session">Redcode სესია</string>
     <string name="settings_delegator_target_header">სამიზნე სესია</string>
     <string name="settings_delegator_target_footer">ავტომატური რეჟიმი ამ სერვერზე „ხმა“ სესიას იყენებს. მიმდინარე სესია კი — ეკრანზე გახსნილს.</string>
     <string name="settings_delegator_automatic">ავტომატური</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">ბუფერში დაწყვილების ბმული არ არის. დააკოპირეთ ბმული, რომელსაც opencode pair აჩვენებს, შემდეგ ხელახლა სცადეთ.</string>
     <string name="settings_pairing_point_camera">მიმართეთ კამერა QR კოდისკენ</string>
     <string name="settings_pairing_paste_link">დაწყვილების ბმულის ჩასმა</string>
-    <string name="settings_pairing_computer_hint">კომპიუტერზე გახსენით OpenCode-ის პარამეტრები → დაწყვილება, ან ტერმინალში გაუშვით %1$s.</string>
+    <string name="settings_pairing_computer_hint">კომპიუტერზე გახსენით Redcode-ის პარამეტრები → დაწყვილება, ან ტერმინალში გაუშვით %1$s.</string>
 </resources>

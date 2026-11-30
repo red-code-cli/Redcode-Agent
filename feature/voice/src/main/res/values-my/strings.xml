@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">ခေါ်ဆိုမှုများ</string>
-    <string name="voice_notification_channel_description">လက်ရှိ OpenCode ခေါ်ဆိုမှုများ</string>
+    <string name="voice_notification_channel_description">လက်ရှိ Redcode ခေါ်ဆိုမှုများ</string>
     <string name="voice_notification_connecting">ချိတ်ဆက်နေသည်…</string>
     <string name="voice_notification_reconnecting">ပြန်ချိတ်ဆက်နေသည်…</string>
     <string name="voice_notification_call_ended">ခေါ်ဆိုမှု ပြီးဆုံးပါပြီ</string>
@@ -95,7 +95,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">အဆင်သင့်</string>
     <string name="voice_provider_state_no_key">သော့ မရှိပါ</string>
-    <string name="voice_provider_state_needs_update">OpenCode ကို အပ်ဒိတ်လုပ်ပါ</string>
+    <string name="voice_provider_state_needs_update">Redcode ကို အပ်ဒိတ်လုပ်ပါ</string>
     <string name="voice_provider_state_offline">အော့ဖ်လိုင်း</string>
     <string name="voice_provider_place_phone">ဤဖုန်း</string>
     <string name="voice_provider_brand_openai_account">သင့် OpenAI အကောင့်</string>
@@ -108,14 +108,14 @@
     <string name="voice_key_source_server_row_title">သင့်ဆာဗာရှိ သော့</string>
     <string name="voice_key_source_phone_footer">ခေါ်ဆိုမှုများတွင် သင့်ကိုယ်ပိုင် OpenAI သို့မဟုတ် xAI သော့ကို သုံးသည်။</string>
     <string name="voice_key_source_server_footer">ခေါ်ဆိုမှုများတွင် သင့်ဆာဗာ၏ %1$s သော့ကို သုံးသည်။</string>
-    <string name="voice_key_source_opencode_footer">ခေါ်ဆိုခများကို သင့် OpenCode Console အလုပ်နေရာသို့ ကောက်ခံသည်။</string>
+    <string name="voice_key_source_opencode_footer">ခေါ်ဆိုခများကို သင့် Redcode Console အလုပ်နေရာသို့ ကောက်ခံသည်။</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">ဤဖုန်းတွင် စနစ်ထည့်သွင်းပါ</string>
     <string name="voice_fix_choose_provider">ပံ့ပိုးပေးသူကို ရွေးပါ</string>
-    <string name="voice_fix_update_opencode">OpenCode ကို အပ်ဒိတ်လုပ်ပါ</string>
-    <string name="voice_diagnosis_needs_update">အသံခေါ်ဆိုရန် %1$s တွင် ပိုသစ်သော OpenCode လိုအပ်သည်။</string>
-    <string name="voice_diagnosis_your_server_needs_update">အသံခေါ်ဆိုရန် သင့်ဆာဗာတွင် ပိုသစ်သော OpenCode လိုအပ်သည်။</string>
+    <string name="voice_fix_update_opencode">Redcode ကို အပ်ဒိတ်လုပ်ပါ</string>
+    <string name="voice_diagnosis_needs_update">အသံခေါ်ဆိုရန် %1$s တွင် ပိုသစ်သော Redcode လိုအပ်သည်။</string>
+    <string name="voice_diagnosis_your_server_needs_update">အသံခေါ်ဆိုရန် သင့်ဆာဗာတွင် ပိုသစ်သော Redcode လိုအပ်သည်။</string>
     <string name="voice_diagnosis_no_key">%1$s တွင် အသံခေါ်ဆိုရန် သော့ မရှိပါ။</string>
     <string name="voice_diagnosis_your_server_no_key">သင့်ဆာဗာတွင် အသံခေါ်ဆိုရန် သော့ မရှိပါ။</string>
     <string name="voice_diagnosis_unreachable">%1$s ကို မချိတ်ဆက်နိုင်ပါ။</string>
@@ -129,7 +129,7 @@
     <string name="voice_error_microphone_denied">သင့်စက်ရှင်နှင့် စကားပြောရန် ဆက်တင်များတွင် မိုက်ခရိုဖုန်း သုံးခွင့်ပြုပါ။</string>
     <string name="voice_error_audio_format_unavailable">အသံစက်ပစ္စည်း၏ ဖော်မတ်ကို မပံ့ပိုးပါ။</string>
     <string name="voice_error_audio_engine_rejected">ခေါ်ဆိုမှုအသံကို မစတင်နိုင်ပါ။ ခဏနေ ပြန်ကြိုးစားပါ။</string>
-    <string name="voice_error_server_unsupported">အသံခေါ်ဆိုရန် ဤဆာဗာတွင် ပိုသစ်သော OpenCode လိုအပ်သည်</string>
+    <string name="voice_error_server_unsupported">အသံခေါ်ဆိုရန် ဤဆာဗာတွင် ပိုသစ်သော Redcode လိုအပ်သည်</string>
     <string name="voice_error_invalid_server_url">အသံကို မစတင်နိုင်ပါ။ မှန်ကန်သော HTTP သို့မဟုတ် HTTPS ဆာဗာ URL ကို ရိုက်ထည့်ပါ။</string>
     <string name="voice_error_invalid_response">အသံကို မစတင်နိုင်ပါ။ ဆာဗာက မမှန်ကန်သော တုံ့ပြန်မှု ပေးပို့ခဲ့သည်။</string>
     <string name="voice_error_start_voice_detail">အသံကို မစတင်နိုင်ပါ: %1$s</string>
@@ -175,8 +175,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">အပိုင်း</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live က မျက်နှာပြင်ပေါ်ရှိ စက်ရှင်သို့ တိုက်ရိုက် အလုပ်လွှဲပေးသည်။ OpenCode စက်ရှင်ကို သုံးရန် OpenAI အသံဝန်ဆောင်မှုပေးသူကို ရွေးပါ။</string>
-    <string name="voice_delegator_unavailable_engine">%1$s က မျက်နှာပြင်ပေါ်ရှိ စက်ရှင်သို့ တိုက်ရိုက် အလုပ်လွှဲပေးသည်။ OpenCode စက်ရှင်ကို သုံးရန် အသံမော်ဒယ်ကို GPT-Live သို့ ပြောင်းပါ။</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live က မျက်နှာပြင်ပေါ်ရှိ စက်ရှင်သို့ တိုက်ရိုက် အလုပ်လွှဲပေးသည်။ Redcode စက်ရှင်ကို သုံးရန် OpenAI အသံဝန်ဆောင်မှုပေးသူကို ရွေးပါ။</string>
+    <string name="voice_delegator_unavailable_engine">%1$s က မျက်နှာပြင်ပေါ်ရှိ စက်ရှင်သို့ တိုက်ရိုက် အလုပ်လွှဲပေးသည်။ Redcode စက်ရှင်ကို သုံးရန် အသံမော်ဒယ်ကို GPT-Live သို့ ပြောင်းပါ။</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d စက္ကန့်</string>

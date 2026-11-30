@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Agentval</string>
     <string name="core_experiment_hide_models_title">Göm oanvända modeller</string>
     <string name="core_experiment_background_call_intent_title">Genväg för bakgrundssamtal</string>
-    <string name="core_experiment_voice_session_delegator_title">Sessionsdelegerare för OpenCode</string>
+    <string name="core_experiment_voice_session_delegator_title">Sessionsdelegerare för Redcode</string>
     <string name="core_experiment_share_screen_with_agents_title">Dela skärmen med agenter</string>
     <string name="core_experiment_inbox_sidebar_title">Inkorg i sidofältet</string>
     <string name="core_experiment_session_live_activity_title">Sessionsuppdateringar i realtid</string>

@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Koppelcode scannen</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Open OpenCode op je computer en ga naar Instellingen → Koppelen, of voer opencode pair --remote uit in een terminal. Scan daarna de code met deze %1$s.</string>
-    <string name="app_setup_install_title">Heb je OpenCode nog niet?</string>
+    <string name="app_setup_instructions">Open Redcode op je computer en ga naar Instellingen → Koppelen, of voer opencode pair --remote uit in een terminal. Scan daarna de code met deze %1$s.</string>
+    <string name="app_setup_install_title">Heb je Redcode nog niet?</string>
     <string name="app_setup_other_ways_to_install">Andere manieren om te installeren</string>
     <string name="app_setup_terminal_title">Of voer dit uit in een terminal</string>
     <string name="app_setup_terminal_detail">Dit werkt vanaf elk netwerk.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Koppelen met %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode probeert %1$s en schakelt over naar het eerste adres dat reageert.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode koppelt met %1$s en schakelt ernaar over.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode probeert %1$s en %2$s en schakelt over naar het eerste adres dat reageert.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode probeert %1$s en %2$s en schakelt over naar het eerste adres dat reageert.</string>
+    <string name="app_pairing_confirm_try_one">Redcode probeert %1$s en schakelt over naar het eerste adres dat reageert.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode koppelt met %1$s en schakelt ernaar over.</string>
+    <string name="app_pairing_confirm_try_two">Redcode probeert %1$s en %2$s en schakelt over naar het eerste adres dat reageert.</string>
+    <string name="app_pairing_confirm_try_many">Redcode probeert %1$s en %2$s en schakelt over naar het eerste adres dat reageert.</string>
     <string name="app_pairing_confirm_replaces">%1$s Opgeslagen inloggegevens voor %2$s worden mogelijk vervangen.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Verbonden met %1$s</string>
-    <string name="app_pairing_invalid_code">Dat is geen OpenCode-koppelcode. Voer opencode pair --remote uit op je computer en scan de QR-code of plak de link die verschijnt.</string>
+    <string name="app_pairing_invalid_code">Dat is geen Redcode-koppelcode. Voer opencode pair --remote uit op je computer en scan de QR-code of plak de link die verschijnt.</string>
     <string name="app_pairing_unusable_address">‘%1$s’ uit deze koppelcode kan niet worden gebruikt: het %2$s.</string>
     <string name="app_pairing_loopback">Die server luistert alleen op localhost, dus deze %1$s kan hem niet bereiken. Voer in plaats daarvan opencode pair --remote uit op je computer. Dat werkt via elk netwerk.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">laatst gebruikt</string>
-    <string name="app_server_form_hint_new">Plak de link die `opencode pair --remote` toont om te koppelen, of gebruik het adres en wachtwoord van je OpenCode-server. De gebruikersnaam is meestal opencode.</string>
+    <string name="app_server_form_hint_new">Plak de link die `opencode pair --remote` toont om te koppelen, of gebruik het adres en wachtwoord van je Redcode-server. De gebruikersnaam is meestal opencode.</string>
     <string name="app_server_form_hint_edit_paired">Wijzigingen worden opgeslagen zodra deze server verbinding maakt. Deze server is gekoppeld, dus het wachtwoord is een sessietoken. Scan een nieuwe koppelcode in plaats van het te wijzigen.</string>
     <string name="app_server_form_hint_edit">Wijzigingen worden opgeslagen zodra deze server verbinding maakt.</string>
 </resources>

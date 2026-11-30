@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Juftlash kodini skanerlash</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Kompyuteringizda OpenCode ilovasini ochib, Sozlamalar → Juftlash bo\'limiga o\'ting yoki terminalda opencode pair --remote buyrug\'ini bajaring. So\'ng bu %1$s orqali kodni skanerlang.</string>
-    <string name="app_setup_install_title">Hali OpenCode yo\'qmi?</string>
+    <string name="app_setup_instructions">Kompyuteringizda Redcode ilovasini ochib, Sozlamalar → Juftlash bo\'limiga o\'ting yoki terminalda opencode pair --remote buyrug\'ini bajaring. So\'ng bu %1$s orqali kodni skanerlang.</string>
+    <string name="app_setup_install_title">Hali Redcode yo\'qmi?</string>
     <string name="app_setup_other_ways_to_install">O\'rnatishning boshqa usullari</string>
     <string name="app_setup_terminal_title">Yoki buni terminalda bajaring</string>
     <string name="app_setup_terminal_detail">Istalgan tarmoqda ishlaydi.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">%1$s bilan juftlansinmi?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode %1$s manzilini sinab ko\'radi va birinchi javob bergan manzilga o\'tadi.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode %1$s bilan juftlanadi va unga o\'tadi.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode %1$s va %2$s manzillarini sinab ko\'radi va birinchi javob berganiga o\'tadi.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode %1$s va %2$s manzillarini sinab ko\'radi va birinchi javob berganiga o\'tadi.</string>
+    <string name="app_pairing_confirm_try_one">Redcode %1$s manzilini sinab ko\'radi va birinchi javob bergan manzilga o\'tadi.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode %1$s bilan juftlanadi va unga o\'tadi.</string>
+    <string name="app_pairing_confirm_try_two">Redcode %1$s va %2$s manzillarini sinab ko\'radi va birinchi javob berganiga o\'tadi.</string>
+    <string name="app_pairing_confirm_try_many">Redcode %1$s va %2$s manzillarini sinab ko\'radi va birinchi javob berganiga o\'tadi.</string>
     <string name="app_pairing_confirm_replaces">%1$s %2$s uchun saqlangan kirish ma\'lumotlari almashtirilishi mumkin.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$sga ulandi</string>
-    <string name="app_pairing_invalid_code">Bu OpenCode juftlash kodi emas. Kompyuteringizda opencode pair --remote buyrug‘ini ishga tushiring, so‘ng QR kodini skanerlang yoki chiqqan havolani joylashtiring.</string>
+    <string name="app_pairing_invalid_code">Bu Redcode juftlash kodi emas. Kompyuteringizda opencode pair --remote buyrug‘ini ishga tushiring, so‘ng QR kodini skanerlang yoki chiqqan havolani joylashtiring.</string>
     <string name="app_pairing_unusable_address">Bu juftlash kodidagi “%1$s” manzilidan foydalanib bo‘lmadi: u %2$s.</string>
     <string name="app_pairing_loopback">Bu server faqat localhost orqali ulanishni qabul qiladi, shuning uchun bu %1$s unga ulana olmaydi. Kompyuteringizda opencode pair --remote buyrug‘ini ishga tushiring — u istalgan tarmoqdan ishlaydi.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">oxirgi foydalanilgan</string>
-    <string name="app_server_form_hint_new">Juftlash uchun `opencode pair --remote` chiqargan havolani joylashtiring yoki OpenCode serveringizning manzili va parolini kiriting. Foydalanuvchi nomi odatda opencode.</string>
+    <string name="app_server_form_hint_new">Juftlash uchun `opencode pair --remote` chiqargan havolani joylashtiring yoki Redcode serveringizning manzili va parolini kiriting. Foydalanuvchi nomi odatda opencode.</string>
     <string name="app_server_form_hint_edit_paired">O‘zgarishlar serverga ulangach saqlanadi. Bu server juftlangan, shuning uchun uning paroli sessiya tokenidir; uni o‘zgartirish o‘rniga yangi juftlash kodini skanerlang.</string>
     <string name="app_server_form_hint_edit">O‘zgarishlar serverga ulangach saqlanadi.</string>
 </resources>

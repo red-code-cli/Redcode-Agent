@@ -5,7 +5,7 @@
     <string name="system_open_session">Сессияро кушоед</string>
     <string name="widget_start_call_description">Дар сессияи интихобшуда ё охирин сессияи дидаатон занги овозиро оғоз мекунад.</string>
     <string name="widget_open_session_description">Сессияи интихобкардаатонро мекушояд.</string>
-    <string name="widget_new_session_description">Сессияи нави OpenCode мекушояд.</string>
+    <string name="widget_new_session_description">Сессияи нави Redcode мекушояд.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Интихобшуда</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Сессия</string>
     <string name="system_project_type_name">Лоиҳа</string>
-    <string name="system_intent_open_session_description">Сессияро дар OpenCode мекушояд.</string>
-    <string name="system_intent_new_session_description">Дар OpenCode сессияи нав оғоз мекунад.</string>
+    <string name="system_intent_open_session_description">Сессияро дар Redcode мекушояд.</string>
+    <string name="system_intent_new_session_description">Дар Redcode сессияи нав оғоз мекунад.</string>
     <string name="system_intent_start_voice_call_title">Занги овозиро оғоз кунед</string>
-    <string name="system_intent_start_voice_call_description">Дар сессия бо OpenCode занги овозӣ оғоз мекунад. Агар сессия интихоб нашуда бошад, занг дар охирин сессияи дидаатон оғоз мешавад.</string>
+    <string name="system_intent_start_voice_call_description">Дар сессия бо Redcode занги овозӣ оғоз мекунад. Агар сессия интихоб нашуда бошад, занг дар охирин сессияи дидаатон оғоз мешавад.</string>
     <string name="system_intent_background_call_title">Занги овозиро дар замина оғоз кунед</string>
-    <string name="system_intent_background_call_description">Бе кушодани барнома бо OpenCode занги овозӣ оғоз мекунад. Занг дар сатри ҳолат ва экрани қулф нишон дода мешавад.</string>
+    <string name="system_intent_background_call_description">Бе кушодани барнома бо Redcode занги овозӣ оғоз мекунад. Занг дар сатри ҳолат ва экрани қулф нишон дода мешавад.</string>
     <string name="system_delivery_type_name">Тарзи фиристодан</string>
     <string name="system_delivery_steer">Роҳнамоӣ</string>
     <string name="system_delivery_queue">Навбат</string>
-    <string name="system_ask_title">Аз OpenCode пурсед</string>
-    <string name="system_ask_description">Бе кушодани барнома ба сессияи OpenCode паём мефиристад.</string>
+    <string name="system_ask_title">Аз Redcode пурсед</string>
+    <string name="system_ask_description">Бе кушодани барнома ба сессияи Redcode паём мефиристад.</string>
     <string name="system_ask_message_title">Паём</string>
-    <string name="system_ask_message_placeholder">OpenCode бояд чӣ кор кунад?</string>
+    <string name="system_ask_message_placeholder">Redcode бояд чӣ кор кунад?</string>
     <string name="system_ask_session_title">Сессия</string>
     <string name="system_ask_started_new_session">Дар %1$s сессияи нав оғоз шуд</string>
     <string name="system_ask_queued_for">Барои «%1$s» ба навбат гузошта шуд</string>
     <string name="system_ask_sent_to">Ба «%1$s» фиристода шуд</string>
     <string name="system_ask_your_session">сессияи шумо</string>
-    <string name="system_ask_no_server">Аввал OpenCode-ро кушоед ва ба сервер пайваст шавед.</string>
-    <string name="system_ask_no_project">Аввал OpenCode-ро кушоед ва сессия оғоз кунед.</string>
+    <string name="system_ask_no_server">Аввал Redcode-ро кушоед ва ба сервер пайваст шавед.</string>
+    <string name="system_ask_no_project">Аввал Redcode-ро кушоед ва сессия оғоз кунед.</string>
     <string name="system_ask_empty_message">Чизе барои фиристодан нест.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Ба OpenCode фиристода нашуд. %1$s</string>
+    <string name="system_ask_send_failed">Ба Redcode фиристода нашуд. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Садо хомӯш</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">Ҷавоб додан</string>
     <string name="system_push_action_open">Кушодан</string>
     <string name="system_push_hint_answer">Ҷавоби худро нависед</string>
-    <string name="system_push_hint_reply">Ба OpenCode ҷавоб диҳед</string>
+    <string name="system_push_hint_reply">Ба Redcode ҷавоб диҳед</string>
     <string name="system_push_send_failed">Фиристода нашуд. Барои кушодани сессия ламс кунед.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Барои идома дар OpenCode ламс кунед</string>
+    <string name="system_share_continue_notification_body">Барои идома дар Redcode ламс кунед</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">сервери шумо</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">Ба %1$s бор кардани файлҳо нашуд</string>
     <string name="system_share_problem_sign_in">Ба %1$s ворид шудан нашуд</string>
     <string name="system_share_problem_send">Ба %1$s фиристодан нашуд</string>
-    <string name="system_share_problem_no_credentials">Барои аз ин ҷо фиристодан OpenCode-ро як бор кушоед</string>
+    <string name="system_share_problem_no_credentials">Барои аз ин ҷо фиристодан Redcode-ро як бор кушоед</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d тасвир</item>
         <item quantity="other">%d тасвир</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d файл илова нашуд</item>
         <item quantity="other">%d файл илова нашуд</item>
     </plurals>
-    <string name="system_share_save_failed_title">Барои OpenCode захира кардан нашуд</string>
-    <string name="system_share_continue_description">Дар OpenCode идома диҳед</string>
+    <string name="system_share_save_failed_title">Барои Redcode захира кардан нашуд</string>
+    <string name="system_share_continue_description">Дар Redcode идома диҳед</string>
     <string name="system_share_no_server_title">Аввал ба сервер пайваст шавед</string>
-    <string name="system_share_no_server_message">OpenCode-ро кушоед ва ба компютери худ пайваст шавед, баъд аз нав мубодила кунед.</string>
+    <string name="system_share_no_server_message">Redcode-ро кушоед ва ба компютери худ пайваст шавед, баъд аз нав мубодила кунед.</string>
     <string name="system_share_send_later">Баъдтар фиристед</string>
-    <string name="system_share_saved_continue">Захира шуд. Барои идома OpenCode-ро кушоед</string>
+    <string name="system_share_saved_continue">Захира шуд. Барои идома Redcode-ро кушоед</string>
     <string name="system_share_loading_description">Маводҳои мубодилашуда бор карда мешаванд</string>
     <string name="system_share_image_description">Тасвир</string>
     <string name="system_share_image_position_description">Тасвири %1$d аз %2$d</string>

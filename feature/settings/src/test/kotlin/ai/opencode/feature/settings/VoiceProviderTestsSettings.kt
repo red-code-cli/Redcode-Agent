@@ -102,7 +102,7 @@ class VoiceProviderTestsSettings {
 
         shared.know(models = mapOf(server.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(ServerVoiceModel(model = "gpt-live-1", provider = "opencode", available = true)))))
         shared.read {
-            assertEquals("OpenCode on My Mac", settings.providerCatalog.active.name)
+            assertEquals("Redcode on My Mac", settings.providerCatalog.active.name)
             assertEquals(VoiceProviderState.ready, settings.providerCatalog.active.state)
         }
 

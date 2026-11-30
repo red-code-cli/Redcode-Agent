@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Skannaa pariliitoskoodi</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Avaa tietokoneella OpenCode ja valitse Asetukset → Laiteparin muodostus tai suorita terminaalissa opencode pair --remote. Skannaa sitten koodi tällä %1$s-laitteella.</string>
-    <string name="app_setup_install_title">Eikö sinulla ole vielä OpenCodea?</string>
+    <string name="app_setup_instructions">Avaa tietokoneella Redcode ja valitse Asetukset → Laiteparin muodostus tai suorita terminaalissa opencode pair --remote. Skannaa sitten koodi tällä %1$s-laitteella.</string>
+    <string name="app_setup_install_title">Eikö sinulla ole vielä Redcodea?</string>
     <string name="app_setup_other_ways_to_install">Muut asennustavat</string>
     <string name="app_setup_terminal_title">Tai suorita tämä terminaalissa</string>
     <string name="app_setup_terminal_detail">Toimii missä tahansa verkossa.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Muodostetaanko laitepari palvelimen %1$s kanssa?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode kokeilee osoitetta %1$s ja siirtyy ensimmäiseen vastaavaan osoitteeseen.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode muodostaa laiteparin palvelimen %1$s kanssa ja siirtyy siihen.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode kokeilee osoitteita %1$s ja %2$s ja siirtyy ensimmäiseen vastaavaan osoitteeseen.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode kokeilee osoitteita %1$s ja %2$s ja siirtyy ensimmäiseen vastaavaan osoitteeseen.</string>
+    <string name="app_pairing_confirm_try_one">Redcode kokeilee osoitetta %1$s ja siirtyy ensimmäiseen vastaavaan osoitteeseen.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode muodostaa laiteparin palvelimen %1$s kanssa ja siirtyy siihen.</string>
+    <string name="app_pairing_confirm_try_two">Redcode kokeilee osoitteita %1$s ja %2$s ja siirtyy ensimmäiseen vastaavaan osoitteeseen.</string>
+    <string name="app_pairing_confirm_try_many">Redcode kokeilee osoitteita %1$s ja %2$s ja siirtyy ensimmäiseen vastaavaan osoitteeseen.</string>
     <string name="app_pairing_confirm_replaces">%1$s Palvelimen %2$s tallennetut tunnistetiedot saatetaan korvata.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Yhdistetty palvelimeen %1$s</string>
-    <string name="app_pairing_invalid_code">Tämä ei ole OpenCoden pariliitoskoodi. Suorita tietokoneellasi opencode pair --remote ja skannaa sen QR-koodi tai liitä sen tulostama linkki.</string>
+    <string name="app_pairing_invalid_code">Tämä ei ole Redcoden pariliitoskoodi. Suorita tietokoneellasi opencode pair --remote ja skannaa sen QR-koodi tai liitä sen tulostama linkki.</string>
     <string name="app_pairing_unusable_address">Pariliitoskoodin osoitetta ”%1$s” ei voitu käyttää: se %2$s.</string>
     <string name="app_pairing_loopback">Palvelin kuuntelee vain localhost-osoitetta, joten laite %1$s ei saa siihen yhteyttä. Suorita tietokoneellasi sen sijaan opencode pair --remote, joka toimii mistä tahansa verkosta.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">viimeksi käytetty</string>
-    <string name="app_server_form_hint_new">Muodosta laitepari liittämällä komennon `opencode pair --remote` tulostama linkki tai käytä OpenCode-palvelimesi osoitetta ja salasanaa. Käyttäjätunnus on yleensä opencode.</string>
+    <string name="app_server_form_hint_new">Muodosta laitepari liittämällä komennon `opencode pair --remote` tulostama linkki tai käytä Redcode-palvelimesi osoitetta ja salasanaa. Käyttäjätunnus on yleensä opencode.</string>
     <string name="app_server_form_hint_edit_paired">Muutokset tallennetaan, kun yhteys palvelimeen muodostuu. Palvelimeen on muodostettu laitepari, joten sen salasana on istuntotunniste. Skannaa uusi pariliitoskoodi salasanan muuttamisen sijaan.</string>
     <string name="app_server_form_hint_edit">Muutokset tallennetaan, kun yhteys palvelimeen muodostuu.</string>
 </resources>

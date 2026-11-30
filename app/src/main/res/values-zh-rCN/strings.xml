@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">扫描配对码</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">在电脑上打开 OpenCode，前往设置 → 配对，或在终端运行 opencode pair --remote。然后用此%1$s扫码。</string>
-    <string name="app_setup_install_title">还没有 OpenCode？</string>
+    <string name="app_setup_instructions">在电脑上打开 Redcode，前往设置 → 配对，或在终端运行 opencode pair --remote。然后用此%1$s扫码。</string>
+    <string name="app_setup_install_title">还没有 Redcode？</string>
     <string name="app_setup_other_ways_to_install">其他安装方式</string>
     <string name="app_setup_terminal_title">也可在终端运行以下命令</string>
     <string name="app_setup_terminal_detail">任何网络下都能使用。</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">与 %1$s 配对？</string>
-    <string name="app_pairing_confirm_try_one">OpenCode 将尝试连接 %1$s，并切换到最先响应的地址。</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode 将与 %1$s 配对并切换到该服务器。</string>
-    <string name="app_pairing_confirm_try_two">OpenCode 将尝试连接 %1$s 和 %2$s，并切换到最先响应的地址。</string>
-    <string name="app_pairing_confirm_try_many">OpenCode 将尝试连接 %1$s，以及 %2$s，并切换到最先响应的地址。</string>
+    <string name="app_pairing_confirm_try_one">Redcode 将尝试连接 %1$s，并切换到最先响应的地址。</string>
+    <string name="app_pairing_confirm_pair_one">Redcode 将与 %1$s 配对并切换到该服务器。</string>
+    <string name="app_pairing_confirm_try_two">Redcode 将尝试连接 %1$s 和 %2$s，并切换到最先响应的地址。</string>
+    <string name="app_pairing_confirm_try_many">Redcode 将尝试连接 %1$s，以及 %2$s，并切换到最先响应的地址。</string>
     <string name="app_pairing_confirm_replaces">%1$s 为 %2$s 保存的凭据可能会被替换。</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">已连接到 %1$s</string>
-    <string name="app_pairing_invalid_code">这不是 OpenCode 配对码。请在电脑上运行 opencode pair --remote，然后扫描生成的二维码或粘贴输出的链接。</string>
+    <string name="app_pairing_invalid_code">这不是 Redcode 配对码。请在电脑上运行 opencode pair --remote，然后扫描生成的二维码或粘贴输出的链接。</string>
     <string name="app_pairing_unusable_address">无法使用此配对码中的“%1$s”：它%2$s。</string>
     <string name="app_pairing_loopback">该服务器仅监听 localhost，因此这台 %1$s 无法访问。请改为在电脑上运行 opencode pair --remote，即可通过任意网络连接。</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">上次使用</string>
-    <string name="app_server_form_hint_new">粘贴 `opencode pair --remote` 输出的链接进行配对，或使用 OpenCode 服务器运行时的地址和密码。用户名通常为 opencode。</string>
+    <string name="app_server_form_hint_new">粘贴 `opencode pair --remote` 输出的链接进行配对，或使用 Redcode 服务器运行时的地址和密码。用户名通常为 opencode。</string>
     <string name="app_server_form_hint_edit_paired">连接此服务器后将保存更改。此服务器已通过配对连接，密码是会话令牌；请扫描新的配对码，不要修改密码。</string>
     <string name="app_server_form_hint_edit">连接此服务器后将保存更改。</string>
 </resources>

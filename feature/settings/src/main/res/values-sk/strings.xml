@@ -56,8 +56,8 @@
     <string name="settings_notifications_level_all">Všetko</string>
     <string name="settings_notifications_level_attention">Len keď ma potrebuje</string>
     <string name="settings_notifications_off_footer">Dostávajte upozornenia, keď sa relácia dokončí, položí otázku alebo bude potrebovať povolenie.</string>
-    <string name="settings_notifications_blocked_footer">Upozornenia pre OpenCode sú v nastaveniach Androidu vypnuté.</string>
-    <string name="settings_notifications_unsupported_footer">Tento server nepodporuje upozornenia. Aktualizujte OpenCode na svojom počítači.</string>
+    <string name="settings_notifications_blocked_footer">Upozornenia pre Redcode sú v nastaveniach Androidu vypnuté.</string>
+    <string name="settings_notifications_unsupported_footer">Tento server nepodporuje upozornenia. Aktualizujte Redcode na svojom počítači.</string>
     <string name="settings_notifications_open_android_settings">Otvoriť nastavenia Androidu</string>
 
     <!-- Sessions -->
@@ -80,9 +80,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegátor</string>
     <string name="settings_delegator_other_server_note">„%1$s“ je na inom serveri. Vyberte reláciu na tomto serveri alebo prepnite server.</string>
-    <string name="settings_delegator_mode_footer">Vstavaný režim využíva OpenAI bez relácie. Režim Relácia OpenCode pracuje v relácii na vašom serveri.</string>
+    <string name="settings_delegator_mode_footer">Vstavaný režim využíva OpenAI bez relácie. Režim Relácia Redcode pracuje v relácii na vašom serveri.</string>
     <string name="settings_delegator_built_in">Vstavaný</string>
-    <string name="settings_delegator_opencode_session">Relácia OpenCode</string>
+    <string name="settings_delegator_opencode_session">Relácia Redcode</string>
     <string name="settings_delegator_target_header">Cieľová relácia</string>
     <string name="settings_delegator_target_footer">Režim Automaticky používa reláciu „Voice“ na tomto serveri. Zobrazená relácia používa tú na obrazovke.</string>
     <string name="settings_delegator_automatic">Automaticky</string>
@@ -218,5 +218,5 @@
     <string name="settings_pairing_nothing_to_paste_message">V schránke nie je odkaz na párovanie. Skopírujte odkaz, ktorý vypíše opencode pair, a skúste znova.</string>
     <string name="settings_pairing_point_camera">Namierte fotoaparát na QR kód</string>
     <string name="settings_pairing_paste_link">Prilepiť odkaz na párovanie</string>
-    <string name="settings_pairing_computer_hint">Na počítači otvorte v OpenCode Nastavenia → Párovanie alebo spustite %1$s v termináli.</string>
+    <string name="settings_pairing_computer_hint">Na počítači otvorte v Redcode Nastavenia → Párovanie alebo spustite %1$s v termináli.</string>
 </resources>

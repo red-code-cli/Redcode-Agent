@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Scanner le code de couplage</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Sur votre ordinateur, ouvrez OpenCode et allez dans Paramètres → Couplage, ou exécutez opencode pair --remote dans un terminal. Scannez ensuite le code avec ce %1$s.</string>
-    <string name="app_setup_install_title">Pas encore OpenCode ?</string>
+    <string name="app_setup_instructions">Sur votre ordinateur, ouvrez Redcode et allez dans Paramètres → Couplage, ou exécutez opencode pair --remote dans un terminal. Scannez ensuite le code avec ce %1$s.</string>
+    <string name="app_setup_install_title">Pas encore Redcode ?</string>
     <string name="app_setup_other_ways_to_install">Autres méthodes d’installation</string>
     <string name="app_setup_terminal_title">Ou exécutez ceci dans un terminal</string>
     <string name="app_setup_terminal_detail">Cela fonctionne sur n’importe quel réseau.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Coupler avec %1$s ?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode essaiera %1$s et utilisera la première adresse qui répond.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode se couplera avec %1$s et s’y connectera.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode essaiera %1$s et %2$s et utilisera la première adresse qui répond.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode essaiera %1$s et %2$s et utilisera la première adresse qui répond.</string>
+    <string name="app_pairing_confirm_try_one">Redcode essaiera %1$s et utilisera la première adresse qui répond.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode se couplera avec %1$s et s’y connectera.</string>
+    <string name="app_pairing_confirm_try_two">Redcode essaiera %1$s et %2$s et utilisera la première adresse qui répond.</string>
+    <string name="app_pairing_confirm_try_many">Redcode essaiera %1$s et %2$s et utilisera la première adresse qui répond.</string>
     <string name="app_pairing_confirm_replaces">%1$s Les identifiants enregistrés pour %2$s pourront être remplacés.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connecté à %1$s</string>
-    <string name="app_pairing_invalid_code">Ce n’est pas un code de couplage OpenCode. Exécutez opencode pair --remote sur votre ordinateur, puis scannez le code QR ou collez le lien affiché.</string>
+    <string name="app_pairing_invalid_code">Ce n’est pas un code de couplage Redcode. Exécutez opencode pair --remote sur votre ordinateur, puis scannez le code QR ou collez le lien affiché.</string>
     <string name="app_pairing_unusable_address">Impossible d’utiliser « %1$s » dans ce code de couplage : l’adresse %2$s.</string>
     <string name="app_pairing_loopback">Ce serveur écoute uniquement sur localhost : ce %1$s ne peut donc pas le joindre. Exécutez plutôt opencode pair --remote sur votre ordinateur pour vous connecter depuis n’importe quel réseau.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">dernière utilisation</string>
-    <string name="app_server_form_hint_new">Pour le couplage, collez le lien affiché par `opencode pair --remote`, ou utilisez l’adresse et le mot de passe de votre serveur OpenCode. Le nom d’utilisateur est généralement opencode.</string>
+    <string name="app_server_form_hint_new">Pour le couplage, collez le lien affiché par `opencode pair --remote`, ou utilisez l’adresse et le mot de passe de votre serveur Redcode. Le nom d’utilisateur est généralement opencode.</string>
     <string name="app_server_form_hint_edit_paired">Les modifications seront enregistrées une fois le serveur connecté. Ce serveur a été couplé : son mot de passe est un jeton de session. Scannez un nouveau code de couplage au lieu de le modifier.</string>
     <string name="app_server_form_hint_edit">Les modifications seront enregistrées une fois le serveur connecté.</string>
 </resources>

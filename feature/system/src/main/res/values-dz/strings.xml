@@ -5,7 +5,7 @@
     <string name="system_open_session">ལཱ་ཡུན་ཁ་ཕྱེ།</string>
     <string name="widget_start_call_description">ཁྱོད་ཀྱིས་གདམ་མི་ཡང་ན་མཇུག་ལུ་བལྟ་མི་ལཱ་ཡུན་ནང་སྐད་ཀྱི་བོད་བརྡ་འགོ་བཙུགསཔ་ཨིན།</string>
     <string name="widget_open_session_description">ཁྱོད་ཀྱིས་གདམ་མི་ལཱ་ཡུན་ཁ་ཕྱེཝ་ཨིན།</string>
-    <string name="widget_new_session_description">OpenCode ལཱ་ཡུན་གསརཔ་ཁ་ཕྱེཝ་ཨིན།</string>
+    <string name="widget_new_session_description">Redcode ལཱ་ཡུན་གསརཔ་ཁ་ཕྱེཝ་ཨིན།</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">སེལ་འཐུ་འབད་ཡོདཔ།</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">ལཱ་ཡུན།</string>
     <string name="system_project_type_name">ལས༌འགུལ</string>
-    <string name="system_intent_open_session_description">OpenCode ནང་ལཱ་ཡུན་ཁ་ཕྱེཝ་ཨིན།</string>
-    <string name="system_intent_new_session_description">OpenCode ནང་ལཱ་ཡུན་གསརཔ་འགོ་བཙུགསཔ་ཨིན།</string>
+    <string name="system_intent_open_session_description">Redcode ནང་ལཱ་ཡུན་ཁ་ཕྱེཝ་ཨིན།</string>
+    <string name="system_intent_new_session_description">Redcode ནང་ལཱ་ཡུན་གསརཔ་འགོ་བཙུགསཔ་ཨིན།</string>
     <string name="system_intent_start_voice_call_title">སྐད་ཀྱི་བོད་བརྡ་འགོ་བཙུགས།</string>
-    <string name="system_intent_start_voice_call_description">ལཱ་ཡུན་ནང་ OpenCode དང་སྐད་ཀྱི་བོད་བརྡ་འགོ་བཙུགསཔ་ཨིན། ལཱ་ཡུན་མ་གདམ་པ་ཅིན་ མཇུག་ལུ་བལྟ་མི་ལཱ་ཡུན་ནང་འགོ་བཙུགསཔ་ཨིན།</string>
+    <string name="system_intent_start_voice_call_description">ལཱ་ཡུན་ནང་ Redcode དང་སྐད་ཀྱི་བོད་བརྡ་འགོ་བཙུགསཔ་ཨིན། ལཱ་ཡུན་མ་གདམ་པ་ཅིན་ མཇུག་ལུ་བལྟ་མི་ལཱ་ཡུན་ནང་འགོ་བཙུགསཔ་ཨིན།</string>
     <string name="system_intent_background_call_title">རྒྱབ་ཁར་སྐད་ཀྱི་བོད་བརྡ་འགོ་བཙུགས།</string>
-    <string name="system_intent_background_call_description">གློག་རིམ་ཁ་མ་ཕྱེ་བར་ OpenCode དང་སྐད་ཀྱི་བོད་བརྡ་འགོ་བཙུགསཔ་ཨིན། བོད་བརྡ་འདི་གནས་སྟངས་ཕྲ་རིང་དང་བསྡམ་བཞག་པའི་གསལ་གཞི་གུ་སྟོནམ་ཨིན།</string>
+    <string name="system_intent_background_call_description">གློག་རིམ་ཁ་མ་ཕྱེ་བར་ Redcode དང་སྐད་ཀྱི་བོད་བརྡ་འགོ་བཙུགསཔ་ཨིན། བོད་བརྡ་འདི་གནས་སྟངས་ཕྲ་རིང་དང་བསྡམ་བཞག་པའི་གསལ་གཞི་གུ་སྟོནམ་ཨིན།</string>
     <string name="system_delivery_type_name">གཏང་ཐངས།</string>
     <string name="system_delivery_steer">ཁ་སྒྱུར།</string>
     <string name="system_delivery_queue">བསྒུག་ཐོ་ནང་བཙུགས།</string>
-    <string name="system_ask_title">OpenCode ལུ་འདྲི།</string>
-    <string name="system_ask_description">གློག་རིམ་ཁ་མ་ཕྱེ་བར་ OpenCode ལཱ་ཡུན་ལུ་འཕྲིན་དོན་གཏངམ་ཨིན།</string>
+    <string name="system_ask_title">Redcode ལུ་འདྲི།</string>
+    <string name="system_ask_description">གློག་རིམ་ཁ་མ་ཕྱེ་བར་ Redcode ལཱ་ཡུན་ལུ་འཕྲིན་དོན་གཏངམ་ཨིན།</string>
     <string name="system_ask_message_title">འཕྲིན་དོན།</string>
-    <string name="system_ask_message_placeholder">OpenCode གིས་ག་ཅི་འབད་དགོ?</string>
+    <string name="system_ask_message_placeholder">Redcode གིས་ག་ཅི་འབད་དགོ?</string>
     <string name="system_ask_session_title">ལཱ་ཡུན།</string>
     <string name="system_ask_started_new_session">%1$s ནང་ལཱ་ཡུན་གསརཔ་འགོ་བཙུགས་ཡོདཔ།</string>
     <string name="system_ask_queued_for">“%1$s” གི་དོན་ལུ་བསྒུག་ཐོ་ནང་བཙུགས་ཡོདཔ།</string>
     <string name="system_ask_sent_to">“%1$s” ལུ་བཏང་ཡོདཔ།</string>
     <string name="system_ask_your_session">ཁྱོད་ཀྱི་ལཱ་ཡུན།</string>
-    <string name="system_ask_no_server">ཧེ་མ་ OpenCode ཁ་ཕྱེ་སྟེ་སར་བར་ལུ་མཐུད།</string>
-    <string name="system_ask_no_project">ཧེ་མ་ OpenCode ཁ་ཕྱེ་སྟེ་ལཱ་ཡུན་འགོ་བཙུགས།</string>
+    <string name="system_ask_no_server">ཧེ་མ་ Redcode ཁ་ཕྱེ་སྟེ་སར་བར་ལུ་མཐུད།</string>
+    <string name="system_ask_no_project">ཧེ་མ་ Redcode ཁ་ཕྱེ་སྟེ་ལཱ་ཡུན་འགོ་བཙུགས།</string>
     <string name="system_ask_empty_message">གཏང་ནི་ག་ནི་ཡང་མེད།</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">OpenCode ལུ་གཏང་མ་ཚུགས། %1$s</string>
+    <string name="system_ask_send_failed">Redcode ལུ་གཏང་མ་ཚུགས། %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">བརྡ་བསྐུལ་བཀག་ཡོདཔ།</string>
@@ -133,11 +133,11 @@
     <string name="system_push_action_reply">ལན་འདེབས།</string>
     <string name="system_push_action_open">ཁ་ཕྱེ།</string>
     <string name="system_push_hint_answer">རང་གི་ལན་བྲིས།</string>
-    <string name="system_push_hint_reply">OpenCode ལུ་ལན་འདེབས་འབད།</string>
+    <string name="system_push_hint_reply">Redcode ལུ་ལན་འདེབས་འབད།</string>
     <string name="system_push_send_failed">གཏང་མ་ཚུགས། ལཱ་ཡུན་ཁ་ཕྱེ་ནི་ལུ་ཨེབ།</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">OpenCode ནང་འཕྲོ་མཐུད་ནི་ལུ་ཨེབ།</string>
+    <string name="system_share_continue_notification_body">Redcode ནང་འཕྲོ་མཐུད་ནི་ལུ་ཨེབ།</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">ཁྱོད་ཀྱི་སར་བར།</string>
@@ -150,7 +150,7 @@
     <string name="system_share_problem_uploads_unsupported">%1$s ལུ་ཡིག་སྣོད་ཚུ་སྐྱེལ་བཙུགས་འབད་མ་ཚུགས།</string>
     <string name="system_share_problem_sign_in">%1$s ནང་བསྐྱོད་འབད་མ་ཚུགས།</string>
     <string name="system_share_problem_send">%1$s ལུ་གཏང་མ་ཚུགས།</string>
-    <string name="system_share_problem_no_credentials">ནཱ་ལས་གཏང་ནི་ལུ་ OpenCode ཚར་གཅིག་ཁ་ཕྱེ།</string>
+    <string name="system_share_problem_no_credentials">ནཱ་ལས་གཏང་ནི་ལུ་ Redcode ཚར་གཅིག་ཁ་ཕྱེ།</string>
     <plurals name="system_share_image_count">
         <item quantity="other">པར་ %d</item>
     </plurals>
@@ -163,12 +163,12 @@
     <plurals name="system_share_files_skipped">
         <item quantity="other">ཡིག་སྣོད་ %d ཁ་སྐོང་རྐྱབ་མ་ཚུགས།</item>
     </plurals>
-    <string name="system_share_save_failed_title">OpenCode གི་དོན་ལུ་བསྲུང་མ་ཚུགས།</string>
-    <string name="system_share_continue_description">OpenCode ནང་འཕྲོ་མཐུད།</string>
+    <string name="system_share_save_failed_title">Redcode གི་དོན་ལུ་བསྲུང་མ་ཚུགས།</string>
+    <string name="system_share_continue_description">Redcode ནང་འཕྲོ་མཐུད།</string>
     <string name="system_share_no_server_title">ཧེ་མ་སར་བར་ལུ་མཐུད།</string>
-    <string name="system_share_no_server_message">OpenCode ཁ་ཕྱེ་སྟེ་ཁྱོད་ཀྱི་གློག་རིག་ལུ་མཐུད། དེ་ལས་ལོག་བགོ་བཤའ་རྐྱབས།</string>
+    <string name="system_share_no_server_message">Redcode ཁ་ཕྱེ་སྟེ་ཁྱོད་ཀྱི་གློག་རིག་ལུ་མཐུད། དེ་ལས་ལོག་བགོ་བཤའ་རྐྱབས།</string>
     <string name="system_share_send_later">ཤུལ་ལས་གཏང་།</string>
-    <string name="system_share_saved_continue">བསྲུངས་ཡོདཔ། འཕྲོ་མཐུད་ནི་ལུ་ OpenCode ཁ་ཕྱེ།</string>
+    <string name="system_share_saved_continue">བསྲུངས་ཡོདཔ། འཕྲོ་མཐུད་ནི་ལུ་ Redcode ཁ་ཕྱེ།</string>
     <string name="system_share_loading_description">བགོ་བཤའ་རྐྱབ་མི་ཅ་ལ་ཚུ་མངོན་གསལ་འབད་དོ།</string>
     <string name="system_share_image_description">པར</string>
     <string name="system_share_image_position_description">པར་ %2$d ལས་ %1$d</string>

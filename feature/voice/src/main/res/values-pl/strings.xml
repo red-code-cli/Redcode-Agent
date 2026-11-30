@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Rozmowy</string>
-    <string name="voice_notification_channel_description">Trwające rozmowy w OpenCode</string>
+    <string name="voice_notification_channel_description">Trwające rozmowy w Redcode</string>
     <string name="voice_notification_connecting">Łączenie…</string>
     <string name="voice_notification_reconnecting">Ponowne łączenie…</string>
     <string name="voice_notification_call_ended">Rozmowa zakończona</string>
@@ -101,7 +101,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Gotowy</string>
     <string name="voice_provider_state_no_key">Brak klucza</string>
-    <string name="voice_provider_state_needs_update">Zaktualizuj OpenCode</string>
+    <string name="voice_provider_state_needs_update">Zaktualizuj Redcode</string>
     <string name="voice_provider_state_offline">Brak połączenia</string>
     <string name="voice_provider_place_phone">Ten telefon</string>
     <string name="voice_provider_brand_openai_account">Twoje konto OpenAI</string>
@@ -114,14 +114,14 @@
     <string name="voice_key_source_server_row_title">Klucz na twoim serwerze</string>
     <string name="voice_key_source_phone_footer">Rozmowy używają twojego klucza OpenAI lub xAI.</string>
     <string name="voice_key_source_server_footer">Rozmowy używają klucza %1$s z twojego serwera.</string>
-    <string name="voice_key_source_opencode_footer">Koszty rozmów obciążają twój obszar roboczy w OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Koszty rozmów obciążają twój obszar roboczy w Redcode Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Skonfiguruj na tym telefonie</string>
     <string name="voice_fix_choose_provider">Wybierz dostawcę</string>
-    <string name="voice_fix_update_opencode">Zaktualizuj OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s wymaga nowszej wersji OpenCode do rozmów głosowych.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Twój serwer wymaga nowszej wersji OpenCode do rozmów głosowych.</string>
+    <string name="voice_fix_update_opencode">Zaktualizuj Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s wymaga nowszej wersji Redcode do rozmów głosowych.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Twój serwer wymaga nowszej wersji Redcode do rozmów głosowych.</string>
     <string name="voice_diagnosis_no_key">%1$s nie ma klucza do rozmów głosowych.</string>
     <string name="voice_diagnosis_your_server_no_key">Twój serwer nie ma klucza do rozmów głosowych.</string>
     <string name="voice_diagnosis_unreachable">Nie udało się połączyć z %1$s.</string>
@@ -135,7 +135,7 @@
     <string name="voice_error_microphone_denied">Zezwól na dostęp do mikrofonu w ustawieniach, aby rozmawiać ze swoją sesją.</string>
     <string name="voice_error_audio_format_unavailable">Format dźwięku urządzenia nie jest obsługiwany.</string>
     <string name="voice_error_audio_engine_rejected">Nie udało się uruchomić dźwięku rozmowy. Spróbuj ponownie za chwilę.</string>
-    <string name="voice_error_server_unsupported">Ten serwer wymaga nowszej wersji OpenCode do rozmów głosowych</string>
+    <string name="voice_error_server_unsupported">Ten serwer wymaga nowszej wersji Redcode do rozmów głosowych</string>
     <string name="voice_error_invalid_server_url">Nie udało się uruchomić głosu: wpisz prawidłowy adres URL serwera HTTP lub HTTPS.</string>
     <string name="voice_error_invalid_response">Nie udało się uruchomić głosu: serwer zwrócił nieprawidłową odpowiedź.</string>
     <string name="voice_error_start_voice_detail">Nie udało się uruchomić głosu: %1$s</string>
@@ -181,8 +181,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Sesja</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live przekazuje zadania bezpośrednio do sesji na ekranie. Wybierz OpenAI jako dostawcę głosu, aby użyć sesji OpenCode.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s przekazuje zadania bezpośrednio do sesji na ekranie. Zmień model głosowy na GPT-Live, aby użyć sesji OpenCode.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live przekazuje zadania bezpośrednio do sesji na ekranie. Wybierz OpenAI jako dostawcę głosu, aby użyć sesji Redcode.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s przekazuje zadania bezpośrednio do sesji na ekranie. Zmień model głosowy na GPT-Live, aby użyć sesji Redcode.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>

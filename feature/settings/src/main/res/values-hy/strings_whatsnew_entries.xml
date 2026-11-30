@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Հավելվածի գործողություններ և դյուրանցումներ</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Սկսեք զանգ կամ նիստ, կամ ուղարկեք հաղորդագրություն Google Assistant-ի App Actions-ից, հավելվածի դյուրանցումներից կամ արագ կարգավորումներից։</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Սեղմած պահեք հավելվածի պատկերակը՝ վերջին նիստերը տեսնելու համար։</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Ասեք՝ «Hey Google, ձայնային զանգ սկսիր OpenCode-ում»</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Ասեք՝ «Hey Google, ձայնային զանգ սկսիր Redcode-ում»</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Կարգավիճակի գնդիկ</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Ուղարկեք կիսվելու վահանակից</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Կիսվեք ցանկացած նյութով OpenCode-ում, ընտրեք նիստը, ավելացրեք հաղորդագրություն և ուղարկեք՝ առանց հավելվածը բացելու։</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Կիսվեք ցանկացած նյութով Redcode-ում, ընտրեք նիստը, ավելացրեք հաղորդագրություն և ուղարկեք՝ առանց հավելվածը բացելու։</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Ձեր վերջին նիստերը երևում են կիսվելու վահանակի վերին շարքում։</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON ֆայլերն ու արտահանումները կցվում են որպես ֆայլեր՝ իրենց անուններն անփոփոխ պահելով։</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«Շարունակել OpenCode-ում» տարբերակը բացում է նիստը՝ ձեր կիսած նյութը հաղորդագրության դաշտում։</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«Շարունակել Redcode-ում» տարբերակը բացում է նիստը՝ ձեր կիսած նյութը հաղորդագրության դաշտում։</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Եթե ուղարկել չի ստացվում, «Ուղարկել ավելի ուշ» տարբերակն այն կուղարկի հավելվածը հաջորդ անգամ բացելիս։</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Էկրանակադրով կիսվեք OpenCode-ում, գրեք հարց և հպեք «Ուղարկել»</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Էկրանակադրով կիսվեք Redcode-ում, գրեք հարց և հպեք «Ուղարկել»</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Ստեղնաշարը սահում է կողային վահանակի հետ</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">«Սկսել զանգ» կոճակով կարող եք զանգել ընտրված կամ նոր նիստում։ Եթե չփոխեք ընտրությունը, զանգը կսկսվի վերջին դիտած նիստում։</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Ընտրեք ամրացված և վերջին նիստերից․ կոճակը ցույց է տալիս նիստի ընթացիկ վերնագիրը։</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Կոճակները միայն բացում են հավելվածը․ ոչինչ չի ուղարկվում, մինչև չխոսեք կամ չգրեք։</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Բացեք արագ կարգավորումները, սեղմեք «Խմբագրել» և OpenCode-ի «Բացել նիստ» կոճակը քաշեք ցանկալի տեղը</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Բացեք արագ կարգավորումները, սեղմեք «Խմբագրել» և Redcode-ի «Բացել նիստ» կոճակը քաշեք ցանկալի տեղը</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Ստեղնաշարը չի ծածկում կարգավորումները</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Բացման ծավալվող անիմացիա</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Հավելվածը սկզբից գործարկելիս OpenCode-ի նշանը սեղմվում է, ապա ծավալվում՝ բացելով ձեր նիստը։</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Հավելվածը սկզբից գործարկելիս Redcode-ի նշանը սեղմվում է, ապա ծավալվում՝ բացելով ձեր նիստը։</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Քաշեք նիստը՝ ամրացնելու համար</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Եթե սեղմատախտակը դատարկ է, տեղադրելիս դա նշվում է «Տեղադրել»-ի կողքին, իսկ կարգավորումն այլևս չի խոստանում հեռակա հասանելիություն կես րոպեում։</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Զուգակցել OpenCode հավելվածից</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Ողջույնի էկրանը հուշում է համակարգչի OpenCode-ում բացել Կարգավորումներ → Զուգակցում կամ տերմինալում գրել /pair։ Եթե OpenCode-ը դեռ չունեք, ցուցադրվում է նաև տեղադրման հրամանը։</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Զուգակցել Redcode հավելվածից</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Ողջույնի էկրանը հուշում է համակարգչի Redcode-ում բացել Կարգավորումներ → Զուգակցում կամ տերմինալում գրել /pair։ Եթե Redcode-ը դեռ չունեք, ցուցադրվում է նաև տեղադրման հրամանը։</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Նիստերի հղումներ</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Սեղմած պահեք հղումը՝ դրա ID-ն պատճենելու համար։</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Այս սերվերին անհայտ ID-ն ցուցադրվում է կրճատված։</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Խնդրեք գործակալին նշել մեկ այլ նիստ՝ դրա ID-ով, ապա հպեք վերնագրին։</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Թվարկիր իմ վերջին հինգ OpenCode նիստերը՝ դրանց ID-ներով։</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Թվարկիր իմ վերջին հինգ Redcode նիստերը՝ դրանց ID-ներով։</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Մի քանի պատուհան պլանշետում</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Պարզ մեկնարկ</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode-ը բացվում է պարզ էկրանով և նիստի պատրաստ լինելուն պես անմիջապես անցնում դրան՝ առանց բեռնման շարժապատկերի։</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode-ը բացվում է պարզ էկրանով և նիստի պատրաստ լինելուն պես անմիջապես անցնում դրան՝ առանց բեռնման շարժապատկերի։</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Զանգի ավելի մեղմ ձայներ</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live բանալիներ</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live զանգերի համար կարող եք օգտագործել ձեր OpenAI բանալին, սերվերի OpenAI բանալին կամ դրա OpenCode Console միացումը։</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live զանգերի համար կարող եք օգտագործել ձեր OpenAI բանալին, սերվերի OpenAI բանալին կամ դրա Redcode Console միացումը։</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Շարունակեք այնտեղից, որտեղ կանգ եք առել</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Ողջույնի նախադիտում</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Առաջին գործարկման նոր ողջույնը ցույց է տալիս OpenCode-ի աշխատանքը նոթբուքում՝ հեռախոսով ուղղորդմամբ, ապա զուգակցում մեկ քայլով։ Միացրեք «Ողջույնի նախադիտումը» Կարգավորումներ › Փորձարարական › Կողային վահանակ բաժնում և հպեք «Ցույց տալ ողջույնը»։ Փակելիս կվերադառնաք նախորդ էկրանին։</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Առաջին գործարկման նոր ողջույնը ցույց է տալիս Redcode-ի աշխատանքը նոթբուքում՝ հեռախոսով ուղղորդմամբ, ապա զուգակցում մեկ քայլով։ Միացրեք «Ողջույնի նախադիտումը» Կարգավորումներ › Փորձարարական › Կողային վահանակ բաժնում և հպեք «Ցույց տալ ողջույնը»։ Փակելիս կվերադառնաք նախորդ էկրանին։</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Տեքստի ընտրություն խմբագրիչում</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Ավելի կայուն կապ սերվերների հետ</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode-ը միաժամանակ փորձում է սերվերի բոլոր հասցեները և օգտագործում առաջինն արձագանքողը, ուստի տնից դուրս գալիս կապը վերականգնվում է՝ առանց VPN-ն անջատելու ու միացնելու։</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode-ը միաժամանակ փորձում է սերվերի բոլոր հասցեները և օգտագործում առաջինն արձագանքողը, ուստի տնից դուրս գալիս կապը վերականգնվում է՝ առանց VPN-ն անջատելու ու միացնելու։</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Տան ցանցում աշխատած հասցեն այլևս առաջինը չի փորձարկվում մյուս բոլոր ցանցերում։</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Կապի կարճ ընդհատումը, հեռախոսի ապակողպումը կամ արագ կարգավորումները ներքև քաշելն այլևս ծանուցման գոտի չեն թարթեցնում։ «Կապը վերականգնվում է» հայտնվում է մի քանի վայրկյանից, իսկ «Անցանց»՝ մոտ 12-ից, կամ 4-ից, եթե հեռախոսը ցանց չունի։</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale-ով զուգակցված սերվերի նիստը բաց պահելով՝ անջատեք Wi-Fi-ը և շարունակեք աշխատել</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Զանգեր՝ սերվերի բանալիներով</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">«Սերվերի ձայնն» այժմ միացված է բոլորի համար՝ առանց անջատիչի։ Զանգերը կարող են օգտագործել ձեր OpenCode սերվերի բանալիները, ուստի այս հեռախոսին առանձին OpenAI բանալի պետք չէ։</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">«Սերվերի ձայնն» այժմ միացված է բոլորի համար՝ առանց անջատիչի։ Զանգերը կարող են օգտագործել ձեր Redcode սերվերի բանալիները, ուստի այս հեռախոսին առանձին OpenAI բանալի պետք չէ։</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Երբ «Ընտրել ինքնաշխատ» միացված է, զանգերը նախ օգտագործում են ընթացիկ սերվերը, ապա՝ այս հեռախոսի OpenAI բանալին, հետո՝ պատրաստ մեկ այլ պահված սերվեր։</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Եթե և՛ այս հեռախոսը, և՛ սերվերը OpenAI բանալի ունեն, զանգերն այժմ օգտագործում են սերվերինը։ Ձերը շարունակելու համար «Ձայնի մատակարար» բաժնում բացեք «Ձեր OpenAI հաշիվը» և հպեք «Օգտագործել զանգերի համար»։</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live-ն այժմ նույնպես մատակարար է՝ Gemini բանալի ունեցող սերվերներում։</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Նոր նիստերն օգտագործում են ձեր լռելյայն մոդելը</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Նոր նիստերը սկսվում են OpenCode-ում որպես լռելյայն ընտրված մոդելով՝ դրա համար վերջին անգամ ընտրված մտածողության մակարդակով, ոչ թե նախորդ նիստի մոդելով։</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Նոր նիստերը սկսվում են Redcode-ում որպես լռելյայն ընտրված մոդելով՝ դրա համար վերջին անգամ ընտրված մտածողության մակարդակով, ոչ թե նախորդ նիստի մոդելով։</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Բացել պատասխանը ստացման ընթացքում</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Դադարեցրեք ցուցադրական տեսանյութը փոփոխության ենթակա էկրանի վրա, շրջանակի մեջ առեք մանրուքը և ավելացրեք սևագրին։</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Անվանված սերվերներ OpenCode Console-ից</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Console-ից զուգակցված սերվերն ավելացվում է իր անունով, օրինակ՝ «Anomaly Box»։</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Անվանված սերվերներ Redcode Console-ից</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Redcode Console-ից զուգակցված սերվերն ավելացվում է իր անունով, օրինակ՝ «Anomaly Box»։</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Նիստի մեդիա</string>

@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Se näyttää skannattavan koodin tai liitettävän linkin ja toimii missä tahansa verkossa.</string>
     <string name="settings_onboarding_other_ways_paste_link">Liitä parituslinkki</string>
     <string name="settings_onboarding_other_ways_enter_address">Anna palvelimen osoite</string>
-    <string name="settings_onboarding_other_ways_install_header">Eikö sinulla vielä ole OpenCodea?</string>
+    <string name="settings_onboarding_other_ways_install_header">Eikö sinulla vielä ole Redcodea?</string>
     <string name="settings_onboarding_other_ways_install">Muut asennustavat</string>
     <string name="settings_onboarding_command_copy_description">Kopioi %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">OpenCoden parituskoodi kannettavalla tietokoneella ja puhelimen kamera skannaamassa sitä</string>
-    <string name="settings_onboarding_scene_story_description">Käyttäjä sanelee tehtävän puhelimeen, OpenCode tekee sen kannettavalla tietokoneella ja ottaa kuvakaappauksen, joka lähetetään puhelimeen</string>
+    <string name="settings_onboarding_scene_pairing_description">Redcoden parituskoodi kannettavalla tietokoneella ja puhelimen kamera skannaamassa sitä</string>
+    <string name="settings_onboarding_scene_story_description">Käyttäjä sanelee tehtävän puhelimeen, Redcode tekee sen kannettavalla tietokoneella ja ottaa kuvakaappauksen, joka lähetetään puhelimeen</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Ohjeet</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Jatka keskustelua, / komennot, @ konteksti…</string>
     <string name="settings_onboarding_desktop_back_to_app">Takaisin sovellukseen</string>
     <string name="settings_onboarding_desktop_pairing_title">Muodostetaan laiteparia</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Yhdistä toinen laite tämän tietokoneen OpenCode-palvelimeen.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Yhdistä toinen laite tämän tietokoneen Redcode-palvelimeen.</string>
     <string name="settings_onboarding_desktop_pair_device">Muodosta laitepari</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Skannaa koodi toisen laitteen OpenCode-sovelluksella tai kopioi linkki.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Skannaa koodi toisen laitteen Redcode-sovelluksella tai kopioi linkki.</string>
     <string name="settings_onboarding_desktop_copy_link">Kopioi linkki</string>
     <string name="settings_onboarding_desktop_pair_expires">Vanhenee 4:52 kuluttua · Uusi koodi</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Uusi</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nmissä vain.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode missä vain.</string>
+    <string name="settings_onboarding_headline">Redcode\nmissä vain.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode missä vain.</string>
     <string name="settings_onboarding_subhead">Aloita tehtäviä, vastaa kysymyksiin ja tarkista muutoksia muuallakin kuin työpöydän ääressä.</string>
-    <string name="settings_onboarding_instruction">Avaa OpenCode tietokoneella ja siirry kohtaan Asetukset → Muodostetaan laiteparia.</string>
+    <string name="settings_onboarding_instruction">Avaa Redcode tietokoneella ja siirry kohtaan Asetukset → Muodostetaan laiteparia.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Lisää Android-latauspainike ja näytä tulos</string>

@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">বানান দেখুন বা নতুন করে অনুসন্ধান করুন।</string>
     <string name="composer_model_load_failed_title">মডেল লোড করা যায়নি</string>
     <string name="composer_model_empty_title">কোন মডেল নেই</string>
-    <string name="composer_model_empty_message">কম্পিউটারে OpenCode-এ একটি প্রদানকারী সংযোগ করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="composer_model_empty_message">কম্পিউটারে Redcode-এ একটি প্রদানকারী সংযোগ করুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="composer_model_unfavorite">পছন্দের তালিকা থেকে সরান</string>
     <string name="composer_model_favorite">পছন্দের তালিকায় যোগ করুন</string>
     <string name="composer_model_choose_description">মডেল নির্বাচন করুন</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">%2$dটির মধ্যে %1$d নম্বর ছবি সংযুক্তি</string>
     <string name="composer_photo_viewer_image_format">ছবি</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCode-এর মাইক্রোফোন ব্যবহারের অনুমতি বন্ধ। সেটিংসে চালু করুন।</string>
+    <string name="composer_dictation_microphone_denied">Redcode-এর মাইক্রোফোন ব্যবহারের অনুমতি বন্ধ। সেটিংসে চালু করুন।</string>
     <string name="composer_dictation_locale_unsupported">আপনার ভাষায় শ্রুতিলিখন এখনও উপলব্ধ নয়।</string>
     <string name="composer_dictation_audio_unavailable">শ্রুতিলিখনের জন্য অডিও সেশন শুরু করা যায়নি।</string>
     <string name="composer_dictation_recognizer_failed">শ্রুতিলিখনকে লেখায় রূপান্তর করা যায়নি (ত্রুটি %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">কারণ</string>
     <string name="composer_request_failed">অনুরোধ ব্যর্থ হয়েছে</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCode-এর অবস্থান ব্যবহারের অনুমতি বন্ধ। সেটিংসে চালু করুন।</string>
+    <string name="composer_location_denied">Redcode-এর অবস্থান ব্যবহারের অনুমতি বন্ধ। সেটিংসে চালু করুন।</string>
     <string name="composer_location_unavailable">আপনার অবস্থান খুঁজে পাওয়া যায়নি।</string>
     <string name="composer_request_yes">হ্যাঁ</string>
     <string name="composer_request_no">না</string>

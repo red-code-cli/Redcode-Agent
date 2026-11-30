@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Сканиране на код за сдвояване</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">На компютъра отворете OpenCode и отидете в Настройки → Сдвояване или изпълнете opencode pair --remote в терминал. След това сканирайте кода с този %1$s.</string>
-    <string name="app_setup_install_title">Още нямате OpenCode?</string>
+    <string name="app_setup_instructions">На компютъра отворете Redcode и отидете в Настройки → Сдвояване или изпълнете opencode pair --remote в терминал. След това сканирайте кода с този %1$s.</string>
+    <string name="app_setup_install_title">Още нямате Redcode?</string>
     <string name="app_setup_other_ways_to_install">Други начини за инсталиране</string>
     <string name="app_setup_terminal_title">Или изпълнете това в терминал</string>
     <string name="app_setup_terminal_detail">Работи от всяка мрежа.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Сдвояване с %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode ще опита %1$s и ще превключи към първия адрес, който отговори.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode ще се сдвои с %1$s и ще превключи към него.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode ще опита %1$s и %2$s и ще превключи към първия адрес, който отговори.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode ще опита %1$s и %2$s и ще превключи към първия адрес, който отговори.</string>
+    <string name="app_pairing_confirm_try_one">Redcode ще опита %1$s и ще превключи към първия адрес, който отговори.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode ще се сдвои с %1$s и ще превключи към него.</string>
+    <string name="app_pairing_confirm_try_two">Redcode ще опита %1$s и %2$s и ще превключи към първия адрес, който отговори.</string>
+    <string name="app_pairing_confirm_try_many">Redcode ще опита %1$s и %2$s и ще превключи към първия адрес, който отговори.</string>
     <string name="app_pairing_confirm_replaces">%1$s Запазените данни за вход за %2$s може да бъдат заменени.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Свързано с %1$s</string>
-    <string name="app_pairing_invalid_code">Това не е код за сдвояване с OpenCode. Изпълнете opencode pair --remote на компютъра си, след което сканирайте QR кода или поставете изведената връзка.</string>
+    <string name="app_pairing_invalid_code">Това не е код за сдвояване с Redcode. Изпълнете opencode pair --remote на компютъра си, след което сканирайте QR кода или поставете изведената връзка.</string>
     <string name="app_pairing_unusable_address">„%1$s“ от този код за сдвояване не може да се използва: %2$s.</string>
     <string name="app_pairing_loopback">Този сървър приема връзки само на localhost, затова това устройство (%1$s) няма достъп до него. Вместо това изпълнете opencode pair --remote на компютъра си — така ще имате достъп от всяка мрежа.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">последно използван</string>
-    <string name="app_server_form_hint_new">За сдвояване поставете връзката, изведена от `opencode pair --remote`, или използвайте адреса и паролата на вашия OpenCode сървър. Потребителското име обикновено е opencode.</string>
+    <string name="app_server_form_hint_new">За сдвояване поставете връзката, изведена от `opencode pair --remote`, или използвайте адреса и паролата на вашия Redcode сървър. Потребителското име обикновено е opencode.</string>
     <string name="app_server_form_hint_edit_paired">Промените се запазват при свързване със сървъра. Този сървър е сдвоен, затова паролата му е токен за сесията. Вместо да я променяте, сканирайте нов код за сдвояване.</string>
     <string name="app_server_form_hint_edit">Промените се запазват при свързване със сървъра.</string>
 </resources>

@@ -238,7 +238,7 @@ class VoiceOpenLinkTests {
         assertEquals(
             listOf(
                 ClientToolResult.failure(VoiceOpenLinkFeature.Refusal.scheme("tel")),
-                ClientToolResult.failure("The phone isn’t showing OpenCode, so I couldn’t open it. Text the link instead."),
+                ClientToolResult.failure("The phone isn’t showing Redcode, so I couldn’t open it. Text the link instead."),
             ),
             replies.value,
         )

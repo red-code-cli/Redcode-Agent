@@ -5,7 +5,7 @@
     <string name="system_open_session">Avaa istunto</string>
     <string name="widget_start_call_description">Aloittaa äänipuhelun valitsemassasi tai viimeksi katsomassasi istunnossa.</string>
     <string name="widget_open_session_description">Avaa valitsemasi istunnon.</string>
-    <string name="widget_new_session_description">Avaa uuden OpenCode-istunnon.</string>
+    <string name="widget_new_session_description">Avaa uuden Redcode-istunnon.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Valittu</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Istunto</string>
     <string name="system_project_type_name">Projekti</string>
-    <string name="system_intent_open_session_description">Avaa istunnon OpenCodessa.</string>
-    <string name="system_intent_new_session_description">Aloittaa uuden istunnon OpenCodessa.</string>
+    <string name="system_intent_open_session_description">Avaa istunnon Redcodessa.</string>
+    <string name="system_intent_new_session_description">Aloittaa uuden istunnon Redcodessa.</string>
     <string name="system_intent_start_voice_call_title">Aloita äänipuhelu</string>
-    <string name="system_intent_start_voice_call_description">Aloittaa äänipuhelun OpenCoden kanssa istunnossa. Jos istuntoa ei ole valittu, puhelu alkaa viimeksi katsomassasi istunnossa.</string>
+    <string name="system_intent_start_voice_call_description">Aloittaa äänipuhelun Redcoden kanssa istunnossa. Jos istuntoa ei ole valittu, puhelu alkaa viimeksi katsomassasi istunnossa.</string>
     <string name="system_intent_background_call_title">Aloita äänipuhelu taustalla</string>
-    <string name="system_intent_background_call_description">Aloittaa äänipuhelun OpenCoden kanssa avaamatta sovellusta. Puhelu näkyy tilapalkissa ja lukitusnäytöllä.</string>
+    <string name="system_intent_background_call_description">Aloittaa äänipuhelun Redcoden kanssa avaamatta sovellusta. Puhelu näkyy tilapalkissa ja lukitusnäytöllä.</string>
     <string name="system_delivery_type_name">Lähetystapa</string>
     <string name="system_delivery_steer">Ohjaa</string>
     <string name="system_delivery_queue">Lisää jonoon</string>
-    <string name="system_ask_title">Kysy OpenCodelta</string>
-    <string name="system_ask_description">Lähettää viestin OpenCode-istuntoon avaamatta sovellusta.</string>
+    <string name="system_ask_title">Kysy Redcodelta</string>
+    <string name="system_ask_description">Lähettää viestin Redcode-istuntoon avaamatta sovellusta.</string>
     <string name="system_ask_message_title">Viesti</string>
-    <string name="system_ask_message_placeholder">Mitä OpenCoden pitäisi tehdä?</string>
+    <string name="system_ask_message_placeholder">Mitä Redcoden pitäisi tehdä?</string>
     <string name="system_ask_session_title">Istunto</string>
     <string name="system_ask_started_new_session">Uusi istunto aloitettu projektissa %1$s</string>
     <string name="system_ask_queued_for">Lisätty istunnon ”%1$s” jonoon</string>
     <string name="system_ask_sent_to">Lähetetty istuntoon ”%1$s”</string>
     <string name="system_ask_your_session">istuntosi</string>
-    <string name="system_ask_no_server">Avaa ensin OpenCode ja yhdistä palvelimeen.</string>
-    <string name="system_ask_no_project">Avaa ensin OpenCode ja aloita istunto.</string>
+    <string name="system_ask_no_server">Avaa ensin Redcode ja yhdistä palvelimeen.</string>
+    <string name="system_ask_no_project">Avaa ensin Redcode ja aloita istunto.</string>
     <string name="system_ask_empty_message">Ei lähetettävää.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Lähetys OpenCodeen epäonnistui. %1$s</string>
+    <string name="system_ask_send_failed">Lähetys Redcodeen epäonnistui. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Mykistetty</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">Vastaa</string>
     <string name="system_push_action_open">Avaa</string>
     <string name="system_push_hint_answer">Kirjoita oma vastaus</string>
-    <string name="system_push_hint_reply">Vastaa OpenCodelle</string>
+    <string name="system_push_hint_reply">Vastaa Redcodelle</string>
     <string name="system_push_send_failed">Lähetys epäonnistui. Avaa istunto napauttamalla.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Jatka OpenCodessa napauttamalla</string>
+    <string name="system_share_continue_notification_body">Jatka Redcodessa napauttamalla</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">palvelimesi</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">Tiedostoja ei voitu lähettää palvelimelle %1$s</string>
     <string name="system_share_problem_sign_in">Kirjautuminen palvelimelle %1$s epäonnistui</string>
     <string name="system_share_problem_send">Lähetys kohteeseen %1$s epäonnistui</string>
-    <string name="system_share_problem_no_credentials">Avaa OpenCode kerran, jotta voit lähettää täältä</string>
+    <string name="system_share_problem_no_credentials">Avaa Redcode kerran, jotta voit lähettää täältä</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d kuva</item>
         <item quantity="other">%d kuvaa</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d tiedostoa ei voitu lisätä</item>
         <item quantity="other">%d tiedostoa ei voitu lisätä</item>
     </plurals>
-    <string name="system_share_save_failed_title">Tallennus OpenCodea varten epäonnistui</string>
-    <string name="system_share_continue_description">Jatka OpenCodessa</string>
+    <string name="system_share_save_failed_title">Tallennus Redcodea varten epäonnistui</string>
+    <string name="system_share_continue_description">Jatka Redcodessa</string>
     <string name="system_share_no_server_title">Yhdistä ensin palvelimeen</string>
-    <string name="system_share_no_server_message">Avaa OpenCode ja yhdistä tietokoneeseesi. Jaa sitten uudelleen.</string>
+    <string name="system_share_no_server_message">Avaa Redcode ja yhdistä tietokoneeseesi. Jaa sitten uudelleen.</string>
     <string name="system_share_send_later">Lähetä myöhemmin</string>
-    <string name="system_share_saved_continue">Tallennettu. Jatka avaamalla OpenCode</string>
+    <string name="system_share_saved_continue">Tallennettu. Jatka avaamalla Redcode</string>
     <string name="system_share_loading_description">Ladataan jaettuja kohteita</string>
     <string name="system_share_image_description">Kuva</string>
     <string name="system_share_image_position_description">Kuva %1$d / %2$d</string>

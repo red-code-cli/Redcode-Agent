@@ -5,7 +5,7 @@
     <string name="system_open_session">Deschide sesiunea</string>
     <string name="widget_start_call_description">Pornește un apel vocal într-o sesiune aleasă sau în ultima sesiune afișată.</string>
     <string name="widget_open_session_description">Deschide o sesiune aleasă.</string>
-    <string name="widget_new_session_description">Deschide o sesiune OpenCode nouă.</string>
+    <string name="widget_new_session_description">Deschide o sesiune Redcode nouă.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Selectată</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Sesiune</string>
     <string name="system_project_type_name">Proiect</string>
-    <string name="system_intent_open_session_description">Deschide o sesiune în OpenCode.</string>
-    <string name="system_intent_new_session_description">Pornește o sesiune nouă în OpenCode.</string>
+    <string name="system_intent_open_session_description">Deschide o sesiune în Redcode.</string>
+    <string name="system_intent_new_session_description">Pornește o sesiune nouă în Redcode.</string>
     <string name="system_intent_start_voice_call_title">Pornește un apel vocal</string>
-    <string name="system_intent_start_voice_call_description">Pornește un apel vocal cu OpenCode într-o sesiune. Dacă nu alegi o sesiune, apelul pornește în ultima sesiune afișată.</string>
+    <string name="system_intent_start_voice_call_description">Pornește un apel vocal cu Redcode într-o sesiune. Dacă nu alegi o sesiune, apelul pornește în ultima sesiune afișată.</string>
     <string name="system_intent_background_call_title">Pornește un apel vocal în fundal</string>
-    <string name="system_intent_background_call_description">Pornește un apel vocal cu OpenCode fără a deschide aplicația. Apelul apare în bara de stare și pe ecranul de blocare.</string>
+    <string name="system_intent_background_call_description">Pornește un apel vocal cu Redcode fără a deschide aplicația. Apelul apare în bara de stare și pe ecranul de blocare.</string>
     <string name="system_delivery_type_name">Trimitere</string>
     <string name="system_delivery_steer">Ghidează</string>
     <string name="system_delivery_queue">Pune în coadă</string>
-    <string name="system_ask_title">Întreabă OpenCode</string>
-    <string name="system_ask_description">Trimite un mesaj într-o sesiune OpenCode fără a deschide aplicația.</string>
+    <string name="system_ask_title">Întreabă Redcode</string>
+    <string name="system_ask_description">Trimite un mesaj într-o sesiune Redcode fără a deschide aplicația.</string>
     <string name="system_ask_message_title">Mesaj</string>
-    <string name="system_ask_message_placeholder">Ce să facă OpenCode?</string>
+    <string name="system_ask_message_placeholder">Ce să facă Redcode?</string>
     <string name="system_ask_session_title">Sesiune</string>
     <string name="system_ask_started_new_session">S-a pornit o sesiune nouă în %1$s</string>
     <string name="system_ask_queued_for">Pus în coadă pentru „%1$s”</string>
     <string name="system_ask_sent_to">Trimis către „%1$s”</string>
     <string name="system_ask_your_session">sesiunea ta</string>
-    <string name="system_ask_no_server">Deschide OpenCode și conectează-te mai întâi la un server.</string>
-    <string name="system_ask_no_project">Deschide OpenCode și pornește mai întâi o sesiune.</string>
+    <string name="system_ask_no_server">Deschide Redcode și conectează-te mai întâi la un server.</string>
+    <string name="system_ask_no_project">Deschide Redcode și pornește mai întâi o sesiune.</string>
     <string name="system_ask_empty_message">Nu ai nimic de trimis.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Nu s-a putut trimite către OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Nu s-a putut trimite către Redcode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Microfon oprit</string>
@@ -151,11 +151,11 @@
     <string name="system_push_action_reply">Răspunde</string>
     <string name="system_push_action_open">Deschide</string>
     <string name="system_push_hint_answer">Scrie propriul răspuns</string>
-    <string name="system_push_hint_reply">Răspunde lui OpenCode</string>
+    <string name="system_push_hint_reply">Răspunde lui Redcode</string>
     <string name="system_push_send_failed">Trimiterea nu a reușit. Atinge pentru a deschide sesiunea.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Atinge pentru a continua în OpenCode</string>
+    <string name="system_share_continue_notification_body">Atinge pentru a continua în Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">serverul tău</string>
@@ -168,7 +168,7 @@
     <string name="system_share_problem_uploads_unsupported">Nu s-au putut încărca fișiere pe %1$s</string>
     <string name="system_share_problem_sign_in">Autentificarea la %1$s a eșuat</string>
     <string name="system_share_problem_send">Nu s-a putut trimite către %1$s</string>
-    <string name="system_share_problem_no_credentials">Deschide OpenCode o dată pentru a trimite de aici</string>
+    <string name="system_share_problem_no_credentials">Deschide Redcode o dată pentru a trimite de aici</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d imagine</item>
         <item quantity="few">%d imagini</item>
@@ -189,12 +189,12 @@
         <item quantity="few">%d fișiere nu au putut fi adăugate</item>
         <item quantity="other">%d de fișiere nu au putut fi adăugate</item>
     </plurals>
-    <string name="system_share_save_failed_title">Salvarea pentru OpenCode a eșuat</string>
-    <string name="system_share_continue_description">Continuă în OpenCode</string>
+    <string name="system_share_save_failed_title">Salvarea pentru Redcode a eșuat</string>
+    <string name="system_share_continue_description">Continuă în Redcode</string>
     <string name="system_share_no_server_title">Conectează-te întâi la un server</string>
-    <string name="system_share_no_server_message">Deschide OpenCode și conectează-te la computerul tău, apoi distribuie din nou.</string>
+    <string name="system_share_no_server_message">Deschide Redcode și conectează-te la computerul tău, apoi distribuie din nou.</string>
     <string name="system_share_send_later">Trimite mai târziu</string>
-    <string name="system_share_saved_continue">Salvat. Deschide OpenCode pentru a continua</string>
+    <string name="system_share_saved_continue">Salvat. Deschide Redcode pentru a continua</string>
     <string name="system_share_loading_description">Se încarcă elementele distribuite</string>
     <string name="system_share_image_description">Imagine</string>
     <string name="system_share_image_position_description">Imaginea %1$d din %2$d</string>

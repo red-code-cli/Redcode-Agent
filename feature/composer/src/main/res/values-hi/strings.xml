@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">वर्तनी जाँचें या कुछ और खोजें।</string>
     <string name="composer_model_load_failed_title">मॉडल लोड नहीं हो सके</string>
     <string name="composer_model_empty_title">कोई मॉडल नहीं</string>
-    <string name="composer_model_empty_message">अपने कंप्यूटर पर OpenCode में कोई प्रोवाइडर कनेक्ट करें, फिर कोशिश करें।</string>
+    <string name="composer_model_empty_message">अपने कंप्यूटर पर Redcode में कोई प्रोवाइडर कनेक्ट करें, फिर कोशिश करें।</string>
     <string name="composer_model_unfavorite">पसंदीदा से हटाएँ</string>
     <string name="composer_model_favorite">पसंदीदा बनाएँ</string>
     <string name="composer_model_choose_description">मॉडल चुनें</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">छवि अटैचमेंट %1$d / %2$d</string>
     <string name="composer_photo_viewer_image_format">छवि</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCode के लिए माइक्रोफ़ोन का ऐक्सेस बंद है। सेटिंग्स में इसे सक्षम करें।</string>
+    <string name="composer_dictation_microphone_denied">Redcode के लिए माइक्रोफ़ोन का ऐक्सेस बंद है। सेटिंग्स में इसे सक्षम करें।</string>
     <string name="composer_dictation_locale_unsupported">आपकी भाषा में डिक्टेशन अभी उपलब्ध नहीं है।</string>
     <string name="composer_dictation_audio_unavailable">डिक्टेशन के लिए ऑडियो सेशन शुरू नहीं हो सका।</string>
     <string name="composer_dictation_recognizer_failed">डिक्टेशन को टेक्स्ट में नहीं बदला जा सका (त्रुटि %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">कारण</string>
     <string name="composer_request_failed">अनुरोध विफल रहा</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCode के लिए जगह का ऐक्सेस बंद है। सेटिंग्स में इसे चालू करें।</string>
+    <string name="composer_location_denied">Redcode के लिए जगह का ऐक्सेस बंद है। सेटिंग्स में इसे चालू करें।</string>
     <string name="composer_location_unavailable">आपकी जगह नहीं मिल सकी।</string>
     <string name="composer_request_yes">हाँ</string>
     <string name="composer_request_no">नहीं</string>

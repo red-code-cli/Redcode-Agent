@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Kanna stavsetingina ella royn eina nýggja leiting.</string>
     <string name="composer_model_load_failed_title">Kundi ikki heinta modell</string>
     <string name="composer_model_empty_title">Eingi modell</string>
-    <string name="composer_model_empty_message">Set samband við ein veitara í OpenCode á telduni, og royn so aftur.</string>
+    <string name="composer_model_empty_message">Set samband við ein veitara í Redcode á telduni, og royn so aftur.</string>
     <string name="composer_model_unfavorite">Tak av yndislistanum</string>
     <string name="composer_model_favorite">Legg í yndislistan</string>
     <string name="composer_model_choose_description">Vel modell</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">Viðheft mynd %1$d av %2$d</string>
     <string name="composer_photo_viewer_image_format">Mynd</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Atgongd til mikrofonina er sløkt fyri OpenCode. Virkja hana í innstillingunum.</string>
+    <string name="composer_dictation_microphone_denied">Atgongd til mikrofonina er sløkt fyri Redcode. Virkja hana í innstillingunum.</string>
     <string name="composer_dictation_locale_unsupported">Taluinnsláttur er ikki tøkur á tínum máli enn.</string>
     <string name="composer_dictation_audio_unavailable">Taluinnslátturin kundi ikki byrja eina ljóðsetu.</string>
     <string name="composer_dictation_recognizer_failed">Kundi ikki skriva taluna niður (feilur %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Orsøk</string>
     <string name="composer_request_failed">Umbønin miseydnaðist</string>
     <!-- Location -->
-    <string name="composer_location_denied">Atgongd til staðseting er sløkt fyri OpenCode. Virkja hana í innstillingunum.</string>
+    <string name="composer_location_denied">Atgongd til staðseting er sløkt fyri Redcode. Virkja hana í innstillingunum.</string>
     <string name="composer_location_unavailable">Kundi ikki finna tína staðseting.</string>
     <string name="composer_request_yes">Ja</string>
     <string name="composer_request_no">Nei</string>

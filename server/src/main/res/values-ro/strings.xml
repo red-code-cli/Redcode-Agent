@@ -61,13 +61,13 @@
     <string name="server_run_retry_now">%1$s · se reîncearcă</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Nu s-a putut contacta serverul OpenCode</string>
+    <string name="server_error_unreachable">Nu s-a putut contacta serverul Redcode</string>
     <string name="server_error_folder_gone">Folderul nu mai există</string>
-    <string name="server_error_uploads_unsupported">Acest server nu acceptă atașamente. Actualizează OpenCode pe computer.</string>
-    <string name="server_error_archiving_unsupported">Acest server nu acceptă arhivarea. Actualizează OpenCode pe computerul tău.</string>
+    <string name="server_error_uploads_unsupported">Acest server nu acceptă atașamente. Actualizează Redcode pe computer.</string>
+    <string name="server_error_archiving_unsupported">Acest server nu acceptă arhivarea. Actualizează Redcode pe computerul tău.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode nu are permisiunea să acceseze dispozitivele din rețeaua locală. Activează Dispozitive din apropiere pentru OpenCode în Setări, apoi încearcă din nou.</string>
+    <string name="server_local_network_denied">Redcode nu are permisiunea să acceseze dispozitivele din rețeaua locală. Activează Dispozitive din apropiere pentru Redcode în Setări, apoi încearcă din nou.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesiune fără titlu</string>
@@ -112,7 +112,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Acest cod de asociere a expirat sau a fost deja folosit. Rulează din nou `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Acest server nu acceptă linkuri de asociere. Actualizează OpenCode pe computer sau adaugă serverul manual.</string>
+    <string name="server_error_pairing_unsupported">Acest server nu acceptă linkuri de asociere. Actualizează Redcode pe computer sau adaugă serverul manual.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introdu un URL de server HTTP sau HTTPS valid.</string>

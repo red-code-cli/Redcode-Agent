@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Зөв бичсэн эсэхээ шалгах эсвэл өөрөөр хайна уу.</string>
     <string name="composer_model_load_failed_title">Загваруудыг ачаалж чадсангүй</string>
     <string name="composer_model_empty_title">Загвар алга</string>
-    <string name="composer_model_empty_message">Компьютер дээрх OpenCode-д үйлчилгээ үзүүлэгч холбоод дахин оролдоно уу.</string>
+    <string name="composer_model_empty_message">Компьютер дээрх Redcode-д үйлчилгээ үзүүлэгч холбоод дахин оролдоно уу.</string>
     <string name="composer_model_unfavorite">Дуртайгаас хасах</string>
     <string name="composer_model_favorite">Дуртайд нэмэх</string>
     <string name="composer_model_choose_description">Загвар сонгох</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">Зургийн хавсралт %1$d / %2$d</string>
     <string name="composer_photo_viewer_image_format">Зураг</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCode-ийн микрофонд хандах эрх хаалттай байна. Тохиргооноос идэвхжүүлнэ үү.</string>
+    <string name="composer_dictation_microphone_denied">Redcode-ийн микрофонд хандах эрх хаалттай байна. Тохиргооноос идэвхжүүлнэ үү.</string>
     <string name="composer_dictation_locale_unsupported">Таны хэлээр дуугаар бичих боломж хараахан алга.</string>
     <string name="composer_dictation_audio_unavailable">Дуугаар бичих аудио сессийг эхлүүлж чадсангүй.</string>
     <string name="composer_dictation_recognizer_failed">Яриаг бичвэр болгож чадсангүй (алдаа %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Шалтгаан</string>
     <string name="composer_request_failed">Хүсэлт амжилтгүй боллоо</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCode-ийн байршилд хандах эрх хаалттай байна. Тохиргооноос идэвхжүүлнэ үү.</string>
+    <string name="composer_location_denied">Redcode-ийн байршилд хандах эрх хаалттай байна. Тохиргооноос идэвхжүүлнэ үү.</string>
     <string name="composer_location_unavailable">Таны байршлыг тогтоож чадсангүй.</string>
     <string name="composer_request_yes">Тийм</string>
     <string name="composer_request_no">Үгүй</string>

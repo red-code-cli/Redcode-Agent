@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Ellenőrizze a helyesírást, vagy keressen másra.</string>
     <string name="composer_model_load_failed_title">Nem sikerült betölteni a modelleket</string>
     <string name="composer_model_empty_title">Nincsenek modellek</string>
-    <string name="composer_model_empty_message">Csatlakoztasson egy szolgáltatót a számítógépén az OpenCode-ban, majd próbálja újra.</string>
+    <string name="composer_model_empty_message">Csatlakoztasson egy szolgáltatót a számítógépén az Redcode-ban, majd próbálja újra.</string>
     <string name="composer_model_unfavorite">Eltávolítás a kedvencekből</string>
     <string name="composer_model_favorite">Kedvencekhez adás</string>
     <string name="composer_model_choose_description">Válasszon modellt</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">%1$d. képmelléklet, összesen %2$d</string>
     <string name="composer_photo_viewer_image_format">Kép</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Az OpenCode mikrofonhozzáférése ki van kapcsolva. Engedélyezze a beállításokban.</string>
+    <string name="composer_dictation_microphone_denied">Az Redcode mikrofonhozzáférése ki van kapcsolva. Engedélyezze a beállításokban.</string>
     <string name="composer_dictation_locale_unsupported">A diktálás még nem érhető el az Ön nyelvén.</string>
     <string name="composer_dictation_audio_unavailable">Nem sikerült elindítani a hangrögzítést a diktáláshoz.</string>
     <string name="composer_dictation_recognizer_failed">Nem sikerült átírni a diktálást (hibakód: %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">Indok</string>
     <string name="composer_request_failed">A kérés sikertelen</string>
     <!-- Location -->
-    <string name="composer_location_denied">Az OpenCode helyhozzáférése ki van kapcsolva. Kapcsolja be a beállításokban.</string>
+    <string name="composer_location_denied">Az Redcode helyhozzáférése ki van kapcsolva. Kapcsolja be a beállításokban.</string>
     <string name="composer_location_unavailable">Nem sikerült meghatározni a helyszínt.</string>
     <string name="composer_request_yes">Igen</string>
     <string name="composer_request_no">Nem</string>

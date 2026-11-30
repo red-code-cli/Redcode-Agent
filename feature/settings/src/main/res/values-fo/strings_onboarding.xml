@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">Tað vísir eina kotu at skanna ella eina leinkju at seta inn og riggar á øllum netum.</string>
     <string name="settings_onboarding_other_ways_paste_link">Set paringarleinkju inn</string>
     <string name="settings_onboarding_other_ways_enter_address">Skriva ambætaraadressu</string>
-    <string name="settings_onboarding_other_ways_install_header">Hevur tú ikki OpenCode enn?</string>
+    <string name="settings_onboarding_other_ways_install_header">Hevur tú ikki Redcode enn?</string>
     <string name="settings_onboarding_other_ways_install">Aðrir mátar at leggja inn</string>
     <string name="settings_onboarding_command_copy_description">Avrita %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">Paringarkotan hjá OpenCode á eini farteldu og myndatólið á eini telefon, sum skannar hana</string>
-    <string name="settings_onboarding_scene_story_description">Onkur sigur eina uppgávu í telefonina. OpenCode ger hana á eini farteldu og tekur eina skíggjamynd, sum verður send aftur til telefonina</string>
+    <string name="settings_onboarding_scene_pairing_description">Paringarkotan hjá Redcode á eini farteldu og myndatólið á eini telefon, sum skannar hana</string>
+    <string name="settings_onboarding_scene_story_description">Onkur sigur eina uppgávu í telefonina. Redcode ger hana á eini farteldu og tekur eina skíggjamynd, sum verður send aftur til telefonina</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Skjalfesting</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Legg afturat, / fyri skipanir, @ fyri samanhang…</string>
     <string name="settings_onboarding_desktop_back_to_app">Aftur til forritið</string>
     <string name="settings_onboarding_desktop_pairing_title">Paring</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Knýt annað tól at OpenCode-ambætaranum á hesi telduni.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Knýt annað tól at Redcode-ambætaranum á hesi telduni.</string>
     <string name="settings_onboarding_desktop_pair_device">Para eitt tól</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Skanna kotuna við OpenCode-forritinum á einum øðrum tóli, ella avrita leinkjuna.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Skanna kotuna við Redcode-forritinum á einum øðrum tóli, ella avrita leinkjuna.</string>
     <string name="settings_onboarding_desktop_copy_link">Avrita leinkju</string>
     <string name="settings_onboarding_desktop_pair_expires">Gongur út um 4:52 · Nýggj kota</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Nýtt</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nallastaðni.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode allastaðni.</string>
+    <string name="settings_onboarding_headline">Redcode\nallastaðni.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode allastaðni.</string>
     <string name="settings_onboarding_subhead">Byrja uppgávur, svara spurningum og kanna broytingar, tá tú ikki ert við skriviborðið.</string>
-    <string name="settings_onboarding_instruction">Opna OpenCode á telduni og far til Innstillingar → Paring.</string>
+    <string name="settings_onboarding_instruction">Opna Redcode á telduni og far til Innstillingar → Paring.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Legg ein knøtt at taka niður til Android afturat og vís mær</string>

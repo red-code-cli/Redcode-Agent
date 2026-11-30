@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">አጻጻፉን ያረጋግጡ ወይም አዲስ ፍለጋ ይሞክሩ።</string>
     <string name="composer_model_load_failed_title">ሞዴሎችን መጫን አልተቻለም</string>
     <string name="composer_model_empty_title">ሞዴሎች የሉም</string>
-    <string name="composer_model_empty_message">በኮምፒውተርዎ ላይ ባለው OpenCode ውስጥ አቅራቢ ያገናኙ፣ ከዚያ እንደገና ይሞክሩ።</string>
+    <string name="composer_model_empty_message">በኮምፒውተርዎ ላይ ባለው Redcode ውስጥ አቅራቢ ያገናኙ፣ ከዚያ እንደገና ይሞክሩ።</string>
     <string name="composer_model_unfavorite">ከተወዳጆች አስወግድ</string>
     <string name="composer_model_favorite">ወደ ተወዳጆች አክል</string>
     <string name="composer_model_choose_description">ሞዴል ምረጥ</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">የምስል አባሪ %1$d ከ%2$d</string>
     <string name="composer_photo_viewer_image_format">ምስል</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">ለOpenCode የማይክሮፎን መዳረሻ ጠፍቷል። በቅንብሮች ውስጥ አንቃው።</string>
+    <string name="composer_dictation_microphone_denied">ለRedcode የማይክሮፎን መዳረሻ ጠፍቷል። በቅንብሮች ውስጥ አንቃው።</string>
     <string name="composer_dictation_locale_unsupported">በቋንቋዎ በድምፅ መጻፍ እስካሁን አይገኝም።</string>
     <string name="composer_dictation_audio_unavailable">በድምፅ ለመጻፍ የድምጽ ክፍለ ጊዜ መጀመር አልተቻለም።</string>
     <string name="composer_dictation_recognizer_failed">ድምፁን ወደ ጽሑፍ መቀየር አልተቻለም (ስህተት %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">ምክንያት</string>
     <string name="composer_request_failed">ጥያቄው አልተሳካም</string>
     <!-- Location -->
-    <string name="composer_location_denied">ለOpenCode የአካባቢ መዳረሻ ጠፍቷል። በቅንብሮች ውስጥ አንቃው።</string>
+    <string name="composer_location_denied">ለRedcode የአካባቢ መዳረሻ ጠፍቷል። በቅንብሮች ውስጥ አንቃው።</string>
     <string name="composer_location_unavailable">አካባቢዎን ማግኘት አልተቻለም።</string>
     <string name="composer_request_yes">አዎ</string>
     <string name="composer_request_no">አይ</string>

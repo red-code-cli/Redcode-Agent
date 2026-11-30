@@ -49,13 +49,13 @@
     <string name="server_run_retry_now">%1$s · ထပ်မံကြိုးစားနေသည်</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode ဆာဗာကို မချိတ်ဆက်နိုင်ပါ</string>
+    <string name="server_error_unreachable">Redcode ဆာဗာကို မချိတ်ဆက်နိုင်ပါ</string>
     <string name="server_error_folder_gone">ဖိုင်တွဲ မရှိတော့ပါ</string>
-    <string name="server_error_uploads_unsupported">ဒီဆာဗာက ဖိုင်ပူးတွဲခြင်းကို မပံ့ပိုးပါ။ ကွန်ပျူတာရှိ OpenCode ကို အပ်ဒိတ်လုပ်ပါ။</string>
-    <string name="server_error_archiving_unsupported">ဤဆာဗာက မှတ်တမ်းသိမ်းခြင်းကို မပံ့ပိုးပါ။ သင့်ကွန်ပျူတာရှိ OpenCode ကို အပ်ဒိတ်လုပ်ပါ။</string>
+    <string name="server_error_uploads_unsupported">ဒီဆာဗာက ဖိုင်ပူးတွဲခြင်းကို မပံ့ပိုးပါ။ ကွန်ပျူတာရှိ Redcode ကို အပ်ဒိတ်လုပ်ပါ။</string>
+    <string name="server_error_archiving_unsupported">ဤဆာဗာက မှတ်တမ်းသိမ်းခြင်းကို မပံ့ပိုးပါ။ သင့်ကွန်ပျူတာရှိ Redcode ကို အပ်ဒိတ်လုပ်ပါ။</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode သည် သင့်စက်တွင်းကွန်ရက်ရှိ စက်များကို ချိတ်ဆက်ခွင့် မရှိပါ။ ဆက်တင်များတွင် OpenCode အတွက် အနီးအနားရှိစက်များ ခွင့်ပြုချက်ကို ဖွင့်ပြီး ပြန်ကြိုးစားပါ။</string>
+    <string name="server_local_network_denied">Redcode သည် သင့်စက်တွင်းကွန်ရက်ရှိ စက်များကို ချိတ်ဆက်ခွင့် မရှိပါ။ ဆက်တင်များတွင် Redcode အတွက် အနီးအနားရှိစက်များ ခွင့်ပြုချက်ကို ဖွင့်ပြီး ပြန်ကြိုးစားပါ။</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">အမည်မပေးရသေးသော စက်ရှင်</string>
@@ -100,7 +100,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">ဒီချိတ်ဆက်ကုဒ် သက်တမ်းကုန်သွားပြီ သို့မဟုတ် သုံးပြီးသားဖြစ်နေသည်။ `opencode pair --remote` ကို ပြန်လုပ်ပါ။</string>
-    <string name="server_error_pairing_unsupported">ဒီဆာဗာက ချိတ်ဆက်လင့်ခ်များကို မပံ့ပိုးပါ။ ကွန်ပျူတာပေါ်ရှိ OpenCode ကို အပ်ဒိတ်လုပ်ပါ၊ သို့မဟုတ် ဆာဗာကို ကိုယ်တိုင်ထည့်ပါ။</string>
+    <string name="server_error_pairing_unsupported">ဒီဆာဗာက ချိတ်ဆက်လင့်ခ်များကို မပံ့ပိုးပါ။ ကွန်ပျူတာပေါ်ရှိ Redcode ကို အပ်ဒိတ်လုပ်ပါ၊ သို့မဟုတ် ဆာဗာကို ကိုယ်တိုင်ထည့်ပါ။</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">မှန်ကန်သော HTTP သို့မဟုတ် HTTPS ဆာဗာ URL ကို ထည့်ပါ။</string>

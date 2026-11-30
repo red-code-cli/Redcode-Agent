@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">Výběr agenta</string>
     <string name="core_experiment_hide_models_title">Skrýt nepoužívané modely</string>
     <string name="core_experiment_background_call_intent_title">Zkratka pro hovor na pozadí</string>
-    <string name="core_experiment_voice_session_delegator_title">Delegátor relací OpenCode</string>
+    <string name="core_experiment_voice_session_delegator_title">Delegátor relací Redcode</string>
     <string name="core_experiment_share_screen_with_agents_title">Sdílet obrazovku s agenty</string>
     <string name="core_experiment_inbox_sidebar_title">Postranní panel doručených zpráv</string>
     <string name="core_experiment_session_live_activity_title">Průběžné aktualizace relace</string>

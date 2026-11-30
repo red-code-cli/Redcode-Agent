@@ -5,7 +5,7 @@
     <string name="system_open_session">Сессийг нээх</string>
     <string name="widget_start_call_description">Сонгосон эсвэл сүүлд үзсэн сессэд дуут дуудлага эхлүүлнэ.</string>
     <string name="widget_open_session_description">Таны сонгосон сессийг нээнэ.</string>
-    <string name="widget_new_session_description">Шинэ OpenCode сесс нээнэ.</string>
+    <string name="widget_new_session_description">Шинэ Redcode сесс нээнэ.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Сонгосон</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Сесс</string>
     <string name="system_project_type_name">Төсөл</string>
-    <string name="system_intent_open_session_description">OpenCode-д сесс нээнэ.</string>
-    <string name="system_intent_new_session_description">OpenCode-д шинэ сесс эхлүүлнэ.</string>
+    <string name="system_intent_open_session_description">Redcode-д сесс нээнэ.</string>
+    <string name="system_intent_new_session_description">Redcode-д шинэ сесс эхлүүлнэ.</string>
     <string name="system_intent_start_voice_call_title">Дуут дуудлага эхлүүлэх</string>
-    <string name="system_intent_start_voice_call_description">Сессэд OpenCode-той дуут дуудлага эхлүүлнэ. Сесс сонгоогүй бол сүүлд үзсэн сессэд дуудлага эхэлнэ.</string>
+    <string name="system_intent_start_voice_call_description">Сессэд Redcode-той дуут дуудлага эхлүүлнэ. Сесс сонгоогүй бол сүүлд үзсэн сессэд дуудлага эхэлнэ.</string>
     <string name="system_intent_background_call_title">Арын горимд дуут дуудлага эхлүүлэх</string>
-    <string name="system_intent_background_call_description">Аппыг нээхгүйгээр OpenCode-той дуут дуудлага эхлүүлнэ. Дуудлага төлөвийн мөр болон түгжээтэй дэлгэц дээр харагдана.</string>
+    <string name="system_intent_background_call_description">Аппыг нээхгүйгээр Redcode-той дуут дуудлага эхлүүлнэ. Дуудлага төлөвийн мөр болон түгжээтэй дэлгэц дээр харагдана.</string>
     <string name="system_delivery_type_name">Илгээх арга</string>
     <string name="system_delivery_steer">Чиглүүлэх</string>
     <string name="system_delivery_queue">Дараалалд оруулах</string>
-    <string name="system_ask_title">OpenCode-оос асуух</string>
-    <string name="system_ask_description">Аппыг нээхгүйгээр OpenCode сесс рүү мессеж илгээнэ.</string>
+    <string name="system_ask_title">Redcode-оос асуух</string>
+    <string name="system_ask_description">Аппыг нээхгүйгээр Redcode сесс рүү мессеж илгээнэ.</string>
     <string name="system_ask_message_title">Мессеж</string>
-    <string name="system_ask_message_placeholder">OpenCode юу хийх вэ?</string>
+    <string name="system_ask_message_placeholder">Redcode юу хийх вэ?</string>
     <string name="system_ask_session_title">Сесс</string>
     <string name="system_ask_started_new_session">%1$s-д шинэ сесс эхлүүллээ</string>
     <string name="system_ask_queued_for">“%1$s”-д дараалалд орууллаа</string>
     <string name="system_ask_sent_to">“%1$s” рүү илгээлээ</string>
     <string name="system_ask_your_session">таны сесс</string>
-    <string name="system_ask_no_server">Эхлээд OpenCode-ийг нээгээд серверт холбогдоно уу.</string>
-    <string name="system_ask_no_project">Эхлээд OpenCode-ийг нээгээд сесс эхлүүлнэ үү.</string>
+    <string name="system_ask_no_server">Эхлээд Redcode-ийг нээгээд серверт холбогдоно уу.</string>
+    <string name="system_ask_no_project">Эхлээд Redcode-ийг нээгээд сесс эхлүүлнэ үү.</string>
     <string name="system_ask_empty_message">Илгээх зүйл алга.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">OpenCode руу илгээж чадсангүй. %1$s</string>
+    <string name="system_ask_send_failed">Redcode руу илгээж чадсангүй. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Дууг хаасан</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">Хариулах</string>
     <string name="system_push_action_open">Нээх</string>
     <string name="system_push_hint_answer">Өөрийн хариултаа бичнэ үү</string>
-    <string name="system_push_hint_reply">OpenCode-д хариулах</string>
+    <string name="system_push_hint_reply">Redcode-д хариулах</string>
     <string name="system_push_send_failed">Илгээж чадсангүй. Сессийг нээхийн тулд товшино уу.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">OpenCode-д үргэлжлүүлэхийн тулд товшино уу</string>
+    <string name="system_share_continue_notification_body">Redcode-д үргэлжлүүлэхийн тулд товшино уу</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">таны сервер</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">%1$s рүү файл байршуулж чадсангүй</string>
     <string name="system_share_problem_sign_in">%1$s рүү нэвтэрч чадсангүй</string>
     <string name="system_share_problem_send">%1$s рүү илгээж чадсангүй</string>
-    <string name="system_share_problem_no_credentials">Эндээс илгээхийн тулд OpenCode-ийг нэг удаа нээнэ үү</string>
+    <string name="system_share_problem_no_credentials">Эндээс илгээхийн тулд Redcode-ийг нэг удаа нээнэ үү</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d зураг</item>
         <item quantity="other">%d зураг</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d файл нэмж чадсангүй</item>
         <item quantity="other">%d файл нэмж чадсангүй</item>
     </plurals>
-    <string name="system_share_save_failed_title">OpenCode-д зориулж хадгалж чадсангүй</string>
-    <string name="system_share_continue_description">OpenCode-д үргэлжлүүлэх</string>
+    <string name="system_share_save_failed_title">Redcode-д зориулж хадгалж чадсангүй</string>
+    <string name="system_share_continue_description">Redcode-д үргэлжлүүлэх</string>
     <string name="system_share_no_server_title">Эхлээд серверт холбогдоно уу</string>
-    <string name="system_share_no_server_message">OpenCode-ийг нээж компьютертээ холбогдоод дахин хуваалцаарай.</string>
+    <string name="system_share_no_server_message">Redcode-ийг нээж компьютертээ холбогдоод дахин хуваалцаарай.</string>
     <string name="system_share_send_later">Дараа илгээх</string>
-    <string name="system_share_saved_continue">Хадгаллаа. Үргэлжлүүлэхийн тулд OpenCode-ийг нээнэ үү</string>
+    <string name="system_share_saved_continue">Хадгаллаа. Үргэлжлүүлэхийн тулд Redcode-ийг нээнэ үү</string>
     <string name="system_share_loading_description">Хуваалцсан зүйлсийг ачаалж байна</string>
     <string name="system_share_image_description">Зураг</string>
     <string name="system_share_image_position_description">Нийт %2$d зургийн %1$d дэх</string>

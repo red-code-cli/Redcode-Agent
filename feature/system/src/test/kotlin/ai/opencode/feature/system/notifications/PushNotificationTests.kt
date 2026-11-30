@@ -165,7 +165,7 @@ class PushNotificationTests {
             "replySessionID":"ses_a","action":"shell","decisions":["once"]}}""",
         )!!
         assertEquals(PushShown(PushShown.Kind.Other, "Fix", "Needs permission: shell"), newer)
-        assertEquals(PushShown(PushShown.Kind.Other, "OpenCode", "Something new"), shown("""{"v":1,"type":"mystery","body":"Something new"}"""))
+        assertEquals(PushShown(PushShown.Kind.Other, "Redcode", "Something new"), shown("""{"v":1,"type":"mystery","body":"Something new"}"""))
         assertNull(shown("""{"v":1,"type":"mystery","title":"Fix"}"""))
         assertNull(shown("""{"v":1,"type":"clear","ids":["per_1"],"time":2000}"""))
     }

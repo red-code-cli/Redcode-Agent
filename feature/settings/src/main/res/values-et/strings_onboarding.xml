@@ -8,13 +8,13 @@
     <string name="settings_onboarding_other_ways_terminal_footer">See näitab skaneeritavat koodi või kleebitavat linki ja töötab igas võrgus.</string>
     <string name="settings_onboarding_other_ways_paste_link">Kleebi sidumislink</string>
     <string name="settings_onboarding_other_ways_enter_address">Sisesta serveri aadress</string>
-    <string name="settings_onboarding_other_ways_install_header">Sul pole veel OpenCode’i?</string>
+    <string name="settings_onboarding_other_ways_install_header">Sul pole veel Redcode’i?</string>
     <string name="settings_onboarding_other_ways_install">Muud paigaldusviisid</string>
     <string name="settings_onboarding_command_copy_description">Kopeeri %1$s</string>
 
     <!-- Onboarding: Welcome scene accessibility labels -->
-    <string name="settings_onboarding_scene_pairing_description">OpenCode’i sidumiskood sülearvutis ja seda skaneeriv telefoni kaamera</string>
-    <string name="settings_onboarding_scene_story_description">Keegi dikteerib telefoni ülesande, OpenCode täidab selle sülearvutis ja teeb kuvatõmmise, mis saadetakse telefoni</string>
+    <string name="settings_onboarding_scene_pairing_description">Redcode’i sidumiskood sülearvutis ja seda skaneeriv telefoni kaamera</string>
+    <string name="settings_onboarding_scene_story_description">Keegi dikteerib telefoni ülesande, Redcode täidab selle sülearvutis ja teeb kuvatõmmise, mis saadetakse telefoni</string>
 
     <!-- Onboarding: Welcome scene, mock website -->
     <string name="settings_onboarding_site_docs">Juhendid</string>
@@ -37,9 +37,9 @@
     <string name="settings_onboarding_desktop_composer_follow_up_placeholder">Lisa täpsustus, / käsud, @ kontekst…</string>
     <string name="settings_onboarding_desktop_back_to_app">Tagasi rakendusse</string>
     <string name="settings_onboarding_desktop_pairing_title">Sidumine</string>
-    <string name="settings_onboarding_desktop_pairing_subtitle">Ühenda teine seade selle arvuti OpenCode’i serveriga.</string>
+    <string name="settings_onboarding_desktop_pairing_subtitle">Ühenda teine seade selle arvuti Redcode’i serveriga.</string>
     <string name="settings_onboarding_desktop_pair_device">Seo seade</string>
-    <string name="settings_onboarding_desktop_pair_device_message">Skaneeri kood teise seadme OpenCode’i rakendusega või kopeeri link.</string>
+    <string name="settings_onboarding_desktop_pair_device_message">Skaneeri kood teise seadme Redcode’i rakendusega või kopeeri link.</string>
     <string name="settings_onboarding_desktop_copy_link">Kopeeri link</string>
     <string name="settings_onboarding_desktop_pair_expires">Aegub 4:52 pärast · Uus kood</string>
 
@@ -58,10 +58,10 @@
     <string name="settings_whatsnew_new_state">Uus</string>
 
     <!-- Onboarding: WelcomeCopy -->
-    <string name="settings_onboarding_headline">OpenCode\nkõikjal.</string>
-    <string name="settings_onboarding_headline_spoken">OpenCode kõikjal.</string>
+    <string name="settings_onboarding_headline">Redcode\nkõikjal.</string>
+    <string name="settings_onboarding_headline_spoken">Redcode kõikjal.</string>
     <string name="settings_onboarding_subhead">Alusta ülesandeid, vasta küsimustele ja vaata muudatused üle ka arvutist eemal.</string>
-    <string name="settings_onboarding_instruction">Ava arvutis OpenCode ja vali Seaded → Sidumine.</string>
+    <string name="settings_onboarding_instruction">Ava arvutis Redcode ja vali Seaded → Sidumine.</string>
 
     <!-- Onboarding: WelcomeStory, the mock conversation (the reply's backticks mark code) -->
     <string name="settings_onboarding_story_prompt">Lisa Androidi allalaadimisnupp ja näita mulle</string>

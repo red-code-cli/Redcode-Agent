@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Звонки</string>
-    <string name="voice_notification_channel_description">Текущие звонки OpenCode</string>
+    <string name="voice_notification_channel_description">Текущие звонки Redcode</string>
     <string name="voice_notification_connecting">Подключение…</string>
     <string name="voice_notification_reconnecting">Повторное подключение…</string>
     <string name="voice_notification_call_ended">Звонок завершён</string>
@@ -101,7 +101,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Готово</string>
     <string name="voice_provider_state_no_key">Нет ключа</string>
-    <string name="voice_provider_state_needs_update">Обновите OpenCode</string>
+    <string name="voice_provider_state_needs_update">Обновите Redcode</string>
     <string name="voice_provider_state_offline">Не в сети</string>
     <string name="voice_provider_place_phone">Этот телефон</string>
     <string name="voice_provider_brand_openai_account">Ваш аккаунт OpenAI</string>
@@ -114,14 +114,14 @@
     <string name="voice_key_source_server_row_title">Ключ на вашем сервере</string>
     <string name="voice_key_source_phone_footer">Для звонков используется ваш ключ OpenAI или xAI.</string>
     <string name="voice_key_source_server_footer">Для звонков используется ключ %1$s с вашего сервера.</string>
-    <string name="voice_key_source_opencode_footer">Звонки оплачиваются из вашего рабочего пространства OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Звонки оплачиваются из вашего рабочего пространства Redcode Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Настроить на этом телефоне</string>
     <string name="voice_fix_choose_provider">Выбрать провайдера</string>
-    <string name="voice_fix_update_opencode">Обновить OpenCode</string>
-    <string name="voice_diagnosis_needs_update">Для голосовых звонков на %1$s нужно обновить OpenCode.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Для голосовых звонков нужно обновить OpenCode на вашем сервере.</string>
+    <string name="voice_fix_update_opencode">Обновить Redcode</string>
+    <string name="voice_diagnosis_needs_update">Для голосовых звонков на %1$s нужно обновить Redcode.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Для голосовых звонков нужно обновить Redcode на вашем сервере.</string>
     <string name="voice_diagnosis_no_key">На %1$s нет ключа для голосовых звонков.</string>
     <string name="voice_diagnosis_your_server_no_key">На вашем сервере нет ключа для голосовых звонков.</string>
     <string name="voice_diagnosis_unreachable">Не удалось подключиться к %1$s.</string>
@@ -135,7 +135,7 @@
     <string name="voice_error_microphone_denied">Разрешите доступ к микрофону в настройках, чтобы общаться с сессией голосом.</string>
     <string name="voice_error_audio_format_unavailable">Аудиоформат устройства не поддерживается.</string>
     <string name="voice_error_audio_engine_rejected">Не удалось включить звук звонка. Попробуйте чуть позже.</string>
-    <string name="voice_error_server_unsupported">Для голосовых звонков нужно обновить OpenCode на этом сервере</string>
+    <string name="voice_error_server_unsupported">Для голосовых звонков нужно обновить Redcode на этом сервере</string>
     <string name="voice_error_invalid_server_url">Не удалось включить голосовой режим: введите корректный URL сервера с HTTP или HTTPS.</string>
     <string name="voice_error_invalid_response">Не удалось включить голосовой режим: сервер вернул некорректный ответ.</string>
     <string name="voice_error_start_voice_detail">Не удалось включить голосовой режим: %1$s</string>
@@ -181,8 +181,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Сессия</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live передаёт задачи прямо в открытую сессию. Выберите OpenAI в качестве голосового провайдера, чтобы использовать сессию OpenCode.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s передаёт задачи прямо в открытую сессию. Выберите голосовую модель GPT-Live, чтобы использовать сессию OpenCode.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live передаёт задачи прямо в открытую сессию. Выберите OpenAI в качестве голосового провайдера, чтобы использовать сессию Redcode.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s передаёт задачи прямо в открытую сессию. Выберите голосовую модель GPT-Live, чтобы использовать сессию Redcode.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d с</string>

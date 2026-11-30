@@ -13,7 +13,7 @@
     <string name="core_experiment_agent_selection_title">ການເລືອກຕົວແທນ</string>
     <string name="core_experiment_hide_models_title">ຫລົບຊ່ອນຕົວແບບທີ່ບໍ່ໃຊ້</string>
     <string name="core_experiment_background_call_intent_title">ທາງລັດການໂທໃນພື້ນຫຼັງ</string>
-    <string name="core_experiment_voice_session_delegator_title">ຕົວມອບໝາຍເຊດຊັນ OpenCode</string>
+    <string name="core_experiment_voice_session_delegator_title">ຕົວມອບໝາຍເຊດຊັນ Redcode</string>
     <string name="core_experiment_share_screen_with_agents_title">ແບ່ງປັນໜ້າຈໍກັບຕົວແທນ</string>
     <string name="core_experiment_inbox_sidebar_title">ແຖບຂ້າງກ່ອງຂໍ້ຄວາມ</string>
     <string name="core_experiment_session_live_activity_title">ອັບເດດເຊດຊັນແບບສົດ</string>

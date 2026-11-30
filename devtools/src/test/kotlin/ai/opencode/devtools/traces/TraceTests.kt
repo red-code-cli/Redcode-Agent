@@ -271,7 +271,7 @@ class TraceUploadsTests {
         assertTrue(lines[0], lines[0].startsWith("[problem report 00000000 · "))
         assertEquals(
             listOf(
-                "Sent from Report a Problem in the OpenCode Android app (Developer Mode). Report ID: 00000000-0000-0000-0000-000000000000",
+                "Sent from Report a Problem in the Redcode Android app (Developer Mode). Report ID: 00000000-0000-0000-0000-000000000000",
                 "Trace (timeline, app log): https://logs.example/c/owner/t/00000000-0000-0000-0000-000000000000",
                 "",
                 "> Composer jumped",
@@ -285,7 +285,7 @@ class TraceUploadsTests {
         val (directory, name, attachment) = uploads.value.first()
         assertEquals("/work/app", directory)
         assertEquals("report-00000000.md", name)
-        assertTrue(attachment, attachment.startsWith("## OpenCode Android: Problem report"))
+        assertTrue(attachment, attachment.startsWith("## Redcode Android: Problem report"))
         assertTrue(attachment.contains("> Composer jumped"))
         assertTrue(attachment.contains("- Screen: Session `ses_1` in opencode-ios"))
         assertTrue(attachment.contains("Recent timeline:"))
@@ -340,7 +340,7 @@ class TraceUploadsTests {
         assertEquals(1, prompts.value.size)
         assertTrue(prompts.value[0].contains("The trace upload failed, so only this summary arrived."))
         assertFalse(prompts.value[0].contains("https://logs.example"))
-        assertTrue(prompts.value[0].contains("## OpenCode Android: Problem report"))
+        assertTrue(prompts.value[0].contains("## Redcode Android: Problem report"))
 
         store.send(Action.TryAgainTapped) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sending)) }
         store.receive(Action.Uploaded(id, true)) { it.copy(report = it.report?.copy(phase = State.Report.Phase.Sent)) }
@@ -373,7 +373,7 @@ class TraceUploadsTests {
         store.receive(Action.ToastExpired) { it.copy(toast = null) }
         assertEquals(1, attachmentUploads.value.size)
         assertEquals(3, prompts.value.size)
-        assertTrue(prompts.value[2].contains("## OpenCode Android: Problem report"))
+        assertTrue(prompts.value[2].contains("## Redcode Android: Problem report"))
     }
 
     @Test
@@ -403,7 +403,7 @@ class TraceUploadsTests {
         store.receive(Action.ToastExpired) { it.copy(toast = null) }
         assertEquals(1, prompts.value.size)
         assertTrue(prompts.value[0].contains("Trace (timeline, app log): https://logs.example/t"))
-        assertTrue(prompts.value[0].contains("## OpenCode Android: Problem report"))
+        assertTrue(prompts.value[0].contains("## Redcode Android: Problem report"))
     }
 
     @Test

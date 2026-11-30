@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Uygulama işlemleri ve kısayollar</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Google Asistan\'ın uygulama işlemleri, uygulama kısayolları veya Hızlı Ayarlar üzerinden arama ya da oturum başlatın veya mesaj gönderin.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Son oturumlarınızı görmek için uygulama simgesini basılı tutun.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google, OpenCode\'da sesli arama başlat” deyin</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google, Redcode\'da sesli arama başlat” deyin</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Durum küresi</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Paylaşım panelinden gönderin</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">OpenCode ile bir şey paylaşın, oturum seçip mesaj ekleyin ve uygulamayı açmadan gönderin.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Redcode ile bir şey paylaşın, oturum seçip mesaj ekleyin ve uygulamayı açmadan gönderin.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Son oturumlarınız paylaşım panelinin en üst satırında görünür.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON dosyaları ve dışa aktarılanlar, adları korunarak dosya olarak eklenir.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">OpenCode\'da devam et, paylaştıklarınızı mesaj kutusuna yerleştirip oturumu açar.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Redcode\'da devam et, paylaştıklarınızı mesaj kutusuna yerleştirip oturumu açar.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Gönderilemezse Daha sonra gönder, uygulamayı bir sonraki açışınızda gönderir.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">OpenCode\'a bir ekran görüntüsü paylaşın, bir soru yazın ve Gönder\'e dokunun</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Redcode\'a bir ekran görüntüsü paylaşın, bir soru yazın ve Gönder\'e dokunun</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Klavye yan panelle birlikte kayar</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Arama başlat, seçtiğiniz oturumda veya yeni bir oturumda arama başlatabiliyor. Değiştirmediğiniz sürece son görüntülediğiniz oturumu arıyor.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Sabitlenen ve son kullanılan oturumlarınızdan birini seçin. Kısayol, oturumun güncel başlığını gösteriyor.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Kısayollar yalnızca uygulamayı açıyor. Siz konuşana veya yazana kadar hiçbir şey gönderilmiyor.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Hızlı ayarlar\'ı açın, Düzenle\'ye dokunun ve OpenCode\'un Oturum aç kısayolunu yerine sürükleyin</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Hızlı ayarlar\'ı açın, Düzenle\'ye dokunun ve Redcode\'un Oturum aç kısayolunu yerine sürükleyin</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Klavye artık ayarları kapatmıyor</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Açılış animasyonu</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Uygulama sıfırdan açılırken OpenCode simgesi nefes alır gibi küçülür, ardından genişleyerek oturumunuza geçer.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Uygulama sıfırdan açılırken Redcode simgesi nefes alır gibi küçülür, ardından genişleyerek oturumunuza geçer.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Sabitlemek için oturumu sürükleyin</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Pano boşken yapıştırmaya çalıştığınızda bu durum Yapıştır\'ın yanında belirtilir. Kurulum artık yarım dakikada uzaktan erişim vadetmez.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">OpenCode uygulamasından eşleştirin</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Karşılama ekranı, bilgisayarınızdaki OpenCode\'da Ayarlar → Eşleştirme bölümüne veya terminalde /pair komutuna yönlendirir. OpenCode\'u henüz kurmamış olanlar için kurulum komutunu da gösterir.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Redcode uygulamasından eşleştirin</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Karşılama ekranı, bilgisayarınızdaki Redcode\'da Ayarlar → Eşleştirme bölümüne veya terminalde /pair komutuna yönlendirir. Redcode\'u henüz kurmamış olanlar için kurulum komutunu da gösterir.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Oturum bağlantıları</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Kimliğini kopyalamak için bağlantıya basılı tutun.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Bu sunucunun tanımadığı kimlikler kısaltılarak gösterilir.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Ajandan başka bir oturumu kimliğiyle belirtmesini isteyin, ardından başlığa dokunun.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">En son beş OpenCode oturumumu oturum kimlikleriyle listele.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">En son beş Redcode oturumumu oturum kimlikleriyle listele.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Tabletlerde birden çok pencere</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Sade açılış</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode sade bir ekranla açılır ve oturumunuz hazır olur olmaz yükleme animasyonu göstermeden doğrudan oturuma geçer.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode sade bir ekranla açılır ve oturumunuz hazır olur olmaz yükleme animasyonu göstermeden doğrudan oturuma geçer.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Daha yumuşak arama sesleri</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live anahtarları</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live aramaları kendi OpenAI anahtarınızı, sunucunuzun OpenAI anahtarını veya OpenCode Console bağlantısını kullanabilir.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live aramaları kendi OpenAI anahtarınızı, sunucunuzun OpenAI anahtarını veya Redcode Console bağlantısını kullanabilir.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Kaldığınız yerden devam edin</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Karşılama önizlemesi</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Yeni ilk açılış ekranı, telefondan yönlendirilen OpenCode\'u bir dizüstü bilgisayarda çalışırken gösterir, ardından tek adımda eşleştirir. Görmek için Ayarlar › Deneysel › Yan panel\'de Karşılama önizlemesi\'ni açıp Karşılamayı göster\'e dokunun; kapattığınızda geri dönersiniz.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Yeni ilk açılış ekranı, telefondan yönlendirilen Redcode\'u bir dizüstü bilgisayarda çalışırken gösterir, ardından tek adımda eşleştirir. Görmek için Ayarlar › Deneysel › Yan panel\'de Karşılama önizlemesi\'ni açıp Karşılamayı göster\'e dokunun; kapattığınızda geri dönersiniz.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Yazma alanında metin seçimi</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Daha kararlı sunucu bağlantıları</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode, sunucunun tüm adreslerini aynı anda dener ve ilk yanıt vereni kullanır. Böylece evden çıktığınızda VPN\'i kapatıp açmanıza gerek kalmadan yeniden bağlanır.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode, sunucunun tüm adreslerini aynı anda dener ve ilk yanıt vereni kullanır. Böylece evden çıktığınızda VPN\'i kapatıp açmanıza gerek kalmadan yeniden bağlanır.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Ev ağınızda çalışan bir adres artık başka her yerde ilk sırada denenmez.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Kısa bir kesinti, telefonun kilidini açmak veya Hızlı ayarları aşağı çekmek artık anlık bir bildirim şeridi göstermez. Yeniden bağlanılıyor birkaç saniye sonra, Çevrimdışı ise yaklaşık 12 saniye sonra görünür. Telefonun ağ bağlantısı yoksa bu süre 4 saniyedir.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale ile eşleştirilmiş bir sunucuda oturum açıkken Wi-Fi\'yi kapatıp çalışmaya devam edin</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Sunucu anahtarlarıyla arama</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Sunucu üzerinden sesli arama artık herkese açık; açma kapama düğmesi kaldırıldı. Aramalar OpenCode sunucunuzun anahtarlarını kullanabilir; bu telefonda ayrı bir OpenAI anahtarı gerekmez.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Sunucu üzerinden sesli arama artık herkese açık; açma kapama düğmesi kaldırıldı. Aramalar Redcode sunucunuzun anahtarlarını kullanabilir; bu telefonda ayrı bir OpenAI anahtarı gerekmez.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Otomatik seç açıkken aramalar önce bağlı olduğunuz sunucuyu, sonra bu telefondaki OpenAI anahtarınızı, ardından hazır olan başka bir kayıtlı sunucuyu kullanır.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Hem bu telefonda hem sunucunuzda OpenAI anahtarı varsa aramalar artık sunucununkini kullanır. Telefonunuzdakini kullanmaya devam etmek için Ses sağlayıcısı bölümünde OpenAI hesabınız seçeneğini açıp Aramalarda kullan\'a dokunun.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini anahtarı olan sunucularda Gemini Live da artık bir sağlayıcı olarak sunuluyor.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Yeni oturumlar varsayılan modelinizi kullanır</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Yeni oturumlar, son oturumun modeli yerine OpenCode\'da varsayılan olarak ayarladığınız modelle ve o model için son seçtiğiniz düşünme düzeyiyle başlar.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Yeni oturumlar, son oturumun modeli yerine Redcode\'da varsayılan olarak ayarladığınız modelle ve o model için son seçtiğiniz düşünme düzeyiyle başlar.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Yanıtı gelirken açın</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Bir demoyu değiştirilmesi gereken ekranda duraklatın, ayrıntıyı daire içine alıp taslağınıza ekleyin.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">OpenCode Console\'dan adlandırılmış sunucular</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Console üzerinden eşleştirdiğiniz sunucu, “Anomaly Box” gibi kendi adıyla eklenir.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Redcode Console\'dan adlandırılmış sunucular</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Redcode Console üzerinden eşleştirdiğiniz sunucu, “Anomaly Box” gibi kendi adıyla eklenir.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Oturum medyası</string>

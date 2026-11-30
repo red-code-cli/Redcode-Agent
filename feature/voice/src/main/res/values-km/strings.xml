@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">ការហៅ</string>
-    <string name="voice_notification_channel_description">ការហៅ OpenCode ដែលកំពុងបន្ត</string>
+    <string name="voice_notification_channel_description">ការហៅ Redcode ដែលកំពុងបន្ត</string>
     <string name="voice_notification_connecting">កំពុងភ្ជាប់…</string>
     <string name="voice_notification_reconnecting">កំពុងភ្ជាប់ឡើងវិញ…</string>
     <string name="voice_notification_call_ended">ការហៅបានបញ្ចប់</string>
@@ -95,7 +95,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">រួចរាល់</string>
     <string name="voice_provider_state_no_key">គ្មានសោ</string>
-    <string name="voice_provider_state_needs_update">ធ្វើបច្ចុប្បន្នភាព OpenCode</string>
+    <string name="voice_provider_state_needs_update">ធ្វើបច្ចុប្បន្នភាព Redcode</string>
     <string name="voice_provider_state_offline">គ្មានអ៊ីនធឺណិត</string>
     <string name="voice_provider_place_phone">ទូរសព្ទនេះ</string>
     <string name="voice_provider_brand_openai_account">គណនី OpenAI របស់អ្នក</string>
@@ -108,14 +108,14 @@
     <string name="voice_key_source_server_row_title">សោលើម៉ាស៊ីនមេរបស់អ្នក</string>
     <string name="voice_key_source_phone_footer">ការហៅប្រើសោ OpenAI ឬ xAI ផ្ទាល់ខ្លួនរបស់អ្នក។</string>
     <string name="voice_key_source_server_footer">ការហៅប្រើសោ %1$s របស់ម៉ាស៊ីនមេអ្នក។</string>
-    <string name="voice_key_source_opencode_footer">ថ្លៃការហៅត្រូវបានគិតទៅកន្លែងធ្វើការ OpenCode Console របស់អ្នក។</string>
+    <string name="voice_key_source_opencode_footer">ថ្លៃការហៅត្រូវបានគិតទៅកន្លែងធ្វើការ Redcode Console របស់អ្នក។</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">រៀបចំលើទូរសព្ទនេះ</string>
     <string name="voice_fix_choose_provider">ជ្រើសរើសអ្នកផ្តល់សេវា</string>
-    <string name="voice_fix_update_opencode">ធ្វើបច្ចុប្បន្នភាព OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s ត្រូវការ OpenCode កំណែថ្មីជាងនេះសម្រាប់ការហៅជាសំឡេង។</string>
-    <string name="voice_diagnosis_your_server_needs_update">ម៉ាស៊ីនមេរបស់អ្នកត្រូវការ OpenCode កំណែថ្មីជាងនេះសម្រាប់ការហៅជាសំឡេង។</string>
+    <string name="voice_fix_update_opencode">ធ្វើបច្ចុប្បន្នភាព Redcode</string>
+    <string name="voice_diagnosis_needs_update">%1$s ត្រូវការ Redcode កំណែថ្មីជាងនេះសម្រាប់ការហៅជាសំឡេង។</string>
+    <string name="voice_diagnosis_your_server_needs_update">ម៉ាស៊ីនមេរបស់អ្នកត្រូវការ Redcode កំណែថ្មីជាងនេះសម្រាប់ការហៅជាសំឡេង។</string>
     <string name="voice_diagnosis_no_key">%1$s គ្មានសោសម្រាប់ការហៅជាសំឡេងទេ។</string>
     <string name="voice_diagnosis_your_server_no_key">ម៉ាស៊ីនមេរបស់អ្នកគ្មានសោសម្រាប់ការហៅជាសំឡេងទេ។</string>
     <string name="voice_diagnosis_unreachable">មិនអាចភ្ជាប់ទៅ %1$s បានទេ។</string>
@@ -129,7 +129,7 @@
     <string name="voice_error_microphone_denied">អនុញ្ញាតឱ្យប្រើមីក្រូហ្វូនក្នុងការកំណត់ ដើម្បីនិយាយជាមួយសម័យរបស់អ្នក។</string>
     <string name="voice_error_audio_format_unavailable">មិនគាំទ្រទម្រង់សំឡេងរបស់ឧបករណ៍នេះទេ។</string>
     <string name="voice_error_audio_engine_rejected">មិនអាចចាប់ផ្ដើមសំឡេងការហៅបានទេ។ សូមព្យាយាមម្តងទៀតបន្តិចទៀត។</string>
-    <string name="voice_error_server_unsupported">ម៉ាស៊ីនមេនេះត្រូវការ OpenCode កំណែថ្មីជាងនេះសម្រាប់ការហៅជាសំឡេង</string>
+    <string name="voice_error_server_unsupported">ម៉ាស៊ីនមេនេះត្រូវការ Redcode កំណែថ្មីជាងនេះសម្រាប់ការហៅជាសំឡេង</string>
     <string name="voice_error_invalid_server_url">មិនអាចចាប់ផ្ដើមសំឡេងបានទេ៖ បញ្ចូល URL ម៉ាស៊ីនមេ HTTP ឬ HTTPS ដែលត្រឹមត្រូវ។</string>
     <string name="voice_error_invalid_response">មិនអាចចាប់ផ្ដើមសំឡេងបានទេ៖ ម៉ាស៊ីនមេបានផ្ញើការឆ្លើយតបមិនត្រឹមត្រូវ។</string>
     <string name="voice_error_start_voice_detail">មិនអាចចាប់ផ្ដើមសំឡេងបានទេ៖ %1$s</string>
@@ -175,8 +175,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">សម័យ</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live ផ្ទេរការងារផ្ទាល់ទៅសម័យលើអេក្រង់។ ជ្រើសរើស OpenAI ជាអ្នកផ្តល់សេវាសំឡេង ដើម្បីប្រើសម័យ OpenCode។</string>
-    <string name="voice_delegator_unavailable_engine">%1$s ផ្ទេរការងារផ្ទាល់ទៅសម័យលើអេក្រង់។ ប្តូរម៉ូដែលសំឡេងទៅ GPT-Live ដើម្បីប្រើសម័យ OpenCode។</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live ផ្ទេរការងារផ្ទាល់ទៅសម័យលើអេក្រង់។ ជ្រើសរើស OpenAI ជាអ្នកផ្តល់សេវាសំឡេង ដើម្បីប្រើសម័យ Redcode។</string>
+    <string name="voice_delegator_unavailable_engine">%1$s ផ្ទេរការងារផ្ទាល់ទៅសម័យលើអេក្រង់។ ប្តូរម៉ូដែលសំឡេងទៅ GPT-Live ដើម្បីប្រើសម័យ Redcode។</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$dវិ.</string>

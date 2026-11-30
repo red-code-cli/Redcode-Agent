@@ -5,7 +5,7 @@
     <string name="system_open_session">सत्र खोल्नुहोस्</string>
     <string name="widget_start_call_description">तपाईंले छानेको वा पछिल्लो पटक हेरेको सत्रमा आवाज कल सुरु गर्छ।</string>
     <string name="widget_open_session_description">तपाईंले छानेको सत्र खोल्छ।</string>
-    <string name="widget_new_session_description">नयाँ OpenCode सत्र खोल्छ।</string>
+    <string name="widget_new_session_description">नयाँ Redcode सत्र खोल्छ।</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">चयन गरिएको</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">सत्र</string>
     <string name="system_project_type_name">परियोजना</string>
-    <string name="system_intent_open_session_description">OpenCode मा सत्र खोल्छ।</string>
-    <string name="system_intent_new_session_description">OpenCode मा नयाँ सत्र सुरु गर्छ।</string>
+    <string name="system_intent_open_session_description">Redcode मा सत्र खोल्छ।</string>
+    <string name="system_intent_new_session_description">Redcode मा नयाँ सत्र सुरु गर्छ।</string>
     <string name="system_intent_start_voice_call_title">आवाज कल सुरु गर्नुहोस्</string>
-    <string name="system_intent_start_voice_call_description">सत्रमा OpenCode सँग आवाज कल सुरु गर्छ। सत्र नछानेमा, पछिल्लो पटक हेरेको सत्रमा कल सुरु हुन्छ।</string>
+    <string name="system_intent_start_voice_call_description">सत्रमा Redcode सँग आवाज कल सुरु गर्छ। सत्र नछानेमा, पछिल्लो पटक हेरेको सत्रमा कल सुरु हुन्छ।</string>
     <string name="system_intent_background_call_title">पृष्ठभूमिमा आवाज कल सुरु गर्नुहोस्</string>
-    <string name="system_intent_background_call_description">एप नखोली OpenCode सँग आवाज कल सुरु गर्छ। कल स्थिति पट्टी र लक स्क्रिनमा देखिन्छ।</string>
+    <string name="system_intent_background_call_description">एप नखोली Redcode सँग आवाज कल सुरु गर्छ। कल स्थिति पट्टी र लक स्क्रिनमा देखिन्छ।</string>
     <string name="system_delivery_type_name">पठाउने तरिका</string>
     <string name="system_delivery_steer">दिशा दिनुहोस्</string>
     <string name="system_delivery_queue">पङ्क्तिमा राख्नुहोस्</string>
-    <string name="system_ask_title">OpenCode लाई सोध्नुहोस्</string>
-    <string name="system_ask_description">एप नखोली OpenCode सत्रमा सन्देश पठाउँछ।</string>
+    <string name="system_ask_title">Redcode लाई सोध्नुहोस्</string>
+    <string name="system_ask_description">एप नखोली Redcode सत्रमा सन्देश पठाउँछ।</string>
     <string name="system_ask_message_title">सन्देश</string>
-    <string name="system_ask_message_placeholder">OpenCode ले के गर्नुपर्छ?</string>
+    <string name="system_ask_message_placeholder">Redcode ले के गर्नुपर्छ?</string>
     <string name="system_ask_session_title">सत्र</string>
     <string name="system_ask_started_new_session">%1$s मा नयाँ सत्र सुरु भयो</string>
     <string name="system_ask_queued_for">“%1$s” का लागि लामबद्ध गरियो</string>
     <string name="system_ask_sent_to">“%1$s” मा पठाइयो</string>
     <string name="system_ask_your_session">तपाईंको सत्र</string>
-    <string name="system_ask_no_server">पहिले OpenCode खोल्नुहोस् र सर्भरमा जडान गर्नुहोस्।</string>
-    <string name="system_ask_no_project">पहिले OpenCode खोल्नुहोस् र सत्र सुरु गर्नुहोस्।</string>
+    <string name="system_ask_no_server">पहिले Redcode खोल्नुहोस् र सर्भरमा जडान गर्नुहोस्।</string>
+    <string name="system_ask_no_project">पहिले Redcode खोल्नुहोस् र सत्र सुरु गर्नुहोस्।</string>
     <string name="system_ask_empty_message">पठाउन केही छैन।</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">OpenCode मा पठाउन सकिएन। %1$s</string>
+    <string name="system_ask_send_failed">Redcode मा पठाउन सकिएन। %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">आवाज बन्द गरिएको</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">जवाफ दिनुहोस्</string>
     <string name="system_push_action_open">खोल्नुहोस्</string>
     <string name="system_push_hint_answer">आफ्नो उत्तर टाइप गर्नुहोस्</string>
-    <string name="system_push_hint_reply">OpenCode लाई जवाफ दिनुहोस्</string>
+    <string name="system_push_hint_reply">Redcode लाई जवाफ दिनुहोस्</string>
     <string name="system_push_send_failed">पठाउन सकिएन। सत्र खोल्न ट्याप गर्नुहोस्।</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">OpenCode मा जारी राख्न ट्याप गर्नुहोस्</string>
+    <string name="system_share_continue_notification_body">Redcode मा जारी राख्न ट्याप गर्नुहोस्</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">तपाईंको सर्भर</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">%1$s मा फाइलहरू अपलोड गर्न सकिएन</string>
     <string name="system_share_problem_sign_in">%1$s मा साइन इन गर्न सकिएन</string>
     <string name="system_share_problem_send">%1$s मा पठाउन सकिएन</string>
-    <string name="system_share_problem_no_credentials">यहाँबाट पठाउन एक पटक OpenCode खोल्नुहोस्</string>
+    <string name="system_share_problem_no_credentials">यहाँबाट पठाउन एक पटक Redcode खोल्नुहोस्</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d छवि</item>
         <item quantity="other">%d छविहरू</item>
@@ -176,12 +176,12 @@
         <item quantity="one">%d फाइल थप्न सकिएन</item>
         <item quantity="other">%d फाइलहरू थप्न सकिएन</item>
     </plurals>
-    <string name="system_share_save_failed_title">OpenCode का लागि बचत गर्न सकिएन</string>
-    <string name="system_share_continue_description">OpenCode मा जारी राख्नुहोस्</string>
+    <string name="system_share_save_failed_title">Redcode का लागि बचत गर्न सकिएन</string>
+    <string name="system_share_continue_description">Redcode मा जारी राख्नुहोस्</string>
     <string name="system_share_no_server_title">पहिले सर्भरमा जडान गर्नुहोस्</string>
-    <string name="system_share_no_server_message">OpenCode खोल्नुहोस् र आफ्नो कम्प्युटरमा जडान गर्नुहोस्, अनि फेरि साझा गर्नुहोस्।</string>
+    <string name="system_share_no_server_message">Redcode खोल्नुहोस् र आफ्नो कम्प्युटरमा जडान गर्नुहोस्, अनि फेरि साझा गर्नुहोस्।</string>
     <string name="system_share_send_later">पछि पठाउनुहोस्</string>
-    <string name="system_share_saved_continue">सुरक्षित गरियो। जारी राख्न OpenCode खोल्नुहोस्</string>
+    <string name="system_share_saved_continue">सुरक्षित गरियो। जारी राख्न Redcode खोल्नुहोस्</string>
     <string name="system_share_loading_description">साझा गरिएका सामग्री लोड गर्दै</string>
     <string name="system_share_image_description">छवि</string>
     <string name="system_share_image_position_description">%2$d मध्ये छवि %1$d</string>

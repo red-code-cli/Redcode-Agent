@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">შეამოწმეთ მართლწერა ან სცადეთ სხვა სიტყვით ძებნა.</string>
     <string name="composer_model_load_failed_title">მოდელები ვერ ჩაიტვირთა</string>
     <string name="composer_model_empty_title">მოდელები არ არის</string>
-    <string name="composer_model_empty_message">კომპიუტერზე OpenCode-ში დააკავშირეთ პროვაიდერი და ხელახლა სცადეთ.</string>
+    <string name="composer_model_empty_message">კომპიუტერზე Redcode-ში დააკავშირეთ პროვაიდერი და ხელახლა სცადეთ.</string>
     <string name="composer_model_unfavorite">რჩეულებიდან წაშლა</string>
     <string name="composer_model_favorite">რჩეულებში დამატება</string>
     <string name="composer_model_choose_description">აირჩიე მოდელი</string>
@@ -179,7 +179,7 @@
     <string name="composer_photo_viewer_image_label">სურათის დანართი %1$d, სულ %2$d</string>
     <string name="composer_photo_viewer_image_format">სურათი</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">OpenCode-ს მიკროფონზე წვდომა გამორთული აქვს. ჩართეთ პარამეტრებში.</string>
+    <string name="composer_dictation_microphone_denied">Redcode-ს მიკროფონზე წვდომა გამორთული აქვს. ჩართეთ პარამეტრებში.</string>
     <string name="composer_dictation_locale_unsupported">თქვენს ენაზე კარნახი ჯერ მიუწვდომელია.</string>
     <string name="composer_dictation_audio_unavailable">კარნახისთვის აუდიოსესია ვერ დაიწყო.</string>
     <string name="composer_dictation_recognizer_failed">ნაკარნახევი ტექსტი ვერ ამოიცნო (შეცდომა %1$d)</string>
@@ -198,7 +198,7 @@
     <string name="composer_request_reason_description">მიზეზი</string>
     <string name="composer_request_failed">მოთხოვნა ვერ მოხერხდა</string>
     <!-- Location -->
-    <string name="composer_location_denied">OpenCode-ს მდებარეობაზე წვდომა გამორთული აქვს. ჩართეთ პარამეტრებში.</string>
+    <string name="composer_location_denied">Redcode-ს მდებარეობაზე წვდომა გამორთული აქვს. ჩართეთ პარამეტრებში.</string>
     <string name="composer_location_unavailable">თქვენი მდებარეობა ვერ მოიძებნა.</string>
     <string name="composer_request_yes">დიახ</string>
     <string name="composer_request_no">არა</string>

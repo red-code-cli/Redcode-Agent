@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · Erneuter Versuch</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode-Server nicht erreichbar</string>
+    <string name="server_error_unreachable">Redcode-Server nicht erreichbar</string>
     <string name="server_error_folder_gone">Der Ordner ist nicht mehr vorhanden</string>
-    <string name="server_error_uploads_unsupported">Dieser Server unterstützt keine Dateianhänge. Aktualisiere OpenCode auf deinem Computer.</string>
-    <string name="server_error_archiving_unsupported">Dieser Server unterstützt kein Archivieren. Aktualisiere OpenCode auf deinem Computer.</string>
+    <string name="server_error_uploads_unsupported">Dieser Server unterstützt keine Dateianhänge. Aktualisiere Redcode auf deinem Computer.</string>
+    <string name="server_error_archiving_unsupported">Dieser Server unterstützt kein Archivieren. Aktualisiere Redcode auf deinem Computer.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode darf nicht auf Geräte in deinem lokalen Netzwerk zugreifen. Aktiviere in den Einstellungen „Geräte in der Nähe“ für OpenCode und versuche es erneut.</string>
+    <string name="server_local_network_denied">Redcode darf nicht auf Geräte in deinem lokalen Netzwerk zugreifen. Aktiviere in den Einstellungen „Geräte in der Nähe“ für Redcode und versuche es erneut.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Unbenannte Sitzung</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Dieser Kopplungscode ist abgelaufen oder wurde bereits verwendet. Führe `opencode pair --remote` erneut aus.</string>
-    <string name="server_error_pairing_unsupported">Dieser Server unterstützt keine Kopplungslinks. Aktualisiere OpenCode auf deinem Computer oder gib den Server manuell ein.</string>
+    <string name="server_error_pairing_unsupported">Dieser Server unterstützt keine Kopplungslinks. Aktualisiere Redcode auf deinem Computer oder gib den Server manuell ein.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Gib eine gültige HTTP- oder HTTPS-Server-URL ein.</string>

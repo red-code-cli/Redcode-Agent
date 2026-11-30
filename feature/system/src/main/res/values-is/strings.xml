@@ -5,7 +5,7 @@
     <string name="system_open_session">Opna setu</string>
     <string name="widget_start_call_description">Hefur raddsímtal í setu sem þú velur eða þeirri sem þú skoðaðir síðast.</string>
     <string name="widget_open_session_description">Opnar setu sem þú velur.</string>
-    <string name="widget_new_session_description">Opnar nýja OpenCode-setu.</string>
+    <string name="widget_new_session_description">Opnar nýja Redcode-setu.</string>
 
     <!-- Shared across screens -->
     <string name="system_selected_description">Valið</string>
@@ -19,29 +19,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Seta</string>
     <string name="system_project_type_name">Verkefni</string>
-    <string name="system_intent_open_session_description">Opnar setu í OpenCode.</string>
-    <string name="system_intent_new_session_description">Hefur nýja setu í OpenCode.</string>
+    <string name="system_intent_open_session_description">Opnar setu í Redcode.</string>
+    <string name="system_intent_new_session_description">Hefur nýja setu í Redcode.</string>
     <string name="system_intent_start_voice_call_title">Hefja raddsímtal</string>
-    <string name="system_intent_start_voice_call_description">Hefur raddsímtal við OpenCode í setu. Ef engin seta er valin hefst símtalið í þeirri sem þú skoðaðir síðast.</string>
+    <string name="system_intent_start_voice_call_description">Hefur raddsímtal við Redcode í setu. Ef engin seta er valin hefst símtalið í þeirri sem þú skoðaðir síðast.</string>
     <string name="system_intent_background_call_title">Hefja raddsímtal í bakgrunni</string>
-    <string name="system_intent_background_call_description">Hefur raddsímtal við OpenCode án þess að opna forritið. Símtalið birtist á stöðustikunni og lásskjánum.</string>
+    <string name="system_intent_background_call_description">Hefur raddsímtal við Redcode án þess að opna forritið. Símtalið birtist á stöðustikunni og lásskjánum.</string>
     <string name="system_delivery_type_name">Sending</string>
     <string name="system_delivery_steer">Stýra</string>
     <string name="system_delivery_queue">Setja í biðröð</string>
-    <string name="system_ask_title">Spyrja OpenCode</string>
-    <string name="system_ask_description">Sendir skilaboð í OpenCode-setu án þess að opna forritið.</string>
+    <string name="system_ask_title">Spyrja Redcode</string>
+    <string name="system_ask_description">Sendir skilaboð í Redcode-setu án þess að opna forritið.</string>
     <string name="system_ask_message_title">Skilaboð</string>
-    <string name="system_ask_message_placeholder">Hvað á OpenCode að gera?</string>
+    <string name="system_ask_message_placeholder">Hvað á Redcode að gera?</string>
     <string name="system_ask_session_title">Seta</string>
     <string name="system_ask_started_new_session">Ný seta hafin í %1$s</string>
     <string name="system_ask_queued_for">Í biðröð fyrir „%1$s“</string>
     <string name="system_ask_sent_to">Sent í „%1$s“</string>
     <string name="system_ask_your_session">setuna þína</string>
-    <string name="system_ask_no_server">Opnaðu OpenCode og tengstu netþjóni fyrst.</string>
-    <string name="system_ask_no_project">Opnaðu OpenCode og byrjaðu setu fyrst.</string>
+    <string name="system_ask_no_server">Opnaðu Redcode og tengstu netþjóni fyrst.</string>
+    <string name="system_ask_no_project">Opnaðu Redcode og byrjaðu setu fyrst.</string>
     <string name="system_ask_empty_message">Það er ekkert að senda.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Ekki tókst að senda til OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Ekki tókst að senda til Redcode. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Þaggað</string>
@@ -142,11 +142,11 @@
     <string name="system_push_action_reply">Svara</string>
     <string name="system_push_action_open">Opna</string>
     <string name="system_push_hint_answer">Skrifaðu eigið svar</string>
-    <string name="system_push_hint_reply">Svara OpenCode</string>
+    <string name="system_push_hint_reply">Svara Redcode</string>
     <string name="system_push_send_failed">Ekki tókst að senda. Pikkaðu til að opna setuna.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Pikkaðu til að halda áfram í OpenCode</string>
+    <string name="system_share_continue_notification_body">Pikkaðu til að halda áfram í Redcode</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">netþjónninn þinn</string>
@@ -159,7 +159,7 @@
     <string name="system_share_problem_uploads_unsupported">Ekki tókst að hlaða skrám upp á %1$s</string>
     <string name="system_share_problem_sign_in">Ekki tókst að skrá inn á %1$s</string>
     <string name="system_share_problem_send">Ekki tókst að senda til %1$s</string>
-    <string name="system_share_problem_no_credentials">Opnaðu OpenCode einu sinni til að geta sent héðan</string>
+    <string name="system_share_problem_no_credentials">Opnaðu Redcode einu sinni til að geta sent héðan</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d mynd</item>
         <item quantity="other">%d myndir</item>
@@ -176,12 +176,12 @@
         <item quantity="one">Ekki tókst að bæta við %d skrá</item>
         <item quantity="other">Ekki tókst að bæta við %d skrám</item>
     </plurals>
-    <string name="system_share_save_failed_title">Ekki tókst að vista fyrir OpenCode</string>
-    <string name="system_share_continue_description">Halda áfram í OpenCode</string>
+    <string name="system_share_save_failed_title">Ekki tókst að vista fyrir Redcode</string>
+    <string name="system_share_continue_description">Halda áfram í Redcode</string>
     <string name="system_share_no_server_title">Tengstu fyrst netþjóni</string>
-    <string name="system_share_no_server_message">Opnaðu OpenCode og tengstu tölvunni þinni, deildu svo aftur.</string>
+    <string name="system_share_no_server_message">Opnaðu Redcode og tengstu tölvunni þinni, deildu svo aftur.</string>
     <string name="system_share_send_later">Senda síðar</string>
-    <string name="system_share_saved_continue">Vistað. Opnaðu OpenCode til að halda áfram</string>
+    <string name="system_share_saved_continue">Vistað. Opnaðu Redcode til að halda áfram</string>
     <string name="system_share_loading_description">Hleður deildu efni</string>
     <string name="system_share_image_description">Mynd</string>
     <string name="system_share_image_position_description">Mynd %1$d af %2$d</string>

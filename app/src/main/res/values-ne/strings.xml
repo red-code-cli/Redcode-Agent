@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">जोड्ने कोड स्क्यान गर्नुहोस्</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">आफ्नो कम्प्युटरमा OpenCode खोलेर सेटिङहरू → जोड्ने मा जानुहोस् वा टर्मिनलमा opencode pair --remote चलाउनुहोस्। त्यसपछि यो %1$s बाट कोड स्क्यान गर्नुहोस्।</string>
-    <string name="app_setup_install_title">अझै OpenCode छैन?</string>
+    <string name="app_setup_instructions">आफ्नो कम्प्युटरमा Redcode खोलेर सेटिङहरू → जोड्ने मा जानुहोस् वा टर्मिनलमा opencode pair --remote चलाउनुहोस्। त्यसपछि यो %1$s बाट कोड स्क्यान गर्नुहोस्।</string>
+    <string name="app_setup_install_title">अझै Redcode छैन?</string>
     <string name="app_setup_other_ways_to_install">स्थापना गर्ने अन्य तरिका</string>
     <string name="app_setup_terminal_title">वा टर्मिनलमा यो चलाउनुहोस्</string>
     <string name="app_setup_terminal_detail">यो जुनसुकै नेटवर्कबाट चल्छ।</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">%1$s सँग जोड्ने?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode ले %1$s मा प्रयास गर्नेछ र पहिले जवाफ दिने ठेगानामा सर्नेछ।</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode ले %1$s सँग जोडेर त्यसमा सर्नेछ।</string>
-    <string name="app_pairing_confirm_try_two">OpenCode ले %1$s र %2$s मा प्रयास गर्नेछ र पहिले जवाफ दिने ठेगानामा सर्नेछ।</string>
-    <string name="app_pairing_confirm_try_many">OpenCode ले %1$s र %2$s मा प्रयास गर्नेछ र पहिले जवाफ दिने ठेगानामा सर्नेछ।</string>
+    <string name="app_pairing_confirm_try_one">Redcode ले %1$s मा प्रयास गर्नेछ र पहिले जवाफ दिने ठेगानामा सर्नेछ।</string>
+    <string name="app_pairing_confirm_pair_one">Redcode ले %1$s सँग जोडेर त्यसमा सर्नेछ।</string>
+    <string name="app_pairing_confirm_try_two">Redcode ले %1$s र %2$s मा प्रयास गर्नेछ र पहिले जवाफ दिने ठेगानामा सर्नेछ।</string>
+    <string name="app_pairing_confirm_try_many">Redcode ले %1$s र %2$s मा प्रयास गर्नेछ र पहिले जवाफ दिने ठेगानामा सर्नेछ।</string>
     <string name="app_pairing_confirm_replaces">%1$s %2$s का बचत गरिएका लगइन विवरणहरू बदलिन सक्छन्।</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s सँग जडान भयो</string>
-    <string name="app_pairing_invalid_code">त्यो OpenCode को जोड्ने कोड होइन। कम्प्युटरमा opencode pair --remote चलाउनुहोस्, अनि त्यसको QR कोड स्क्यान गर्नुहोस् वा त्यसले देखाएको लिङ्क टाँस्नुहोस्।</string>
+    <string name="app_pairing_invalid_code">त्यो Redcode को जोड्ने कोड होइन। कम्प्युटरमा opencode pair --remote चलाउनुहोस्, अनि त्यसको QR कोड स्क्यान गर्नुहोस् वा त्यसले देखाएको लिङ्क टाँस्नुहोस्।</string>
     <string name="app_pairing_unusable_address">यो जोड्ने कोडको “%1$s” प्रयोग गर्न सकिएन: यो %2$s।</string>
     <string name="app_pairing_loopback">त्यो सर्भर localhost मा मात्र चल्छ, त्यसैले यो %1$s बाट जडान हुन सक्दैन। यसको सट्टा कम्प्युटरमा opencode pair --remote चलाउनुहोस्, जुन कुनै पनि नेटवर्कबाट चल्छ।</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">पछिल्लो प्रयोग</string>
-    <string name="app_server_form_hint_new">जोड्न `opencode pair --remote` ले देखाएको लिङ्क टाँस्नुहोस्, वा तपाईंको OpenCode सर्भरको ठेगाना र पासवर्ड प्रयोग गर्नुहोस्। प्रयोगकर्ता नाम प्रायः opencode हुन्छ।</string>
+    <string name="app_server_form_hint_new">जोड्न `opencode pair --remote` ले देखाएको लिङ्क टाँस्नुहोस्, वा तपाईंको Redcode सर्भरको ठेगाना र पासवर्ड प्रयोग गर्नुहोस्। प्रयोगकर्ता नाम प्रायः opencode हुन्छ।</string>
     <string name="app_server_form_hint_edit_paired">यो सर्भर जडान भएपछि परिवर्तनहरू सुरक्षित हुन्छन्। यो सर्भर कोडबाट जोडिएको थियो, त्यसैले यसको पासवर्ड सत्र टोकन हो; यसलाई बदल्नुको सट्टा नयाँ जोड्ने कोड स्क्यान गर्नुहोस्।</string>
     <string name="app_server_form_hint_edit">यो सर्भर जडान भएपछि परिवर्तनहरू सुरक्षित हुन्छन्।</string>
 </resources>

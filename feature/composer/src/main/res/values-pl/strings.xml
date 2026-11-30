@@ -112,7 +112,7 @@
     <string name="composer_model_no_results_message">Sprawdź pisownię lub poszukaj czegoś innego.</string>
     <string name="composer_model_load_failed_title">Nie udało się wczytać modeli</string>
     <string name="composer_model_empty_title">Brak modeli</string>
-    <string name="composer_model_empty_message">Połącz dostawcę w OpenCode na komputerze i spróbuj ponownie.</string>
+    <string name="composer_model_empty_message">Połącz dostawcę w Redcode na komputerze i spróbuj ponownie.</string>
     <string name="composer_model_unfavorite">Usuń z ulubionych</string>
     <string name="composer_model_favorite">Dodaj do ulubionych</string>
     <string name="composer_model_choose_description">Wybierz model</string>
@@ -185,7 +185,7 @@
     <string name="composer_photo_viewer_image_label">Załączony obraz %1$d z %2$d</string>
     <string name="composer_photo_viewer_image_format">Obraz</string>
     <!-- Dictation errors -->
-    <string name="composer_dictation_microphone_denied">Dostęp do mikrofonu dla OpenCode jest wyłączony. Włącz go w ustawieniach.</string>
+    <string name="composer_dictation_microphone_denied">Dostęp do mikrofonu dla Redcode jest wyłączony. Włącz go w ustawieniach.</string>
     <string name="composer_dictation_locale_unsupported">Dyktowanie nie jest jeszcze dostępne w twoim języku.</string>
     <string name="composer_dictation_audio_unavailable">Nie udało się rozpocząć sesji audio do dyktowania.</string>
     <string name="composer_dictation_recognizer_failed">Nie udało się zapisać dyktowanego tekstu (błąd %1$d)</string>
@@ -204,7 +204,7 @@
     <string name="composer_request_reason_description">Powód</string>
     <string name="composer_request_failed">Żądanie nie powiodło się</string>
     <!-- Location -->
-    <string name="composer_location_denied">Dostęp do lokalizacji dla OpenCode jest wyłączony. Włącz go w ustawieniach.</string>
+    <string name="composer_location_denied">Dostęp do lokalizacji dla Redcode jest wyłączony. Włącz go w ustawieniach.</string>
     <string name="composer_location_unavailable">Nie udało się ustalić twojej lokalizacji.</string>
     <string name="composer_request_yes">Tak</string>
     <string name="composer_request_no">Nie</string>

@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Амалҳои барнома ва миёнабурҳо</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Аз амалҳои барномаи Google Assistant, миёнабурҳои барнома ё танзимоти зуд занг ё сессияро оғоз кунед ё паём фиристед.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Барои дидани сессияҳои охирин нишонаи барномаро нигоҳ доред.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Бигӯед: «Hey Google, дар OpenCode занги овозиро оғоз кун»</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Бигӯед: «Hey Google, дар Redcode занги овозиро оғоз кун»</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Нишонаи гирди ҳолат</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Аз панели мубодила фиристед</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Ҳар чизро ба OpenCode мубодила кунед, сессияеро интихоб кунед, паём илова кунед ва бе кушодани барнома фиристед.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Ҳар чизро ба Redcode мубодила кунед, сессияеро интихоб кунед, паём илова кунед ва бе кушодани барнома фиристед.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Сессияҳои охирини шумо дар сатри болои панели мубодила пайдо мешаванд.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">Файлҳои JSON ва содирот бо номҳои аслиашон ҳамчун файл замима мешаванд.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«Давом додан дар OpenCode» сессияро мекушояд ва чизи мубодилакардаатонро дар майдони паём мегузорад.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«Давом додан дар Redcode» сессияро мекушояд ва чизи мубодилакардаатонро дар майдони паём мегузорад.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Агар фиристода нашавад, «Баъдтар фиристед» онро ҳангоми боз кушодани барнома мефиристад.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Акси экранро ба OpenCode мубодила кунед, саволе нависед ва «Фиристодан»-ро ламс кунед</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Акси экранро ба Redcode мубодила кунед, саволе нависед ва «Фиристодан»-ро ламс кунед</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Клавиатура бо менюи паҳлуӣ мелағжад</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">«Оғози занг» дар сессияи интихобшуда ё сессияи нав зангро оғоз мекунад. Агар интихобро иваз накунед, сессияи охирин дидаатон истифода мешавад.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Аз сессияҳои собитшуда ва охирин интихоб кунед; тугма сарлавҳаи ҷории сессияро нишон медиҳад.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Тугмаҳо танҳо барномаро мекушоянд: то вақте ки гап назанед ё нанависед, чизе фиристода намешавад.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Танзимоти зудро кушоед, «Таҳрир»-ро пахш кунед ва тугмаи «Сессияро кушоед»-и OpenCode-ро ба ҷояш кашед</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Танзимоти зудро кушоед, «Таҳрир»-ро пахш кунед ва тугмаи «Сессияро кушоед»-и Redcode-ро ба ҷояш кашед</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Клавиатура танзимотро намепӯшонад</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Аниматсияи оғози барнома</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Ҳангоми оғози тозаи барнома нишонаи OpenCode ҷамъ шуда, сипас ба сессияи шумо боз мешавад.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Ҳангоми оғози тозаи барнома нишонаи Redcode ҷамъ шуда, сипас ба сессияи шумо боз мешавад.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Сессияро кашида собит кунед</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Агар ҳангоми часпондан буфери нусхабардорӣ холӣ бошад, ин паҳлуи «Часбонед» нишон дода мешавад. Танзими аввал дигар дастрасии дурдастро дар ним дақиқа ваъда намедиҳад.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Аз барномаи OpenCode ҷуфт кунед</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Экрани истиқбол шуморо ба Танзимотҳо → Ҷуфткунӣ дар OpenCode-и компютер ё ба /pair дар терминал роҳнамоӣ мекунад. Барои онҳое, ки ҳанӯз OpenCode надоранд, фармони насб низ ҳаст.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Аз барномаи Redcode ҷуфт кунед</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Экрани истиқбол шуморо ба Танзимотҳо → Ҷуфткунӣ дар Redcode-и компютер ё ба /pair дар терминал роҳнамоӣ мекунад. Барои онҳое, ки ҳанӯз Redcode надоранд, фармони насб низ ҳаст.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Истинодҳои сессия</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Барои нусхабардории ID онро пахш карда нигоҳ доред.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">ID-е, ки ин сервер намешиносад, кӯтоҳ нишон дода мешавад.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Аз агент хоҳиш кунед, ки сессияи дигарро бо ID-и он ном барад, сипас сарлавҳаро ламс кунед.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Панҷ сессияи охирини OpenCode-и маро бо ID-ҳояшон рӯйхат кунед.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Панҷ сессияи охирини Redcode-и маро бо ID-ҳояшон рӯйхат кунед.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Чанд равзана дар планшет</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Оғози сода</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode бо экрани сода кушода мешавад ва баробари омода шудани сессия бе аниматсияи боршавӣ рост ба он мегузарад.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Redcode бо экрани сода кушода мешавад ва баробари омода шудани сессия бе аниматсияи боршавӣ рост ба он мегузарад.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Садоҳои нармтари занг</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">Калидҳои GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Зангҳои GPT-Live метавонанд калиди шахсии OpenAI, калиди OpenAI-и сервер ё пайвастшавии сервер ба OpenCode Console-ро истифода баранд.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Зангҳои GPT-Live метавонанд калиди шахсии OpenAI, калиди OpenAI-и сервер ё пайвастшавии сервер ба Redcode Console-ро истифода баранд.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Аз ҷои монда идома диҳед</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Пешнамоиши хушомадгӯӣ</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Хушомадгӯии нави оғози аввал кори OpenCode-ро дар ноутбук бо идора аз телефон нишон медиҳад, сипас дар як қадам ҷуфт мекунад. Дар Танзимотҳо › Озмоишӣ › Менюи паҳлуӣ «Пешнамоиши хушомадгӯӣ»-ро фаъол карда, «Намоиши хушомадгӯӣ»-ро ламс кунед. Бо бастани он ба ҷои пешина бармегардед.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Хушомадгӯии нави оғози аввал кори Redcode-ро дар ноутбук бо идора аз телефон нишон медиҳад, сипас дар як қадам ҷуфт мекунад. Дар Танзимотҳо › Озмоишӣ › Менюи паҳлуӣ «Пешнамоиши хушомадгӯӣ»-ро фаъол карда, «Намоиши хушомадгӯӣ»-ро ламс кунед. Бо бастани он ба ҷои пешина бармегардед.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Интихоби матн дар майдони паём</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Пайвастшавии устувортар ба сервер</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode ҳамаи суроғаҳои серверро якбора месанҷад ва онеро истифода мебарад, ки аввал ҷавоб медиҳад. Ҳамин тавр, ҳангоми аз хона баромадан бе хомӯшу фаъол кардани VPN дубора пайваст мешавад.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Redcode ҳамаи суроғаҳои серверро якбора месанҷад ва онеро истифода мебарад, ки аввал ҷавоб медиҳад. Ҳамин тавр, ҳангоми аз хона баромадан бе хомӯшу фаъол кардани VPN дубора пайваст мешавад.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Суроғае, ки дар шабакаи хонагии шумо кор мекард, дигар дар ҳама ҷой аввал санҷида намешавад.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Қатъи кӯтоҳи пайвастшавӣ, кушодани қулфи телефон ё поён кашидани танзимоти зуд дигар баннерро як лаҳза нишон намедиҳад. «Аз нав пайваст мешавад» пас аз чанд сония ва «Офлайн» тақрибан пас аз 12 сония пайдо мешавад; агар телефон шабака надошта бошад, пас аз 4 сония.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Дар сервери тавассути Tailscale ҷуфтшуда сессияро кушода, Wi-Fi-ро хомӯш кунед ва корро идома диҳед</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Зангҳо бо калидҳои сервери шумо</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">«Овози сервер» акнун барои ҳама фаъол аст ва калид надорад. Зангҳо метавонанд калидҳои сервери OpenCode-и шуморо истифода баранд, то ба ин телефон калиди алоҳидаи OpenAI лозим нашавад.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">«Овози сервер» акнун барои ҳама фаъол аст ва калид надорад. Зангҳо метавонанд калидҳои сервери Redcode-и шуморо истифода баранд, то ба ин телефон калиди алоҳидаи OpenAI лозим нашавад.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Бо фаъол будани «Интихоби худкор», зангҳо аввал сервери ҷориро, баъд калиди OpenAI-и ин телефонро ва сипас сервери дигари захирашудаву омодаро истифода мебаранд.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Агар ҳам ин телефон ва ҳам сервери шумо калиди OpenAI дошта бошанд, зангҳо акнун калиди серверро истифода мебаранд. Барои истифодаи калиди худ, дар «Таъминкунандаи овоз» бахши «Ҳисоби OpenAI-и шумо»-ро кушоед ва «Барои зангҳо истифода баред»-ро ламс кунед.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live ҳам акнун дар серверҳои дорои калиди Gemini ҳамчун таъминкунанда дастрас аст.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Сессияҳои нав модели пешфарзи шуморо истифода мебаранд</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Сессияҳои нав ба ҷойи модели сессияи охирин бо модели пешфарзи дар OpenCode таъиншуда оғоз мешаванд ва сатҳи андешаронии охирин интихобкардаи шуморо барои он истифода мебаранд.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Сессияҳои нав ба ҷойи модели сессияи охирин бо модели пешфарзи дар Redcode таъиншуда оғоз мешаванд ва сатҳи андешаронии охирин интихобкардаи шуморо барои он истифода мебаранд.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Ҷавобро ҳангоми омадан кушоед</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Видеои намоиширо дар экране, ки бояд тағйир ёбад, таваққуф кунед, ҷузъи лозимиро давра кашед ва ба пешнавис илова кунед.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Серверҳои номдор аз OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Сервере, ки аз OpenCode Console ҷуфт мекунед, бо номи худ илова мешавад, масалан «Anomaly Box».</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Серверҳои номдор аз Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Сервере, ки аз Redcode Console ҷуфт мекунед, бо номи худ илова мешавад, масалан «Anomaly Box».</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Медиаи сессия</string>

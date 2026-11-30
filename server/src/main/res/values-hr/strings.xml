@@ -61,13 +61,13 @@
     <string name="server_run_retry_now">%1$s · ponovni pokušaj</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Nije moguće pristupiti poslužitelju OpenCode</string>
+    <string name="server_error_unreachable">Nije moguće pristupiti poslužitelju Redcode</string>
     <string name="server_error_folder_gone">Mapa više ne postoji</string>
-    <string name="server_error_uploads_unsupported">Ovaj poslužitelj ne podržava privitke. Ažurirajte OpenCode na računalu.</string>
-    <string name="server_error_archiving_unsupported">Ovaj poslužitelj ne podržava arhiviranje. Ažurirajte OpenCode na svom računalu.</string>
+    <string name="server_error_uploads_unsupported">Ovaj poslužitelj ne podržava privitke. Ažurirajte Redcode na računalu.</string>
+    <string name="server_error_archiving_unsupported">Ovaj poslužitelj ne podržava arhiviranje. Ažurirajte Redcode na svom računalu.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode nema dopuštenje za pristup uređajima na lokalnoj mreži. U postavkama uključite dopuštenje Uređaji u blizini za OpenCode pa pokušajte ponovno.</string>
+    <string name="server_local_network_denied">Redcode nema dopuštenje za pristup uređajima na lokalnoj mreži. U postavkama uključite dopuštenje Uređaji u blizini za Redcode pa pokušajte ponovno.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesija bez naslova</string>
@@ -112,7 +112,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Ovaj kod za uparivanje je istekao ili je već iskorišten. Ponovno pokrenite `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ovaj poslužitelj ne podržava veze za uparivanje. Ažurirajte OpenCode na računalu ili ručno unesite poslužitelj.</string>
+    <string name="server_error_pairing_unsupported">Ovaj poslužitelj ne podržava veze za uparivanje. Ažurirajte Redcode na računalu ili ručno unesite poslužitelj.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Unesite valjani HTTP ili HTTPS URL poslužitelja.</string>

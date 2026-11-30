@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · дахин оролдож байна</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">OpenCode сервертэй холбогдож чадсангүй</string>
+    <string name="server_error_unreachable">Redcode сервертэй холбогдож чадсангүй</string>
     <string name="server_error_folder_gone">Хавтас байхгүй болсон</string>
-    <string name="server_error_uploads_unsupported">Энэ сервер файл хавсаргахыг дэмждэггүй. Компьютер дээрх OpenCode-оо шинэчилнэ үү.</string>
-    <string name="server_error_archiving_unsupported">Энэ сервер архивлахыг дэмждэггүй. Компьютер дээрх OpenCode-ийг шинэчилнэ үү.</string>
+    <string name="server_error_uploads_unsupported">Энэ сервер файл хавсаргахыг дэмждэггүй. Компьютер дээрх Redcode-оо шинэчилнэ үү.</string>
+    <string name="server_error_archiving_unsupported">Энэ сервер архивлахыг дэмждэггүй. Компьютер дээрх Redcode-ийг шинэчилнэ үү.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode-д дотоод сүлжээний төхөөрөмжүүдтэй холбогдох зөвшөөрөл алга. Тохиргооноос OpenCode-ийн «Ойролцоох төхөөрөмжүүд» зөвшөөрлийг идэвхжүүлээд дахин оролдоно уу.</string>
+    <string name="server_local_network_denied">Redcode-д дотоод сүлжээний төхөөрөмжүүдтэй холбогдох зөвшөөрөл алга. Тохиргооноос Redcode-ийн «Ойролцоох төхөөрөмжүүд» зөвшөөрлийг идэвхжүүлээд дахин оролдоно уу.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Гарчиггүй сесс</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Энэ холбох кодын хугацаа дууссан эсвэл ашиглагдсан байна. `opencode pair --remote` командыг дахин ажиллуулна уу.</string>
-    <string name="server_error_pairing_unsupported">Энэ сервер холбох холбоос дэмждэггүй. Компьютер дээрх OpenCode-оо шинэчлэх эсвэл серверийг гараар оруулна уу.</string>
+    <string name="server_error_pairing_unsupported">Энэ сервер холбох холбоос дэмждэггүй. Компьютер дээрх Redcode-оо шинэчлэх эсвэл серверийг гараар оруулна уу.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Серверийн зөв HTTP эсвэл HTTPS URL оруулна уу.</string>

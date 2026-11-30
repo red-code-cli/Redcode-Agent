@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Skambučiai</string>
-    <string name="voice_notification_channel_description">Vykstantys OpenCode skambučiai</string>
+    <string name="voice_notification_channel_description">Vykstantys Redcode skambučiai</string>
     <string name="voice_notification_connecting">Jungiamasi…</string>
     <string name="voice_notification_reconnecting">Jungiamasi iš naujo…</string>
     <string name="voice_notification_call_ended">Skambutis baigtas</string>
@@ -101,7 +101,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Paruošta</string>
     <string name="voice_provider_state_no_key">Nėra rakto</string>
-    <string name="voice_provider_state_needs_update">Atnaujinti OpenCode</string>
+    <string name="voice_provider_state_needs_update">Atnaujinti Redcode</string>
     <string name="voice_provider_state_offline">Neprisijungęs</string>
     <string name="voice_provider_place_phone">Šis telefonas</string>
     <string name="voice_provider_brand_openai_account">Jūsų OpenAI paskyra</string>
@@ -114,14 +114,14 @@
     <string name="voice_key_source_server_row_title">Raktas jūsų serveryje</string>
     <string name="voice_key_source_phone_footer">Skambučiams naudojamas jūsų OpenAI arba xAI raktas.</string>
     <string name="voice_key_source_server_footer">Skambučiams naudojamas jūsų serverio %1$s raktas.</string>
-    <string name="voice_key_source_opencode_footer">Skambučių mokesčiai priskiriami jūsų OpenCode Console darbo sričiai.</string>
+    <string name="voice_key_source_opencode_footer">Skambučių mokesčiai priskiriami jūsų Redcode Console darbo sričiai.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Nustatyti šiame telefone</string>
     <string name="voice_fix_choose_provider">Pasirinkite teikėją</string>
-    <string name="voice_fix_update_opencode">Atnaujinti OpenCode</string>
-    <string name="voice_diagnosis_needs_update">Balso skambučiams per %1$s reikia naujesnės OpenCode versijos.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Balso skambučiams jūsų serveryje reikia naujesnės OpenCode versijos.</string>
+    <string name="voice_fix_update_opencode">Atnaujinti Redcode</string>
+    <string name="voice_diagnosis_needs_update">Balso skambučiams per %1$s reikia naujesnės Redcode versijos.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Balso skambučiams jūsų serveryje reikia naujesnės Redcode versijos.</string>
     <string name="voice_diagnosis_no_key">%1$s neturi rakto balso skambučiams.</string>
     <string name="voice_diagnosis_your_server_no_key">Jūsų serveryje nėra rakto balso skambučiams.</string>
     <string name="voice_diagnosis_unreachable">Nepavyko pasiekti %1$s.</string>
@@ -135,7 +135,7 @@
     <string name="voice_error_microphone_denied">Nustatymuose suteikite prieigą prie mikrofono, kad galėtumėte kalbėtis su savo seansu.</string>
     <string name="voice_error_audio_format_unavailable">Garso įrangos formatas nepalaikomas.</string>
     <string name="voice_error_audio_engine_rejected">Nepavyko įjungti skambučio garso. Netrukus bandykite dar kartą.</string>
-    <string name="voice_error_server_unsupported">Balso skambučiams šiame serveryje reikia naujesnės OpenCode versijos</string>
+    <string name="voice_error_server_unsupported">Balso skambučiams šiame serveryje reikia naujesnės Redcode versijos</string>
     <string name="voice_error_invalid_server_url">Nepavyko įjungti balso funkcijos: įveskite tinkamą HTTP arba HTTPS serverio URL.</string>
     <string name="voice_error_invalid_response">Nepavyko įjungti balso funkcijos: serveris grąžino netinkamą atsakymą.</string>
     <string name="voice_error_start_voice_detail">Nepavyko įjungti balso funkcijos: %1$s</string>
@@ -181,8 +181,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Seansas</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live perduoda užduotis tiesiai ekrane rodomam seansui. Norėdami naudoti OpenCode seansą, pasirinkite OpenAI balso teikėją.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s perduoda užduotis tiesiai ekrane rodomam seansui. Norėdami naudoti OpenCode seansą, pakeiskite balso modelį į GPT-Live.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live perduoda užduotis tiesiai ekrane rodomam seansui. Norėdami naudoti Redcode seansą, pasirinkite OpenAI balso teikėją.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s perduoda užduotis tiesiai ekrane rodomam seansui. Norėdami naudoti Redcode seansą, pakeiskite balso modelį į GPT-Live.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>

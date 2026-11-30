@@ -54,8 +54,8 @@
     <string name="settings_notifications_level_all">Сè</string>
     <string name="settings_notifications_level_attention">Само кога бара внимание</string>
     <string name="settings_notifications_off_footer">Добивај известување кога сесија ќе заврши, ќе постави прашање или ќе побара дозвола.</string>
-    <string name="settings_notifications_blocked_footer">Известувањата за OpenCode се исклучени во поставките на Android.</string>
-    <string name="settings_notifications_unsupported_footer">Овој сервер не поддржува известувања. Ажурирај го OpenCode на твојот компјутер.</string>
+    <string name="settings_notifications_blocked_footer">Известувањата за Redcode се исклучени во поставките на Android.</string>
+    <string name="settings_notifications_unsupported_footer">Овој сервер не поддржува известувања. Ажурирај го Redcode на твојот компјутер.</string>
     <string name="settings_notifications_open_android_settings">Отвори ги поставките на Android</string>
 
     <!-- Sessions -->
@@ -78,9 +78,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Делегатор</string>
     <string name="settings_delegator_other_server_note">„%1$s“ е на друг сервер. Избери некој на овој сервер или смени го серверот.</string>
-    <string name="settings_delegator_mode_footer">Вградениот режим користи OpenAI, без сесија. Режимот со сесија на OpenCode работи во сесија на твојот сервер.</string>
+    <string name="settings_delegator_mode_footer">Вградениот режим користи OpenAI, без сесија. Режимот со сесија на Redcode работи во сесија на твојот сервер.</string>
     <string name="settings_delegator_built_in">Вграден</string>
-    <string name="settings_delegator_opencode_session">OpenCode сесија</string>
+    <string name="settings_delegator_opencode_session">Redcode сесија</string>
     <string name="settings_delegator_target_header">Целна сесија</string>
     <string name="settings_delegator_target_footer">Автоматски користи сесија „Voice“ на овој сервер. Прикажана сесија ја користи сесијата на екранот.</string>
     <string name="settings_delegator_automatic">Автоматски</string>
@@ -212,5 +212,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Во таблата со исечоци нема врска за спарување. Копирај ја врската што ја прикажува opencode pair, па обиди се повторно.</string>
     <string name="settings_pairing_point_camera">Насочи ја камерата кон QR кодот</string>
     <string name="settings_pairing_paste_link">Залепи врска за спарување</string>
-    <string name="settings_pairing_computer_hint">На компјутерот, отвори Поставки → Спарување во OpenCode или изврши %1$s во терминал.</string>
+    <string name="settings_pairing_computer_hint">На компјутерот, отвори Поставки → Спарување во Redcode или изврши %1$s во терминал.</string>
 </resources>

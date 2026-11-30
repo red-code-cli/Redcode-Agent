@@ -55,13 +55,13 @@
     <string name="server_run_retry_now">%1$s · royna aftur</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Fekk ikki samband við OpenCode-ambætaran</string>
+    <string name="server_error_unreachable">Fekk ikki samband við Redcode-ambætaran</string>
     <string name="server_error_folder_gone">Mappan er burtur</string>
-    <string name="server_error_uploads_unsupported">Hesin ambætarin stuðlar ikki viðheftum fílum. Dagfør OpenCode á telduni.</string>
-    <string name="server_error_archiving_unsupported">Hesin ambætarin stuðlar ikki arkivering. Dagfør OpenCode á telduni.</string>
+    <string name="server_error_uploads_unsupported">Hesin ambætarin stuðlar ikki viðheftum fílum. Dagfør Redcode á telduni.</string>
+    <string name="server_error_archiving_unsupported">Hesin ambætarin stuðlar ikki arkivering. Dagfør Redcode á telduni.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode hevur ikki loyvi at fáa samband við eindir á tínum lokalneti. Slá Eindir í nánd til fyri OpenCode í Innstillingum og royn aftur.</string>
+    <string name="server_local_network_denied">Redcode hevur ikki loyvi at fáa samband við eindir á tínum lokalneti. Slá Eindir í nánd til fyri Redcode í Innstillingum og royn aftur.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Seta uttan heiti</string>
@@ -106,7 +106,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Henda paringarkodan er útgingin ella longu brúkt. Koyr `opencode pair --remote` aftur.</string>
-    <string name="server_error_pairing_unsupported">Hesin ambætarin stuðlar ikki paringarleinkjum. Dagfør OpenCode á telduni, ella skriva ambætaran inn manuelt.</string>
+    <string name="server_error_pairing_unsupported">Hesin ambætarin stuðlar ikki paringarleinkjum. Dagfør Redcode á telduni, ella skriva ambætaran inn manuelt.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriva eina gilda HTTP- ella HTTPS-URL til ambætaran.</string>

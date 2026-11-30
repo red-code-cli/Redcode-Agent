@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Ενέργειες και συντομεύσεις εφαρμογής</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Ξεκινήστε κλήση ή συνεδρία ή στείλτε μήνυμα από τις ενέργειες εφαρμογής του Google Assistant, τις συντομεύσεις εφαρμογής ή τις γρήγορες ρυθμίσεις.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Κρατήστε πατημένο το εικονίδιο της εφαρμογής για τις πρόσφατες συνεδρίες σας.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Πείτε «Hey Google, ξεκίνα μια φωνητική κλήση στο OpenCode»</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Πείτε «Hey Google, ξεκίνα μια φωνητική κλήση στο Redcode»</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Σφαίρα κατάστασης</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Αποστολή από το μενού κοινοποίησης</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Κοινοποιήστε οτιδήποτε στο OpenCode, επιλέξτε συνεδρία, προσθέστε μήνυμα και στείλτε το χωρίς να ανοίξετε την εφαρμογή.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Κοινοποιήστε οτιδήποτε στο Redcode, επιλέξτε συνεδρία, προσθέστε μήνυμα και στείλτε το χωρίς να ανοίξετε την εφαρμογή.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Οι πρόσφατες συνεδρίες σας εμφανίζονται στην πρώτη σειρά του μενού κοινοποίησης.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">Τα αρχεία JSON και οι εξαγωγές επισυνάπτονται ως αρχεία, διατηρώντας τα ονόματά τους.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Η «Συνέχεια στο OpenCode» ανοίγει τη συνεδρία με όσα κοινοποιήσατε στο πεδίο μηνύματος.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Η «Συνέχεια στο Redcode» ανοίγει τη συνεδρία με όσα κοινοποιήσατε στο πεδίο μηνύματος.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Αν η αποστολή αποτύχει, η «Αποστολή αργότερα» το στέλνει την επόμενη φορά που θα ανοίξετε την εφαρμογή.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Κοινοποιήστε ένα στιγμιότυπο οθόνης στο OpenCode, γράψτε μια ερώτηση και πατήστε «Αποστολή»</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Κοινοποιήστε ένα στιγμιότυπο οθόνης στο Redcode, γράψτε μια ερώτηση και πατήστε «Αποστολή»</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Το πληκτρολόγιο ακολουθεί το πλαϊνό μενού</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Η «Έναρξη κλήσης» μπορεί να ξεκινήσει κλήση σε μια συνεδρία που επιλέγετε ή σε μια νέα. Αν δεν το αλλάξετε, καλεί στη συνεδρία που προβάλατε τελευταία.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Επιλέξτε από τις καρφιτσωμένες και τις πρόσφατες συνεδρίες σας. Το πλακίδιο δείχνει τον τρέχοντα τίτλο της συνεδρίας.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Τα πλακίδια απλώς ανοίγουν την εφαρμογή: δεν στέλνεται τίποτα μέχρι να μιλήσετε ή να πληκτρολογήσετε.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Ανοίξτε τις γρήγορες ρυθμίσεις, πατήστε «Επεξεργασία» και σύρετε το πλακίδιο «Άνοιγμα συνεδρίας» του OpenCode στη θέση του</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Ανοίξτε τις γρήγορες ρυθμίσεις, πατήστε «Επεξεργασία» και σύρετε το πλακίδιο «Άνοιγμα συνεδρίας» του Redcode στη θέση του</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Ρυθμίσεις χωρίς πληκτρολόγιο</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Κίνηση εκκίνησης</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Όταν η εφαρμογή ξεκινά από την αρχή, το σήμα του OpenCode συστέλλεται και μετά ανοίγει στη συνεδρία σας.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Όταν η εφαρμογή ξεκινά από την αρχή, το σήμα του Redcode συστέλλεται και μετά ανοίγει στη συνεδρία σας.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Σύρετε μια συνεδρία για καρφίτσωμα</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Αν το πρόχειρο είναι άδειο, εμφανίζεται σχετική ένδειξη δίπλα στην «Επικόλληση». Η αρχική ρύθμιση δεν υπόσχεται πια απομακρυσμένη πρόσβαση σε μισό λεπτό.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Ζευγοποίηση από το OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Η οθόνη υποδοχής σάς κατευθύνει στις Ρυθμίσεις → Ζευγοποίηση του OpenCode στον υπολογιστή σας ή στο /pair στο τερματικό και δίνει την εντολή εγκατάστασης αν δεν έχετε ακόμη το OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Ζευγοποίηση από το Redcode</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Η οθόνη υποδοχής σάς κατευθύνει στις Ρυθμίσεις → Ζευγοποίηση του Redcode στον υπολογιστή σας ή στο /pair στο τερματικό και δίνει την εντολή εγκατάστασης αν δεν έχετε ακόμη το Redcode.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Σύνδεσμοι συνεδριών</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Πατήστε παρατεταμένα έναν σύνδεσμο για να αντιγράψετε το ID του.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Ένα ID άγνωστο στον διακομιστή εμφανίζεται συντομευμένο.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Ζητήστε από τον πράκτορα να αναφέρει μια άλλη συνεδρία με το ID της και πατήστε τον τίτλο.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Δώσε μου τις πέντε πιο πρόσφατες συνεδρίες μου στο OpenCode με τα ID τους.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Δώσε μου τις πέντε πιο πρόσφατες συνεδρίες μου στο Redcode με τα ID τους.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Πολλά παράθυρα σε τάμπλετ</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Απλή εκκίνηση</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">Το OpenCode ανοίγει σε μια απλή οθόνη και περνά κατευθείαν στη συνεδρία σας μόλις είναι έτοιμη, χωρίς κίνηση φόρτωσης.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">Το Redcode ανοίγει σε μια απλή οθόνη και περνά κατευθείαν στη συνεδρία σας μόλις είναι έτοιμη, χωρίς κίνηση φόρτωσης.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Πιο απαλοί ήχοι κλήσεων</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">Κλειδιά GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Οι κλήσεις GPT-Live μπορούν να χρησιμοποιούν το δικό σας κλειδί OpenAI, το κλειδί OpenAI του διακομιστή σας ή τη σύνδεσή του με το OpenCode Console.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Οι κλήσεις GPT-Live μπορούν να χρησιμοποιούν το δικό σας κλειδί OpenAI, το κλειδί OpenAI του διακομιστή σας ή τη σύνδεσή του με το Redcode Console.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Συνεχίστε από εκεί που μείνατε</string>
@@ -698,7 +698,7 @@
 
     <!-- 2026-10-28-02-welcome-preview -->
     <string name="settings_whatsnew_entry_welcome_preview_title">Προεπισκόπηση υποδοχής</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Η νέα οθόνη υποδοχής δείχνει το OpenCode να δουλεύει σε φορητό υπολογιστή με καθοδήγηση από κινητό και μετά κάνει ζευγοποίηση σε ένα βήμα. Ενεργοποιήστε την Προεπισκόπηση υποδοχής στις Ρυθμίσεις › Πειραματικό › Πλαϊνό μενού και πατήστε Εμφάνιση υποδοχής για να τη δείτε. Κλείνοντάς την, επιστρέφετε εκεί που ήσασταν.</string>
+    <string name="settings_whatsnew_entry_welcome_preview_summary">Η νέα οθόνη υποδοχής δείχνει το Redcode να δουλεύει σε φορητό υπολογιστή με καθοδήγηση από κινητό και μετά κάνει ζευγοποίηση σε ένα βήμα. Ενεργοποιήστε την Προεπισκόπηση υποδοχής στις Ρυθμίσεις › Πειραματικό › Πλαϊνό μενού και πατήστε Εμφάνιση υποδοχής για να τη δείτε. Κλείνοντάς την, επιστρέφετε εκεί που ήσασταν.</string>
 
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Επιλογή κειμένου στη σύνταξη</string>
@@ -844,14 +844,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Πιο σταθερές συνδέσεις διακομιστή</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">Το OpenCode δοκιμάζει ταυτόχρονα όλες τις διευθύνσεις ενός διακομιστή και χρησιμοποιεί όποια απαντήσει πρώτη. Έτσι επανασυνδέεται όταν φεύγετε από το σπίτι, χωρίς να κλείνετε και να ανοίγετε το VPN.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">Το Redcode δοκιμάζει ταυτόχρονα όλες τις διευθύνσεις ενός διακομιστή και χρησιμοποιεί όποια απαντήσει πρώτη. Έτσι επανασυνδέεται όταν φεύγετε από το σπίτι, χωρίς να κλείνετε και να ανοίγετε το VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Μια διεύθυνση που λειτουργούσε στο οικιακό σας δίκτυο δεν δοκιμάζεται πια πρώτη σε όλα τα άλλα δίκτυα.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Μια σύντομη διακοπή, το ξεκλείδωμα του κινητού ή το άνοιγμα των γρήγορων ρυθμίσεων δεν εμφανίζουν πια στιγμιαία ειδοποίηση. Η «Επανασύνδεση» εμφανίζεται μετά από λίγα δευτερόλεπτα και το «Εκτός σύνδεσης» μετά από περίπου 12, ή 4 αν το κινητό δεν έχει δίκτυο.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Με ανοιχτή συνεδρία σε διακομιστή ζευγοποιημένο μέσω Tailscale, κλείστε το Wi-Fi και συνεχίστε την εργασία σας</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Κλήσεις με τα κλειδιά του διακομιστή</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Η φωνή μέσω διακομιστή είναι πλέον ενεργή για όλους, χωρίς διακόπτη. Οι κλήσεις μπορούν να χρησιμοποιούν τα κλειδιά του διακομιστή OpenCode, χωρίς ξεχωριστό κλειδί OpenAI στο κινητό.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Η φωνή μέσω διακομιστή είναι πλέον ενεργή για όλους, χωρίς διακόπτη. Οι κλήσεις μπορούν να χρησιμοποιούν τα κλειδιά του διακομιστή Redcode, χωρίς ξεχωριστό κλειδί OpenAI στο κινητό.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Με ενεργή την αυτόματη επιλογή, οι κλήσεις χρησιμοποιούν πρώτα τον τρέχοντα διακομιστή, μετά το κλειδί OpenAI στο κινητό και έπειτα άλλον αποθηκευμένο διακομιστή που είναι έτοιμος.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Αν το κινητό και ο διακομιστής έχουν κλειδί OpenAI, οι κλήσεις χρησιμοποιούν πλέον του διακομιστή. Για να συνεχίσετε με του κινητού, ανοίξτε το «Ο λογαριασμός σας OpenAI» στον «Πάροχο φωνής» και πατήστε «Χρήση για κλήσεις».</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Το Gemini Live είναι πλέον διαθέσιμο ως πάροχος σε διακομιστές με κλειδί για Gemini.</string>
@@ -878,7 +878,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Νέες συνεδρίες με το προεπιλεγμένο μοντέλο σας</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Οι νέες συνεδρίες ξεκινούν με το προεπιλεγμένο μοντέλο σας στο OpenCode και το τελευταίο επίπεδο συλλογιστικής που επιλέξατε γι’ αυτό, αντί για το μοντέλο της προηγούμενης συνεδρίας.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Οι νέες συνεδρίες ξεκινούν με το προεπιλεγμένο μοντέλο σας στο Redcode και το τελευταίο επίπεδο συλλογιστικής που επιλέξατε γι’ αυτό, αντί για το μοντέλο της προηγούμενης συνεδρίας.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Άνοιγμα απάντησης ενώ γράφεται</string>
@@ -897,8 +897,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Κάντε παύση σε ένα βίντεο επίδειξης στην οθόνη που χρειάζεται αλλαγή, κυκλώστε τη λεπτομέρεια και προσθέστε το καρέ στο πρόχειρό σας.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Διακομιστές με όνομα από το OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Ένας διακομιστής που ζευγοποιείτε από το OpenCode Console προστίθεται με το όνομά του, όπως «Anomaly Box».</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Διακομιστές με όνομα από το Redcode Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Ένας διακομιστής που ζευγοποιείτε από το Redcode Console προστίθεται με το όνομά του, όπως «Anomaly Box».</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Πολυμέσα συνεδρίας</string>

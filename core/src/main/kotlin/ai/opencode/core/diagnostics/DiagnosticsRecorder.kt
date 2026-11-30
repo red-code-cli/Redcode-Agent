@@ -626,7 +626,7 @@ class DiagnosticsRecorder(
             val lines = mutableListOf<String>()
             val first = values.firstOrNull()
             if (first != null) {
-                lines += listOf("OpenCode diagnostics", "Events: ${values.size}")
+                lines += listOf("Redcode diagnostics", "Events: ${values.size}")
                 if (wallClock) lines += "From ${DateTimeFormatter.ISO_INSTANT.format(first.wallDate.truncatedTo(java.time.temporal.ChronoUnit.SECONDS))} to ${DateTimeFormatter.ISO_INSTANT.format(values.last().wallDate.truncatedTo(java.time.temporal.ChronoUnit.SECONDS))}"
                 lines += ""
                 val clock = DateTimeFormatter.ofPattern("HH:mm:ss.SSS'Z'").withZone(ZoneOffset.UTC)
@@ -656,7 +656,7 @@ class DiagnosticsRecorder(
                     lines += pieces.joinToString(" ")
                 }
             } else {
-                lines += listOf("OpenCode diagnostics", "(no events)")
+                lines += listOf("Redcode diagnostics", "(no events)")
             }
             return lines.joinToString("\n") + "\n"
         }

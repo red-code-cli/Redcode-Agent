@@ -16,8 +16,8 @@
     <string name="app_connection_scan_pairing_code">Naskenovat párovací kód</string>
 
     <!-- Setup steps -->
-    <string name="app_setup_instructions">Na počítači otevřete OpenCode a přejděte do Nastavení → Párování nebo v terminálu spusťte opencode pair --remote. Pak naskenujte kód tímto zařízením: %1$s.</string>
-    <string name="app_setup_install_title">Ještě nemáte OpenCode?</string>
+    <string name="app_setup_instructions">Na počítači otevřete Redcode a přejděte do Nastavení → Párování nebo v terminálu spusťte opencode pair --remote. Pak naskenujte kód tímto zařízením: %1$s.</string>
+    <string name="app_setup_install_title">Ještě nemáte Redcode?</string>
     <string name="app_setup_other_ways_to_install">Další možnosti instalace</string>
     <string name="app_setup_terminal_title">Nebo spusťte v terminálu</string>
     <string name="app_setup_terminal_detail">Funguje z jakékoli sítě.</string>
@@ -71,10 +71,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Spárovat se serverem %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode vyzkouší %1$s a přepne na první adresu, která odpoví.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode se spáruje se serverem %1$s a přepne na něj.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode vyzkouší %1$s a %2$s a přepne na první adresu, která odpoví.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode vyzkouší %1$s a %2$s a přepne na první adresu, která odpoví.</string>
+    <string name="app_pairing_confirm_try_one">Redcode vyzkouší %1$s a přepne na první adresu, která odpoví.</string>
+    <string name="app_pairing_confirm_pair_one">Redcode se spáruje se serverem %1$s a přepne na něj.</string>
+    <string name="app_pairing_confirm_try_two">Redcode vyzkouší %1$s a %2$s a přepne na první adresu, která odpoví.</string>
+    <string name="app_pairing_confirm_try_many">Redcode vyzkouší %1$s a %2$s a přepne na první adresu, která odpoví.</string>
     <string name="app_pairing_confirm_replaces">%1$s Uložené přihlašovací údaje pro %2$s mohou být nahrazeny.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -96,7 +96,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Připojeno k %1$s</string>
-    <string name="app_pairing_invalid_code">Toto není párovací kód OpenCode. Spusťte na počítači opencode pair --remote a pak naskenujte QR kód nebo vložte vypsaný odkaz.</string>
+    <string name="app_pairing_invalid_code">Toto není párovací kód Redcode. Spusťte na počítači opencode pair --remote a pak naskenujte QR kód nebo vložte vypsaný odkaz.</string>
     <string name="app_pairing_unusable_address">Adresu „%1$s“ z tohoto párovacího kódu nelze použít: %2$s.</string>
     <string name="app_pairing_loopback">Tento server naslouchá jen na localhost, takže ze zařízení %1$s není dostupný. Spusťte na počítači raději opencode pair --remote, který funguje z jakékoli sítě.</string>
 
@@ -105,7 +105,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">naposledy použitý</string>
-    <string name="app_server_form_hint_new">Pro spárování vložte odkaz vypsaný příkazem `opencode pair --remote` nebo použijte adresu a heslo svého serveru OpenCode. Uživatelské jméno je obvykle opencode.</string>
+    <string name="app_server_form_hint_new">Pro spárování vložte odkaz vypsaný příkazem `opencode pair --remote` nebo použijte adresu a heslo svého serveru Redcode. Uživatelské jméno je obvykle opencode.</string>
     <string name="app_server_form_hint_edit_paired">Změny se uloží po připojení k serveru. Tento server byl spárován, takže jeho heslo je token relace. Místo změny hesla naskenujte nový párovací kód.</string>
     <string name="app_server_form_hint_edit">Změny se uloží po připojení k serveru.</string>
 </resources>

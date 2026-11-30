@@ -61,13 +61,13 @@
     <string name="server_run_retry_now">%1$s · nouvelle tentative</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Impossible de joindre le serveur OpenCode</string>
+    <string name="server_error_unreachable">Impossible de joindre le serveur Redcode</string>
     <string name="server_error_folder_gone">Le dossier n’existe plus</string>
-    <string name="server_error_uploads_unsupported">Ce serveur ne prend pas en charge les pièces jointes. Mettez à jour OpenCode sur votre ordinateur.</string>
-    <string name="server_error_archiving_unsupported">Ce serveur ne prend pas en charge l’archivage. Mettez à jour OpenCode sur votre ordinateur.</string>
+    <string name="server_error_uploads_unsupported">Ce serveur ne prend pas en charge les pièces jointes. Mettez à jour Redcode sur votre ordinateur.</string>
+    <string name="server_error_archiving_unsupported">Ce serveur ne prend pas en charge l’archivage. Mettez à jour Redcode sur votre ordinateur.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode n’a pas l’autorisation d’accéder aux appareils de votre réseau local. Activez « Appareils à proximité » pour OpenCode dans les paramètres, puis réessayez.</string>
+    <string name="server_local_network_denied">Redcode n’a pas l’autorisation d’accéder aux appareils de votre réseau local. Activez « Appareils à proximité » pour Redcode dans les paramètres, puis réessayez.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Session sans titre</string>
@@ -112,7 +112,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Ce code de couplage a expiré ou a déjà été utilisé. Relancez `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ce serveur ne prend pas en charge les liens de couplage. Mettez à jour OpenCode sur votre ordinateur ou ajoutez le serveur manuellement.</string>
+    <string name="server_error_pairing_unsupported">Ce serveur ne prend pas en charge les liens de couplage. Mettez à jour Redcode sur votre ordinateur ou ajoutez le serveur manuellement.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Entrez une URL de serveur HTTP ou HTTPS valide.</string>
