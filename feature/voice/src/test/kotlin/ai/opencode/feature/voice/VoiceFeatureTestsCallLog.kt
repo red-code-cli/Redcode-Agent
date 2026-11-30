@@ -178,7 +178,7 @@ class VoiceFeatureTestsCallLog {
                 OutcomeCase(
                     label = "unreachable",
                     reply = null,
-                    failure = OpenCodeClientError(message = "Couldn’t reach the OpenCode server"),
+                    failure = OpenCodeClientError(message = "Couldn’t reach the Redcode server"),
                     expectsFailedSpan = true,
                     expectedNoticeSubstring = "Couldn’t reach the Redcode server while waiting for “Blog game”",
                 ),
@@ -336,7 +336,7 @@ class VoiceFeatureTestsCallLog {
                 }
                 this[OpenCodeClient] = this[OpenCodeClient].copy(
                     transcript = { _, _, _ -> listOf(OpenCodeTranscriptItem.AssistantMarkdown(id = "m1", text = "Earlier reply")) },
-                    isSessionActive = { _, _ -> throw OpenCodeClientError(message = "Couldn’t reach the OpenCode server") },
+                    isSessionActive = { _, _ -> throw OpenCodeClientError(message = "Couldn’t reach the Redcode server") },
                 )
                 voiceCall { copy(completeFunction = { _, _ -> }, end = {}) }
             }
