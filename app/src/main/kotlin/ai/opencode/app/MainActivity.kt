@@ -2,6 +2,7 @@ package ai.opencode.app
 
 import ai.opencode.app.runtime.LocalRuntimeClient
 import ai.opencode.app.runtime.LocalRuntimePermissionActions
+import ai.opencode.app.runtime.LocalRuntimePhase
 import ai.opencode.app.runtime.LocalServerService
 import ai.opencode.app.runtime.RuntimePermissionActions
 import ai.opencode.app.runtime.hasRuntimeStoragePermission
@@ -131,8 +132,12 @@ class MainActivity : ComponentActivity() {
                     Lifecycle.Event.ON_START -> {
                         store.send(AppFeature.Action.ForegroundChanged(true))
                         val runtime = runCatching { dependency(LocalRuntimeClient) }.getOrNull()
-                        if (runtime != null && runtime.isManagedRuntimeEnabled && runtime.isSetupComplete()) {
-                            LocalServerService.startSafely(this)
+                        if (runtime != null && runtime.isManagedRuntimeEnabled) {
+                            if (runtime.isSetupComplete()) {
+                                LocalServerService.startSafely(this)
+                            } else if (store.state.localRuntimeMode == AppFeature.State.LocalRuntimeMode.Setup) {
+                                LocalServerService.startInstallAndServe(this)
+                            }
                         }
                     }
                     // Take what the share sheet left.
@@ -181,8 +186,40 @@ class MainActivity : ComponentActivity() {
         }
         if (root.follows) followShownSession()
         followAppearanceNightMode()
+        followLocalRuntimeSetupService()
         // A recreated activity already handled its launch intent.
         if (savedInstanceState == null) handle(intent)
+    }
+
+    private fun followLocalRuntimeSetupService() {
+        lifecycleScope.launch {
+            store.states
+                .map { it.localRuntimeMode }
+                .distinctUntilChanged()
+                .collect { mode ->
+                    if (mode == AppFeature.State.LocalRuntimeMode.Setup &&
+                        lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+                    ) {
+                        LocalServerService.startInstallAndServe(this@MainActivity)
+                    }
+                }
+        }
+        lifecycleScope.launch {
+            val runtime = dependency(LocalRuntimeClient)
+            runtime.state
+                .map { it.phase }
+                .distinctUntilChanged()
+                .collect { phase ->
+                    if (!runtime.isSetupComplete() &&
+                        phase != LocalRuntimePhase.Idle &&
+                        phase != LocalRuntimePhase.Failed &&
+                        phase != LocalRuntimePhase.Running &&
+                        lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+                    ) {
+                        LocalServerService.startInstallAndServe(this@MainActivity)
+                    }
+                }
+        }
     }
 
     /**

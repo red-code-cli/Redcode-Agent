@@ -7,12 +7,15 @@ import ai.opencode.core.sharing.SharedStore
 import ai.opencode.server.OpenCodeServer
 import android.content.Context
 import android.os.Build
+import android.os.PowerManager
 import android.os.Process as AndroidProcess
 import android.os.StatFs
 import android.system.Os
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -43,6 +46,7 @@ class LiveLocalRuntimeClient(
     private val storeProvider: () -> SharedStore = { dependency(SharedStore) },
     private val serverPort: Int = LOCAL_SERVER_PORT,
     private val runtimeBaseDirOverride: File? = null,
+    private val nativeLibDirOverride: File? = null,
 ) : LocalRuntimeClient {
 
     override val isManagedRuntimeEnabled: Boolean = true
@@ -63,6 +67,11 @@ class LiveLocalRuntimeClient(
 
     @Volatile
     private var serverProcess: Process? = null
+
+    @Volatile
+    private var activeSetupJob: Deferred<Result<OpenCodeServer>>? = null
+
+    private val setupJobLock = Any()
 
     private val serverBaseUrl: String
         get() = "http://$LOCAL_SERVER_HOST:$serverPort"
@@ -201,45 +210,78 @@ class LiveLocalRuntimeClient(
         }
     }
 
-    override suspend fun ensureSetupAndStart(): Result<OpenCodeServer> = withContext(Dispatchers.IO) {
-        operationMutex.withLock {
-            runCatching {
-                val installState = readInstallState()
-                _state.update {
-                    it.copy(
-                        completedSteps = installState.completedSteps,
-                        currentStep = installState.currentStep,
-                        opencodeVersion = installState.opencodeVersion.ifBlank { it.opencodeVersion },
-                    )
-                }
+    override suspend fun ensureSetupAndStart(): Result<OpenCodeServer> {
+        val job = synchronized(setupJobLock) {
+            val current = activeSetupJob
+            if (current != null && current.isActive) {
+                current
+            } else {
+                // Run on runtime scope so backgrounding or Activity recreation never cancels an active install.
+                scope.async {
+                    operationMutex.withLock {
+                        val wakeLock = acquireSetupWakeLock()
+                        try {
+                            runCatching {
+                                val installState = readInstallState()
+                                _state.update {
+                                    it.copy(
+                                        completedSteps = installState.completedSteps,
+                                        currentStep = installState.currentStep,
+                                        opencodeVersion = installState.opencodeVersion.ifBlank { it.opencodeVersion },
+                                    )
+                                }
 
-                if (!isSetupComplete()) {
-                    performResumableSetupLocked()
-                } else {
-                    appendLog("Ubuntu runtime and OpenCode already installed. Preserving user data.")
-                }
+                                if (!isSetupComplete()) {
+                                    performResumableSetupLocked()
+                                } else {
+                                    appendLog("Ubuntu runtime and OpenCode already installed. Preserving user data.")
+                                }
 
-                val server = startServerLocked()
-                markStepCompleted(RuntimeInstallStep.StartServer)
-                sharedStore.reference(LocalRuntimeKeys.setupComplete).set(true)
-                sharedStore.flush()
-                server
-            }.onFailure { error ->
-                val readable = error.message ?: error.javaClass.simpleName
-                AppLog.app.error { "local runtime setup/start failed: $readable" }
-                appendLog("ERROR: $readable")
-                _state.update {
-                    it.copy(
-                        phase = LocalRuntimePhase.Failed,
-                        stepTitle = "Setup interrupted",
-                        detail = readable,
-                        errorMessage = readable,
-                        serverReady = false,
-                    )
+                                val server = startServerLocked()
+                                markStepCompleted(RuntimeInstallStep.StartServer)
+                                sharedStore.reference(LocalRuntimeKeys.setupComplete).set(true)
+                                sharedStore.flush()
+                                server
+                            }.onFailure { error ->
+                                val readable = error.message ?: error.javaClass.simpleName
+                                AppLog.app.error { "local runtime setup/start failed: $readable" }
+                                appendLog("ERROR: $readable")
+                                _state.update {
+                                    it.copy(
+                                        phase = LocalRuntimePhase.Failed,
+                                        stepTitle = "Setup interrupted",
+                                        detail = readable,
+                                        errorMessage = readable,
+                                        serverReady = false,
+                                    )
+                                }
+                            }
+                        } finally {
+                            runCatching {
+                                if (wakeLock?.isHeld == true) wakeLock.release()
+                            }
+                        }
+                    }
+                }.also { created ->
+                    activeSetupJob = created
+                    created.invokeOnCompletion {
+                        synchronized(setupJobLock) {
+                            if (activeSetupJob === created) activeSetupJob = null
+                        }
+                    }
                 }
             }
         }
+        return job.await()
     }
+
+    private fun acquireSetupWakeLock(): PowerManager.WakeLock? = runCatching {
+        val pm = context.getSystemService(PowerManager::class.java) ?: return null
+        pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Redcode:LocalRuntimeSetup").apply {
+            setReferenceCounted(false)
+            acquire(15 * 60 * 1000L)
+        }
+    }.getOrNull()
 
     override suspend fun startServerIfReady(): Result<OpenCodeServer> = withContext(Dispatchers.IO) {
         operationMutex.withLock {
@@ -573,7 +615,9 @@ class LiveLocalRuntimeClient(
             }
         }
 
-        val deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(40)
+        var unauthorizedStreak = 0
+        var loggedStarting = false
+        val deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(60)
         while (System.nanoTime() < deadlineNanos) {
             if (!process.isAlive) {
                 delay(150)
@@ -591,8 +635,24 @@ class LiveLocalRuntimeClient(
                     appendLog("Server health check passed on port $serverPort.")
                     return@runCatching markServerReady(probe.server, existingVersion)
                 }
-                is PortProbeResult.Starting -> Unit
-                else -> Unit
+                is PortProbeResult.Starting -> {
+                    unauthorizedStreak = 0
+                    if (!loggedStarting) {
+                        loggedStarting = true
+                        appendLog("Server socket open on port $serverPort; waiting for readiness...")
+                    }
+                }
+                PortProbeResult.Unauthorized -> {
+                    unauthorizedStreak++
+                    if (unauthorizedStreak >= 4) {
+                        readerJob.cancel()
+                        stopServer()
+                        throw IllegalStateException("Server on port $serverPort rejected configured credentials (HTTP 401)")
+                    }
+                }
+                else -> {
+                    unauthorizedStreak = 0
+                }
             }
             delay(250)
         }
@@ -1256,13 +1316,16 @@ class LiveLocalRuntimeClient(
         process.exitValue()
     }
 
-    private fun buildProotCommand(guestArgs: List<String>): List<String> {
-        val nativeLibDir = context.applicationInfo.nativeLibraryDir
+    private fun buildProotEnvLibDir(): String =
+        nativeLibDirOverride?.absolutePath ?: context.applicationInfo.nativeLibraryDir
+
+    internal fun buildProotCommand(guestArgs: List<String>): List<String> {
+        val nativeLibDir = buildProotEnvLibDir()
         val prootBin = File(nativeLibDir, "libproot.so")
         val tmpBind = File(runtimeRootDir, "tmp").apply { mkdirs() }
         val shmBind = File(runtimeRootDir, "dev/shm").apply { mkdirs() }
 
-        val cmd = ArrayList<String>(24 + guestArgs.size)
+        val cmd = ArrayList<String>(40 + guestArgs.size)
         cmd += prootBin.absolutePath
         cmd += "--link2symlink"
         cmd += "-0"
@@ -1288,7 +1351,11 @@ class LiveLocalRuntimeClient(
         cmd += "-w"
         cmd += "/root"
         cmd += "/usr/bin/env"
-        cmd += "-i"
+        // Unset host Android/PRoot variables explicitly instead of `-i` so OPENCODE_SERVER_PASSWORD passes via env cleanly.
+        for (unsetVar in PROOT_UNSET_ENV_VARS) {
+            cmd += "-u"
+            cmd += unsetVar
+        }
         cmd += "HOME=/root"
         cmd += "USER=root"
         cmd += "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
@@ -1299,8 +1366,8 @@ class LiveLocalRuntimeClient(
         return cmd
     }
 
-    private fun applyProotHostEnvironment(env: MutableMap<String, String>, password: String?) {
-        val nativeLibDir = context.applicationInfo.nativeLibraryDir
+    internal fun applyProotHostEnvironment(env: MutableMap<String, String>, password: String?) {
+        val nativeLibDir = buildProotEnvLibDir()
         env["LD_LIBRARY_PATH"] = nativeLibDir
         env["PROOT_LOADER"] = File(nativeLibDir, "libproot-loader.so").absolutePath
         env["PROOT_LOADER_32"] = File(nativeLibDir, "libproot-loader32.so").absolutePath
@@ -1652,6 +1719,21 @@ class LiveLocalRuntimeClient(
             "procps",
             "ripgrep",
             "python3",
+        )
+
+        private val PROOT_UNSET_ENV_VARS = listOf(
+            "LD_LIBRARY_PATH",
+            "LD_PRELOAD",
+            "BOOTCLASSPATH",
+            "CLASSPATH",
+            "ANDROID_DATA",
+            "ANDROID_ROOT",
+            "ANDROID_ART_ROOT",
+            "TMPDIR",
+            "PROOT_LOADER",
+            "PROOT_LOADER_32",
+            "PROOT_TMP_DIR",
+            "PROOT_NO_SECCOMP",
         )
     }
 }

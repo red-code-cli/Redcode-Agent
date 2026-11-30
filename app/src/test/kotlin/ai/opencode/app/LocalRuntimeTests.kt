@@ -75,6 +75,29 @@ class LocalRuntimeTests {
     }
 
     @Test
+    fun prootCommandPreservesOpenCodeServerPasswordInEnvironmentWithoutExposingInArgs() {
+        val baseDir = tempFolder.newFolder("proot-env-base")
+        val libsDir = tempFolder.newFolder("proot-libs")
+        val shared = AppTestShared()
+        val client = LiveLocalRuntimeClient(
+            contextProvider = { error("context not required") },
+            storeProvider = { shared.store },
+            runtimeBaseDirOverride = baseDir,
+            nativeLibDirOverride = libsDir,
+        )
+
+        val cmd = client.buildProotCommand(listOf("/usr/local/bin/opencode", "serve", "--hostname", "127.0.0.1", "--port", "4440"))
+        val env = HashMap<String, String>()
+        client.applyProotHostEnvironment(env, password = "Redcode")
+
+        assertFalse("`env -i` must not strip OPENCODE_SERVER_PASSWORD", "-i" in cmd)
+        assertTrue(cmd.contains("LD_LIBRARY_PATH"))
+        assertTrue(cmd.none { it.contains("Redcode") })
+        assertEquals("Redcode", env["OPENCODE_SERVER_PASSWORD"])
+        assertEquals("Redcode", env["OPENCODE_PASSWORD"])
+    }
+
+    @Test
     fun interruptedInstallResumesFromFailedStepWithoutRepeatingCompletedSteps() = runBlocking {
         val baseDir = tempFolder.newFolder("runtime-resume")
         val shared = AppTestShared()
