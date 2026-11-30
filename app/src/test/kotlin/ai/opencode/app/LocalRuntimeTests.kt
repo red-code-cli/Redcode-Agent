@@ -6,7 +6,6 @@ import ai.opencode.app.runtime.LOCAL_SERVER_USERNAME
 import ai.opencode.app.runtime.LiveLocalRuntimeClient
 import ai.opencode.app.runtime.LocalRuntimeClient
 import ai.opencode.app.runtime.LocalRuntimeState
-import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.HomeConnectionFeature
@@ -98,9 +97,7 @@ class LocalRuntimeTests {
             name = LOCAL_SERVER_DISPLAY_NAME,
         )
         shared.run {
-            DependencyValues.withValues(values) {
-                shared(ServerSharedKeys.savedServer).set(localServer)
-            }
+            shared(ServerSharedKeys.savedServer).set(localServer)
         }
         var setupCalls = 0
         var autoStartCalls = 0
