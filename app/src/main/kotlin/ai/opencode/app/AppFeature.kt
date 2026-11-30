@@ -1,5 +1,6 @@
 package ai.opencode.app
 
+import ai.opencode.app.runtime.LOCAL_SERVER_DISPLAY_NAME
 import ai.opencode.app.runtime.LOCAL_SERVER_URL
 import ai.opencode.app.runtime.LocalRuntimeClient
 import ai.opencode.core.dependencies.PasteboardClient
@@ -604,12 +605,13 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             val runtime = dependency(LocalRuntimeClient)
             val saved = state.savedServer.value
             if (runtime.isManagedRuntimeEnabled) {
-                if (!runtime.isSetupComplete() && saved == null && state.home == null && state.connection == State.Connection.Idle) {
+                val isLocalSaved = saved == null || saved.isLocalRedcodeServer()
+                if (!runtime.isSetupComplete() && isLocalSaved && state.home == null && state.connection == State.Connection.Idle) {
                     return startLocalRuntimeSetup(state, runtime)
                 }
                 if (runtime.isSetupComplete()) {
                     val autoEffect = startLocalRuntimeBackgroundEffect(runtime)
-                    val shouldAutoConnectLocal = (saved == null || saved.url == LOCAL_SERVER_URL) &&
+                    val shouldAutoConnectLocal = isLocalSaved &&
                         state.connection == State.Connection.Idle && state.home == null
                     if (shouldAutoConnectLocal) {
                         return Reduced(state.copy(localRuntimeMode = State.LocalRuntimeMode.Starting), autoEffect)
@@ -746,19 +748,34 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             if (!wasWaitingForUi) return Reduced(state)
             return Reduced(state.copy(localRuntimeMode = State.LocalRuntimeMode.Setup))
         }
+        val activeSaved = state.savedServer.value
+        val shouldActivateLocal = wasWaitingForUi || activeSaved == null || activeSaved.isLocalRedcodeServer()
+        if (!shouldActivateLocal) {
+            // Preserve the user's active external server and keep internal Redcode entry independent.
+            if (state.savedServers.value.none { it.url == server.url && it.username == server.username }) {
+                state.savedServers.update { current -> current + server }
+            }
+            return Reduced(state.copy(localRuntimeMode = State.LocalRuntimeMode.None))
+        }
         server.remember()
         if (state.home == null && (wasWaitingForUi || state.connection == State.Connection.Idle)) {
             return connect(state.copy(localRuntimeMode = State.LocalRuntimeMode.None).load(server))
         }
         val cleared = state.copy(localRuntimeMode = State.LocalRuntimeMode.None)
         val home = cleared.home
-        if (home != null && home.server.url == LOCAL_SERVER_URL &&
-            home.connection.connectionStatus != HomeConnectionFeature.State.ConnectionStatus.connected
+        if (home != null && home.server.isLocalRedcodeServer() &&
+            (home.server.url != server.url || home.connection.connectionStatus != HomeConnectionFeature.State.ConnectionStatus.connected)
         ) {
+            if (home.server.url != server.url) {
+                return connect(cleared.withoutHome().load(server))
+            }
             return Reduced(cleared, Effect.send(Action.Home(HomeFeature.Action.RetryConnectionTapped)))
         }
         return Reduced(cleared)
     }
+
+    private fun OpenCodeServer.isLocalRedcodeServer(): Boolean =
+        url == LOCAL_SERVER_URL || (name == LOCAL_SERVER_DISPLAY_NAME && url == "http://127.0.0.1:4096")
 
     /**
      * Only an actual edit invalidates the attempt in flight. While connecting a manual entry, a

@@ -1,13 +1,17 @@
 package ai.opencode.app
 
+import ai.opencode.app.runtime.LOCAL_SERVER_DEFAULT_PASSWORD
 import ai.opencode.app.runtime.LOCAL_SERVER_DISPLAY_NAME
 import ai.opencode.app.runtime.LOCAL_SERVER_HOST
+import ai.opencode.app.runtime.LOCAL_SERVER_PORT
 import ai.opencode.app.runtime.LOCAL_SERVER_URL
 import ai.opencode.app.runtime.LOCAL_SERVER_USERNAME
 import ai.opencode.app.runtime.LiveLocalRuntimeClient
 import ai.opencode.app.runtime.LocalRuntimeClient
+import ai.opencode.app.runtime.LocalRuntimeKeys
 import ai.opencode.app.runtime.LocalRuntimePhase
 import ai.opencode.app.runtime.LocalRuntimeState
+import ai.opencode.app.runtime.RuntimeInstallStep
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.HomeConnectionFeature
@@ -21,33 +25,150 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import java.io.File
+import java.io.IOException
 import java.net.InetSocketAddress
+import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicInteger
 
 class LocalRuntimeTests {
     @get:Rule val isolation = TestIsolationRule()
+    @get:Rule val tempFolder = TemporaryFolder()
 
     @Test
-    fun permanentPasswordGeneratedOnceAndNeverRegenerated() {
+    fun defaultPortIs4440AndDefaultPasswordRedcodePersistsAcrossRestarts() {
+        assertEquals(4440, LOCAL_SERVER_PORT)
+        assertEquals("http://127.0.0.1:4440", LOCAL_SERVER_URL)
+        assertEquals("Redcode", LOCAL_SERVER_DEFAULT_PASSWORD)
+
+        val baseDir = tempFolder.newFolder("runtime-creds")
         val shared = AppTestShared()
-        val client = LiveLocalRuntimeClient(
-            contextProvider = { error("context not required for credential lookup") },
+        val firstClient = LiveLocalRuntimeClient(
+            contextProvider = { error("context not required") },
             storeProvider = { shared.store },
+            runtimeBaseDirOverride = baseDir,
         )
 
-        val first = client.getOrCreateServerPassword()
-        val second = client.getOrCreateServerPassword()
+        val first = firstClient.getOrCreateServerPassword()
+        val second = firstClient.getOrCreateServerPassword()
 
-        assertTrue(first.length >= 64)
+        assertEquals("Redcode", first)
         assertEquals(first, second)
-        assertEquals(LOCAL_SERVER_URL, client.buildLocalServer().url)
-        assertEquals(first, client.buildLocalServer().password)
+        assertEquals("http://127.0.0.1:4440", firstClient.buildLocalServer().url)
+        assertEquals("Redcode", firstClient.buildLocalServer().password)
+
+        // Simulate app restart with a fresh LiveLocalRuntimeClient reading the persisted SharedStore.
+        val restartedClient = LiveLocalRuntimeClient(
+            contextProvider = { error("context not required") },
+            storeProvider = { shared.store },
+            runtimeBaseDirOverride = baseDir,
+        )
+        assertEquals("Redcode", restartedClient.getOrCreateServerPassword())
+    }
+
+    @Test
+    fun interruptedInstallResumesFromFailedStepWithoutRepeatingCompletedSteps() = runBlocking {
+        val baseDir = tempFolder.newFolder("runtime-resume")
+        val shared = AppTestShared()
+        val executed = ArrayList<RuntimeInstallStep>()
+        var failPackageAttempt = true
+
+        val client1 = LiveLocalRuntimeClient(
+            contextProvider = { error("context not required") },
+            storeProvider = { shared.store },
+            runtimeBaseDirOverride = baseDir,
+        )
+
+        val executor1 = recordingExecutor(baseDir, executed) { step ->
+            if (step == RuntimeInstallStep.InstallPackages && failPackageAttempt) {
+                failPackageAttempt = false
+                throw IOException("Simulated network drop during package install")
+            }
+        }
+
+        val failure = runCatching { client1.performResumableSetupLocked(executor1) }
+        assertTrue(failure.isFailure)
+        assertEquals(
+            listOf(
+                RuntimeInstallStep.PrepareRuntime,
+                RuntimeInstallStep.DownloadRootfs,
+                RuntimeInstallStep.VerifyAndExtractRootfs,
+                RuntimeInstallStep.ConfigureRuntime,
+                RuntimeInstallStep.InstallPackages,
+            ),
+            executed,
+        )
+
+        // Simulate app closed and reopened with a brand-new LiveLocalRuntimeClient instance.
+        executed.clear()
+        val client2 = LiveLocalRuntimeClient(
+            contextProvider = { error("context not required") },
+            storeProvider = { shared.store },
+            runtimeBaseDirOverride = baseDir,
+        )
+        val executor2 = recordingExecutor(baseDir, executed)
+        client2.performResumableSetupLocked(executor2)
+
+        // Steps 1-4 MUST NOT execute again; resume starts strictly from InstallPackages -> InstallOpenCode -> ConfigureCredentials.
+        assertEquals(
+            listOf(
+                RuntimeInstallStep.InstallPackages,
+                RuntimeInstallStep.InstallOpenCode,
+                RuntimeInstallStep.ConfigureCredentials,
+            ),
+            executed,
+        )
+        assertTrue(client2.isSetupComplete())
+        assertEquals("Redcode", client2.getOrCreateServerPassword())
+
+        // Simulate another restart: completed installation does not repeat any step.
+        executed.clear()
+        val client3 = LiveLocalRuntimeClient(
+            contextProvider = { error("context not required") },
+            storeProvider = { shared.store },
+            runtimeBaseDirOverride = baseDir,
+        )
+        client3.performResumableSetupLocked(recordingExecutor(baseDir, executed))
+        assertTrue(executed.isEmpty())
+        assertTrue(client3.isSetupComplete())
+    }
+
+    @Test
+    fun corruptedRootfsRepairsOnlyAffectedExtractionWhilePreservingUserFiles() = runBlocking {
+        val baseDir = tempFolder.newFolder("runtime-repair")
+        val shared = AppTestShared()
+        val executed = ArrayList<RuntimeInstallStep>()
+        val client = LiveLocalRuntimeClient(
+            contextProvider = { error("context not required") },
+            storeProvider = { shared.store },
+            runtimeBaseDirOverride = baseDir,
+        )
+
+        client.performResumableSetupLocked(recordingExecutor(baseDir, executed))
+        assertTrue(client.isSetupComplete())
+
+        // Create simulated user project/session file in /root and delete bin/bash to simulate corruption.
+        val userData = File(baseDir, "ubuntu-rootfs/root/my-project/notes.txt").apply {
+            parentFile?.mkdirs()
+            writeText("preserve me")
+        }
+        assertTrue(File(baseDir, "ubuntu-rootfs/bin/bash").delete())
+        assertFalse(client.hasInstalledRuntimeOnDisk())
+
+        executed.clear()
+        client.performResumableSetupLocked(recordingExecutor(baseDir, executed))
+        assertTrue(RuntimeInstallStep.VerifyAndExtractRootfs in executed)
+        assertTrue(userData.exists())
+        assertEquals("preserve me", userData.readText())
+        assertTrue(client.isSetupComplete())
     }
 
     @Test
@@ -123,7 +244,7 @@ class LocalRuntimeTests {
     }
 
     @Test
-    fun portProbeDetectsUnauthorizedBusyPort() = runBlocking {
+    fun portProbeDetectsExternalUnauthorizedServerWithoutDestroyingIt() = runBlocking {
         val shared = AppTestShared()
         val serverSocket = HttpServer.create(InetSocketAddress(LOCAL_SERVER_HOST, 0), 0)
         val client = LiveLocalRuntimeClient(
@@ -153,7 +274,7 @@ class LocalRuntimeTests {
         val localServer = OpenCodeServer(
             url = LOCAL_SERVER_URL,
             username = LOCAL_SERVER_USERNAME,
-            password = "permanent-secret-password-value",
+            password = LOCAL_SERVER_DEFAULT_PASSWORD,
             name = LOCAL_SERVER_DISPLAY_NAME,
         )
         var setupCalls = 0
@@ -186,6 +307,7 @@ class LocalRuntimeTests {
         assertEquals(AppFeature.State.LocalRuntimeMode.None, store.state.localRuntimeMode)
         assertNotNull(store.state.home)
         assertEquals(LOCAL_SERVER_URL, store.state.home?.server?.url)
+        assertEquals("Redcode", store.state.home?.server?.password)
         scope.skipInFlightEffects()
     }
 
@@ -196,7 +318,7 @@ class LocalRuntimeTests {
         val localServer = OpenCodeServer(
             url = LOCAL_SERVER_URL,
             username = LOCAL_SERVER_USERNAME,
-            password = "permanent-secret-password-value",
+            password = LOCAL_SERVER_DEFAULT_PASSWORD,
             name = LOCAL_SERVER_DISPLAY_NAME,
         )
         shared.run {
@@ -241,6 +363,123 @@ class LocalRuntimeTests {
         assertNotEquals(AppFeature.State.LocalRuntimeMode.Setup, store.state.localRuntimeMode)
         assertNotNull(store.state.home)
         scope.skipInFlightEffects()
+    }
+
+    @Test
+    fun connectingExternalServerPreservesInternalRedcodeCredentialsAndConfig() = runTest {
+        val shared = AppTestShared()
+        val scope = detachedScope(coroutineContext)
+        val localServer = OpenCodeServer(
+            url = LOCAL_SERVER_URL,
+            username = LOCAL_SERVER_USERNAME,
+            password = LOCAL_SERVER_DEFAULT_PASSWORD,
+            name = LOCAL_SERVER_DISPLAY_NAME,
+        )
+        val externalServer = OpenCodeServer(
+            url = "http://192.168.1.99:4096",
+            username = "opencode",
+            password = "external-secret-password",
+            name = "Workstation",
+        )
+        shared.run {
+            shared(LocalRuntimeKeys.serverPassword).set("Redcode")
+            shared(ServerSharedKeys.savedServers).set(listOf(externalServer, localServer))
+            shared(ServerSharedKeys.savedServer).set(externalServer)
+        }
+        val fakeRuntime = FakeLocalRuntimeClient(
+            setupComplete = true,
+            server = localServer,
+            onStart = { Result.success(localServer) },
+        )
+
+        val store = shared.appStore(shared.appState(), scope) {
+            this[LocalRuntimeClient] = fakeRuntime
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                health = {},
+                homeSnapshot = { OpenCodeHomeSnapshot(projects = emptyList(), sessions = emptyList(), activeSessionIDs = emptySet()) },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(AppFeature.Action.Task)
+        store.receiveCase<AppFeature.Action.LocalRuntimeFinished>()
+
+        // External server stays active; internal Redcode credentials & saved entry remain untouched.
+        assertEquals(externalServer.url, store.state.savedServer.value?.url)
+        assertEquals("external-secret-password", store.state.savedServer.value?.password)
+        assertEquals("Redcode", shared.store.reference(LocalRuntimeKeys.serverPassword).value)
+        assertTrue(store.state.savedServers.value.any { it.url == LOCAL_SERVER_URL && it.password == "Redcode" })
+        scope.skipInFlightEffects()
+    }
+
+    private fun recordingExecutor(
+        baseDir: File,
+        executed: MutableList<RuntimeInstallStep>,
+        beforeStep: (RuntimeInstallStep) -> Unit = {},
+    ): LiveLocalRuntimeClient.SetupStepExecutor = object : LiveLocalRuntimeClient.SetupStepExecutor {
+        private val rootfs = File(baseDir, "ubuntu-rootfs")
+        private val downloads = File(baseDir, "redcode-runtime/downloads")
+
+        override suspend fun prepareRuntime(needRootfsSpace: Boolean, needPackageSpace: Boolean) {
+            executed += RuntimeInstallStep.PrepareRuntime
+            beforeStep(RuntimeInstallStep.PrepareRuntime)
+            downloads.mkdirs()
+            rootfs.mkdirs()
+        }
+
+        override suspend fun downloadRootfs(): LiveLocalRuntimeClient.RootfsRelease {
+            executed += RuntimeInstallStep.DownloadRootfs
+            beforeStep(RuntimeInstallStep.DownloadRootfs)
+            val tarball = File(downloads, "ubuntu-base-24.04.5-base-arm64.tar.gz")
+            val content = "fake-tarball".toByteArray()
+            tarball.writeBytes(content)
+            val sha = MessageDigest.getInstance("SHA-256").digest(content).joinToString("") { "%02x".format(it) }
+            return LiveLocalRuntimeClient.RootfsRelease("ubuntu-base-24.04.5-base-arm64.tar.gz", "https://example.invalid/rootfs", sha)
+        }
+
+        override suspend fun verifyAndExtractRootfs(release: LiveLocalRuntimeClient.RootfsRelease) {
+            executed += RuntimeInstallStep.VerifyAndExtractRootfs
+            beforeStep(RuntimeInstallStep.VerifyAndExtractRootfs)
+            File(rootfs, "bin").mkdirs()
+            File(rootfs, "etc").mkdirs()
+            File(rootfs, "usr/bin").mkdirs()
+            File(rootfs, "bin/bash").writeText("#!/bin/sh\n")
+            File(rootfs, "etc/os-release").writeText("VERSION_ID=\"24.04\"\n")
+            File(rootfs, "usr/bin/dpkg").writeText("dpkg\n")
+            File(rootfs, ".rootfs-extracted.ok").writeText("ok\n")
+            File(downloads, release.fileName).delete()
+        }
+
+        override suspend fun configureRuntime() {
+            executed += RuntimeInstallStep.ConfigureRuntime
+            beforeStep(RuntimeInstallStep.ConfigureRuntime)
+            File(rootfs, "tmp").mkdirs()
+            File(rootfs, "etc/apt/apt.conf.d").mkdirs()
+            File(rootfs, "etc/resolv.conf").writeText("nameserver 1.1.1.1\n")
+            File(rootfs, "etc/apt/apt.conf.d/99redcode").writeText("APT::Sandbox::User \"root\";\n")
+        }
+
+        override suspend fun installPackages() {
+            executed += RuntimeInstallStep.InstallPackages
+            beforeStep(RuntimeInstallStep.InstallPackages)
+            File(rootfs, "usr/bin").mkdirs()
+            for (bin in listOf("curl", "git", "rg", "python3")) {
+                File(rootfs, "usr/bin/$bin").writeText("bin\n")
+            }
+        }
+
+        override suspend fun installOpenCode(): String {
+            executed += RuntimeInstallStep.InstallOpenCode
+            beforeStep(RuntimeInstallStep.InstallOpenCode)
+            File(rootfs, "usr/local/bin").mkdirs()
+            File(rootfs, "usr/local/bin/opencode").writeText("#!/bin/sh\necho 2.4.3\n")
+            return "2.4.3"
+        }
+
+        override suspend fun configureCredentials() {
+            executed += RuntimeInstallStep.ConfigureCredentials
+            beforeStep(RuntimeInstallStep.ConfigureCredentials)
+        }
     }
 
     private class FakeLocalRuntimeClient(

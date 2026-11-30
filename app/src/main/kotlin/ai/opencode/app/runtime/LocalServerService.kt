@@ -126,7 +126,7 @@ class LocalServerService : Service() {
 
     companion object {
         private const val CHANNEL_ID = "redcode_local_runtime"
-        private const val NOTIFICATION_ID = 40961
+        private const val NOTIFICATION_ID = 44401
         const val ACTION_START = "ai.opencode.app.runtime.START"
         const val ACTION_STOP = "ai.opencode.app.runtime.STOP"
 
