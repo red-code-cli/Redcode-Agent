@@ -8,6 +8,7 @@ import ai.opencode.core.store.combine
 import ai.opencode.core.store.ifLet
 import ai.opencode.core.store.map
 import ai.opencode.core.store.scope
+import ai.opencode.feature.settings.connectors.ConnectorMarketplaceFeature
 import ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature
 import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
@@ -70,6 +71,8 @@ sealed interface SettingsPage {
     data object Playgrounds : SettingsPage
     /** Settings › Playgrounds › Motion. */
     data object MotionPlayground : SettingsPage
+    /** Settings › New Connector (Universal MCP Connector Marketplace). */
+    data object Connectors : SettingsPage
 }
 
 /**
@@ -101,6 +104,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val modelVisibility: ModelVisibilityFeature.State? = null,
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
         val onboardingPlayground: OnboardingPlaygroundFeature.State? = null,
+        val connectors: ConnectorMarketplaceFeature.State? = null,
     ) {
         enum class Root { settings, whatsNew }
 
@@ -151,6 +155,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
         data class OnboardingPlayground(val action: PresentationAction<OnboardingPlaygroundFeature.Action>) : Action
+        data class Connectors(val action: ConnectorMarketplaceFeature.Action) : Action
 
         data class Delegate(val action: SettingsDelegate) : Action
     }
@@ -204,27 +209,34 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         ifLet(
             parent = ifLet(
                 parent = ifLet(
-                    id = OnboardingSlot,
-                    parent = core,
-                    state = { it.onboardingPlayground },
-                    setState = { s, c -> s.copy(onboardingPlayground = c) },
-                    action = { (it as? Action.OnboardingPlayground)?.action },
-                    embed = { Action.OnboardingPlayground(it) },
-                    child = OnboardingPlaygroundFeature(),
+                    parent = ifLet(
+                        id = OnboardingSlot,
+                        parent = core,
+                        state = { it.onboardingPlayground },
+                        setState = { s, c -> s.copy(onboardingPlayground = c) },
+                        action = { (it as? Action.OnboardingPlayground)?.action },
+                        embed = { Action.OnboardingPlayground(it) },
+                        child = OnboardingPlaygroundFeature(),
+                    ),
+                    state = { it.serverDetails },
+                    setState = { s, c -> s.copy(serverDetails = c) },
+                    action = { (it as? Action.ServerDetails)?.action },
+                    embed = { Action.ServerDetails(it) },
+                    child = ServerDetailsFeature(),
+                    childID = { it.server.persistenceID },
                 ),
-                state = { it.serverDetails },
-                setState = { s, c -> s.copy(serverDetails = c) },
-                action = { (it as? Action.ServerDetails)?.action },
-                embed = { Action.ServerDetails(it) },
-                child = ServerDetailsFeature(),
+                state = { it.modelVisibility },
+                setState = { s, c -> s.copy(modelVisibility = c) },
+                action = { (it as? Action.ModelVisibility)?.action },
+                embed = { Action.ModelVisibility(it) },
+                child = ModelVisibilityFeature(),
                 childID = { it.server.persistenceID },
             ),
-            state = { it.modelVisibility },
-            setState = { s, c -> s.copy(modelVisibility = c) },
-            action = { (it as? Action.ModelVisibility)?.action },
-            embed = { Action.ModelVisibility(it) },
-            child = ModelVisibilityFeature(),
-            childID = { it.server.persistenceID },
+            state = { it.connectors },
+            setState = { s, c -> s.copy(connectors = c) },
+            action = { (it as? Action.Connectors)?.action },
+            embed = { Action.Connectors(it) },
+            child = ConnectorMarketplaceFeature(),
         ),
     )
 
@@ -279,7 +291,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             else -> Reduced(state)
         }
         is Action.WhatsNew -> whatsNew(state, action.action)
-        is Action.ServerDetails, is Action.ModelVisibility, is Action.Voice -> Reduced(state)
+        is Action.ServerDetails, is Action.ModelVisibility, is Action.Voice, is Action.Connectors -> Reduced(state)
         is Action.OnboardingPlayground -> Reduced(state)
         is Action.Delegate -> when (action.action) {
             else -> Reduced(state)
@@ -310,6 +322,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 if (server != null && next.modelVisibility?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(modelVisibility = ModelVisibilityFeature.State(server))
                 }
+            SettingsPage.Connectors ->
+                if (next.connectors == null) {
+                    next = next.copy(connectors = ConnectorMarketplaceFeature.State())
+                }
             else -> Unit
         }
         return Reduced(next)
@@ -320,6 +336,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         var next = state.copy(path = path)
         if (SettingsPage.ServerDetails !in path) next = next.copy(serverDetails = null)
         if (path.none { it == SettingsPage.Models || it is SettingsPage.ModelProvider }) next = next.copy(modelVisibility = null)
+        if (SettingsPage.Connectors !in path) next = next.copy(connectors = null)
         var effect: Effect<Action> = Effect.none()
         if (SettingsPage.CallVoicePicker in state.path && SettingsPage.CallVoicePicker !in path) {
             effect = Effect.send(Action.Voice(VoiceSettingsFeature.Action.VoicePickerDisappeared))

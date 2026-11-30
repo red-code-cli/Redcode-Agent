@@ -15,6 +15,7 @@ import ai.opencode.feature.system.share.ShareConversation
 import ai.opencode.server.LocalNetworkPermission
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.TranscriptCachePersistence
+import ai.opencode.server.connectors.ConnectorMarketplaceClient
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.diagnostics.PerfFrameSampler
 import ai.opencode.core.diagnostics.PerfTimeline
@@ -356,6 +357,16 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handle(intent: Intent?) {
+        if (intent?.action == Intent.ACTION_VIEW) {
+            val data = intent.data
+            if (data != null && data.scheme.equals("redcode", ignoreCase = true) && data.host.equals("oauth", ignoreCase = true)) {
+                val callbackUri = intent.dataString ?: return
+                lifecycleScope.launch {
+                    dependency(ConnectorMarketplaceClient).handleOAuthRedirectUri(callbackUri)
+                }
+                return
+            }
+        }
         val action = route(intent) ?: return
         LaunchBloomController.completeColdLaunch()
         if (action is AppFeature.Action.NotificationOpened) {

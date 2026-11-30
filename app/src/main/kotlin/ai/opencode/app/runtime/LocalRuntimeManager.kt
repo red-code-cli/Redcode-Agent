@@ -1376,6 +1376,11 @@ class LiveLocalRuntimeClient(
         if (!password.isNullOrBlank()) {
             env["OPENCODE_SERVER_PASSWORD"] = password
             env["OPENCODE_PASSWORD"] = password
+            val connectorEnv = runCatching {
+                (dependency(ai.opencode.server.connectors.ConnectorMarketplaceClient)
+                    as? ai.opencode.app.connectors.UniversalConnectorManager)?.buildOpenCodeEnvVars()
+            }.getOrNull().orEmpty()
+            env.putAll(connectorEnv)
         }
     }
 
