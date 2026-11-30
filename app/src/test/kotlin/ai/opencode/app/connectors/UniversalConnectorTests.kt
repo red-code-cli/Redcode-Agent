@@ -242,12 +242,15 @@ class UniversalConnectorTests {
             assertNotNull(receivedCodeVerifier)
 
             // Refresh token works
-            val refreshed = happyOAuth.refreshToken(testConnector, cred).getOrThrow()
+            val refreshed = happyOAuth.refreshTokenIfNeeded(
+                cred.copy(expiresAtMillis = 1L),
+                nowMillis = 1_000_000L,
+            ).getOrThrow()
             assertEquals("oauth_access_2", refreshed.accessToken)
 
             // Token revocation hits RFC 7009 endpoint
             happyOAuth.revokeToken(refreshed)
-            assertTrue(revokedToken?.contains("oauth_access_2") == true)
+            assertTrue(revokedToken?.contains("oauth_refresh_2") == true)
 
             // 2. CSRF state mismatch rejects cleanly
             val csrfOAuth = UniversalOAuthManager(
@@ -339,8 +342,7 @@ class UniversalConnectorTests {
             assertTrue(adobeAttempt.isFailure)
 
             // Keychain storage + env map generation check
-            sharedStore.set(
-                ConnectorKeys.credentialKey("github"),
+            sharedStore.reference(ConnectorKeys.credentialKey("github")).set(
                 Json.encodeToString(
                     ConnectorCredentialRecord.serializer(),
                     ConnectorCredentialRecord("github", ConnectorAuthType.PersonalAccessToken, "valid_pat_123"),
