@@ -2,6 +2,7 @@ package ai.opencode.app
 
 import ai.opencode.app.runtime.LocalRuntimeClient
 import ai.opencode.app.runtime.LocalServerService
+import ai.opencode.app.update.UpdateClient
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.haptics.AudioSessionHaptics
@@ -77,6 +78,9 @@ class OpenCodeApplication : Application(), Configuration.Provider {
         AppDependencies.install(this)
         // Open in New Window (tablet multi-instance windows).
         SceneWindows.install()
+        // Verify completed app updates and prune stale installer caches without touching runtime data.
+        val updateClient = dependency(UpdateClient)
+        launchScope.launch(Dispatchers.IO) { updateClient.verifyPostUpdateCleanup() }
         // Silently resume the local Ubuntu OpenCode server when setup has already completed.
         val localRuntime = dependency(LocalRuntimeClient)
         if (localRuntime.isManagedRuntimeEnabled && localRuntime.isSetupComplete()) {

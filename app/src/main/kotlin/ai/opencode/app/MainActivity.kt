@@ -7,6 +7,7 @@ import ai.opencode.app.runtime.LocalServerService
 import ai.opencode.app.runtime.RuntimePermissionActions
 import ai.opencode.app.runtime.hasRuntimeStoragePermission
 import ai.opencode.app.runtime.runtimeInitialPermissions
+import ai.opencode.app.update.UpdateClient
 import ai.opencode.feature.system.LeftToRight
 import ai.opencode.feature.system.NotificationDestination
 import ai.opencode.feature.system.SystemAction
@@ -131,6 +132,7 @@ class MainActivity : ComponentActivity() {
                 when (event) {
                     Lifecycle.Event.ON_START -> {
                         store.send(AppFeature.Action.ForegroundChanged(true))
+                        runCatching { dependency(UpdateClient).checkOnAppLaunch() }
                         val runtime = runCatching { dependency(LocalRuntimeClient) }.getOrNull()
                         if (runtime != null && runtime.isManagedRuntimeEnabled) {
                             if (runtime.isSetupComplete()) {
@@ -143,6 +145,7 @@ class MainActivity : ComponentActivity() {
                     // Take what the share sheet left.
                     Lifecycle.Event.ON_RESUME -> {
                         runtimeStorageGranted = hasRuntimeStoragePermission(this)
+                        runCatching { dependency(UpdateClient).onHostResumed(packageManager.canRequestPackageInstalls()) }
                         SceneWindows.resumed(root)
                         store.send(AppFeature.Action.PendingSharesRequested)
                         registerPermissionRequesters()

@@ -3,6 +3,8 @@ package ai.opencode.app
 import ai.opencode.app.runtime.LocalRuntimeClient
 import ai.opencode.app.runtime.LocalRuntimePermissionActions
 import ai.opencode.app.runtime.RuntimeSetupView
+import ai.opencode.app.update.UpdateClient
+import ai.opencode.app.update.UpdateDialogHost
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.ui.OpenCodeErrorText
 import ai.opencode.core.ui.OpenCodeShape
@@ -182,6 +184,8 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     }
     val runtime = remember { dependency(LocalRuntimeClient) }
     val runtimeState by runtime.state.collectAsState()
+    val updateClient = remember { dependency(UpdateClient) }
+    val updateState by updateClient.state.collectAsState()
     val permissionActions = LocalRuntimePermissionActions.current
     LaunchedEffect(localRuntimeMode) {
         if (localRuntimeMode == AppFeature.State.LocalRuntimeMode.Setup) {
@@ -228,6 +232,14 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
             if (isEditingServer) ServerFormSheet(store)
             if (isScanning) PairingScannerPresenter(store)
             AppAlerts(store)
+            UpdateDialogHost(
+                state = updateState,
+                onUpdateNow = { updateClient.startUpdate() },
+                onLater = { updateClient.dismissForLater() },
+                onCancelDownload = { updateClient.cancelDownload() },
+                onRetry = { updateClient.retry() },
+                onAllowInstall = { updateClient.requestInstallPermissionSettings() },
+            )
         }
         }
     }

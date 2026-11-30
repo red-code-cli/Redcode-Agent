@@ -50,16 +50,72 @@ jobs:
       - name: Prefer Google's Maven Central mirror
         run: install -Dm644 .github/gradle/maven-mirror.init.gradle.kts "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/maven-mirror.init.gradle.kts"
 
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.android/debug.keystore
+          key: redcode-debug-keystore-v1
+
+      - name: Ensure persistent debug signing keystore
+        run: |
+          mkdir -p "$HOME/.android"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" \
+              -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
       - name: Check (translations, assemble, lint, unit tests)
         run: scripts/check.sh
 
       - name: Name the APK
         run: cp app/build/outputs/apk/debug/app-debug.apk "redcode-android-${OC_VERSION_SUFFIX}.apk"
 
+      - name: Generate update metadata and checksum
+        env:
+          GH_REPO: ${{ github.repository }}
+        run: |
+          apk="redcode-android-${OC_VERSION_SUFFIX}.apk"
+          sha256sum "$apk" | awk '{print $1}' > redcode-android.apk.sha256
+          size_bytes=$(stat -c %s "$apk")
+          sdk_root="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          cert_sha256=$("${sdk_root}/build-tools/37.0.0/apksigner" verify --print-certs "$apk" | awk -F': ' '/Signer #1 certificate SHA-256 digest:/ {print $2; exit}')
+          notes=$(git log -1 --pretty=%B | sed '/^[[:space:]]*$/d')
+          python3 - "$GH_REPO" "$OC_VERSION_SUFFIX" "$OC_VERSION_CODE" "$(cat redcode-android.apk.sha256)" "$cert_sha256" "$size_bytes" "$notes" << 'PY'
+          import datetime, json, sys
+          repo, short_sha, code, sha256, cert_sha256, size_bytes, notes = sys.argv[1:]
+          payload = {
+              "versionName": f"0.1.0-{short_sha}",
+              "versionCode": int(code),
+              "tagName": "dev-latest",
+              "title": f"Redcode 0.1.0-{short_sha}",
+              "releaseNotes": notes.strip(),
+              "apkUrl": f"https://github.com/{repo}/releases/download/dev-latest/redcode-android.apk",
+              "assetSizeBytes": int(size_bytes),
+              "sha256": sha256.strip().lower(),
+              "signingCertSha256": cert_sha256.strip().lower(),
+              "mandatory": False,
+              "packageName": "ai.redcode.mobilecode.debug",
+              "prerelease": True,
+              "publishedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "source": "github-dev-latest",
+          }
+          with open("redcode-update.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, indent=2)
+          PY
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: redcode-android-${{ env.OC_VERSION_SUFFIX }}
           path: redcode-android-${{ env.OC_VERSION_SUFFIX }}.apk
+          retention-days: 30
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: redcode-update-meta-${{ env.OC_VERSION_SUFFIX }}
+          path: |
+            redcode-update.json
+            redcode-android.apk.sha256
           retention-days: 30
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -90,6 +146,10 @@ jobs:
         with:
           name: redcode-android-${{ env.SHORT }}
 
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: redcode-update-meta-${{ env.SHORT }}
+
       - name: Update the dev-latest pre-release
         run: |
           cp "redcode-android-${SHORT}.apk" redcode-android.apk
@@ -98,7 +158,7 @@ jobs:
           if gh release view dev-latest > /dev/null 2>&1; then
             gh api -X PATCH "repos/${GH_REPO}/git/refs/tags/dev-latest" -f sha="${GITHUB_SHA}" -F force=true > /dev/null
             gh release edit dev-latest --title "$title" --notes "$notes" --prerelease
-            gh release upload dev-latest redcode-android.apk --clobber
+            gh release upload dev-latest redcode-android.apk redcode-android.apk.sha256 redcode-update.json --clobber
           else
-            gh release create dev-latest redcode-android.apk --prerelease --latest=false --target "${GITHUB_SHA}" --title "$title" --notes "$notes"
+            gh release create dev-latest redcode-android.apk redcode-android.apk.sha256 redcode-update.json --prerelease --latest=false --target "${GITHUB_SHA}" --title "$title" --notes "$notes"
           fi

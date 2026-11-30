@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_dialog_title" translatable="false">Update Available</string>
+    <string name="update_dialog_title_mandatory" translatable="false">Required Update</string>
+    <string name="update_dialog_badge_optional" translatable="false">New Release</string>
+    <string name="update_dialog_badge_mandatory" translatable="false">Security Update</string>
+    <string name="update_dialog_current_version_label" translatable="false">Current</string>
+    <string name="update_dialog_new_version_label" translatable="false">New</string>
+    <string name="update_dialog_size_label" translatable="false">Download size: %1$s</string>
+    <string name="update_dialog_whats_new_title" translatable="false">What’s New</string>
+    <string name="update_dialog_whats_new_fallback" translatable="false">Performance improvements, stability fixes, and latest Redcode runtime compatibility updates.</string>
+    <string name="update_dialog_action_update_now" translatable="false">Update Now</string>
+    <string name="update_dialog_action_install_now" translatable="false">Install Now</string>
+    <string name="update_dialog_action_later" translatable="false">Later</string>
+    <string name="update_dialog_action_cancel" translatable="false">Cancel</string>
+    <string name="update_dialog_action_retry" translatable="false">Retry</string>
+    <string name="update_dialog_action_allow_install" translatable="false">Allow Install</string>
+    <string name="update_dialog_status_downloading" translatable="false">Downloading update…</string>
+    <string name="update_dialog_status_verifying" translatable="false">Verifying package signature…</string>
+    <string name="update_dialog_status_ready" translatable="false">Ready to install</string>
+    <string name="update_dialog_status_installing" translatable="false">Starting installer…</string>
+    <string name="update_dialog_status_permission" translatable="false">Allow Redcode to install app updates in Settings to continue.</string>
+    <string name="update_dialog_status_failed" translatable="false">Update failed</string>
+    <string name="update_dialog_data_safe_note" translatable="false">Your Ubuntu runtime, OpenCode config, projects, and sessions will stay intact.</string>
+</resources>

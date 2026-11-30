@@ -12,6 +12,26 @@ val appLanguages = listOf(
 
 android {
     namespace = "ai.opencode.app"
+    val signingKeystorePath = providers.environmentVariable("OC_SIGNING_KEYSTORE").orNull?.takeIf { it.isNotBlank() }
+    val signingKeystorePassword = providers.environmentVariable("OC_SIGNING_KEYSTORE_PASSWORD").orNull
+    val signingKeyAlias = providers.environmentVariable("OC_SIGNING_KEY_ALIAS").orNull
+    val signingKeyPassword = providers.environmentVariable("OC_SIGNING_KEY_PASSWORD").orNull
+    val customSigning = if (
+        signingKeystorePath != null &&
+        !signingKeystorePassword.isNullOrEmpty() &&
+        !signingKeyAlias.isNullOrEmpty() &&
+        !signingKeyPassword.isNullOrEmpty()
+    ) {
+        signingConfigs.create("custom") {
+            storeFile = file(signingKeystorePath)
+            storePassword = signingKeystorePassword
+            keyAlias = signingKeyAlias
+            keyPassword = signingKeyPassword
+        }
+    } else {
+        null
+    }
+
     defaultConfig {
         applicationId = "ai.redcode.mobilecode"
         // CI stamps builds so testers can tell them apart: the version code (each build installs
@@ -22,10 +42,11 @@ android {
             ?: ("0.1.0" + (providers.environmentVariable("OC_VERSION_SUFFIX").orNull?.let { "-$it" } ?: ""))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-    // The release bundle is built unsigned; release.yml signs it with the Play upload key.
+    // The release bundle is built unsigned by default; release.yml signs it with the Play upload key.
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
+            if (customSigning != null) signingConfig = customSigning
         }
         release {
             // R8 is what makes Compose fast in release: it strips the debug-only paths, inlines
@@ -33,6 +54,7 @@ android {
             // proguard-rules.pro holds workarounds.
             isMinifyEnabled = true
             isShrinkResources = true
+            if (customSigning != null) signingConfig = customSigning
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         create("benchmark") {
