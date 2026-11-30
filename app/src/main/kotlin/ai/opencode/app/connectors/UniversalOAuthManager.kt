@@ -59,27 +59,29 @@ interface OAuthBrowserLauncher {
 class AndroidOAuthBrowserLauncher(
     private val contextProvider: () -> Context,
 ) : OAuthBrowserLauncher {
-    override suspend fun openUrl(url: String) = withContext(Dispatchers.Main) {
-        val context = contextProvider()
-        val activity = ActiveScene.activity(null)
-        val uri = url.toUri()
-        val customTabs = CustomTabsIntent.Builder()
-            .setShowTitle(true)
-            .build()
-        if (activity != null) {
-            runCatching { customTabs.launchUrl(activity, uri) }
-                .onFailure {
-                    activity.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, uri))
-                }
-        } else {
-            customTabs.intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-            runCatching { customTabs.launchUrl(context, uri) }
-                .onFailure {
-                    context.startActivity(
-                        android.content.Intent(android.content.Intent.ACTION_VIEW, uri)
-                            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
-                    )
-                }
+    override suspend fun openUrl(url: String) {
+        withContext(Dispatchers.Main) {
+            val context = contextProvider()
+            val activity = ActiveScene.activity(null)
+            val uri = url.toUri()
+            val customTabs = CustomTabsIntent.Builder()
+                .setShowTitle(true)
+                .build()
+            if (activity != null) {
+                runCatching { customTabs.launchUrl(activity, uri) }
+                    .onFailure {
+                        activity.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, uri))
+                    }
+            } else {
+                customTabs.intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                runCatching { customTabs.launchUrl(context, uri) }
+                    .onFailure {
+                        context.startActivity(
+                            android.content.Intent(android.content.Intent.ACTION_VIEW, uri)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
+                        )
+                    }
+            }
         }
     }
 }
