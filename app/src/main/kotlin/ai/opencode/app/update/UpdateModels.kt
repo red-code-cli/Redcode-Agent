@@ -165,7 +165,7 @@ object AppVersionComparator {
         if (left != null && right != null) {
             val baseComparison = compareBaseVersions(left, right)
             if (baseComparison != 0) return baseComparison > 0
-            if ((than.prerelease != null) != (left.prerelease != null)) {
+            if ((right.prerelease != null) != (left.prerelease != null)) {
                 return left.prerelease == null
             }
         }

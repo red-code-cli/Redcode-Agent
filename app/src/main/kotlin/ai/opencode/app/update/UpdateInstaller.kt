@@ -68,7 +68,7 @@ class AndroidUpdateInstallPlatform(
             val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
                 setAppPackageName(context.packageName)
                 setSize(apkFile.length())
-                setRequireUserAction(PackageInstaller.USER_ACTION_NOT_REQUIRED)
+                setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
             }
 
             val sessionId = installer.createSession(params)
