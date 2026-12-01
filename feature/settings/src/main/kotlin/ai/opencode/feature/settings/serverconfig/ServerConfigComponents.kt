@@ -17,16 +17,21 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeHairline
-import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.settings.R
+import ai.opencode.feature.settings.SettingsBadge
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsStore
+import ai.opencode.feature.settings.SettingsText
 import ai.opencode.feature.settings.SettingsTint
+import ai.opencode.server.model.OpenCodeModel
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -34,17 +39,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -62,6 +66,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -69,6 +74,39 @@ import androidx.compose.ui.window.DialogProperties
 @Composable
 internal fun rememberServerConfigSend(store: SettingsStore): (ServerConfigFeature.Action) -> Unit = remember(store) {
     { action -> store.send(SettingsFeature.Action.ServerConfig(action)) }
+}
+
+/** Strips filesystem paths and config filenames so UI errors never expose internal storage details. */
+internal fun sanitizeUserError(raw: String?, fallback: String): String {
+    if (raw.isNullOrBlank()) return fallback
+    val lower = raw.lowercase()
+    return if (
+        lower.contains("/data/") ||
+        lower.contains("/root") ||
+        lower.contains("/usr/") ||
+        lower.contains("/tmp/") ||
+        lower.contains("opencode.json") ||
+        lower.contains("ubuntu-rootfs")
+    ) {
+        fallback
+    } else {
+        raw
+    }
+}
+
+/** Formats a stored `provider/model#variant` ref cleanly for display without leaking raw IDs. */
+internal fun displayModelName(rawRef: String?, models: List<OpenCodeModel>): String? {
+    val clean = rawRef?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    models.firstOrNull { it.id == clean || it.modelID == clean }?.let { return it.name }
+    val withoutProvider = clean.substringAfter('/')
+    val base = withoutProvider.substringBefore('#')
+    return base.replace('-', ' ').replace('_', ' ')
+        .split(' ')
+        .filter { it.isNotBlank() }
+        .joinToString(" ") { word ->
+            word.replaceFirstChar { ch -> ch.uppercase() }
+        }
+        .ifBlank { clean }
 }
 
 @Composable
@@ -87,7 +125,7 @@ internal fun ServerConfigStatusBanners(
     }
     state.actionError?.let { error ->
         StatusCardBanner(
-            message = error,
+            message = sanitizeUserError(error, stringResource(R.string.settings_mcp_status_failed)),
             tint = colors.destructive,
             actionLabel = stringResource(R.string.settings_config_dismiss),
             onAction = { send(ServerConfigFeature.Action.DismissBanner) },
@@ -95,7 +133,7 @@ internal fun ServerConfigStatusBanners(
     }
     state.statusNotice?.let { notice ->
         StatusCardBanner(
-            message = notice,
+            message = sanitizeUserError(notice, stringResource(R.string.settings_config_saved_status)),
             tint = SettingsTint.Green.color(),
             actionLabel = stringResource(R.string.settings_config_dismiss),
             onAction = { send(ServerConfigFeature.Action.DismissBanner) },
@@ -110,28 +148,37 @@ private fun StatusCardBanner(
     actionLabel: String?,
     onAction: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(OpenCodeRadius.card)
-    Row(
+    val colors = OpenCodeTheme.colors
+    Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 4.dp)
-            .clip(shape)
-            .background(tint.copy(alpha = 0.12f))
-            .openCodeHairline(shape)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = 16.dp, vertical = 6.dp),
+        color = colors.groupedCard,
+        shape = RoundedCornerShape(OpenCodeRadius.card),
+        border = BorderStroke(1.dp, colors.border),
     ) {
-        Box(Modifier.size(8.dp).background(tint, CircleShape))
-        Text(
-            text = message,
-            style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
-            color = OpenCodeTheme.colors.text,
-            modifier = Modifier.weight(1f),
-        )
-        if (actionLabel != null) {
-            TextButton(onClick = onAction) {
-                Text(actionLabel, color = tint, style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.SemiBold))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(Modifier.size(8.dp).background(tint, CircleShape))
+            Text(
+                text = message,
+                style = SettingsText.summary,
+                color = colors.text,
+                modifier = Modifier.weight(1f),
+            )
+            if (actionLabel != null) {
+                TextButton(onClick = onAction) {
+                    Text(
+                        actionLabel,
+                        color = MaterialTheme.colorScheme.primary,
+                        style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
+                    )
+                }
             }
         }
     }
@@ -144,18 +191,15 @@ internal fun ConfigStatusBadge(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(999.dp))
-            .background(color.copy(alpha = 0.14f))
-            .padding(horizontal = 8.dp, vertical = 3.dp),
+        modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Box(Modifier.size(6.dp).background(color, CircleShape))
         Text(
             text = text,
-            style = OpenCodeTextStyles.caption1.copy(fontWeight = FontWeight.Medium),
-            color = color,
+            style = SettingsText.summary,
+            color = OpenCodeTheme.colors.secondaryText,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -163,49 +207,29 @@ internal fun ConfigStatusBadge(
 }
 
 @Composable
-internal fun <T> ConfigSegmentedRow(
-    options: List<T>,
-    selected: T,
-    onSelected: (T) -> Unit,
-    labelFor: @Composable (T) -> String,
-    modifier: Modifier = Modifier,
+internal fun ConfigExpandableContent(
+    visible: Boolean,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
-    val shape = RoundedCornerShape(OpenCodeRadius.control)
-    val colors = OpenCodeTheme.colors
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(colors.groupedCanvas)
-            .openCodeHairline(shape)
-            .padding(3.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    val reduceMotion = rememberReduceMotion()
+    AnimatedVisibility(
+        visible = visible,
+        enter = if (reduceMotion) {
+            fadeIn(MotionRole.Reduced.animation(MotionPhase.Enter, true))
+        } else {
+            expandVertically(
+                animationSpec = MotionRole.Layout.animation<IntSize>(MotionPhase.Enter, false),
+            ) + fadeIn(MotionRole.MicroIn.animation(MotionPhase.Enter, false))
+        },
+        exit = if (reduceMotion) {
+            fadeOut(MotionRole.Reduced.animation(MotionPhase.Exit, true))
+        } else {
+            shrinkVertically(
+                animationSpec = MotionRole.Collapse.animation<IntSize>(MotionPhase.Exit, false),
+            ) + fadeOut(MotionRole.MicroOut.animation(MotionPhase.Exit, false))
+        },
     ) {
-        for (option in options) {
-            val isSelected = option == selected
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 40.dp)
-                    .clip(RoundedCornerShape(OpenCodeRadius.control - 2.dp))
-                    .background(if (isSelected) OpenCodeSurfaces.color else Color.Transparent)
-                    .then(
-                        if (isSelected) Modifier.openCodeHairline(RoundedCornerShape(OpenCodeRadius.control - 2.dp))
-                        else Modifier,
-                    )
-                    .clickable { onSelected(option) }
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = labelFor(option),
-                    style = OpenCodeTextStyles.footnote.copy(fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium),
-                    color = if (isSelected) colors.text else colors.secondaryText,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
+        Column(modifier = Modifier.fillMaxWidth(), content = content)
     }
 }
 
@@ -224,17 +248,20 @@ internal fun ConfigAnimatedPopup(
         AnimatedVisibility(
             visibleState = visibleState,
             enter = if (reduceMotion) {
-                fadeIn(MotionRole.PanelOpen.animation(MotionPhase.Enter, true))
+                fadeIn(MotionRole.Reduced.animation(MotionPhase.Enter, true))
             } else {
                 fadeIn(MotionRole.PanelOpen.animation(MotionPhase.Enter, false)) +
-                    scaleIn(initialScale = 0.94f, animationSpec = MotionRole.PanelOpen.animation(MotionPhase.Enter, false))
+                    scaleIn(
+                        initialScale = 0.98f,
+                        animationSpec = MotionRole.PanelOpen.animation(MotionPhase.Enter, false),
+                    )
             },
             exit = fadeOut(MotionRole.PanelClose.animation(MotionPhase.Exit, reduceMotion)),
         ) {
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 18.dp, vertical = 24.dp),
+                    .padding(horizontal = 20.dp, vertical = 24.dp),
                 shape = OpenCodeSurfaces.dialogShape,
                 color = OpenCodeSurfaces.color,
                 border = OpenCodeSurfaces.border,
@@ -244,7 +271,7 @@ internal fun ConfigAnimatedPopup(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(max = 620.dp)
-                        .padding(horizontal = 18.dp, vertical = 16.dp),
+                        .padding(horizontal = 20.dp, vertical = 18.dp),
                     verticalArrangement = Arrangement.spacedBy(OpenCodeSpacing.s12),
                 ) {
                     Row(
@@ -297,7 +324,7 @@ internal fun KeyValueListEditor(
         ) {
             Text(
                 text = title,
-                style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
+                style = SettingsText.summary.copy(fontWeight = FontWeight.Medium),
                 color = colors.secondaryText,
                 modifier = Modifier.weight(1f),
             )
@@ -310,7 +337,7 @@ internal fun KeyValueListEditor(
                 )
             }
             TextButton(onClick = { onChange(items + ServerConfigFeature.KeyValueDraft()) }) {
-                Text(addLabel, style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.SemiBold))
+                Text(addLabel, style = SettingsText.summary.copy(fontWeight = FontWeight.Medium))
             }
         }
         items.forEachIndexed { index, pair ->
@@ -399,12 +426,13 @@ internal fun PopupButtonRow(
 @Composable
 internal fun PopupInlineError(message: String?) {
     if (message.isNullOrBlank()) return
+    val sanitized = sanitizeUserError(message, stringResource(R.string.settings_mcp_status_failed))
     val shape = RoundedCornerShape(OpenCodeRadius.control)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(OpenCodeTheme.colors.destructive.copy(alpha = 0.12f))
+            .background(OpenCodeTheme.colors.destructive.copy(alpha = 0.1f))
             .openCodeHairline(shape)
             .padding(horizontal = 12.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -417,8 +445,8 @@ internal fun PopupInlineError(message: String?) {
             tint = OpenCodeTheme.colors.destructive,
         )
         Text(
-            text = message,
-            style = OpenCodeTextStyles.footnote,
+            text = sanitized,
+            style = SettingsText.summary,
             color = OpenCodeTheme.colors.destructive,
         )
     }
@@ -443,7 +471,7 @@ internal fun ServerConfigDeleteConfirmDialog(
         )
         is ServerConfigFeature.DeleteTarget.Provider -> Triple(
             stringResource(R.string.settings_providers_disconnect_title, target.name),
-            stringResource(R.string.settings_providers_disconnect_message),
+            stringResource(R.string.settings_providers_disconnect_message, target.name),
             stringResource(R.string.settings_providers_disconnect),
         )
     }
@@ -475,13 +503,13 @@ internal fun ConfigActionChip(
     Row(
         modifier = Modifier
             .clip(shape)
-            .background(OpenCodeSurfaces.neutralFill)
+            .background(OpenCodeTheme.colors.inlineCodeFill)
             .openCodeHairline(shape)
             .clickable(onClick = onClick)
-            .openCodeTapTarget()
-            .padding(horizontal = 10.dp, vertical = 6.dp),
+            .heightIn(min = 36.dp)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (symbol != null) {
             OpenCodeIcon(symbol = symbol, contentDescription = null, size = 14.dp, tint = tint)

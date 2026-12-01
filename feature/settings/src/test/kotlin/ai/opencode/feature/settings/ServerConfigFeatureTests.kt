@@ -4,7 +4,11 @@ import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.core.ui.BrandLogos
 import ai.opencode.feature.settings.serverconfig.ServerConfigFeature
+import ai.opencode.feature.settings.serverconfig.displayModelName
+import ai.opencode.feature.settings.serverconfig.sanitizeUserError
+import ai.opencode.feature.settings.serverdetails.ServerBrand
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.config.OpenCodeConfigClient
@@ -343,5 +347,36 @@ class ServerConfigFeatureTests {
         assertNull(store.state.providerConnect)
         assertEquals(listOf(Haptic.confirm.name), haptics.value)
         store.finish()
+    }
+
+    @Test
+    fun brandLogosAndUiSanitizersHideInternalPathsAndPreserveLogos() {
+        val anthropic = BrandLogos.resolve("anthropic")
+        assertNotNull(anthropic)
+        assertTrue(anthropic!!.isColor)
+        assertEquals("file:///android_asset/provider-logos/anthropic.svg", anthropic.uri)
+
+        val google = BrandLogos.resolve("google")
+        assertNotNull(google)
+        assertTrue(google!!.isColor)
+
+        val openai = BrandLogos.resolve("openai")
+        assertNotNull(openai)
+        assertFalse(openai!!.isColor)
+
+        assertEquals("anthropic", BrandLogos.resolve("claude")?.key)
+        assertEquals("opencode", BrandLogos.resolve("redcode")?.key)
+        assertEquals("Redcode", ServerBrand.displayProviderName("opencode", "OpenCode"))
+        assertNull(BrandLogos.resolve("nonexistent-provider-xyz"))
+
+        assertEquals(
+            "Connection Failed",
+            sanitizeUserError("/data/user/0/ai.redcode.mobilecode/files/ubuntu-rootfs/root/.config/opencode/opencode.json missing", "Connection Failed"),
+        )
+        assertEquals("Invalid API key.", sanitizeUserError("Invalid API key.", "Connection Failed"))
+
+        val catalog = listOf(OpenCodeModel(modelID = "gpt-5.2", providerID = "openai", name = "GPT 5.2"))
+        assertEquals("GPT 5.2", displayModelName("openai/gpt-5.2", catalog))
+        assertEquals("Claude Sonnet 4", displayModelName("anthropic/claude-sonnet-4", emptyList()))
     }
 }

@@ -3,14 +3,13 @@ package ai.opencode.feature.settings.serverconfig
 import ai.opencode.core.store.collectState
 import ai.opencode.core.store.scope
 import ai.opencode.core.ui.OpenCodeContentUnavailable
-import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodePrimaryButton
 import ai.opencode.core.ui.OpenCodeRadius
+import ai.opencode.core.ui.OpenCodeSearchField
 import ai.opencode.core.ui.OpenCodeSecondaryButton
-import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
@@ -20,15 +19,15 @@ import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.SettingsDivider
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsPageScaffold
+import ai.opencode.feature.settings.SettingsRowFrame
 import ai.opencode.feature.settings.SettingsStore
+import ai.opencode.feature.settings.SettingsText
 import ai.opencode.feature.settings.SettingsTint
-import ai.opencode.feature.settings.footerText
-import ai.opencode.feature.settings.serverdetails.BrandTile
+import ai.opencode.feature.settings.serverdetails.ProviderLogoTile
 import ai.opencode.feature.settings.serverdetails.ServerBrand
 import ai.opencode.feature.settings.settingsSection
 import ai.opencode.server.model.OpenCodeIntegrationInfo
 import ai.opencode.server.model.OpenCodeModel
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -54,14 +53,50 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+
+private val FEATURED_PROVIDER_ORDER: List<String> = listOf(
+    "opencode",
+    "opencode-go",
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "xai",
+    "openrouter",
+    "groq",
+    "mistral",
+    "perplexity",
+    "togetherai",
+    "fireworks-ai",
+    "cohere",
+    "nvidia",
+    "huggingface",
+    "amazon-bedrock",
+    "azure",
+    "google-vertex",
+    "cerebras",
+    "moonshotai",
+    "kimi-for-coding",
+    "zhipuai",
+    "minimax",
+    "alibaba",
+    "ollama-cloud",
+    "lmstudio",
+    "github-copilot",
+    "gitlab",
+    "vercel",
+)
+
+private val FEATURED_RANK: Map<String, Int> = FEATURED_PROVIDER_ORDER
+    .mapIndexed { idx, id -> id to idx }
+    .toMap()
 
 @Composable
 fun ProvidersSettingsView(store: SettingsStore) {
@@ -74,7 +109,6 @@ fun ProvidersSettingsView(store: SettingsStore) {
     val stateOrNull by configStore.collectState()
     val send = rememberServerConfigSend(store)
     val serverID = stateOrNull?.server?.persistenceID
-    val searchFocusRequester = remember { FocusRequester() }
     var addPickerOpen by remember { mutableStateOf(false) }
 
     LaunchedEffect(configStore, serverID) {
@@ -87,9 +121,6 @@ fun ProvidersSettingsView(store: SettingsStore) {
     val defaultModelHeader = stringResource(R.string.settings_providers_default_model_header)
     val connectedHeader = stringResource(R.string.settings_providers_connected_header)
     val availableHeader = stringResource(R.string.settings_providers_available_header)
-    val syncedFooter = stateOrNull?.managed?.configFilePath?.let { path ->
-        stringResource(R.string.settings_config_synced_with, path)
-    }
 
     SettingsPageScaffold(
         title = stringResource(R.string.settings_providers_title),
@@ -114,28 +145,13 @@ fun ProvidersSettingsView(store: SettingsStore) {
             ServerConfigStatusBanners(state, send)
         }
         item(key = "providers-search") {
-            OpenCodeTextField(
+            OpenCodeSearchField(
                 value = state.providerSearchQuery,
                 onValueChange = { send(ServerConfigFeature.Action.ProviderSearchChanged(it)) },
                 placeholder = stringResource(R.string.settings_providers_search_placeholder),
-                leadingIcon = {
-                    OpenCodeIcon(SFSymbol.Magnifyingglass, contentDescription = null, size = 18.dp)
-                },
-                trailingIcon = if (state.providerSearchQuery.isNotEmpty()) {
-                    {
-                        OpenCodeIconButton(
-                            symbol = SFSymbol.XmarkCircleFill,
-                            contentDescription = stringResource(R.string.settings_config_clear),
-                            onClick = { send(ServerConfigFeature.Action.ProviderSearchChanged("")) },
-                            style = OpenCodeIconButtonStyle.Standard,
-                        )
-                    }
-                } else null,
-                singleLine = true,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp)
-                    .focusRequester(searchFocusRequester),
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
             )
         }
 
@@ -149,7 +165,7 @@ fun ProvidersSettingsView(store: SettingsStore) {
                 OpenCodeContentUnavailable(
                     symbol = SFSymbol.ExclamationmarkTriangle,
                     title = stringResource(R.string.settings_providers_load_failed),
-                    description = state.loadError,
+                    description = sanitizeUserError(state.loadError, stringResource(R.string.settings_providers_load_failed)),
                     action = stringResource(R.string.settings_config_retry),
                     onAction = { send(ServerConfigFeature.Action.RefreshTapped) },
                     modifier = Modifier.fillMaxWidth().padding(top = 36.dp),
@@ -158,9 +174,14 @@ fun ProvidersSettingsView(store: SettingsStore) {
             else -> {
                 val query = state.providerSearchQuery.trim().lowercase()
                 val activeProviderIds = state.managed.activeProviders.map { it.id.lowercase() }.toSet()
-                val allKeyIntegrations = state.managed.integrations.filter {
-                    it.supportsKey || it.isConnected || it.id.lowercase() in activeProviderIds
-                }
+                val allKeyIntegrations = state.managed.integrations
+                    .filter { it.supportsKey || it.isConnected || it.id.lowercase() in activeProviderIds }
+                    .sortedWith(
+                        compareBy<OpenCodeIntegrationInfo>(
+                            { FEATURED_RANK[it.id.lowercase()] ?: Int.MAX_VALUE },
+                            { ServerBrand.displayProviderName(it.id, it.name).lowercase() },
+                        ),
+                    )
                 val filtered = if (query.isEmpty()) {
                     allKeyIntegrations
                 } else {
@@ -175,36 +196,32 @@ fun ProvidersSettingsView(store: SettingsStore) {
                 val disconnected = filtered.filter { it !in connected }
 
                 state.managed.defaultModelRef?.let { defaultRef ->
+                    val parts = defaultRef.split("/", limit = 2)
+                    val pId = parts.firstOrNull().orEmpty()
+                    val matchedIntegration = state.managed.integrations.firstOrNull { it.id.equals(pId, ignoreCase = true) }
+                    val providerDisplay = ServerBrand.displayProviderName(pId, matchedIntegration?.name ?: pId)
+                    val modelDisplay = displayModelName(defaultRef, state.managed.models) ?: providerDisplay
                     settingsSection(
                         key = "default-model-summary",
                         header = defaultModelHeader,
                     ) {
-                        val parts = defaultRef.split("/", limit = 2)
-                        val pId = parts.firstOrNull().orEmpty()
-                        val modelObj = state.managed.models.firstOrNull { it.id == defaultRef }
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            BrandTile(
-                                brand = ServerBrand.integration(pId, pId),
-                                size = 34.dp,
+                        SettingsRowFrame {
+                            ProviderLogoTile(
+                                providerID = pId,
+                                displayName = providerDisplay,
+                                size = 36.dp,
                             )
-                            Column(Modifier.weight(1f)) {
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(
-                                    text = modelObj?.name ?: defaultRef,
-                                    style = OpenCodeTextStyles.callout.copy(fontWeight = FontWeight.SemiBold),
+                                    text = modelDisplay,
+                                    style = SettingsText.title,
                                     color = OpenCodeTheme.colors.text,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
-                                Text(
-                                    text = "${ServerBrand.displayProviderName(pId, pId)} · $defaultRef",
-                                    style = OpenCodeTextStyles.caption1.copy(fontFamily = OpenCodeFonts.monospace),
-                                    color = OpenCodeTheme.colors.secondaryText,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
+                                ConfigStatusBadge(
+                                    text = "$providerDisplay · ${stringResource(R.string.settings_agents_status_active)}",
+                                    color = SettingsTint.Green.color(),
                                 )
                             }
                         }
@@ -234,7 +251,6 @@ fun ProvidersSettingsView(store: SettingsStore) {
                     settingsSection(
                         key = "providers-available",
                         header = availableHeader,
-                        footer = syncedFooter?.let { footerText(it) },
                     ) {
                         disconnected.forEachIndexed { index, integration ->
                             if (index > 0) SettingsDivider(inset = true)
@@ -248,6 +264,14 @@ fun ProvidersSettingsView(store: SettingsStore) {
                             )
                         }
                     }
+                } else if (filtered.isEmpty()) {
+                    item(key = "providers-empty") {
+                        OpenCodeContentUnavailable(
+                            symbol = SFSymbol.Magnifyingglass,
+                            title = stringResource(R.string.settings_providers_search_empty),
+                            modifier = Modifier.fillMaxWidth().padding(top = 36.dp),
+                        )
+                    }
                 }
             }
         }
@@ -255,8 +279,18 @@ fun ProvidersSettingsView(store: SettingsStore) {
 
     val state = stateOrNull ?: return
     if (addPickerOpen) {
+        val sortedForPicker = remember(state.managed.integrations) {
+            state.managed.integrations
+                .filter { it.supportsKey }
+                .sortedWith(
+                    compareBy<OpenCodeIntegrationInfo>(
+                        { FEATURED_RANK[it.id.lowercase()] ?: Int.MAX_VALUE },
+                        { ServerBrand.displayProviderName(it.id, it.name).lowercase() },
+                    ),
+                )
+        }
         ProviderQuickAddPopup(
-            integrations = state.managed.integrations.filter { it.supportsKey },
+            integrations = sortedForPicker,
             onSelect = { integration ->
                 addPickerOpen = false
                 send(ServerConfigFeature.Action.ProviderConnectTapped(integration))
@@ -286,35 +320,33 @@ private fun ProviderCardRow(
 ) {
     val colors = OpenCodeTheme.colors
     val displayName = ServerBrand.displayProviderName(integration.id, integration.name)
-    val brand = ServerBrand.integration(integration.id, displayName)
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable {
-                    if (isConnected) {
-                        send(ServerConfigFeature.Action.ProviderExpandToggled(integration.id))
-                    } else if (integration.supportsKey) {
-                        send(ServerConfigFeature.Action.ProviderConnectTapped(integration))
-                    }
+        SettingsRowFrame(
+            onClick = {
+                if (isConnected) {
+                    send(ServerConfigFeature.Action.ProviderExpandToggled(integration.id))
+                } else if (integration.supportsKey) {
+                    send(ServerConfigFeature.Action.ProviderConnectTapped(integration))
                 }
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            },
         ) {
-            BrandTile(brand = brand, size = 38.dp, muted = !isConnected)
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            ProviderLogoTile(
+                providerID = integration.id,
+                displayName = displayName,
+                size = 36.dp,
+            )
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = displayName,
-                    style = OpenCodeTextStyles.callout.copy(fontWeight = FontWeight.SemiBold),
+                    style = SettingsText.title,
                     color = colors.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     ConfigStatusBadge(
                         text = if (isConnected) {
@@ -327,8 +359,8 @@ private fun ProviderCardRow(
                     if (isConnected && models.isNotEmpty()) {
                         Text(
                             text = stringResource(R.string.settings_providers_models_count, models.size),
-                            style = OpenCodeTextStyles.caption1,
-                            color = colors.secondaryText,
+                            style = SettingsText.summary,
+                            color = colors.tertiaryText,
                         )
                     }
                 }
@@ -348,11 +380,11 @@ private fun ProviderCardRow(
             }
         }
 
-        AnimatedVisibility(visible = isConnected && expanded) {
+        ConfigExpandableContent(visible = isConnected && expanded) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 66.dp, end = 16.dp, bottom = 14.dp),
+                    .padding(start = 68.dp, end = 16.dp, bottom = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 FlowRow(
@@ -381,13 +413,13 @@ private fun ProviderCardRow(
                 if (models.isEmpty()) {
                     Text(
                         text = stringResource(R.string.settings_providers_no_models_yet),
-                        style = OpenCodeTextStyles.caption1,
+                        style = SettingsText.summary,
                         color = colors.secondaryText,
                     )
                 } else {
                     Text(
                         text = stringResource(R.string.settings_providers_available_models_label),
-                        style = OpenCodeTextStyles.caption1.copy(fontWeight = FontWeight.SemiBold),
+                        style = SettingsText.summary.copy(fontWeight = FontWeight.Medium),
                         color = colors.text,
                     )
                     models.forEach { model ->
@@ -418,7 +450,7 @@ private fun ProviderModelSelectRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (isDefault) SettingsTint.Green.color().copy(alpha = 0.12f) else OpenCodeSurfaces.neutralFill)
+            .background(if (isDefault) SettingsTint.Green.color().copy(alpha = 0.1f) else colors.inlineCodeFill)
             .openCodeHairline(shape)
             .clickable(onClick = onSelectDefault)
             .padding(horizontal = 12.dp, vertical = 9.dp),
@@ -428,25 +460,27 @@ private fun ProviderModelSelectRow(
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = model.name,
-                style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
+                style = SettingsText.title,
                 color = colors.text,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             val metaParts = buildList {
-                add(model.modelID)
                 model.contextLimit?.let { limit ->
-                    add(if (limit >= 1_000_000) "${limit / 1_000_000}M ctx" else "${limit / 1000}K ctx")
+                    add(if (limit >= 1_000_000) "${limit / 1_000_000}M context" else "${limit / 1000}K context")
                 }
                 if ("image" in model.inputs) add("Vision")
+                if (isDefault) add(stringResource(R.string.settings_providers_default_badge))
             }
-            Text(
-                text = metaParts.joinToString(" · "),
-                style = OpenCodeTextStyles.caption1.copy(fontFamily = OpenCodeFonts.monospace),
-                color = colors.secondaryText,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            if (metaParts.isNotEmpty()) {
+                Text(
+                    text = metaParts.joinToString(" · "),
+                    style = SettingsText.summary,
+                    color = colors.secondaryText,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
         if (isDefault) {
             OpenCodeIcon(
@@ -458,7 +492,7 @@ private fun ProviderModelSelectRow(
         } else {
             Text(
                 text = stringResource(R.string.settings_providers_set_default),
-                style = OpenCodeTextStyles.caption1.copy(fontWeight = FontWeight.SemiBold),
+                style = SettingsText.summary.copy(fontWeight = FontWeight.Medium),
                 color = colors.secondaryText,
             )
         }
@@ -472,7 +506,6 @@ private fun ProviderConnectPopup(
     send: (ServerConfigFeature.Action) -> Unit,
 ) {
     val displayName = ServerBrand.displayProviderName(connect.integration.id, connect.integration.name)
-    val brand = ServerBrand.integration(connect.integration.id, displayName)
     var showKey by remember { mutableStateOf(false) }
 
     ConfigAnimatedPopup(
@@ -484,11 +517,15 @@ private fun ProviderConnectPopup(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            BrandTile(brand = brand, size = 48.dp)
-            Column(modifier = Modifier.weight(1f)) {
+            ProviderLogoTile(
+                providerID = connect.integration.id,
+                displayName = displayName,
+                size = 44.dp,
+            )
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = displayName,
-                    style = OpenCodeTextStyles.headline.copy(fontWeight = FontWeight.SemiBold),
+                    style = SettingsText.title,
                     color = OpenCodeTheme.colors.text,
                 )
                 Text(
@@ -497,7 +534,7 @@ private fun ProviderConnectPopup(
                     } else {
                         stringResource(R.string.settings_providers_enter_key_hint, displayName)
                     },
-                    style = OpenCodeTextStyles.footnote,
+                    style = SettingsText.summary,
                     color = if (connect.completed) SettingsTint.Green.color() else OpenCodeTheme.colors.secondaryText,
                 )
             }
@@ -526,7 +563,7 @@ private fun ProviderConnectPopup(
         if (connect.completed && connect.connectedModels.isNotEmpty()) {
             Text(
                 text = stringResource(R.string.settings_providers_available_models_label),
-                style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.SemiBold),
+                style = SettingsText.summary.copy(fontWeight = FontWeight.Medium),
                 color = OpenCodeTheme.colors.text,
             )
             connect.connectedModels.take(12).forEach { model ->
@@ -563,7 +600,7 @@ private fun ProviderConnectPopup(
                         CircularProgressIndicator(
                             modifier = Modifier.size(18.dp),
                             strokeWidth = 2.dp,
-                            color = androidx.compose.ui.graphics.Color.White,
+                            color = Color.White,
                         )
                     } else {
                         Text(
@@ -601,24 +638,22 @@ private fun ProviderQuickAddPopup(
         title = stringResource(R.string.settings_providers_add),
         onDismiss = onDismiss,
     ) {
-        OpenCodeTextField(
+        OpenCodeSearchField(
             value = query,
             onValueChange = { query = it },
             placeholder = stringResource(R.string.settings_providers_search_placeholder),
-            leadingIcon = { OpenCodeIcon(SFSymbol.Magnifyingglass, contentDescription = null, size = 18.dp) },
-            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
         )
         if (filtered.isEmpty()) {
             Text(
                 text = stringResource(R.string.settings_providers_search_empty),
-                style = OpenCodeTextStyles.footnote,
+                style = SettingsText.summary,
                 color = OpenCodeTheme.colors.secondaryText,
                 modifier = Modifier.padding(vertical = 12.dp),
             )
         } else {
             filtered.take(40).forEach { integration ->
                 val displayName = ServerBrand.displayProviderName(integration.id, integration.name)
-                val brand = ServerBrand.integration(integration.id, displayName)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -628,10 +663,14 @@ private fun ProviderQuickAddPopup(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    BrandTile(brand = brand, size = 34.dp)
+                    ProviderLogoTile(
+                        providerID = integration.id,
+                        displayName = displayName,
+                        size = 34.dp,
+                    )
                     Text(
                         text = displayName,
-                        style = OpenCodeTextStyles.callout.copy(fontWeight = FontWeight.Medium),
+                        style = SettingsText.title,
                         color = OpenCodeTheme.colors.text,
                         modifier = Modifier.weight(1f),
                         maxLines = 1,

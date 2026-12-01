@@ -4,6 +4,9 @@ import ai.opencode.core.motion.AmbientTimeline
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.BrandAssets
+import ai.opencode.core.ui.BrandLogoImage
+import ai.opencode.core.ui.BrandLogos
+import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.TemplateAssetImage
 import ai.opencode.feature.settings.SettingsTint
@@ -109,7 +112,10 @@ data class ServerBrand(
         fun displayProviderName(id: String, rawName: String): String = when (id.lowercase()) {
             "opencode" -> "Redcode"
             "opencode-go" -> "Redcode Go"
-            else -> rawName.ifBlank { id }
+            else -> rawName.ifBlank {
+                id.split('-', '_', '/').filter { it.isNotBlank() }
+                    .joinToString(" ") { part -> part.replaceFirstChar { it.uppercase() } }
+            }
         }
 
         fun integration(id: String, name: String, assetExists: (String) -> Boolean = bundledAssets): ServerBrand {
@@ -215,6 +221,51 @@ fun BrandTile(
                 softWrap = false,
             )
         }
+    }
+}
+
+/**
+ * Official provider logo tile for Redcode Settings: renders authentic full-color or
+ * theme-adaptive monochrome SVG logos inside a hairline-bordered card badge with clean fallback.
+ */
+@Composable
+fun ProviderLogoTile(
+    providerID: String,
+    displayName: String,
+    modifier: Modifier = Modifier,
+    canonical: String? = null,
+    size: Dp = 36.dp,
+) {
+    val colors = OpenCodeTheme.colors
+    val spec = BrandLogos.resolve(providerID, canonical)
+    val shape = RoundedCornerShape(OpenCodeRadius.control)
+    val bg = when {
+        spec?.isColor == true -> if (colors.isDark) Color(0xFF1F2127) else Color.White
+        else -> colors.inlineCodeFill
+    }
+    Box(
+        modifier = modifier
+            .size(size)
+            .clearAndSetSemantics {}
+            .background(bg, shape)
+            .border(1.dp, colors.border, shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        BrandLogoImage(
+            spec = spec,
+            modifier = Modifier.size(size * 0.58f),
+            monochromeTint = colors.text,
+            fallback = {
+                Text(
+                    text = ServerBrand.monogram(displayName),
+                    color = colors.secondaryText,
+                    fontSize = (size.value * 0.34f).sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            },
+        )
     }
 }
 

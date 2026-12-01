@@ -1,30 +1,32 @@
 package ai.opencode.feature.settings.serverconfig
 
+import ai.opencode.core.store.collectState
+import ai.opencode.core.store.scope
 import ai.opencode.core.ui.OpenCodeContentUnavailable
-import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
-import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeSwitch
 import ai.opencode.core.ui.OpenCodeTextField
-import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.settings.R
+import ai.opencode.feature.settings.SettingsBadge
 import ai.opencode.feature.settings.SettingsDivider
+import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsPageScaffold
+import ai.opencode.feature.settings.SettingsRowFrame
+import ai.opencode.feature.settings.SettingsSegmentedControl
 import ai.opencode.feature.settings.SettingsStore
+import ai.opencode.feature.settings.SettingsText
 import ai.opencode.feature.settings.SettingsTint
-import ai.opencode.feature.settings.footerText
 import ai.opencode.feature.settings.serverdetails.BrandTile
 import ai.opencode.feature.settings.serverdetails.ServerBrand
 import ai.opencode.feature.settings.settingsSection
 import ai.opencode.server.model.OpenCodeMCPServer
 import ai.opencode.server.model.OpenCodeMcpConfig
+import ai.opencode.server.model.OpenCodeMcpTool
 import ai.opencode.server.model.OpenCodeMcpTransport
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,30 +36,26 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import ai.opencode.core.store.collectState
-import ai.opencode.core.store.scope
 
 @Composable
 fun McpSettingsView(store: SettingsStore) {
-    val configStore = androidx.compose.runtime.remember(store) {
+    val configStore = remember(store) {
         store.scope(
             state = { it.serverConfig },
-            action = { action: ServerConfigFeature.Action -> ai.opencode.feature.settings.SettingsFeature.Action.ServerConfig(action) },
+            action = { action: ServerConfigFeature.Action -> SettingsFeature.Action.ServerConfig(action) },
         )
     }
     val stateOrNull by configStore.collectState()
@@ -72,9 +70,6 @@ fun McpSettingsView(store: SettingsStore) {
     }
 
     val connectedHeader = stringResource(R.string.settings_mcps_connected_header)
-    val syncedFooter = stateOrNull?.managed?.configFilePath?.let { path ->
-        stringResource(R.string.settings_config_synced_with, path)
-    }
 
     SettingsPageScaffold(
         title = stringResource(R.string.settings_mcps_title),
@@ -108,7 +103,7 @@ fun McpSettingsView(store: SettingsStore) {
                 OpenCodeContentUnavailable(
                     symbol = SFSymbol.ExclamationmarkTriangle,
                     title = stringResource(R.string.settings_mcps_load_failed),
-                    description = state.loadError,
+                    description = sanitizeUserError(state.loadError, stringResource(R.string.settings_mcp_status_failed)),
                     action = stringResource(R.string.settings_config_retry),
                     onAction = { send(ServerConfigFeature.Action.RefreshTapped) },
                     modifier = Modifier.fillMaxWidth().padding(top = 36.dp),
@@ -128,7 +123,6 @@ fun McpSettingsView(store: SettingsStore) {
                 settingsSection(
                     key = "mcp-list",
                     header = connectedHeader,
-                    footer = syncedFooter?.let { footerText(it) },
                 ) {
                     state.managed.mcpServers.forEachIndexed { index, entry ->
                         if (index > 0) SettingsDivider(inset = true)
@@ -158,58 +152,55 @@ fun McpSettingsView(store: SettingsStore) {
 private fun McpServerCardRow(
     entry: OpenCodeMcpConfig,
     expanded: Boolean,
-    discoveredTools: List<ai.opencode.server.model.OpenCodeMcpTool>,
+    discoveredTools: List<OpenCodeMcpTool>,
     isDiscoveringTools: Boolean,
     probeError: String?,
     send: (ServerConfigFeature.Action) -> Unit,
 ) {
     val colors = OpenCodeTheme.colors
-    val brand = ServerBrand.mcp(entry.name)
-    val (statusText, statusColor) = when (val st = entry.liveStatus) {
+    val brand = remember(entry.name) { ServerBrand.mcp(entry.name) }
+    val (statusText, statusColor) = when (entry.liveStatus) {
         OpenCodeMCPServer.Status.Connected -> stringResource(R.string.settings_mcp_status_connected) to SettingsTint.Green.color()
         OpenCodeMCPServer.Status.Pending -> stringResource(R.string.settings_mcp_status_pending) to SettingsTint.Orange.color()
         OpenCodeMCPServer.Status.Disabled -> stringResource(R.string.settings_mcp_status_disabled) to colors.secondaryText
         is OpenCodeMCPServer.Status.NeedsAuth -> stringResource(R.string.settings_mcp_status_needs_auth) to SettingsTint.Orange.color()
         is OpenCodeMCPServer.Status.Failed -> stringResource(R.string.settings_mcp_status_failed) to colors.destructive
-        is OpenCodeMCPServer.Status.Unknown -> st.raw to colors.secondaryText
+        is OpenCodeMCPServer.Status.Unknown -> stringResource(R.string.settings_mcp_status_active) to colors.secondaryText
         null -> if (entry.enabled) {
-            stringResource(R.string.settings_mcp_status_configured) to SettingsTint.Blue.color()
+            stringResource(R.string.settings_mcp_status_active) to SettingsTint.Green.color()
         } else {
             stringResource(R.string.settings_mcp_status_disabled) to colors.secondaryText
         }
     }
+    val transportLabel = if (entry.transport == OpenCodeMcpTransport.Remote) {
+        stringResource(R.string.settings_mcp_transport_remote)
+    } else {
+        stringResource(R.string.settings_mcp_transport_local)
+    }
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable { send(ServerConfigFeature.Action.McpExpandToggled(entry.name)) }
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        SettingsRowFrame(
+            onClick = { send(ServerConfigFeature.Action.McpExpandToggled(entry.name)) },
         ) {
-            BrandTile(brand = brand, size = 38.dp, muted = !entry.enabled)
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            BrandTile(brand = brand, size = 36.dp, muted = !entry.enabled)
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = entry.name,
-                    style = OpenCodeTextStyles.callout.copy(fontWeight = FontWeight.SemiBold),
+                    style = SettingsText.title,
                     color = colors.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     ConfigStatusBadge(text = statusText, color = statusColor)
                     Text(
-                        text = if (entry.transport == OpenCodeMcpTransport.Remote) {
-                            stringResource(R.string.settings_mcp_transport_remote)
-                        } else {
-                            stringResource(R.string.settings_mcp_transport_local)
-                        },
-                        style = OpenCodeTextStyles.caption1,
-                        color = colors.secondaryText,
+                        text = transportLabel,
+                        style = SettingsText.summary,
+                        color = colors.tertiaryText,
+                        maxLines = 1,
                     )
                 }
             }
@@ -225,70 +216,43 @@ private fun McpServerCardRow(
             )
         }
 
-        AnimatedVisibility(visible = expanded) {
+        ConfigExpandableContent(visible = expanded) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 66.dp, end = 16.dp, bottom = 14.dp),
+                    .padding(start = 68.dp, end = 16.dp, bottom = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                if (entry.transport == OpenCodeMcpTransport.Local && entry.command.isNotEmpty()) {
-                    Text(
-                        text = entry.command.joinToString(" "),
-                        style = OpenCodeTextStyles.caption1.copy(fontFamily = OpenCodeFonts.monospace),
-                        color = colors.secondaryText,
-                    )
-                } else if (!entry.url.isNullOrBlank()) {
-                    Text(
-                        text = entry.url.orEmpty(),
-                        style = OpenCodeTextStyles.caption1.copy(fontFamily = OpenCodeFonts.monospace),
-                        color = colors.secondaryText,
-                    )
-                }
-                if (entry.environment.isNotEmpty()) {
-                    Text(
-                        text = stringResource(R.string.settings_mcp_env_count, entry.environment.size),
-                        style = OpenCodeTextStyles.caption1,
-                        color = colors.tertiaryText,
-                    )
-                }
-                if (entry.hasStoredSecrets) {
-                    Text(
-                        text = stringResource(R.string.settings_mcp_secrets_secured),
-                        style = OpenCodeTextStyles.caption1,
-                        color = SettingsTint.Green.color(),
-                    )
-                }
-                (entry.liveStatus as? OpenCodeMCPServer.Status.Failed)?.error?.takeIf { it.isNotBlank() }?.let { err ->
-                    Text(
-                        text = err,
-                        style = OpenCodeTextStyles.caption1,
-                        color = colors.destructive,
-                    )
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    SettingsBadge(transportLabel)
+                    if (entry.hasStoredSecrets) {
+                        SettingsBadge(stringResource(R.string.settings_mcp_secrets_secured))
+                    }
+                    if (entry.resources.isNotEmpty()) {
+                        SettingsBadge(stringResource(R.string.settings_mcp_resources_count, entry.resources.size))
+                    }
                 }
                 probeError?.let { err ->
-                    Text(text = err, style = OpenCodeTextStyles.caption1, color = colors.destructive)
+                    Text(
+                        text = sanitizeUserError(err, stringResource(R.string.settings_mcp_status_failed)),
+                        style = SettingsText.summary,
+                        color = colors.destructive,
+                    )
                 }
                 if (discoveredTools.isNotEmpty()) {
                     Text(
                         text = stringResource(R.string.settings_mcp_tools_count, discoveredTools.size),
-                        style = OpenCodeTextStyles.caption1.copy(fontWeight = FontWeight.SemiBold),
+                        style = SettingsText.summary.copy(fontWeight = FontWeight.Medium),
                         color = colors.text,
                     )
-                    discoveredTools.take(8).forEach { tool ->
-                        Text(
-                            text = "• ${tool.name}",
-                            style = OpenCodeTextStyles.caption1.copy(fontFamily = OpenCodeFonts.monospace),
-                            color = colors.secondaryText,
-                        )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        discoveredTools.take(8).forEach { tool ->
+                            SettingsBadge(tool.name)
+                        }
                     }
-                }
-                if (entry.resources.isNotEmpty()) {
-                    Text(
-                        text = stringResource(R.string.settings_mcp_resources_count, entry.resources.size),
-                        style = OpenCodeTextStyles.caption1.copy(fontWeight = FontWeight.SemiBold),
-                        color = colors.text,
-                    )
                 }
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -329,6 +293,9 @@ private fun McpEditorPopup(
     editor: ServerConfigFeature.McpEditorState,
     send: (ServerConfigFeature.Action) -> Unit,
 ) {
+    val localLabel = stringResource(R.string.settings_mcp_transport_local)
+    val remoteLabel = stringResource(R.string.settings_mcp_transport_remote)
+
     ConfigAnimatedPopup(
         title = if (editor.isEdit) stringResource(R.string.settings_mcp_edit_title) else stringResource(R.string.settings_mcp_add_title),
         onDismiss = { send(ServerConfigFeature.Action.McpEditorDismissed) },
@@ -345,21 +312,15 @@ private fun McpEditorPopup(
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 text = stringResource(R.string.settings_mcp_field_transport),
-                style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
+                style = SettingsText.summary.copy(fontWeight = FontWeight.Medium),
                 color = OpenCodeTheme.colors.secondaryText,
             )
-            ConfigSegmentedRow(
+            SettingsSegmentedControl(
                 options = listOf(OpenCodeMcpTransport.Local, OpenCodeMcpTransport.Remote),
                 selected = editor.transport,
-                onSelected = { t ->
+                title = { if (it == OpenCodeMcpTransport.Local) localLabel else remoteLabel },
+                onSelect = { t ->
                     if (!editor.isSaving) send(ServerConfigFeature.Action.McpEditorChanged(editor.copy(transport = t)))
-                },
-                labelFor = { t ->
-                    if (t == OpenCodeMcpTransport.Local) {
-                        stringResource(R.string.settings_mcp_transport_local)
-                    } else {
-                        stringResource(R.string.settings_mcp_transport_remote)
-                    }
                 },
             )
         }
@@ -377,7 +338,7 @@ private fun McpEditorPopup(
                 value = editor.args,
                 onValueChange = { send(ServerConfigFeature.Action.McpEditorChanged(editor.copy(args = it))) },
                 label = stringResource(R.string.settings_mcp_field_args),
-                placeholder = "-y @modelcontextprotocol/server-filesystem /root",
+                placeholder = "-y @modelcontextprotocol/server-github",
                 enabled = !editor.isSaving,
                 singleLine = false,
                 maxLines = 3,
@@ -386,14 +347,14 @@ private fun McpEditorPopup(
                 value = editor.cwd,
                 onValueChange = { send(ServerConfigFeature.Action.McpEditorChanged(editor.copy(cwd = it))) },
                 label = stringResource(R.string.settings_mcp_field_cwd),
-                placeholder = "/root",
+                placeholder = "Optional",
                 enabled = !editor.isSaving,
                 singleLine = true,
             )
             KeyValueListEditor(
                 title = stringResource(R.string.settings_mcp_field_env),
                 keyPlaceholder = "API_KEY",
-                valuePlaceholder = "value",
+                valuePlaceholder = "Value",
                 addLabel = stringResource(R.string.settings_mcp_add_var),
                 items = editor.environment,
                 maskValues = true,
@@ -406,14 +367,14 @@ private fun McpEditorPopup(
                 value = editor.url,
                 onValueChange = { send(ServerConfigFeature.Action.McpEditorChanged(editor.copy(url = it))) },
                 label = stringResource(R.string.settings_mcp_field_url),
-                placeholder = "https://mcp.example.com/mcp",
+                placeholder = "https://mcp.example.com",
                 enabled = !editor.isSaving,
                 singleLine = true,
             )
             KeyValueListEditor(
                 title = stringResource(R.string.settings_mcp_field_auth_headers),
                 keyPlaceholder = "Authorization",
-                valuePlaceholder = "Bearer ...",
+                valuePlaceholder = "Bearer token",
                 addLabel = stringResource(R.string.settings_mcp_add_header),
                 items = editor.headers,
                 maskValues = true,

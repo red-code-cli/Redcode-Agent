@@ -3,7 +3,6 @@ package ai.opencode.feature.settings.serverconfig
 import ai.opencode.core.store.collectState
 import ai.opencode.core.store.scope
 import ai.opencode.core.ui.OpenCodeContentUnavailable
-import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
@@ -13,24 +12,28 @@ import ai.opencode.core.ui.OpenCodeSwitch
 import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
-import ai.opencode.core.ui.ProviderIcon
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeHairline
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.feature.settings.R
+import ai.opencode.feature.settings.SettingsBadge
 import ai.opencode.feature.settings.SettingsDivider
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsPageScaffold
+import ai.opencode.feature.settings.SettingsRowFrame
+import ai.opencode.feature.settings.SettingsSegmentedControl
 import ai.opencode.feature.settings.SettingsStore
+import ai.opencode.feature.settings.SettingsText
 import ai.opencode.feature.settings.SettingsTint
-import ai.opencode.feature.settings.footerText
+import ai.opencode.feature.settings.serverdetails.ProviderLogoTile
+import ai.opencode.feature.settings.serverdetails.ServerBrand
 import ai.opencode.feature.settings.settingsSection
 import ai.opencode.server.model.OpenCodeAgentConfig
 import ai.opencode.server.model.OpenCodeAgentMode
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodePermissionEffect
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,6 +50,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -85,9 +89,6 @@ fun AgentsSettingsView(store: SettingsStore) {
 
     val primaryHeader = stringResource(R.string.settings_agents_primary_header)
     val subagentsHeader = stringResource(R.string.settings_agents_subagents_header)
-    val syncedFooter = stateOrNull?.managed?.configFilePath?.let { path ->
-        stringResource(R.string.settings_config_synced_with, path)
-    }
 
     SettingsPageScaffold(
         title = stringResource(R.string.settings_agents_title),
@@ -121,7 +122,7 @@ fun AgentsSettingsView(store: SettingsStore) {
                 OpenCodeContentUnavailable(
                     symbol = SFSymbol.ExclamationmarkTriangle,
                     title = stringResource(R.string.settings_agents_load_failed),
-                    description = state.loadError,
+                    description = sanitizeUserError(state.loadError, stringResource(R.string.settings_agents_load_failed)),
                     action = stringResource(R.string.settings_config_retry),
                     onAction = { send(ServerConfigFeature.Action.RefreshTapped) },
                     modifier = Modifier.fillMaxWidth().padding(top = 36.dp),
@@ -150,7 +151,6 @@ fun AgentsSettingsView(store: SettingsStore) {
                     settingsSection(
                         key = "agents-subagents",
                         header = subagentsHeader,
-                        footer = syncedFooter?.let { footerText(it) },
                     ) {
                         subagents.forEachIndexed { index, agent ->
                             if (index > 0) SettingsDivider(inset = true)
@@ -188,83 +188,62 @@ private fun AgentCardRow(
     send: (ServerConfigFeature.Action) -> Unit,
 ) {
     val colors = OpenCodeTheme.colors
-    val modelLabel = remember(agent.model, models) {
-        val raw = agent.model
-        if (raw.isNullOrBlank()) null
-        else models.firstOrNull { it.id == raw }?.name ?: raw
+    val modelLabel = remember(agent.model, models) { displayModelName(agent.model, models) }
+    val statusText = if (agent.enabled) {
+        stringResource(R.string.settings_agents_status_active)
+    } else {
+        stringResource(R.string.settings_mcp_status_disabled)
     }
+    val statusColor = if (agent.enabled) SettingsTint.Green.color() else colors.secondaryText
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable { send(ServerConfigFeature.Action.AgentExpandToggled(agent.id)) }
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        SettingsRowFrame(
+            onClick = { send(ServerConfigFeature.Action.AgentExpandToggled(agent.id)) },
         ) {
             Box(
                 modifier = Modifier
                     .size(36.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(
-                        if (agent.mode == OpenCodeAgentMode.Primary) {
-                            SettingsTint.Purple.color().copy(alpha = 0.16f)
-                        } else {
-                            SettingsTint.Teal.color().copy(alpha = 0.16f)
-                        },
-                    ),
+                    .background(colors.inlineCodeFill, RoundedCornerShape(OpenCodeRadius.control))
+                    .border(1.dp, colors.border, RoundedCornerShape(OpenCodeRadius.control)),
                 contentAlignment = Alignment.Center,
             ) {
                 OpenCodeIcon(
                     symbol = if (agent.mode == OpenCodeAgentMode.Primary) SFSymbol.Sparkles else SFSymbol.Person2,
                     contentDescription = null,
                     size = 18.dp,
-                    tint = if (agent.mode == OpenCodeAgentMode.Primary) SettingsTint.Purple.color() else SettingsTint.Teal.color(),
+                    tint = if (agent.isDefault) MaterialTheme.colorScheme.primary else colors.secondaryText,
                 )
             }
 
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Text(
                         text = agent.name,
-                        style = OpenCodeTextStyles.callout.copy(fontWeight = FontWeight.SemiBold),
+                        style = SettingsText.title,
                         color = colors.text,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     if (agent.isDefault) {
-                        ConfigStatusBadge(
-                            text = stringResource(R.string.settings_agents_default_badge),
-                            color = SettingsTint.Green.color(),
-                        )
-                    }
-                    if (!agent.enabled) {
-                        ConfigStatusBadge(
-                            text = stringResource(R.string.settings_mcp_status_disabled),
-                            color = colors.secondaryText,
-                        )
+                        SettingsBadge(stringResource(R.string.settings_agents_default_badge))
                     }
                 }
-                if (agent.description.isNotBlank()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    ConfigStatusBadge(text = statusText, color = statusColor)
                     Text(
-                        text = agent.description,
-                        style = OpenCodeTextStyles.footnote,
-                        color = colors.secondaryText,
-                        maxLines = if (expanded) 4 else 1,
+                        text = modelLabel ?: stringResource(R.string.settings_agents_inherits_default_model),
+                        style = SettingsText.summary,
+                        color = colors.tertiaryText,
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                Text(
-                    text = modelLabel ?: stringResource(R.string.settings_agents_inherits_default_model),
-                    style = OpenCodeTextStyles.caption1.copy(fontFamily = OpenCodeFonts.monospace),
-                    color = colors.tertiaryText,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
             }
 
             OpenCodeSwitch(
@@ -279,27 +258,30 @@ private fun AgentCardRow(
             )
         }
 
-        AnimatedVisibility(visible = expanded) {
+        ConfigExpandableContent(visible = expanded) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 64.dp, end = 16.dp, bottom = 14.dp),
+                    .padding(start = 68.dp, end = 16.dp, bottom = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ConfigStatusBadge(
-                        text = if (agent.mode == OpenCodeAgentMode.Primary) {
+                if (agent.description.isNotBlank()) {
+                    Text(
+                        text = agent.description,
+                        style = SettingsText.summary,
+                        color = colors.secondaryText,
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    SettingsBadge(
+                        if (agent.mode == OpenCodeAgentMode.Primary) {
                             stringResource(R.string.settings_agents_mode_primary)
                         } else {
                             stringResource(R.string.settings_agents_mode_subagent)
                         },
-                        color = if (agent.mode == OpenCodeAgentMode.Primary) SettingsTint.Purple.color() else SettingsTint.Teal.color(),
                     )
                     agent.temperature?.let { temp ->
-                        ConfigStatusBadge(
-                            text = "Temp ${"%.2f".format(temp).trimEnd('0').trimEnd('.')}",
-                            color = colors.secondaryText,
-                        )
+                        SettingsBadge("Temp ${"%.2f".format(temp).trimEnd('0').trimEnd('.')}")
                     }
                 }
                 FlowRow(
@@ -348,6 +330,12 @@ private fun AgentEditorPopup(
         models.firstOrNull { it.id == editor.modelRef || it.modelID == editor.modelRef }
     }
     val supportsTemp = selectedModel?.supportsTemperature ?: true
+    val primaryLabel = stringResource(R.string.settings_agents_mode_primary)
+    val subagentLabel = stringResource(R.string.settings_agents_mode_subagent)
+    val selectedDisplayName = selectedModel?.name
+        ?: displayModelName(editor.modelRef.takeIf { it.isNotBlank() }, models)
+        ?: displayModelName(defaultModelRef, models)?.let { "$it (${stringResource(R.string.settings_agents_default_badge)})" }
+        ?: stringResource(R.string.settings_agents_inherits_default_model)
 
     ConfigAnimatedPopup(
         title = if (editor.originalId != null) {
@@ -379,13 +367,14 @@ private fun AgentEditorPopup(
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 text = stringResource(R.string.settings_agents_field_mode),
-                style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
+                style = SettingsText.summary.copy(fontWeight = FontWeight.Medium),
                 color = colors.secondaryText,
             )
-            ConfigSegmentedRow(
+            SettingsSegmentedControl(
                 options = listOf(OpenCodeAgentMode.Primary, OpenCodeAgentMode.Subagent),
                 selected = editor.mode,
-                onSelected = { mode ->
+                title = { if (it == OpenCodeAgentMode.Primary) primaryLabel else subagentLabel },
+                onSelect = { mode ->
                     if (!editor.isSaving) {
                         send(
                             ServerConfigFeature.Action.AgentEditorChanged(
@@ -397,20 +386,13 @@ private fun AgentEditorPopup(
                         )
                     }
                 },
-                labelFor = { m ->
-                    if (m == OpenCodeAgentMode.Primary) {
-                        stringResource(R.string.settings_agents_mode_primary)
-                    } else {
-                        stringResource(R.string.settings_agents_mode_subagent)
-                    }
-                },
             )
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 text = stringResource(R.string.settings_agents_field_model),
-                style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
+                style = SettingsText.summary.copy(fontWeight = FontWeight.Medium),
                 color = colors.secondaryText,
             )
             Box {
@@ -425,22 +407,18 @@ private fun AgentEditorPopup(
                         .clickable(enabled = !editor.isSaving) { modelDropdownOpen = true }
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     if (selectedModel != null) {
-                        ProviderIcon(
+                        ProviderLogoTile(
                             providerID = selectedModel.providerID,
+                            displayName = ServerBrand.displayProviderName(selectedModel.providerID, selectedModel.providerID),
                             canonical = selectedModel.canonicalProviderID,
-                            modifier = Modifier.size(18.dp),
+                            size = 24.dp,
                         )
                     }
                     Text(
-                        text = selectedModel?.name
-                            ?: editor.modelRef.ifBlank {
-                                defaultModelRef?.let {
-                                    stringResource(R.string.settings_agents_default_model_value, it)
-                                } ?: stringResource(R.string.settings_agents_inherits_default_model)
-                            },
+                        text = selectedDisplayName,
                         style = OpenCodeTextStyles.callout,
                         color = colors.text,
                         modifier = Modifier.weight(1f),
@@ -462,19 +440,21 @@ private fun AgentEditorPopup(
                         },
                     )
                     models.forEach { model ->
+                        val providerDisplay = ServerBrand.displayProviderName(model.providerID, model.providerID)
                         DropdownMenuItem(
                             text = {
                                 Text(
-                                    text = "${model.name} (${model.providerID})",
+                                    text = "${model.name} · $providerDisplay",
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
                             },
                             leadingIcon = {
-                                ProviderIcon(
+                                ProviderLogoTile(
                                     providerID = model.providerID,
+                                    displayName = providerDisplay,
                                     canonical = model.canonicalProviderID,
-                                    modifier = Modifier.size(16.dp),
+                                    size = 22.dp,
                                 )
                             },
                             onClick = {
@@ -498,7 +478,6 @@ private fun AgentEditorPopup(
             maxLines = 6,
         )
 
-        // Show Temperature only when the chosen model supports temperature.
         if (supportsTemp) {
             OpenCodeTextField(
                 value = editor.temperatureText,
@@ -514,7 +493,7 @@ private fun AgentEditorPopup(
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = stringResource(R.string.settings_agents_field_permissions),
-                style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
+                style = SettingsText.summary.copy(fontWeight = FontWeight.Medium),
                 color = colors.secondaryText,
             )
             FlowRow(
@@ -569,7 +548,7 @@ private fun AgentEditorPopup(
             ) {
                 Text(
                     text = stringResource(R.string.settings_agents_make_default_toggle),
-                    style = OpenCodeTextStyles.callout,
+                    style = SettingsText.title,
                     color = colors.text,
                     modifier = Modifier.weight(1f),
                 )
