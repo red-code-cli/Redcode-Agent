@@ -8,6 +8,7 @@ import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
+import ai.opencode.core.store.cancellable
 import android.util.Patterns
 import kotlinx.coroutines.delay
 
