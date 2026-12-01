@@ -23,7 +23,7 @@ import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsPageScaffold
 import ai.opencode.feature.settings.SettingsStore
 import ai.opencode.feature.settings.SettingsTint
-import ai.opencode.feature.settings.color
+import ai.opencode.feature.settings.footerText
 import ai.opencode.feature.settings.settingsSection
 import ai.opencode.server.model.OpenCodeAgentConfig
 import ai.opencode.server.model.OpenCodeAgentMode
@@ -83,6 +83,12 @@ fun AgentsSettingsView(store: SettingsStore) {
         onDispose { send(ServerConfigFeature.Action.Disappeared) }
     }
 
+    val primaryHeader = stringResource(R.string.settings_agents_primary_header)
+    val subagentsHeader = stringResource(R.string.settings_agents_subagents_header)
+    val syncedFooter = stateOrNull?.managed?.configFilePath?.let { path ->
+        stringResource(R.string.settings_config_synced_with, path)
+    }
+
     SettingsPageScaffold(
         title = stringResource(R.string.settings_agents_title),
         store = store,
@@ -127,7 +133,7 @@ fun AgentsSettingsView(store: SettingsStore) {
                 if (primary.isNotEmpty()) {
                     settingsSection(
                         key = "agents-primary",
-                        header = stringResource(R.string.settings_agents_primary_header),
+                        header = primaryHeader,
                     ) {
                         primary.forEachIndexed { index, agent ->
                             if (index > 0) SettingsDivider(inset = true)
@@ -143,10 +149,8 @@ fun AgentsSettingsView(store: SettingsStore) {
                 if (subagents.isNotEmpty()) {
                     settingsSection(
                         key = "agents-subagents",
-                        header = stringResource(R.string.settings_agents_subagents_header),
-                        footer = state.managed.configFilePath?.let { path ->
-                            stringResource(R.string.settings_config_synced_with, path)
-                        },
+                        header = subagentsHeader,
+                        footer = syncedFooter?.let { footerText(it) },
                     ) {
                         subagents.forEachIndexed { index, agent ->
                             if (index > 0) SettingsDivider(inset = true)

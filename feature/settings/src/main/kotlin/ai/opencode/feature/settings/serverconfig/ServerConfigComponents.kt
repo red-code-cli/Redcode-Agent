@@ -22,7 +22,6 @@ import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsStore
 import ai.opencode.feature.settings.SettingsTint
-import ai.opencode.feature.settings.color
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.fadeIn
@@ -225,12 +224,12 @@ internal fun ConfigAnimatedPopup(
         AnimatedVisibility(
             visibleState = visibleState,
             enter = if (reduceMotion) {
-                fadeIn(MotionRole.Panel.animation(MotionPhase.Enter, true))
+                fadeIn(MotionRole.PanelOpen.animation(MotionPhase.Enter, true))
             } else {
-                fadeIn(MotionRole.Panel.animation(MotionPhase.Enter, false)) +
-                    scaleIn(initialScale = 0.94f, animationSpec = MotionRole.Panel.animation(MotionPhase.Enter, false))
+                fadeIn(MotionRole.PanelOpen.animation(MotionPhase.Enter, false)) +
+                    scaleIn(initialScale = 0.94f, animationSpec = MotionRole.PanelOpen.animation(MotionPhase.Enter, false))
             },
-            exit = fadeOut(MotionRole.Panel.animation(MotionPhase.Exit, reduceMotion)),
+            exit = fadeOut(MotionRole.PanelClose.animation(MotionPhase.Exit, reduceMotion)),
         ) {
             Surface(
                 modifier = Modifier

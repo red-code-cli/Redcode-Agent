@@ -22,7 +22,7 @@ import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsPageScaffold
 import ai.opencode.feature.settings.SettingsStore
 import ai.opencode.feature.settings.SettingsTint
-import ai.opencode.feature.settings.color
+import ai.opencode.feature.settings.footerText
 import ai.opencode.feature.settings.serverdetails.BrandTile
 import ai.opencode.feature.settings.serverdetails.ServerBrand
 import ai.opencode.feature.settings.settingsSection
@@ -82,6 +82,13 @@ fun ProvidersSettingsView(store: SettingsStore) {
     }
     DisposableEffect(configStore) {
         onDispose { send(ServerConfigFeature.Action.Disappeared) }
+    }
+
+    val defaultModelHeader = stringResource(R.string.settings_providers_default_model_header)
+    val connectedHeader = stringResource(R.string.settings_providers_connected_header)
+    val availableHeader = stringResource(R.string.settings_providers_available_header)
+    val syncedFooter = stateOrNull?.managed?.configFilePath?.let { path ->
+        stringResource(R.string.settings_config_synced_with, path)
     }
 
     SettingsPageScaffold(
@@ -170,7 +177,7 @@ fun ProvidersSettingsView(store: SettingsStore) {
                 state.managed.defaultModelRef?.let { defaultRef ->
                     settingsSection(
                         key = "default-model-summary",
-                        header = stringResource(R.string.settings_providers_default_model_header),
+                        header = defaultModelHeader,
                     ) {
                         val parts = defaultRef.split("/", limit = 2)
                         val pId = parts.firstOrNull().orEmpty()
@@ -207,7 +214,7 @@ fun ProvidersSettingsView(store: SettingsStore) {
                 if (connected.isNotEmpty()) {
                     settingsSection(
                         key = "providers-connected",
-                        header = stringResource(R.string.settings_providers_connected_header),
+                        header = connectedHeader,
                     ) {
                         connected.forEachIndexed { index, integration ->
                             if (index > 0) SettingsDivider(inset = true)
@@ -226,10 +233,8 @@ fun ProvidersSettingsView(store: SettingsStore) {
                 if (disconnected.isNotEmpty()) {
                     settingsSection(
                         key = "providers-available",
-                        header = stringResource(R.string.settings_providers_available_header),
-                        footer = state.managed.configFilePath?.let { path ->
-                            stringResource(R.string.settings_config_synced_with, path)
-                        },
+                        header = availableHeader,
+                        footer = syncedFooter?.let { footerText(it) },
                     ) {
                         disconnected.forEachIndexed { index, integration ->
                             if (index > 0) SettingsDivider(inset = true)

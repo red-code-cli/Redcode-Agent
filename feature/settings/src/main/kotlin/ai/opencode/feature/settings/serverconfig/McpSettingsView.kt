@@ -16,7 +16,7 @@ import ai.opencode.feature.settings.SettingsDivider
 import ai.opencode.feature.settings.SettingsPageScaffold
 import ai.opencode.feature.settings.SettingsStore
 import ai.opencode.feature.settings.SettingsTint
-import ai.opencode.feature.settings.color
+import ai.opencode.feature.settings.footerText
 import ai.opencode.feature.settings.serverdetails.BrandTile
 import ai.opencode.feature.settings.serverdetails.ServerBrand
 import ai.opencode.feature.settings.settingsSection
@@ -71,6 +71,11 @@ fun McpSettingsView(store: SettingsStore) {
         onDispose { send(ServerConfigFeature.Action.Disappeared) }
     }
 
+    val connectedHeader = stringResource(R.string.settings_mcps_connected_header)
+    val syncedFooter = stateOrNull?.managed?.configFilePath?.let { path ->
+        stringResource(R.string.settings_config_synced_with, path)
+    }
+
     SettingsPageScaffold(
         title = stringResource(R.string.settings_mcps_title),
         store = store,
@@ -122,10 +127,8 @@ fun McpSettingsView(store: SettingsStore) {
             else -> {
                 settingsSection(
                     key = "mcp-list",
-                    header = stringResource(R.string.settings_mcps_connected_header),
-                    footer = state.managed.configFilePath?.let { path ->
-                        stringResource(R.string.settings_config_synced_with, path)
-                    },
+                    header = connectedHeader,
+                    footer = syncedFooter?.let { footerText(it) },
                 ) {
                     state.managed.mcpServers.forEachIndexed { index, entry ->
                         if (index > 0) SettingsDivider(inset = true)
