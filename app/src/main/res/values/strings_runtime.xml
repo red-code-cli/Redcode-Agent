@@ -3,6 +3,6 @@
     <string name="runtime_preparing_title" translatable="false">Preparing Redcode…</string>
     <string name="runtime_preparing_retry" translatable="false">Try again</string>
     <string name="runtime_preparing_error" translatable="false">Could not prepare Redcode. Please try again.</string>
-    <string name="runtime_notification_channel_name" translatable="false">Redcode Local Server</string>
+    <string name="runtime_notification_channel_name" translatable="false">Redcode Server</string>
     <string name="runtime_notification_channel_desc" translatable="false">Keeps Redcode ready in the background</string>
 </resources>

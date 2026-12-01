@@ -13,7 +13,6 @@ import ai.opencode.app.runtime.LocalRuntimeKeys
 import ai.opencode.app.runtime.LocalRuntimePhase
 import ai.opencode.app.runtime.LocalRuntimeState
 import ai.opencode.app.runtime.RuntimeInstallStep
-import ai.opencode.app.runtime.UserDataPaths
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.HomeConnectionFeature
@@ -181,15 +180,10 @@ class LocalRuntimeTests {
         assertTrue(client.isSetupComplete())
         assertFalse(client.needsBundledUpgrade())
 
-        // Create user data across per-uid storage + legacy /root home, then simulate an older runtimeVersion stamp.
-        UserDataPaths.ensureUserDirs(baseDir, "uid-alpha")
-        val userConfig = File(UserDataPaths.openCodeConfigDir(baseDir, "uid-alpha"), "opencode.json").apply {
+        // Create user data in /root home, then simulate an older runtimeVersion stamp.
+        val userConfig = File(baseDir, "ubuntu-rootfs/root/.config/opencode/opencode.json").apply {
             parentFile?.mkdirs()
             writeText("{\"provider\":\"keep\"}")
-        }
-        val workspaceFile = File(UserDataPaths.userWorkspaceDir(baseDir, "uid-alpha"), "main.kt").apply {
-            parentFile?.mkdirs()
-            writeText("fun main() {}")
         }
         val legacyFile = File(baseDir, "ubuntu-rootfs/root/legacy.txt").apply {
             parentFile?.mkdirs()
@@ -224,38 +218,7 @@ class LocalRuntimeTests {
         assertFalse(client.needsBundledUpgrade())
         assertTrue(client.isSetupComplete())
         assertEquals("{\"provider\":\"keep\"}", userConfig.readText())
-        assertEquals("fun main() {}", workspaceFile.readText())
         assertEquals("legacy-keep", legacyFile.readText())
-    }
-
-    @Test
-    fun buildProotCommandIsolatesHomeAndWorkspacePerUser() = runBlocking {
-        val baseDir = tempFolder.newFolder("runtime-per-uid")
-        val shared = AppTestShared()
-        val executed = ArrayList<RuntimeInstallStep>()
-        val client = LiveLocalRuntimeClient(
-            contextProvider = { error("context not required") },
-            storeProvider = { shared.store },
-            runtimeBaseDirOverride = baseDir,
-            nativeLibDirOverride = tempFolder.newFolder("native-libs"),
-        )
-        client.performResumableSetupLocked(recordingExecutor(baseDir, executed))
-
-        client.setActiveUser("userA")
-        val cmdA = client.buildProotCommand(listOf("opencode", "serve"))
-        val expectedHomeA = "${UserDataPaths.userHomeDir(baseDir, "userA").absolutePath}:/root"
-        val expectedWorkspaceA = "${UserDataPaths.userWorkspaceDir(baseDir, "userA").absolutePath}:/workspace"
-        assertTrue(expectedHomeA in cmdA)
-        assertTrue(expectedWorkspaceA in cmdA)
-
-        client.setActiveUser("userB")
-        val cmdB = client.buildProotCommand(listOf("opencode", "serve"))
-        val expectedHomeB = "${UserDataPaths.userHomeDir(baseDir, "userB").absolutePath}:/root"
-        val expectedWorkspaceB = "${UserDataPaths.userWorkspaceDir(baseDir, "userB").absolutePath}:/workspace"
-        assertTrue(expectedHomeB in cmdB)
-        assertTrue(expectedWorkspaceB in cmdB)
-        assertFalse(expectedHomeA in cmdB)
-        assertNotEquals(expectedHomeA, expectedHomeB)
     }
 
     @Test

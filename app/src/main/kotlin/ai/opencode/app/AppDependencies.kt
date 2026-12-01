@@ -1,11 +1,7 @@
 package ai.opencode.app
 
-import ai.opencode.app.auth.FirebaseAuthClient
-import ai.opencode.app.connectors.UniversalConnectorManager
-import ai.opencode.core.auth.AuthClient
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.dependencies.dependency
-import ai.opencode.server.connectors.ConnectorMarketplaceClient
 import ai.opencode.core.diagnostics.DiagnosticsErrorCategory
 import ai.opencode.core.diagnostics.DiagnosticsRecorder
 import ai.opencode.core.diagnostics.LabMarks
@@ -106,11 +102,6 @@ internal object AppDependencies {
                 },
             )
             this[VoiceScreenActivityRegistry] = registry
-            this[AuthClient] = FirebaseAuthClient()
-            this[ConnectorMarketplaceClient] = UniversalConnectorManager()
-        }
-        uploadScope.launch {
-            runCatching { dependency(ConnectorMarketplaceClient).refreshAll(queryRegistry = false) }
         }
         // The call's screen hold goes to whichever activity is in front.
         application.registerActivityLifecycleCallbacks(

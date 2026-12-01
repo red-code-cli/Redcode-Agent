@@ -1,6 +1,5 @@
 package ai.opencode.app
 
-import ai.opencode.app.auth.AuthFeature
 import ai.opencode.app.runtime.LocalRuntimeClient
 import ai.opencode.app.runtime.LocalRuntimePermissionActions
 import ai.opencode.app.runtime.LocalRuntimePhase
@@ -9,8 +8,6 @@ import ai.opencode.app.runtime.RuntimePermissionActions
 import ai.opencode.app.runtime.hasRuntimeStoragePermission
 import ai.opencode.app.runtime.runtimeInitialPermissions
 import ai.opencode.app.update.UpdateClient
-import ai.opencode.core.auth.AuthClient
-import ai.opencode.core.auth.AuthState
 import ai.opencode.feature.system.LeftToRight
 import ai.opencode.feature.system.NotificationDestination
 import ai.opencode.feature.system.SystemAction
@@ -18,7 +15,6 @@ import ai.opencode.feature.system.share.ShareConversation
 import ai.opencode.server.LocalNetworkPermission
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.TranscriptCachePersistence
-import ai.opencode.server.connectors.ConnectorMarketplaceClient
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.diagnostics.PerfFrameSampler
 import ai.opencode.core.diagnostics.PerfTimeline
@@ -138,10 +134,8 @@ class MainActivity : ComponentActivity() {
                         store.send(AppFeature.Action.ForegroundChanged(true))
                         runCatching { dependency(UpdateClient).checkOnAppLaunch() }
                         val runtime = runCatching { dependency(LocalRuntimeClient) }.getOrNull()
-                        val authedUid = runCatching { dependency(ai.opencode.core.auth.AuthClient).currentUid }.getOrNull()
                         if (runtime != null && runtime.isManagedRuntimeEnabled) {
-                            if (authedUid != null && runtime.isSetupComplete()) {
-                                runtime.setActiveUser(authedUid)
+                            if (runtime.isSetupComplete()) {
                                 LocalServerService.startSafely(this)
                             } else if (store.state.localRuntimeMode == AppFeature.State.LocalRuntimeMode.Setup) {
                                 LocalServerService.startInstallAndServe(this)
@@ -152,12 +146,6 @@ class MainActivity : ComponentActivity() {
                     Lifecycle.Event.ON_RESUME -> {
                         runtimeStorageGranted = hasRuntimeStoragePermission(this)
                         runCatching { dependency(UpdateClient).onHostResumed(packageManager.canRequestPackageInstalls()) }
-                        runCatching {
-                            val authClient = dependency(AuthClient)
-                            if (authClient.state.value is AuthState.NeedsEmailVerification) {
-                                lifecycleScope.launch { authClient.reloadAndCheckEmailVerified() }
-                            }
-                        }
                         SceneWindows.resumed(root)
                         store.send(AppFeature.Action.PendingSharesRequested)
                         registerPermissionRequesters()
@@ -368,29 +356,6 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handle(intent: Intent?) {
-        if (intent?.action == Intent.ACTION_VIEW) {
-            val data = intent.data
-            if (data != null && isFirebaseAuthActionUri(data)) {
-                val parsed = extractAuthActionParams(data)
-                if (parsed != null) {
-                    LaunchBloomController.completeColdLaunch()
-                    store.send(AppFeature.Action.Auth(AuthFeature.Action.HandleAuthActionLink(parsed.first, parsed.second)))
-                }
-                return
-            }
-            val isRedcodeOAuth = data != null && (
-                (data.scheme.equals("redcode", ignoreCase = true) && data.host.equals("oauth", ignoreCase = true)) ||
-                    (data.scheme.equals("ai.redcode.mobile", ignoreCase = true) && data.host.equals("oauth", ignoreCase = true)) ||
-                    (data.scheme.orEmpty().startsWith("com.googleusercontent.apps.", ignoreCase = true))
-                )
-            if (isRedcodeOAuth) {
-                val callbackUri = intent.dataString ?: return
-                lifecycleScope.launch {
-                    dependency(ConnectorMarketplaceClient).handleOAuthRedirectUri(callbackUri)
-                }
-                return
-            }
-        }
         val action = route(intent) ?: return
         LaunchBloomController.completeColdLaunch()
         if (action is AppFeature.Action.NotificationOpened) {
@@ -402,29 +367,6 @@ class MainActivity : ComponentActivity() {
             return
         }
         store.send(action)
-    }
-
-    private fun isFirebaseAuthActionUri(uri: Uri): Boolean {
-        val scheme = uri.scheme?.lowercase() ?: return false
-        val host = uri.host?.lowercase() ?: return false
-        val path = uri.path.orEmpty()
-        val matchingHost = host == "redcode-9410e.web.app" || host == "redcode-9410e.firebaseapp.com"
-        return scheme == "https" && matchingHost && path.startsWith("/auth/action")
-    }
-
-    private fun extractAuthActionParams(uri: Uri): Pair<String, String>? {
-        var mode = uri.getQueryParameter("mode")
-        var oobCode = uri.getQueryParameter("oobCode")
-        if (mode.isNullOrBlank() || oobCode.isNullOrBlank()) {
-            val nestedLink = uri.getQueryParameter("link")?.let { runCatching { Uri.parse(it) }.getOrNull() }
-            if (nestedLink != null) {
-                mode = mode ?: nestedLink.getQueryParameter("mode")
-                oobCode = oobCode ?: nestedLink.getQueryParameter("oobCode")
-            }
-        }
-        val cleanMode = mode?.trim()?.takeIf { it.isNotEmpty() } ?: return null
-        val cleanCode = oobCode?.trim()?.takeIf { it.isNotEmpty() } ?: return null
-        return cleanMode to cleanCode
     }
 
     companion object {

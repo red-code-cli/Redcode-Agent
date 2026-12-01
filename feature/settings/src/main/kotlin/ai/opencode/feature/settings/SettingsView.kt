@@ -1,10 +1,6 @@
 package ai.opencode.feature.settings
 
 import ai.opencode.core.R as CoreR
-import ai.opencode.core.auth.AuthClient
-import ai.opencode.core.auth.AuthState
-import ai.opencode.core.dependencies.dependency
-import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.key
 import ai.opencode.core.motion.MotionPhase
@@ -17,13 +13,11 @@ import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.store.scope
-import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeLargeTopBar
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
-import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.rememberOpenCodeLargeTopBarScrollBehavior
 import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
 import ai.opencode.core.ui.AccessibilityFocusRequest
@@ -31,17 +25,14 @@ import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
-import ai.opencode.feature.settings.connectors.ConnectorsPage
 import ai.opencode.feature.settings.onboarding.OnboardingPlaygroundView
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewDetailPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewListPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewSmallerListPage
-import ai.opencode.server.connectors.ConnectorMarketplaceClient
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
@@ -57,7 +48,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -68,10 +58,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -171,8 +158,6 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Developer -> DeveloperSettingsView(store)
         SettingsPage.Playgrounds -> PlaygroundsSettingsView(store)
         SettingsPage.MotionPlayground -> MotionPlaygroundSettingsView(store)
-        SettingsPage.Connectors -> ConnectorsPage(store)
-        SettingsPage.Profile -> ProfileSettingsView(store)
     }
 }
 
@@ -298,47 +283,8 @@ private fun SettingsRootPage(store: SettingsStore) {
         store.send(SettingsFeature.Action.PagePushed(page))
     }
 
-    val connectorState by remember { dependency(ConnectorMarketplaceClient) }.state.collectAsState()
-    val authClient = remember { dependency(AuthClient) }
-    val authState by authClient.state.collectAsState()
-    val authedUser = (authState as? AuthState.Authenticated)?.user
-
     CompositionLocalProvider(LocalSettingsRowIcons provides true) {
         SettingsPageScaffold(title = stringResource(CoreR.string.common_settings), store = store) {
-            if (authedUser != null) {
-                settingsSection(key = "profile") {
-                    SettingsRowFrame(
-                        modifier = returnFocus.on(SettingsPage.Profile),
-                        onClick = { push(SettingsPage.Profile) },
-                    ) {
-                        ProfileAvatar(user = authedUser, size = 42.dp)
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(2.dp),
-                        ) {
-                            Text(
-                                text = authedUser.displayName.ifBlank { stringResource(R.string.profile_member_fallback) },
-                                style = SettingsText.title.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold),
-                                color = OpenCodeTheme.colors.strongText,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = authedUser.email,
-                                style = SettingsText.summary,
-                                color = OpenCodeTheme.colors.secondaryText,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                        OpenCodeIcon(
-                            symbol = SFSymbol.ChevronRight,
-                            contentDescription = null,
-                            tint = OpenCodeTheme.colors.secondaryText,
-                        )
-                    }
-                }
-            }
             item(key = "connection", contentType = "connection") {
                 ConnectionCard(
                     store,
@@ -346,19 +292,6 @@ private fun SettingsRootPage(store: SettingsStore) {
                     onOpen = { returnFocus.opened(SettingsPage.Server) },
                     focusRequest = returnFocus.request(SettingsPage.Server),
                 )
-            }
-            settingsSection(key = "connectors") {
-                val connected = connectorState.connectedCount
-                SettingsRow(
-                    title = stringResource(R.string.connectors_settings_row_title),
-                    symbol = "link",
-                    tint = SettingsTint.Blue,
-                    value = stringResource(R.string.connectors_settings_row_summary),
-                    modifier = returnFocus.on(SettingsPage.Connectors),
-                    badge = if (connected > 0) "$connected" else null,
-                ) {
-                    push(SettingsPage.Connectors)
-                }
             }
             // Preferences: Appearance, Language, Sessions, Models, Voice and Notifications.
             settingsSection(key = "preferences") {

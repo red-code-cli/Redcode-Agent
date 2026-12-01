@@ -2,7 +2,6 @@ import java.util.Properties
 
 plugins {
     id("opencode.android.application")
-    alias(libs.plugins.google.services)
 }
 
 // The languages the app is translated into (docs/translating.md).
@@ -52,9 +51,6 @@ android {
         versionName = providers.environmentVariable("OC_VERSION_NAME").orNull
             ?: ("0.2.0" + (providers.environmentVariable("OC_VERSION_SUFFIX").orNull?.let { "-$it" } ?: ""))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        manifestPlaceholders["appAuthRedirectScheme"] = "ai.redcode.mobile"
-        manifestPlaceholders["googleOAuthRedirectScheme"] =
-            providers.gradleProperty("googleOAuthRedirectScheme").orNull ?: "com.googleusercontent.apps.redcode-placeholder"
     }
 
     // Play Store AAB uses install-time Play Asset Delivery (:runtime-asset-pack);
@@ -137,14 +133,6 @@ dependencies {
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.work.runtime)
-    implementation(libs.androidx.browser)
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.auth)
-    implementation(libs.firebase.firestore)
-    implementation(libs.androidx.credentials)
-    implementation(libs.androidx.credentials.play.services)
-    implementation(libs.googleid)
-    implementation(libs.appauth)
     implementation(libs.play.asset.delivery)
     debugImplementation(libs.compose.ui.tooling)
     // TestIsolationGuard, WireFixture and the network block (see AGENTS.md "Tests").

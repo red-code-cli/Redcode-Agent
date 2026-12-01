@@ -223,27 +223,4 @@
     <string name="settings_pairing_point_camera">Point your camera at the QR code</string>
     <string name="settings_pairing_paste_link">Paste Pairing Link</string>
     <string name="settings_pairing_computer_hint">On your computer, open Redcode’s Settings → Pairing, or run %1$s in a terminal.</string>
-
-    <!-- Account & Profile -->
-    <string name="settings_account_section" translatable="false">Profile</string>
-    <string name="settings_account_logout" translatable="false">Log out</string>
-    <string name="settings_account_logout_confirm_title" translatable="false">Log out of Redcode?</string>
-    <string name="settings_account_logout_confirm_message" translatable="false">You can log back in any time with your email or Google account.</string>
-    <string name="settings_account_delete" translatable="false">Delete account</string>
-    <string name="settings_account_delete_confirm_title" translatable="false">Delete account?</string>
-    <string name="settings_account_delete_confirm_message" translatable="false">This permanently deletes your account and data. This cannot be undone.</string>
-    <string name="settings_account_delete_error" translatable="false">Could not delete account. Please try again.</string>
-    <string name="profile_title" translatable="false">Profile</string>
-    <string name="profile_edit_name" translatable="false">Edit name</string>
-    <string name="profile_edit_name_title" translatable="false">Edit name</string>
-    <string name="profile_edit_name_placeholder" translatable="false">Your name</string>
-    <string name="profile_edit_name_empty" translatable="false">Enter your name.</string>
-    <string name="profile_edit_name_error" translatable="false">Could not update name. Please try again.</string>
-    <string name="profile_reauth_password_title" translatable="false">Confirm password</string>
-    <string name="profile_reauth_password_message" translatable="false">Enter your password to confirm account deletion.</string>
-    <string name="profile_reauth_password_label" translatable="false">Password</string>
-    <string name="profile_reauth_google_title" translatable="false">Confirm with Google</string>
-    <string name="profile_reauth_google_message" translatable="false">Verify your Google account to confirm account deletion.</string>
-    <string name="profile_reauth_google_button" translatable="false">Continue with Google</string>
-    <string name="profile_member_fallback" translatable="false">Redcode Member</string>
 </resources>

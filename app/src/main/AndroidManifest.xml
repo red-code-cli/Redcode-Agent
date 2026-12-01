@@ -38,7 +38,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|uiMode"
-            android:launchMode="singleTask"
+            android:launchMode="singleInstancePerTask"
             android:supportsPictureInPicture="true"
             android:theme="@style/Theme.OpenCode.Starting"
             android:windowSoftInputMode="adjustResize">
@@ -56,23 +56,6 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="opencode" />
-            </intent-filter>
-            <!-- Universal MCP Connector OAuth 2.0/2.1 callback (ai.redcode.mobile://oauth/callback and legacy redcode://oauth/callback). -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="ai.redcode.mobile"
-                    android:host="oauth" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="redcode"
-                    android:host="oauth" />
             </intent-filter>
             <!-- The pairing link's non-fetching deep link (`OpenCodePairingLink.deepLinkURL`). -->
             <intent-filter>
@@ -92,50 +75,6 @@
                 <data android:host="opencode.ai" />
                 <data android:path="/pair" />
                 <data android:path="/pair/" />
-            </intent-filter>
-            <!-- Firebase Auth action links (email verification, password reset, email recovery). -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="https"
-                    android:host="redcode-9410e.web.app"
-                    android:pathPrefix="/auth/action" />
-            </intent-filter>
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="https"
-                    android:host="redcode-9410e.firebaseapp.com"
-                    android:pathPrefix="/auth/action" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".connectors.OAuthAuthActivity"
-            android:exported="false"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-
-        <activity
-            android:name="net.openid.appauth.RedirectUriReceiverActivity"
-            android:exported="true"
-            tools:node="replace">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="${appAuthRedirectScheme}"
-                    android:host="oauth" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="${googleOAuthRedirectScheme}" />
             </intent-filter>
         </activity>
 

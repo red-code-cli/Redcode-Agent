@@ -1,14 +1,10 @@
 package ai.opencode.app
 
-import ai.opencode.app.auth.AuthFeature
-import ai.opencode.app.auth.AuthGateView
 import ai.opencode.app.runtime.LocalRuntimeClient
 import ai.opencode.app.runtime.LocalRuntimePermissionActions
 import ai.opencode.app.runtime.RuntimeSetupView
 import ai.opencode.app.update.UpdateClient
 import ai.opencode.app.update.UpdateDialogHost
-import ai.opencode.core.auth.AuthClient
-import ai.opencode.core.auth.AuthState
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.ui.OpenCodeErrorText
 import ai.opencode.core.ui.OpenCodeShape
@@ -176,8 +172,6 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     }
     val hasHome by store.observe { it.home != null }
     val localRuntimeMode by store.observe { it.localRuntimeMode }
-    val authState by store.observe { it.authState }
-    val isHandlingExternalAuthAction by store.observe { it.auth.isHandlingExternalAction }
     val isEditingServer by store.observe { it.isEditingServer }
     val isScanning by store.observe { it.isScanningPairingCode }
     val hasSavedServers by store.observe { it.savedServers.value.isNotEmpty() }
@@ -188,27 +182,32 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     LaunchedEffect(store, clientTools) {
         store.send(AppFeature.Action.ClientTools(ClientToolsFeature.Action.ToolsChanged(clientTools)))
     }
-    val authClient = remember { dependency(AuthClient) }
-    LaunchedEffect(authClient) {
-        authClient.state.collect { latest ->
-            store.send(AppFeature.Action.AuthStateObserved(latest))
-        }
-    }
     val runtime = remember { dependency(LocalRuntimeClient) }
     val runtimeState by runtime.state.collectAsState()
     val updateClient = remember { dependency(UpdateClient) }
     val updateState by updateClient.state.collectAsState()
     val permissionActions = LocalRuntimePermissionActions.current
-    LaunchedEffect(localRuntimeMode, authState) {
-        if (localRuntimeMode == AppFeature.State.LocalRuntimeMode.Setup || authState !is AuthState.Authenticated) {
+    LaunchedEffect(localRuntimeMode) {
+        if (localRuntimeMode == AppFeature.State.LocalRuntimeMode.Setup) {
             LaunchBloomController.completeColdLaunch()
+            if (!runtimeState.permissionsPrompted) {
+                runtime.markPermissionsPrompted()
+                permissionActions.requestStandardPermissions()
+            }
         }
     }
     OpenCodeAppTheme {
         // Media's file viewer renders Markdown files with the transcript's renderer.
         TranscriptMediaProviders {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            if (localRuntimeMode == AppFeature.State.LocalRuntimeMode.Setup) {
+            if (hasHome) {
+                val home = store.rememberScope<AppFeature.State, AppFeature.Action, HomeFeature.State, HomeFeature.Action>(
+                    state = { it.home ?: HomeFeature.State.placeholder(OpenCodeServer(url = "", username = "", password = "")) },
+                    action = AppFeature.Action::Home,
+                )
+                // The app's one media root: the fullscreen viewer covers the whole Home.
+                MediaView { HomeView(home, welcomeMark = painterResource(R.drawable.opencode_app_mark)) }
+            } else if (localRuntimeMode == AppFeature.State.LocalRuntimeMode.Setup) {
                 RuntimeSetupView(
                     state = runtimeState,
                     hasStorageAccess = permissionActions.hasStorageAccess(),
@@ -216,23 +215,6 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                     onRetry = { store.send(AppFeature.Action.LocalRuntimeRetryTapped) },
                     onUseRemoteServer = { store.send(AppFeature.Action.LocalRuntimeUseRemoteTapped) },
                 )
-            } else if (authState !is AuthState.Authenticated || isHandlingExternalAuthAction) {
-                if (authState == AuthState.Loading && !isHandlingExternalAuthAction) {
-                    LocalRuntimeStartingView()
-                } else {
-                    val authStore = store.rememberScope<AppFeature.State, AppFeature.Action, AuthFeature.State, AuthFeature.Action>(
-                        state = { it.auth },
-                        action = AppFeature.Action::Auth,
-                    )
-                    AuthGateView(authStore, authState)
-                }
-            } else if (hasHome) {
-                val home = store.rememberScope<AppFeature.State, AppFeature.Action, HomeFeature.State, HomeFeature.Action>(
-                    state = { it.home ?: HomeFeature.State.placeholder(OpenCodeServer(url = "", username = "", password = "")) },
-                    action = AppFeature.Action::Home,
-                )
-                // The app's one media root: the fullscreen viewer covers the whole Home.
-                MediaView { HomeView(home, welcomeMark = painterResource(R.drawable.opencode_app_mark)) }
             } else if (localRuntimeMode == AppFeature.State.LocalRuntimeMode.Starting) {
                 LocalRuntimeStartingView()
             } else if (showsWelcome) {
@@ -246,11 +228,10 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
             } else {
                 ConnectionView(store)
             }
-            if (authState is AuthState.Authenticated) {
-                if (isEditingServer) ServerFormSheet(store)
-                if (isScanning) PairingScannerPresenter(store)
-                AppAlerts(store)
-            }
+            // Over Home too: the drawer adds and edits servers without leaving it.
+            if (isEditingServer) ServerFormSheet(store)
+            if (isScanning) PairingScannerPresenter(store)
+            AppAlerts(store)
             UpdateDialogHost(
                 state = updateState,
                 onUpdateNow = { updateClient.startUpdate() },
@@ -287,7 +268,7 @@ private fun LocalRuntimeStartingView() {
                 strokeWidth = 2.2.dp,
             )
             Text(
-                text = stringResource(R.string.runtime_preparing_title),
+                text = "Starting Redcode...",
                 style = OpenCodeTextStyles.subheadline,
                 color = OpenCodeTheme.colors.secondaryText,
             )

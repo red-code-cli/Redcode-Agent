@@ -1,14 +1,10 @@
 package ai.opencode.app.runtime
 
-import ai.opencode.app.connectors.RedcodeMcpBridgeScript
-import ai.opencode.app.connectors.UniversalConnectorManager
-import ai.opencode.core.auth.AuthClient
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.SharedStore
 import ai.opencode.server.OpenCodeServer
-import ai.opencode.server.connectors.ConnectorMarketplaceClient
 import android.content.Context
 import android.os.Build
 import android.os.PowerManager
@@ -69,12 +65,6 @@ class LiveLocalRuntimeClient(
 
     @Volatile
     private var serverProcess: Process? = null
-
-    @Volatile
-    private var activeUid: String? = null
-
-    @Volatile
-    private var runningServerUid: String? = null
 
     @Volatile
     private var keepServerAlive: Boolean = false
@@ -139,36 +129,6 @@ class LiveLocalRuntimeClient(
 
     private val pidFile: File
         get() = File(runtimeRootDir, "tmp/redcode-server.pid")
-
-    private fun resolveEffectiveUid(): String? =
-        activeUid ?: runCatching { dependency(AuthClient).currentUid }.getOrNull()
-
-    override fun setActiveUser(uid: String?) {
-        val normalized = uid?.trim()?.takeIf { it.isNotEmpty() }
-        val previous = activeUid
-        if (previous == normalized && (normalized == null || runningServerUid == null || runningServerUid == normalized)) {
-            if (normalized != null && isRootfsIntact()) {
-                UserDataPaths.migrateLegacyHomeIfNeeded(filesBaseDir, runtimeRootDir, normalized)
-                UserDataPaths.ensureUserDirs(filesBaseDir, normalized)
-            }
-            return
-        }
-        AppLog.app.info { "switching active runtime user" }
-        if (runningServerUid != null && runningServerUid != normalized) {
-            stopServer()
-        }
-        activeUid = normalized
-        if (normalized != null && isRootfsIntact()) {
-            UserDataPaths.migrateLegacyHomeIfNeeded(filesBaseDir, runtimeRootDir, normalized)
-            UserDataPaths.ensureUserDirs(filesBaseDir, normalized)
-        }
-    }
-
-    override fun activeUserHomeDir(): File? =
-        resolveEffectiveUid()?.let { UserDataPaths.userHomeDir(filesBaseDir, it) }
-
-    override fun activeUserWorkspaceDir(): File? =
-        resolveEffectiveUid()?.let { UserDataPaths.userWorkspaceDir(filesBaseDir, it) }
 
     override fun isSetupComplete(): Boolean {
         val state = readInstallState()
@@ -280,11 +240,6 @@ class LiveLocalRuntimeClient(
                                     upgradeSystemFilesLocked()
                                 }
 
-                                resolveEffectiveUid()?.let { uid ->
-                                    UserDataPaths.migrateLegacyHomeIfNeeded(filesBaseDir, runtimeRootDir, uid)
-                                    UserDataPaths.ensureUserDirs(filesBaseDir, uid)
-                                }
-
                                 val server = startServerLocked()
                                 markStepCompleted(RuntimeInstallStep.StartServer)
                                 sharedStore.reference(LocalRuntimeKeys.setupComplete).set(true)
@@ -339,10 +294,6 @@ class LiveLocalRuntimeClient(
                 if (needsBundledUpgrade()) {
                     upgradeSystemFilesLocked()
                 }
-                resolveEffectiveUid()?.let { uid ->
-                    UserDataPaths.migrateLegacyHomeIfNeeded(filesBaseDir, runtimeRootDir, uid)
-                    UserDataPaths.ensureUserDirs(filesBaseDir, uid)
-                }
                 val server = startServerLocked()
                 markStepCompleted(RuntimeInstallStep.StartServer)
                 sharedStore.reference(LocalRuntimeKeys.setupComplete).set(true)
@@ -363,7 +314,6 @@ class LiveLocalRuntimeClient(
         }
         val process = serverProcess
         serverProcess = null
-        runningServerUid = null
         terminateProcessHandle(process)
         terminateOwnedProcesses()
         runCatching { pidFile.delete() }
@@ -472,7 +422,7 @@ class LiveLocalRuntimeClient(
     /**
      * Updates system directories (`bin`, `lib`, `usr`, `etc`, `opt`, `sbin`, `var`) when a newer
      * app version bundles a newer runtime, without ever deleting or overwriting user data in
-     * `userdata/{uid}/` or legacy `ubuntu-rootfs/root/`.
+     * `ubuntu-rootfs/root/`.
      */
     internal fun upgradeSystemFilesLocked(stepExecutor: SetupStepExecutor = defaultSetupStepExecutor()) {
         runCatching {
@@ -493,28 +443,16 @@ class LiveLocalRuntimeClient(
     private fun stopServerForUpgradeLocked() {
         val process = serverProcess
         serverProcess = null
-        runningServerUid = null
         terminateProcessHandle(process)
         terminateOwnedProcesses()
         runCatching { pidFile.delete() }
     }
 
     internal suspend fun tryReuseOrWaitExistingServer(existingVersion: String = ""): OpenCodeServer? {
-        val targetUid = resolveEffectiveUid()
-        if (runningServerUid != null && targetUid != null && runningServerUid != targetUid) {
-            return null
-        }
         return when (val initialProbe = probePort()) {
-            is PortProbeResult.Healthy -> {
-                runningServerUid = targetUid
-                markServerReady(initialProbe.server, existingVersion)
-            }
-            is PortProbeResult.Starting -> {
-                val waited = waitForStartingServer(timeoutMs = 25_000L)
-                waited?.let {
-                    runningServerUid = targetUid
-                    markServerReady(it, existingVersion)
-                }
+            is PortProbeResult.Healthy -> markServerReady(initialProbe.server, existingVersion)
+            is PortProbeResult.Starting -> waitForStartingServer(timeoutMs = 25_000L)?.let {
+                markServerReady(it, existingVersion)
             }
             PortProbeResult.Unauthorized, is PortProbeResult.Busy, PortProbeResult.Free -> null
         }
@@ -523,20 +461,11 @@ class LiveLocalRuntimeClient(
     private suspend fun startServerLocked(): OpenCodeServer {
         val existingVersion = runCatching { sharedStore.reference(LocalRuntimeKeys.opencodeVersion).value }
             .getOrDefault(BundledRuntimeSource.PINNED_OPENCODE_VERSION)
-        val targetUid = resolveEffectiveUid()
         beginStep(
             step = RuntimeInstallStep.StartServer,
             phase = LocalRuntimePhase.StartingServer,
             detail = "",
         )
-
-        if (runningServerUid != null && targetUid != null && runningServerUid != targetUid) {
-            terminateProcessHandle(serverProcess)
-            serverProcess = null
-            terminateOwnedProcesses()
-            waitForPortToClear(timeoutMs = 4_000L)
-            runningServerUid = null
-        }
 
         tryReuseOrWaitExistingServer(existingVersion)?.let {
             keepServerAlive = true
@@ -554,7 +483,6 @@ class LiveLocalRuntimeClient(
 
         val recovered = recoverOwnedPortForLaunch()
         if (recovered is PortProbeResult.Healthy) {
-            runningServerUid = targetUid
             keepServerAlive = true
             ensureSupervisorRunning()
             return markServerReady(recovered.server, existingVersion)
@@ -573,7 +501,6 @@ class LiveLocalRuntimeClient(
             if (attempt > 0) {
                 val probeAfterClean = recoverOwnedPortForLaunch()
                 if (probeAfterClean is PortProbeResult.Healthy) {
-                    runningServerUid = targetUid
                     keepServerAlive = true
                     ensureSupervisorRunning()
                     return markServerReady(probeAfterClean.server, existingVersion)
@@ -587,7 +514,7 @@ class LiveLocalRuntimeClient(
                 return it
             }
 
-            val result = launchAndVerifyProcess(password = password, existingVersion = existingVersion, targetUid = targetUid)
+            val result = launchAndVerifyProcess(password = password, existingVersion = existingVersion)
             if (result.isSuccess) {
                 keepServerAlive = true
                 ensureSupervisorRunning()
@@ -633,7 +560,6 @@ class LiveLocalRuntimeClient(
     private suspend fun launchAndVerifyProcess(
         password: String,
         existingVersion: String,
-        targetUid: String?,
     ): Result<OpenCodeServer> = runCatching {
         runCatching { pidFile.delete() }
         val guestCmd = listOf(
@@ -678,7 +604,6 @@ class LiveLocalRuntimeClient(
             }
             when (val probe = probePort()) {
                 is PortProbeResult.Healthy -> {
-                    runningServerUid = targetUid
                     return@runCatching markServerReady(probe.server, existingVersion)
                 }
                 is PortProbeResult.Starting -> unauthorizedStreak = 0
@@ -1157,12 +1082,6 @@ class LiveLocalRuntimeClient(
             DPkg::Options { "--force-confdef"; "--force-confold"; };
             """.trimIndent() + "\n",
         )
-
-        val bridgeFile = File(runtimeRootDir, "opt/redcode-mcp/redcode_mcp_bridge.py")
-        bridgeFile.parentFile?.mkdirs()
-        bridgeFile.writeText(RedcodeMcpBridgeScript.SOURCE)
-        bridgeFile.setExecutable(true, false)
-        runCatching { Os.chmod(bridgeFile.absolutePath, 493) }
     }
 
     private fun buildProotEnvLibDir(): String =
@@ -1173,15 +1092,6 @@ class LiveLocalRuntimeClient(
         val prootBin = File(nativeLibDir, "libproot.so")
         val tmpBind = File(runtimeRootDir, "tmp").apply { mkdirs() }
         val shmBind = File(runtimeRootDir, "dev/shm").apply { mkdirs() }
-
-        val uid = resolveEffectiveUid()
-        val userHomeBind = uid?.let {
-            UserDataPaths.ensureUserDirs(filesBaseDir, it)
-            UserDataPaths.userHomeDir(filesBaseDir, it)
-        }
-        val userWorkspaceBind = uid?.let {
-            UserDataPaths.userWorkspaceDir(filesBaseDir, it)
-        }
 
         val cmd = ArrayList<String>(48 + guestArgs.size)
         cmd += prootBin.absolutePath
@@ -1199,16 +1109,6 @@ class LiveLocalRuntimeClient(
         cmd += "${tmpBind.absolutePath}:/tmp"
         cmd += "-b"
         cmd += "${shmBind.absolutePath}:/dev/shm"
-
-        if (userHomeBind != null) {
-            cmd += "-b"
-            cmd += "${userHomeBind.absolutePath}:/root"
-        }
-        if (userWorkspaceBind != null) {
-            File(runtimeRootDir, "workspace").mkdirs()
-            cmd += "-b"
-            cmd += "${userWorkspaceBind.absolutePath}:/workspace"
-        }
 
         val sdcardDir = File("/storage/emulated/0")
         if (sdcardDir.exists() && sdcardDir.canRead()) {
@@ -1243,12 +1143,6 @@ class LiveLocalRuntimeClient(
         if (!password.isNullOrBlank()) {
             env["OPENCODE_SERVER_PASSWORD"] = password
             env["OPENCODE_PASSWORD"] = password
-            val uid = resolveEffectiveUid()
-            val connectorEnv = runCatching {
-                val manager = dependency(ConnectorMarketplaceClient) as? UniversalConnectorManager
-                if (uid != null) manager?.buildOpenCodeEnvVarsForUid(uid) else manager?.buildOpenCodeEnvVars()
-            }.getOrNull().orEmpty()
-            env.putAll(connectorEnv)
         }
     }
 

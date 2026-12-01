@@ -1,18 +1,14 @@
 package ai.opencode.app
 
-import ai.opencode.app.connectors.UniversalConnectorManager
 import ai.opencode.app.runtime.LocalRuntimeClient
 import ai.opencode.app.runtime.LocalServerService
 import ai.opencode.app.update.UpdateClient
-import ai.opencode.core.auth.AuthClient
-import ai.opencode.core.auth.AuthState
 import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.haptics.AudioSessionHaptics
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.scene.ActiveScene
 import ai.opencode.devtools.DevTools
-import ai.opencode.server.connectors.ConnectorMarketplaceClient
 import ai.opencode.feature.media.AgentImageSizeCache
 import ai.opencode.feature.session.AgentActivityLedger
 import ai.opencode.feature.transcript.markdown.withMarkdownStream
@@ -56,7 +52,6 @@ class OpenCodeApplication : Application(), Configuration.Provider {
     @OptIn(ExperimentalFoundationApi::class)
     override fun onCreate() {
         super.onCreate()
-        RedcodeCrashHandler.install()
         // Compose Foundation 1.12.1 crashes on mouse presses after the last of multiple selectable texts.
         ComposeFoundationFlags.isMouseSelectionBetweenTextEnabled = false
         DependencyValues.installRoot { this[AppContext] = applicationContext }
@@ -76,8 +71,8 @@ class OpenCodeApplication : Application(), Configuration.Provider {
         AppPhases.install(this)
         // The app's windows, from the first activity: the one in use and the one a URL opens beside.
         ActiveScene.install(this)
-        if (BuildConfig.DEBUG) AppLog.minimumPriority = Log.DEBUG else AppLog.minimumPriority = Log.WARN
-        if (BuildConfig.DEBUG) DevTools.install()
+        if (BuildConfig.DEBUG) AppLog.minimumPriority = Log.DEBUG
+        DevTools.install()
         // Voice's admitted sends, log uploads, diagnostics sinks and screen hold (installed
         // before anything resolves their keys).
         AppDependencies.install(this)
@@ -86,17 +81,11 @@ class OpenCodeApplication : Application(), Configuration.Provider {
         // Verify completed app updates and prune stale installer caches without touching runtime data.
         val updateClient = dependency(UpdateClient)
         launchScope.launch(Dispatchers.IO) { updateClient.verifyPostUpdateCleanup() }
-        // Silently resume the local Ubuntu OpenCode server only for an authenticated user.
+        // Silently resume the local Ubuntu OpenCode server when setup has already completed.
         val localRuntime = dependency(LocalRuntimeClient)
-        val authed = (dependency(AuthClient).state.value as? AuthState.Authenticated)?.user
-        if (authed != null) {
-            localRuntime.setActiveUser(authed.uid)
-            (dependency(ConnectorMarketplaceClient) as? UniversalConnectorManager)
-                ?.setActiveUser(authed.uid, authed.email)
-            if (localRuntime.isManagedRuntimeEnabled && localRuntime.isSetupComplete()) {
-                LocalServerService.startSafely(this)
-                launchScope.launch(Dispatchers.IO) { localRuntime.startServerIfReady() }
-            }
+        if (localRuntime.isManagedRuntimeEnabled && localRuntime.isSetupComplete()) {
+            LocalServerService.startSafely(this)
+            launchScope.launch(Dispatchers.IO) { localRuntime.startServerIfReady() }
         }
         // The haptics diagnostics trace's `dictating=`/`call=`.
         AudioSessionHaptics.isCallActive = { SceneWindows.all.any { it.isResolved && it.store.state.hasLiveCall } }

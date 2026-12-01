@@ -6,7 +6,6 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.live.MarkdownImageCache
 import ai.opencode.server.live.markdownImageCacheKey
 import ai.opencode.server.live.requestActiveSessionParents
-import ai.opencode.server.live.requestAddMCPServer
 import ai.opencode.server.live.requestAgents
 import ai.opencode.server.live.requestArchiveSession
 import ai.opencode.server.live.requestArchivedSessions
@@ -273,8 +272,6 @@ data class OpenCodeClient(
     val removePushDevice: suspend (server: OpenCodeServer, deviceID: String) -> Unit,
     /** Whether the server sends push notifications at all (`GET /api/experimental/push`). */
     val offersPush: suspend (server: OpenCodeServer) -> Boolean,
-    /** Dynamically registers an MCP server entry on a running OpenCode server (`POST /api/mcp`). */
-    val addMcpServer: suspend (server: OpenCodeServer, name: String, configJson: String) -> Unit = { _, _, _ -> },
 ) {
     companion object Key : DependencyKey<OpenCodeClient> {
         /** The cache key [cachedMarkdownImage] takes for a Markdown image on `server`. */
@@ -362,7 +359,6 @@ data class OpenCodeClient(
             registerPushDevice = ::requestRegisterPushDevice,
             removePushDevice = ::requestRemovePushDevice,
             offersPush = ::requestOffersPush,
-            addMcpServer = ::requestAddMCPServer,
         )
 
         /**
