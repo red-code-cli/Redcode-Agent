@@ -7,10 +7,10 @@ import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
-import ai.opencode.server.OpenCodeTransport
 import ai.opencode.server.model.OpenCodeAgentConfig
 import ai.opencode.server.model.OpenCodeAgentMode
 import ai.opencode.server.model.OpenCodeConfigDocument
+import ai.opencode.server.model.OpenCodeCredentialInfo
 import ai.opencode.server.model.OpenCodeMcpConfig
 import ai.opencode.server.model.OpenCodeMcpTransport
 import ai.opencode.server.model.OpenCodePermissionEffect
@@ -18,7 +18,6 @@ import ai.opencode.server.model.OpenCodePermissionRule
 import ai.opencode.server.model.OpenCodeProviderInfo
 import ai.opencode.server.model.ProviderAuthCheckResult
 import kotlinx.coroutines.test.runTest
-import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
@@ -74,7 +73,7 @@ class OpenCodeConfigManagerTests {
             """.trimIndent(),
         )
 
-        val registeredPayloads = mutableListOf<Pair<String, OpenCodeMcpConfig>>()
+        val registeredPayloads = mutableListOf<OpenCodeMcpConfig>()
         val deletedNames = mutableListOf<String>()
         val mockMcpServer = MockWebServer()
         mockMcpServer.enqueue(
@@ -100,15 +99,13 @@ class OpenCodeConfigManagerTests {
                 this[OpenCodeConfigHostBridge] = hostBridgeFor(runtimeRoot)
                 this[OpenCodeClient] = OpenCodeClient.testValue.copy(
                     configDocuments = { _, _ -> docs },
-                    upsertMcpServer = { _, name, cfg, _ ->
-                        registeredPayloads += name to cfg
-                        true
+                    upsertMcpServer = { _, cfg, _ ->
+                        registeredPayloads += cfg
                     },
                     removeMcpServer = { _, name, _ ->
                         deletedNames += name
-                        true
                     },
-                    reloadLocation = { _, _ -> true },
+                    reloadLocation = { _ -> true },
                 )
             }) {
                 val remoteEntry = OpenCodeMcpConfig(
@@ -126,25 +123,20 @@ class OpenCodeConfigManagerTests {
                 assertEquals("Bearer secret-token-123", added.headers["Authorization"])
                 assertEquals(1, registeredPayloads.size)
 
-                // Duplicate rejection
                 val dupResult = manager.saveMcpServer(server, remoteEntry, isEdit = false)
                 assertTrue(dupResult.isFailure)
 
-                // Disable & re-enable
                 val disabled = manager.setMcpEnabled(server, "docs-mcp", enabled = false).getOrThrow()
                 assertFalse(disabled.mcpServers.first { it.name == "docs-mcp" }.enabled)
                 val enabled = manager.setMcpEnabled(server, "docs-mcp", enabled = true).getOrThrow()
                 assertTrue(enabled.mcpServers.first { it.name == "docs-mcp" }.enabled)
 
-                // JSON-RPC tool discovery against local loopback mock server
                 val tools = manager.discoverMcpTools(server, added).getOrThrow()
                 assertEquals(listOf("search_docs", "fetch_item"), tools.map { it.name })
 
-                // Preserves existing non-MCP keys in opencode.json
                 assertTrue(hostFile.readText().contains(""""theme": "opencode""""))
                 assertTrue(hostFile.readText().contains("existing-mcp"))
 
-                // Delete leaves existing-mcp intact
                 val afterDelete = manager.deleteMcpServer(server, "docs-mcp").getOrThrow()
                 assertEquals(listOf("existing-mcp"), afterDelete.mcpServers.map { it.name })
                 assertEquals(listOf("docs-mcp"), deletedNames)
@@ -182,7 +174,7 @@ class OpenCodeConfigManagerTests {
             this[OpenCodeConfigHostBridge] = hostBridgeFor(runtimeRoot)
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
                 configDocuments = { _, _ -> docs },
-                reloadLocation = { _, _ -> throw OpenCodeClientError("Invalid config syntax") },
+                reloadLocation = { _ -> throw OpenCodeClientError("Invalid config syntax") },
             )
         }) {
             val res = manager.saveAgent(
@@ -196,12 +188,10 @@ class OpenCodeConfigManagerTests {
                 setAsDefault = false,
             )
             assertTrue(res.isFailure)
-            // Rolled back cleanly to originalJson
             assertTrue(hostFile.readText().contains("existing"))
             assertFalse(hostFile.readText().contains("broken-agent"))
         }
 
-        // Now corrupt opencode.json while .bak is valid, verify backup recovery on loadState
         val backupFile = File(hostFile.parentFile, "opencode.json.bak")
         backupFile.writeText(originalJson)
         hostFile.writeText("{ invalid json !!!")
@@ -224,7 +214,7 @@ class OpenCodeConfigManagerTests {
     fun agentCrudSyncsDefaultAgentAndPreservesBuiltInAgents() = runTest {
         val runtimeRoot = tempDir.newFolder("agents")
         val configServerPath = "/root/.config/opencode/opencode.json"
-        val hostFile = File(runtimeRoot, "root/.config/opencode/opencode.json")
+        File(runtimeRoot, "root/.config/opencode").mkdirs()
         val sharedStore = SharedStore.inMemory()
         val manager = LiveOpenCodeConfigManager()
         val docs = listOf(OpenCodeConfigDocument(type = "document", path = configServerPath))
@@ -235,9 +225,17 @@ class OpenCodeConfigManagerTests {
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
                 configDocuments = { _, _ -> docs },
                 allAgents = { _, _ ->
-                    listOf(ai.opencode.server.model.OpenCodeAgent(name = "build", description = "Built-in", mode = "primary"))
+                    listOf(
+                        OpenCodeAgentConfig(
+                            id = "build",
+                            name = "build",
+                            description = "Built-in",
+                            mode = OpenCodeAgentMode.Primary,
+                            isBuiltIn = true,
+                        ),
+                    )
                 },
-                reloadLocation = { _, _ -> true },
+                reloadLocation = { _ -> true },
             )
         }) {
             val architect = OpenCodeAgentConfig(
@@ -277,9 +275,7 @@ class OpenCodeConfigManagerTests {
     @Test
     fun providerAuthValidatesInvalidKeyFetchesRealModelsAndDisconnectsOnlyTargetProvider() = runTest {
         val mockApi = MockWebServer()
-        // 1st call -> 401 Invalid API key
         mockApi.enqueue(MockResponse().setResponseCode(401).setBody("""{"error":"invalid_api_key"}"""))
-        // 2nd call -> 200 Real models payload
         mockApi.enqueue(
             MockResponse()
                 .setResponseCode(200)
@@ -295,7 +291,6 @@ class OpenCodeConfigManagerTests {
 
             withDependenciesSuspending({
                 this[SharedStore] = SharedStore.inMemory()
-                this[OpenCodeTransport] = OpenCodeTransport.testValue.copy(requestPool = OkHttpClient())
                 this[OpenCodeClient] = OpenCodeClient.testValue.copy(
                     providers = { _, _ ->
                         listOf(
@@ -307,21 +302,19 @@ class OpenCodeConfigManagerTests {
                             ),
                         )
                     },
-                    connectIntegrationKey = { _, id, key ->
+                    connectIntegrationKey = { _, id, key, _, _ ->
                         savedCreds += id to key
-                        true
                     },
                     credentials = { _ ->
                         listOf(
-                            ai.opencode.server.model.OpenCodeCredentialInfo(id = "cred-openai-1", integrationID = "openai", label = "OpenAI"),
-                            ai.opencode.server.model.OpenCodeCredentialInfo(id = "cred-anthropic-1", integrationID = "anthropic", label = "Anthropic"),
+                            OpenCodeCredentialInfo(id = "cred-openai-1", integrationID = "openai", label = "OpenAI"),
+                            OpenCodeCredentialInfo(id = "cred-anthropic-1", integrationID = "anthropic", label = "Anthropic"),
                         )
                     },
                     deleteCredential = { _, id ->
                         deletedCredIds += id
-                        true
                     },
-                    reloadLocation = { _, _ ->
+                    reloadLocation = { _ ->
                         reloadCount.incrementAndGet()
                         true
                     },

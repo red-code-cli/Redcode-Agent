@@ -978,7 +978,7 @@ class LiveOpenCodeConfigManager(
     }
 
     private fun probeRemoteMcpTools(url: String, headers: Map<String, String>): List<OpenCodeMcpTool> {
-        val http = transportProvider().requestPool
+        val http = transportProvider().request
         val callClient = http.newBuilder()
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
@@ -1050,7 +1050,7 @@ class LiveOpenCodeConfigManager(
         val endpoint = resolveModelsProbeSpec(providerId, providerInfo)
             ?: return ProviderAuthCheckResult.Verified(emptyList(), validatedLive = false)
 
-        val http = transportProvider().requestPool
+        val http = transportProvider().request
         val client = http.newBuilder()
             .connectTimeout(12, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
