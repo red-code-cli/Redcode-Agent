@@ -116,9 +116,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="${googleOAuthRedirectScheme}"
-                    android:path="/oauth2redirect" />
+                <data android:scheme="${googleOAuthRedirectScheme}" />
             </intent-filter>
         </activity>
 
