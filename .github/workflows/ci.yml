@@ -8,6 +8,11 @@ on:
   push:
     branches: [dev, main]
   workflow_dispatch:
+    inputs:
+      fast_build:
+        description: Skip lint and unit tests to build Debug APK, Release AAB, and Signed APK directly
+        type: boolean
+        default: true
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -39,13 +44,22 @@ jobs:
         with:
           packages: platform-tools
 
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        id: sdk-cache
+        with:
+          path: |
+            ${{ env.ANDROID_HOME }}/platforms
+            ${{ env.ANDROID_HOME }}/build-tools
+            ${{ env.ANDROID_HOME }}/licenses
+          key: android-sdk-37-${{ runner.os }}
+
       - name: Install the SDK platform and build tools
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
         run: yes | sdkmanager "platforms;android-37.0" "build-tools;37.0.0" > /dev/null
 
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
         with:
-          # Only dev/main write the cache, so pull requests can't evict or poison it.
-          cache-read-only: ${{ github.ref != 'refs/heads/dev' && github.ref != 'refs/heads/main' }}
+          cache-read-only: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
 
       - name: Prefer Google's Maven Central mirror
         run: install -Dm644 .github/gradle/maven-mirror.init.gradle.kts "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/maven-mirror.init.gradle.kts"
@@ -67,7 +81,14 @@ jobs:
             exit 1
           fi
 
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        id: runtime-cache
+        with:
+          path: runtime-asset-pack/src/main/assets/runtime/ubuntu-rootfs.tar.gz
+          key: bundled-runtime-${{ hashFiles('runtime-asset-pack/src/main/assets/runtime/runtime-manifest.json') }}
+
       - name: Fetch pre-built bundled runtime archive for APK/AAB packaging
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
         run: bash scripts/fetch-bundled-runtime.sh
 
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
@@ -85,7 +106,14 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
+      - name: Fast direct APK build (skip lint and unit tests)
+        if: github.event_name == 'workflow_dispatch' && inputs.fast_build
+        run: |
+          python3 scripts/translations.py all
+          ./gradlew :app:assembleDebug
+
       - name: Check (translations, assemble, lint, unit tests)
+        if: github.event_name != 'workflow_dispatch' || !inputs.fast_build
         run: scripts/check.sh
 
       - name: Build release AAB (Play Asset Delivery) and signed release APK
@@ -138,10 +166,10 @@ jobs:
           import datetime, json, sys
           repo, short_sha, code, sha256, cert_sha256, size_bytes, notes = sys.argv[1:]
           payload = {
-              "versionName": f"0.1.0-{short_sha}",
+              "versionName": f"0.2.0-{short_sha}",
               "versionCode": int(code),
               "tagName": "dev-latest",
-              "title": f"Redcode 0.1.0-{short_sha}",
+              "title": f"Redcode 0.2.0-{short_sha}",
               "releaseNotes": notes.strip(),
               "apkUrl": f"https://github.com/{repo}/releases/download/dev-latest/redcode-android.apk",
               "assetSizeBytes": int(size_bytes),
