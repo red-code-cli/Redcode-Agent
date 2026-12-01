@@ -174,6 +174,7 @@ class LocalRuntimeTests {
             contextProvider = { error("context not required") },
             storeProvider = { shared.store },
             runtimeBaseDirOverride = baseDir,
+            nativeLibDirOverride = tempFolder.newFolder("native-libs"),
         )
 
         client.performResumableSetupLocked(recordingExecutor(baseDir, executed))
@@ -194,7 +195,10 @@ class LocalRuntimeTests {
             parentFile?.mkdirs()
             writeText("legacy-keep")
         }
-        File(baseDir, "ubuntu-rootfs/.redcode-runtime-version").writeText("2025.01.01-old\n")
+        File(baseDir, "redcode-runtime/runtimeVersion").apply {
+            parentFile?.mkdirs()
+            writeText("2025.01.01-old\n")
+        }
         assertTrue(client.needsBundledUpgrade())
 
         var upgradedSystemCalled = false
@@ -233,6 +237,7 @@ class LocalRuntimeTests {
             contextProvider = { error("context not required") },
             storeProvider = { shared.store },
             runtimeBaseDirOverride = baseDir,
+            nativeLibDirOverride = tempFolder.newFolder("native-libs"),
         )
         client.performResumableSetupLocked(recordingExecutor(baseDir, executed))
 
@@ -262,6 +267,7 @@ class LocalRuntimeTests {
             contextProvider = { error("context not required") },
             storeProvider = { shared.store },
             runtimeBaseDirOverride = baseDir,
+            nativeLibDirOverride = tempFolder.newFolder("native-libs"),
         )
 
         client.performResumableSetupLocked(recordingExecutor(baseDir, executed))
