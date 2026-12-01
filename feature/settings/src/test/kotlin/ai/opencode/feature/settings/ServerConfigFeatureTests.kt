@@ -92,7 +92,7 @@ class ServerConfigFeatureTests {
 
         val store = TestStore(ServerConfigFeature.State(server = server), ServerConfigFeature(), this) {
             this[OpenCodeConfigClient] = fakeConfig
-            this[OpenCodeClient] = OpenCodeClient.testValue.copy(events = { _, _ -> emptyFlow() })
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(events = { emptyFlow() })
             this[HapticsClient] = haptics.client
         }
 
@@ -178,7 +178,7 @@ class ServerConfigFeatureTests {
             this,
         ) {
             this[OpenCodeConfigClient] = fakeConfig
-            this[OpenCodeClient] = OpenCodeClient.testValue.copy(events = { _, _ -> emptyFlow() })
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(events = { emptyFlow() })
             this[HapticsClient] = haptics.client
         }
 
@@ -261,7 +261,7 @@ class ServerConfigFeatureTests {
             this,
         ) {
             this[OpenCodeConfigClient] = fakeConfig
-            this[OpenCodeClient] = OpenCodeClient.testValue.copy(events = { _, _ -> emptyFlow() })
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(events = { emptyFlow() })
             this[HapticsClient] = haptics.client
         }
 
