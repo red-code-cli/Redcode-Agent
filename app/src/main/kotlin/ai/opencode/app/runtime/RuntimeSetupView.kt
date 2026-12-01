@@ -42,7 +42,7 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Minimal first-launch splash extraction view: app mark, one progress bar, and
- * "App taiyar ho raha hai.." — zero technical paths, versions, or terminal logs.
+ * "Preparing Redcode…" — zero technical paths, versions, or terminal logs.
  */
 @Composable
 fun RuntimeSetupView(

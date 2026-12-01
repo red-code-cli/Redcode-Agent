@@ -38,7 +38,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|uiMode"
-            android:launchMode="singleInstancePerTask"
+            android:launchMode="singleTask"
             android:supportsPictureInPicture="true"
             android:theme="@style/Theme.OpenCode.Starting"
             android:windowSoftInputMode="adjustResize">
@@ -92,6 +92,25 @@
                 <data android:host="opencode.ai" />
                 <data android:path="/pair" />
                 <data android:path="/pair/" />
+            </intent-filter>
+            <!-- Firebase Auth action links (email verification, password reset, email recovery). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="redcode-9410e.web.app"
+                    android:pathPrefix="/auth/action" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="redcode-9410e.firebaseapp.com"
+                    android:pathPrefix="/auth/action" />
             </intent-filter>
         </activity>
 

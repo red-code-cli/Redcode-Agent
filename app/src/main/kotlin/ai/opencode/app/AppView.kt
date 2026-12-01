@@ -177,6 +177,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val hasHome by store.observe { it.home != null }
     val localRuntimeMode by store.observe { it.localRuntimeMode }
     val authState by store.observe { it.authState }
+    val isHandlingExternalAuthAction by store.observe { it.auth.isHandlingExternalAction }
     val isEditingServer by store.observe { it.isEditingServer }
     val isScanning by store.observe { it.isScanningPairingCode }
     val hasSavedServers by store.observe { it.savedServers.value.isNotEmpty() }
@@ -215,8 +216,8 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                     onRetry = { store.send(AppFeature.Action.LocalRuntimeRetryTapped) },
                     onUseRemoteServer = { store.send(AppFeature.Action.LocalRuntimeUseRemoteTapped) },
                 )
-            } else if (authState !is AuthState.Authenticated) {
-                if (authState == AuthState.Loading) {
+            } else if (authState !is AuthState.Authenticated || isHandlingExternalAuthAction) {
+                if (authState == AuthState.Loading && !isHandlingExternalAuthAction) {
                     LocalRuntimeStartingView()
                 } else {
                     val authStore = store.rememberScope<AppFeature.State, AppFeature.Action, AuthFeature.State, AuthFeature.Action>(

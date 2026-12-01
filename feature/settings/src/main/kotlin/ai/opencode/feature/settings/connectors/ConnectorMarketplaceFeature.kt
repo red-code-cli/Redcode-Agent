@@ -217,7 +217,7 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
                                     Action.OperationFinished(
                                         connectorId = connector.id,
                                         success = false,
-                                        message = "Connect nahi ho paya. Dobara try karein.",
+                                        message = "Could not connect. Please try again.",
                                     ),
                                 )
                             }
@@ -246,7 +246,7 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
                                 send(Action.OperationFinished(connectorId, false, ""))
                             } else {
                                 dependency(HapticsClient).play(Haptic.error)
-                                send(Action.OperationFinished(connectorId, false, "Connect nahi ho paya. Dobara try karein."))
+                                send(Action.OperationFinished(connectorId, false, "Could not connect. Please try again."))
                             }
                         },
                     )
@@ -269,7 +269,7 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
                         },
                         onFailure = {
                             dependency(HapticsClient).play(Haptic.error)
-                            send(Action.OperationFinished(connectorId, false, "Connect nahi ho paya. Dobara try karein."))
+                            send(Action.OperationFinished(connectorId, false, "Could not connect. Please try again."))
                         },
                     )
                 },

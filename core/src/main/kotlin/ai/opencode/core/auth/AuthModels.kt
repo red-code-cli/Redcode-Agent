@@ -10,7 +10,11 @@ data class AuthUser(
     val displayName: String,
     val isEmailVerified: Boolean,
     val isGoogleUser: Boolean,
+    val photoUrl: String? = null,
 )
+
+class AuthRecentLoginRequiredException(cause: Throwable? = null) :
+    Exception("Recent login required", cause)
 
 sealed interface AuthState {
     data object Loading : AuthState
@@ -45,6 +49,15 @@ interface AuthClient {
     suspend fun getIdToken(forceRefresh: Boolean = false): String?
     suspend fun signOut(): Result<Unit>
     suspend fun deleteAccount(): Result<Unit>
+    suspend fun reauthenticateAndDeleteAccount(
+        password: String? = null,
+        activityContext: Any? = null,
+    ): Result<Unit> = deleteAccount()
+    suspend fun updateDisplayName(name: String): Result<AuthUser> =
+        Result.success((currentUser ?: AuthUser("test-uid", "test@redcode.local", name, true, false)).copy(displayName = name))
+    suspend fun applyAuthActionCode(oobCode: String): Result<Unit> = Result.success(Unit)
+    suspend fun verifyPasswordResetCode(oobCode: String): Result<String> = Result.success("")
+    suspend fun confirmPasswordReset(oobCode: String, newPassword: String): Result<Unit> = Result.success(Unit)
 
     companion object Key : DependencyKey<AuthClient> {
         private val testUser = AuthUser(
@@ -53,6 +66,7 @@ interface AuthClient {
             displayName = "Test User",
             isEmailVerified = true,
             isGoogleUser = false,
+            photoUrl = null,
         )
         private val testState = MutableStateFlow<AuthState>(AuthState.Authenticated(testUser))
 

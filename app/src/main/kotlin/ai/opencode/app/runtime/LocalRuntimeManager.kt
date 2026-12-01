@@ -296,7 +296,7 @@ class LiveLocalRuntimeClient(
                                 _state.update {
                                     it.copy(
                                         phase = LocalRuntimePhase.Failed,
-                                        stepTitle = "App taiyar karne me dikkat aayi",
+                                        stepTitle = "Could not prepare Redcode",
                                         detail = "",
                                         errorMessage = readable,
                                         serverReady = false,

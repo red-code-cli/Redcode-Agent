@@ -17,11 +17,13 @@ import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.store.scope
+import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeLargeTopBar
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
+import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.rememberOpenCodeLargeTopBarScrollBehavior
 import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
 import ai.opencode.core.ui.AccessibilityFocusRequest
@@ -39,6 +41,7 @@ import ai.opencode.server.connectors.ConnectorMarketplaceClient
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
@@ -169,6 +172,7 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Playgrounds -> PlaygroundsSettingsView(store)
         SettingsPage.MotionPlayground -> MotionPlaygroundSettingsView(store)
         SettingsPage.Connectors -> ConnectorsPage(store)
+        SettingsPage.Profile -> ProfileSettingsView(store)
     }
 }
 
@@ -298,15 +302,43 @@ private fun SettingsRootPage(store: SettingsStore) {
     val authClient = remember { dependency(AuthClient) }
     val authState by authClient.state.collectAsState()
     val authedUser = (authState as? AuthState.Authenticated)?.user
-    val scope = rememberCoroutineScope()
-    var showLogoutDialog by rememberSaveable { mutableStateOf(false) }
-    var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
-    var accountBusy by remember { mutableStateOf(false) }
-    var accountError by remember { mutableStateOf<String?>(null) }
-    val accountHeader = stringResource(R.string.settings_account_section)
 
     CompositionLocalProvider(LocalSettingsRowIcons provides true) {
         SettingsPageScaffold(title = stringResource(CoreR.string.common_settings), store = store) {
+            if (authedUser != null) {
+                settingsSection(key = "profile") {
+                    SettingsRowFrame(
+                        modifier = returnFocus.on(SettingsPage.Profile),
+                        onClick = { push(SettingsPage.Profile) },
+                    ) {
+                        ProfileAvatar(user = authedUser, size = 42.dp)
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(2.dp),
+                        ) {
+                            Text(
+                                text = authedUser.displayName.ifBlank { stringResource(R.string.profile_member_fallback) },
+                                style = SettingsText.title.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold),
+                                color = OpenCodeTheme.colors.strongText,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                text = authedUser.email,
+                                style = SettingsText.summary,
+                                color = OpenCodeTheme.colors.secondaryText,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        OpenCodeIcon(
+                            symbol = SFSymbol.ChevronRight,
+                            contentDescription = null,
+                            tint = OpenCodeTheme.colors.secondaryText,
+                        )
+                    }
+                }
+            }
             item(key = "connection", contentType = "connection") {
                 ConnectionCard(
                     store,
@@ -314,33 +346,6 @@ private fun SettingsRootPage(store: SettingsStore) {
                     onOpen = { returnFocus.opened(SettingsPage.Server) },
                     focusRequest = returnFocus.request(SettingsPage.Server),
                 )
-            }
-            if (authedUser != null) {
-                settingsSection(
-                    key = "account",
-                    header = accountHeader,
-                ) {
-                    SettingsValueRow(
-                        title = authedUser.displayName.ifBlank { authedUser.email },
-                        value = authedUser.email,
-                    )
-                    SettingsDivider()
-                    SettingsRow(
-                        title = stringResource(R.string.settings_account_logout),
-                        symbol = "power",
-                        tint = SettingsTint.Gray,
-                    ) {
-                        if (!accountBusy) showLogoutDialog = true
-                    }
-                    SettingsDivider(inset = true)
-                    SettingsRow(
-                        title = stringResource(R.string.settings_account_delete),
-                        symbol = "trash",
-                        tint = SettingsTint.Red,
-                    ) {
-                        if (!accountBusy) showDeleteDialog = true
-                    }
-                }
             }
             settingsSection(key = "connectors") {
                 val connected = connectorState.connectedCount
@@ -405,80 +410,6 @@ private fun SettingsRootPage(store: SettingsStore) {
                 }
             }
         }
-    }
-
-    if (showLogoutDialog) {
-        OpenCodeAlertDialog(
-            onDismissRequest = { if (!accountBusy) showLogoutDialog = false },
-            title = { Text(stringResource(R.string.settings_account_logout_confirm_title)) },
-            text = { Text(stringResource(R.string.settings_account_logout_confirm_message)) },
-            confirmButton = {
-                TextButton(
-                    enabled = !accountBusy,
-                    onClick = {
-                        accountBusy = true
-                        scope.launch {
-                            authClient.signOut()
-                            accountBusy = false
-                            showLogoutDialog = false
-                        }
-                    },
-                ) { Text(stringResource(R.string.settings_account_logout)) }
-            },
-            dismissButton = {
-                TextButton(enabled = !accountBusy, onClick = { showLogoutDialog = false }) {
-                    Text(stringResource(CoreR.string.common_cancel))
-                }
-            },
-        )
-    }
-
-    if (showDeleteDialog) {
-        val deleteErrorText = stringResource(R.string.settings_account_delete_error)
-        OpenCodeAlertDialog(
-            onDismissRequest = { if (!accountBusy) showDeleteDialog = false },
-            title = { Text(stringResource(R.string.settings_account_delete_confirm_title)) },
-            text = { Text(stringResource(R.string.settings_account_delete_confirm_message)) },
-            confirmButton = {
-                TextButton(
-                    enabled = !accountBusy,
-                    onClick = {
-                        accountBusy = true
-                        scope.launch {
-                            val res = authClient.deleteAccount()
-                            accountBusy = false
-                            showDeleteDialog = false
-                            if (res.isFailure) {
-                                accountError = deleteErrorText
-                            }
-                        }
-                    },
-                ) {
-                    Text(
-                        stringResource(CoreR.string.common_delete),
-                        color = OpenCodeTheme.colors.destructive,
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(enabled = !accountBusy, onClick = { showDeleteDialog = false }) {
-                    Text(stringResource(CoreR.string.common_cancel))
-                }
-            },
-        )
-    }
-
-    accountError?.let { msg ->
-        OpenCodeAlertDialog(
-            onDismissRequest = { accountError = null },
-            title = { Text(stringResource(R.string.settings_account_section)) },
-            text = { Text(msg) },
-            confirmButton = {
-                TextButton(onClick = { accountError = null }) {
-                    Text(stringResource(CoreR.string.common_ok))
-                }
-            },
-        )
     }
 }
 

@@ -144,21 +144,26 @@ class UpdateInstaller(
     fun launchConfirmation(intent: Intent) = platform.launchUserConfirmation(intent)
 
     companion object {
-        fun describeFailure(status: Int, rawMessage: String?): String = when (status) {
-            PackageInstaller.STATUS_FAILURE_ABORTED ->
-                "Installation was cancelled before completion."
-            PackageInstaller.STATUS_FAILURE_BLOCKED ->
-                "Installation was blocked by device policy or security settings."
-            PackageInstaller.STATUS_FAILURE_CONFLICT,
-            PackageInstaller.STATUS_FAILURE_INCOMPATIBLE,
-            ->
-                "This update package isn’t compatible with the currently installed app signature."
-            PackageInstaller.STATUS_FAILURE_INVALID ->
-                "The downloaded update package is invalid or corrupted."
-            PackageInstaller.STATUS_FAILURE_STORAGE ->
-                "Not enough storage space to install the update."
-            else ->
-                rawMessage?.takeIf { it.isNotBlank() } ?: "App installation failed (status $status)."
+        const val FRIENDLY_INSTALL_ERROR = "Update could not be installed. Please try again."
+
+        fun statusName(status: Int): String = when (status) {
+            PackageInstaller.STATUS_PENDING_USER_ACTION -> "STATUS_PENDING_USER_ACTION"
+            PackageInstaller.STATUS_SUCCESS -> "STATUS_SUCCESS"
+            PackageInstaller.STATUS_FAILURE -> "STATUS_FAILURE"
+            PackageInstaller.STATUS_FAILURE_BLOCKED -> "STATUS_FAILURE_BLOCKED"
+            PackageInstaller.STATUS_FAILURE_ABORTED -> "STATUS_FAILURE_ABORTED"
+            PackageInstaller.STATUS_FAILURE_INVALID -> "STATUS_FAILURE_INVALID"
+            PackageInstaller.STATUS_FAILURE_CONFLICT -> "STATUS_FAILURE_CONFLICT"
+            PackageInstaller.STATUS_FAILURE_STORAGE -> "STATUS_FAILURE_STORAGE"
+            PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "STATUS_FAILURE_INCOMPATIBLE"
+            else -> "STATUS_UNKNOWN($status)"
+        }
+
+        fun describeFailure(status: Int, rawMessage: String?): String {
+            AppLog.app.error {
+                "PackageInstaller failure status=${statusName(status)} detail=${rawMessage.orEmpty()}"
+            }
+            return FRIENDLY_INSTALL_ERROR
         }
     }
 }
@@ -168,6 +173,10 @@ class UpdateInstallResultReceiver : BroadcastReceiver() {
         if (intent == null) return
         val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
         val statusMessage = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
+        val versionCode = intent.getLongExtra(AndroidUpdateInstallPlatform.EXTRA_VERSION_CODE, -1L)
+        AppLog.app.notice {
+            "PackageInstaller callback status=${UpdateInstaller.statusName(status)} versionCode=$versionCode msg=${statusMessage.orEmpty()}"
+        }
         val confirmIntent = intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
         runCatching {
             dependency(UpdateClient).handleInstallStatus(status, statusMessage, confirmIntent)

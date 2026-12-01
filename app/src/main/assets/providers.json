@@ -17,7 +17,7 @@
       "clientId": "",
       "requiresSecretExchange": false,
       "supportsLoginHint": true,
-      "plainCapabilities": "Aapke emails padh sakta hai, search kar sakta hai, aur aapke kahne par email bhej sakta hai."
+      "plainCapabilities": "Can read and search your emails, and send emails when you ask."
     },
     {
       "id": "google_drive",
@@ -35,7 +35,7 @@
       "clientId": "",
       "requiresSecretExchange": false,
       "supportsLoginHint": true,
-      "plainCapabilities": "Google Drive ki files search, read aur manage kar sakta hai."
+      "plainCapabilities": "Can search, read, and manage files in your Google Drive."
     },
     {
       "id": "google_docs",
@@ -53,7 +53,7 @@
       "clientId": "",
       "requiresSecretExchange": false,
       "supportsLoginHint": true,
-      "plainCapabilities": "Google Docs documents padh aur edit kar sakta hai."
+      "plainCapabilities": "Can read and edit your Google Docs documents."
     },
     {
       "id": "google_sheets",
@@ -71,7 +71,7 @@
       "clientId": "",
       "requiresSecretExchange": false,
       "supportsLoginHint": true,
-      "plainCapabilities": "Spreadsheets ka data padh, analyze aur update kar sakta hai."
+      "plainCapabilities": "Can read, analyze, and update data in your spreadsheets."
     },
     {
       "id": "google_slides",
@@ -89,7 +89,7 @@
       "clientId": "",
       "requiresSecretExchange": false,
       "supportsLoginHint": true,
-      "plainCapabilities": "Presentations ki slides padh aur update kar sakta hai."
+      "plainCapabilities": "Can read and update slides in your presentations."
     },
     {
       "id": "google_calendar",
@@ -106,7 +106,7 @@
       "clientId": "",
       "requiresSecretExchange": false,
       "supportsLoginHint": true,
-      "plainCapabilities": "Aapke calendar events dekh sakta hai aur naye events schedule kar sakta hai."
+      "plainCapabilities": "Can view your calendar events and schedule new ones."
     },
     {
       "id": "google_tasks",
@@ -123,7 +123,7 @@
       "clientId": "",
       "requiresSecretExchange": false,
       "supportsLoginHint": true,
-      "plainCapabilities": "Aapki to-do task lists dekh aur tasks add/complete kar sakta hai."
+      "plainCapabilities": "Can view your task lists and add or complete tasks."
     },
     {
       "id": "google_contacts",
@@ -140,7 +140,7 @@
       "clientId": "",
       "requiresSecretExchange": false,
       "supportsLoginHint": true,
-      "plainCapabilities": "Aapke contacts aur email addresses search kar sakta hai."
+      "plainCapabilities": "Can search your contacts and email addresses."
     },
     {
       "id": "google_forms",
@@ -158,7 +158,7 @@
       "clientId": "",
       "requiresSecretExchange": false,
       "supportsLoginHint": true,
-      "plainCapabilities": "Google Forms ke questions aur responses padh sakta hai."
+      "plainCapabilities": "Can read Google Forms questions and responses."
     },
     {
       "id": "youtube",
@@ -175,7 +175,7 @@
       "clientId": "",
       "requiresSecretExchange": false,
       "supportsLoginHint": true,
-      "plainCapabilities": "Aapke YouTube channel, videos aur playlists ki jaankari dekh sakta hai."
+      "plainCapabilities": "Can view your YouTube channel, videos, and playlists."
     },
     {
       "id": "github",
@@ -189,7 +189,7 @@
       "clientId": "",
       "requiresSecretExchange": true,
       "supportsLoginHint": false,
-      "plainCapabilities": "Aapke GitHub repositories, issues aur pull requests ke saath kaam kar sakta hai."
+      "plainCapabilities": "Can work with your GitHub repositories, issues, and pull requests."
     },
     {
       "id": "slack",
@@ -203,7 +203,7 @@
       "clientId": "",
       "requiresSecretExchange": true,
       "supportsLoginHint": false,
-      "plainCapabilities": "Slack channels padh sakta hai aur messages bhej sakta hai."
+      "plainCapabilities": "Can read Slack channels and send messages."
     },
     {
       "id": "notion",
@@ -217,7 +217,7 @@
       "clientId": "",
       "requiresSecretExchange": true,
       "supportsLoginHint": false,
-      "plainCapabilities": "Notion pages aur databases search aur update kar sakta hai."
+      "plainCapabilities": "Can search and update your Notion pages and databases."
     }
   ]
 }

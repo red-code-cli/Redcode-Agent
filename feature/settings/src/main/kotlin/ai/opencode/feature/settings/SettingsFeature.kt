@@ -73,6 +73,8 @@ sealed interface SettingsPage {
     data object MotionPlayground : SettingsPage
     /** Settings › New Connector (Universal MCP Connector Marketplace). */
     data object Connectors : SettingsPage
+    /** Settings › Profile (Edit name, Log out, Delete account). */
+    data object Profile : SettingsPage
 }
 
 /**

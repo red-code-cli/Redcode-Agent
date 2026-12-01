@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redcode</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b0b0e;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #141418;
+      border: 1px solid #27272a;
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    p {
+      margin: 0 0 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #a1a1aa;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #d4d4d8;
+      margin-bottom: 6px;
+    }
+    .input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      background: #0b0b0e;
+      color: #f4f4f5;
+      border: 1px solid #27272a;
+      border-radius: 10px;
+      padding: 12px 64px 12px 14px;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #71717a;
+    }
+    .toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #a1a1aa;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: #f4f4f5;
+      color: #111111;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    .error-box {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #71717a;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">Redcode</div>
+    <h1 id="title">Processing…</h1>
+    <p id="message">Please wait a moment.</p>
+    <div id="errorBox" class="error-box"></div>
+
+    <form id="resetForm" class="hidden">
+      <label for="newPassword">New password</label>
+      <div class="input-wrap">
+        <input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+        <button id="toggleVis" class="toggle-btn" type="button">Show</button>
+      </div>
+      <button id="submitResetBtn" class="btn" type="submit">Update password</button>
+    </form>
+
+    <a id="openAppBtn" class="btn hidden" href="intent://auth/action#Intent;scheme=https;host=redcode-9410e.web.app;package=ai.redcode.mobilecode;end">Open Redcode</a>
+    <div class="footer">&copy; Redcode</div>
+  </main>
+
+  <script src="/__/firebase/10.14.1/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script>
+    (function () {
+      var titleEl = document.getElementById("title");
+      var msgEl = document.getElementById("message");
+      var errorEl = document.getElementById("errorBox");
+      var resetForm = document.getElementById("resetForm");
+      var newPasswordEl = document.getElementById("newPassword");
+      var toggleVis = document.getElementById("toggleVis");
+      var submitResetBtn = document.getElementById("submitResetBtn");
+      var openAppBtn = document.getElementById("openAppBtn");
+
+      function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.style.display = "block";
+      }
+
+      function clearError() {
+        errorEl.textContent = "";
+        errorEl.style.display = "none";
+      }
+
+      function showExpired() {
+        resetForm.classList.add("hidden");
+        titleEl.textContent = "Link expired";
+        msgEl.textContent = "This link has expired. Request a new one from the app.";
+        openAppBtn.classList.remove("hidden");
+      }
+
+      function parseParams() {
+        var params = new URLSearchParams(window.location.search);
+        var mode = params.get("mode");
+        var oobCode = params.get("oobCode");
+        if (!mode || !oobCode) {
+          var nested = params.get("link");
+          if (nested) {
+            try {
+              var inner = new URL(nested).searchParams;
+              mode = mode || inner.get("mode");
+              oobCode = oobCode || inner.get("oobCode");
+            } catch (_) {}
+          }
+        }
+        return { mode: mode, oobCode: oobCode };
+      }
+
+      function configureOpenAppLink() {
+        var q = window.location.search || "";
+        openAppBtn.href = "intent://auth/action" + q + "#Intent;scheme=https;host=redcode-9410e.web.app;package=ai.redcode.mobilecode;end";
+      }
+
+      toggleVis.addEventListener("click", function () {
+        var isPwd = newPasswordEl.type === "password";
+        newPasswordEl.type = isPwd ? "text" : "password";
+        toggleVis.textContent = isPwd ? "Hide" : "Show";
+      });
+
+      configureOpenAppLink();
+      var parsed = parseParams();
+      var mode = parsed.mode;
+      var oobCode = parsed.oobCode;
+
+      if (!mode || !oobCode || typeof firebase === "undefined" || !firebase.apps || !firebase.apps.length) {
+        showExpired();
+        return;
+      }
+
+      var auth = firebase.auth();
+
+      if (mode === "verifyEmail") {
+        auth.applyActionCode(oobCode)
+          .then(function () {
+            titleEl.textContent = "Email verified";
+            msgEl.textContent = "Your Redcode email address is verified. Return to the app to continue.";
+            openAppBtn.classList.remove("hidden");
+          })
+          .catch(function () {
+            showExpired();
+          });
+      } else if (mode === "recoverEmail") {
+        auth.applyActionCode(oobCode)
+          .then(function () {
+            titleEl.textContent = "Email address restored";
+            msgEl.textContent = "Your previous Redcode sign-in email has been restored.";
+            openAppBtn.classList.remove("hidden");
+          })
+          .catch(function () {
+            showExpired();
+          });
+      } else if (mode === "resetPassword") {
+        auth.verifyPasswordResetCode(oobCode)
+          .then(function (email) {
+            titleEl.textContent = "Set new password";
+            msgEl.textContent = email
+              ? "Choose a new password for " + email + "."
+              : "Choose a new password for your Redcode account.";
+            resetForm.classList.remove("hidden");
+          })
+          .catch(function () {
+            showExpired();
+          });
+
+        resetForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          clearError();
+          var pwd = newPasswordEl.value || "";
+          if (pwd.length < 8) {
+            showError("Password must be at least 8 characters.");
+            return;
+          }
+          submitResetBtn.disabled = true;
+          submitResetBtn.textContent = "Updating…";
+          auth.confirmPasswordReset(oobCode, pwd)
+            .then(function () {
+              resetForm.classList.add("hidden");
+              titleEl.textContent = "Password updated";
+              msgEl.textContent = "You can now log in to Redcode with your new password.";
+              openAppBtn.classList.remove("hidden");
+            })
+            .catch(function (err) {
+              submitResetBtn.disabled = false;
+              submitResetBtn.textContent = "Update password";
+              if (err && (err.code === "auth/expired-action-code" || err.code === "auth/invalid-action-code")) {
+                showExpired();
+              } else if (err && err.code === "auth/weak-password") {
+                showError("Password must be at least 8 characters.");
+              } else {
+                showError("Something went wrong. Please try again.");
+              }
+            });
+        });
+      } else {
+        showExpired();
+      }
+    })();
+  </script>
+</body>
+</html>

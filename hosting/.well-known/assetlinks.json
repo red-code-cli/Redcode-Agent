@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ai.redcode.mobilecode",
+      "sha256_cert_fingerprints": [
+        "27:BD:58:FC:2A:D5:BF:24:C4:19:67:C2:55:CC:12:E1:45:56:59:67:52:F0:76:7B:60:E5:AA:2F:0D:FE:50:4A"
+      ]
+    }
+  }
+]

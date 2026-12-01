@@ -123,6 +123,7 @@ jobs:
       - name: Build signed release APK (and optional AAB)
         id: build_release
         env:
+          GH_REPO: ${{ github.repository }}
           BUILD_AAB: ${{ github.event_name != 'workflow_dispatch' || inputs.build_aab }}
           OC_SIGNING_KEYSTORE_BASE64: ${{ secrets.OC_SIGNING_KEYSTORE_BASE64 }}
           OC_SIGNING_KEYSTORE_PASSWORD: ${{ secrets.OC_SIGNING_KEYSTORE_PASSWORD }}
@@ -137,8 +138,35 @@ jobs:
           printf '%s' "$OC_SIGNING_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_TMP"
           export OC_SIGNING_KEYSTORE="$KEYSTORE_TMP"
           ./gradlew :app:assembleRelease -Pdistribution=apk
-          cp app/build/outputs/apk/release/app-release.apk "redcode-android-${OC_VERSION_SUFFIX}-release.apk"
-          sha256sum "redcode-android-${OC_VERSION_SUFFIX}-release.apk" | awk '{print $1}' > "redcode-android-${OC_VERSION_SUFFIX}-release.apk.sha256"
+          apk_out="redcode-android-${OC_VERSION_SUFFIX}-release.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$apk_out"
+          sha256sum "$apk_out" | awk '{print $1}' > "${apk_out}.sha256"
+          size_bytes=$(stat -c %s "$apk_out")
+          sdk_root="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          apksigner_bin=$(ls -1 "${sdk_root}"/build-tools/*/apksigner | sort -V | tail -n 1)
+          cert_sha256=$("$apksigner_bin" verify --print-certs "$apk_out" | awk -F': ' '/Signer #1 certificate SHA-256 digest:/ {print $2; exit}')
+          python3 - "$GH_REPO" "$OC_VERSION_SUFFIX" "$OC_VERSION_CODE" "$(cat "${apk_out}.sha256")" "$cert_sha256" "$size_bytes" << 'PY'
+          import datetime, json, sys
+          repo, short_sha, code, sha256, cert_sha256, size_bytes = sys.argv[1:]
+          payload = {
+              "versionName": f"0.2.0-{short_sha}",
+              "versionCode": int(code),
+              "tagName": "release-latest",
+              "title": f"Redcode 0.2.0 ({short_sha})",
+              "releaseNotes": f"Signed Release APK (bundled Ubuntu 24.04.5 + OpenCode v2.4.3, build {code}).",
+              "apkUrl": f"https://github.com/{repo}/releases/download/release-latest/redcode-android-release.apk",
+              "assetSizeBytes": int(size_bytes),
+              "sha256": sha256.strip().lower(),
+              "signingCertSha256": cert_sha256.strip().lower(),
+              "mandatory": False,
+              "packageName": "ai.redcode.mobilecode",
+              "prerelease": False,
+              "publishedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "source": "github-release-latest",
+          }
+          with open("redcode-update-release.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, indent=2)
+          PY
           if [ "$BUILD_AAB" = "true" ]; then
             ./gradlew :app:bundleRelease -Pdistribution=aab
             cp app/build/outputs/bundle/release/app-release.aab "redcode-android-${OC_VERSION_SUFFIX}.aab"
@@ -154,6 +182,7 @@ jobs:
           path: |
             redcode-android-${{ env.OC_VERSION_SUFFIX }}-release.apk
             redcode-android-${{ env.OC_VERSION_SUFFIX }}-release.apk.sha256
+            redcode-update-release.json
             redcode-android-${{ env.OC_VERSION_SUFFIX }}.aab
           if-no-files-found: ignore
           retention-days: 30
@@ -288,12 +317,16 @@ jobs:
           cp "redcode-android-${SHORT}-release.apk" redcode-android-release.apk
           cp "redcode-android-${SHORT}-release.apk.sha256" redcode-android-release.apk.sha256
           assets=("redcode-android-release.apk" "redcode-android-release.apk.sha256")
+          if [ -f "redcode-update-release.json" ]; then
+            cp "redcode-update-release.json" redcode-update.json
+            assets+=("redcode-update.json")
+          fi
           if [ -f "redcode-android-${SHORT}.aab" ]; then
             cp "redcode-android-${SHORT}.aab" redcode-android-release.aab
             assets+=("redcode-android-release.aab")
           fi
           title="Redcode 0.2.0 (${SHORT})"
-          notes="Signed Release APK (bundled Ubuntu 24.04.5 + OpenCode v2.4.3, Firebase Auth gate, per-uid isolation, simplified OAuth connectors) from ${GITHUB_REF_NAME} at ${GITHUB_SHA}."
+          notes="Signed Release APK (bundled Ubuntu 24.04.5 + OpenCode v2.4.3, Firebase Auth gate, per-uid isolation, English UI) from ${GITHUB_REF_NAME} at ${GITHUB_SHA}."
           if gh release view release-latest > /dev/null 2>&1; then
             gh api -X PATCH "repos/${GH_REPO}/git/refs/tags/release-latest" -f sha="${GITHUB_SHA}" -F force=true > /dev/null
             gh release edit release-latest --title "$title" --notes "$notes" --prerelease=false --latest
