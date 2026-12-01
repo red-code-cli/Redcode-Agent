@@ -1138,11 +1138,13 @@ class LiveOpenCodeConfigManager(
                 val modelId = rawName.removePrefix("models/")
                 val display = obj["displayName"]?.jsonPrimitive?.content ?: modelId
                 val context = obj["inputTokenLimit"]?.jsonPrimitive?.intOrNull
+                val supportsTemp = obj["temperature"]?.jsonPrimitive?.booleanOrNull ?: true
                 OpenCodeModel(
                     modelID = modelId,
                     providerID = providerId,
                     name = display,
                     contextLimit = context,
+                    supportsTemperature = supportsTemp,
                 )
             }
         }
@@ -1156,11 +1158,14 @@ class LiveOpenCodeConfigManager(
             val ctx = obj["context_length"]?.jsonPrimitive?.intOrNull
                 ?: obj["max_tokens"]?.jsonPrimitive?.intOrNull
                 ?: (obj["top_provider"] as? JsonObject)?.get("context_length")?.jsonPrimitive?.intOrNull
+            val caps = obj["capabilities"] as? JsonObject
+            val supportsTemp = caps?.get("temperature")?.jsonPrimitive?.booleanOrNull ?: true
             OpenCodeModel(
                 modelID = id,
                 providerID = providerId,
                 name = name,
                 contextLimit = ctx,
+                supportsTemperature = supportsTemp,
             )
         }
     }
