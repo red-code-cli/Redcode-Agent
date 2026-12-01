@@ -8,8 +8,12 @@ captures/
 *.aab
 *.ap_
 *.dex
+# Large pre-built runtime archive (fetched during CI/build from release artifact)
+runtime-asset-pack/src/main/assets/runtime/ubuntu-rootfs.tar.gz
+runtime-asset-pack/src/main/assets/runtime/ubuntu-rootfs.tgz
 # Local config and secrets
 local.properties
+keystore.properties
 *.keystore
 *.jks
 google-services.json

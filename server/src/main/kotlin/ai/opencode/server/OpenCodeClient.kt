@@ -6,7 +6,6 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.live.MarkdownImageCache
 import ai.opencode.server.live.markdownImageCacheKey
 import ai.opencode.server.live.requestActiveSessionParents
-import ai.opencode.server.live.requestAddMCPServer
 import ai.opencode.server.live.requestAgents
 import ai.opencode.server.live.requestArchiveSession
 import ai.opencode.server.live.requestArchivedSessions
@@ -63,6 +62,19 @@ import ai.opencode.server.live.requestSetMCPConnected
 import ai.opencode.server.live.requestSetPendingInputDelivery
 import ai.opencode.server.live.requestShell
 import ai.opencode.server.live.requestShellOutput
+import ai.opencode.server.live.requestAllAgents
+import ai.opencode.server.live.requestAllModels
+import ai.opencode.server.live.requestConfigDocuments
+import ai.opencode.server.live.requestConnectIntegrationKey
+import ai.opencode.server.live.requestCredentials
+import ai.opencode.server.live.requestDefaultModel
+import ai.opencode.server.live.requestDeleteCredential
+import ai.opencode.server.live.requestIntegrations
+import ai.opencode.server.live.requestMcpResources
+import ai.opencode.server.live.requestMcpServers
+import ai.opencode.server.live.requestProviders
+import ai.opencode.server.live.requestReloadLocation
+import ai.opencode.server.live.requestRemoveMcpServer
 import ai.opencode.server.live.requestSkills
 import ai.opencode.server.live.requestStageRevert
 import ai.opencode.server.live.requestStartIntegrationOAuth
@@ -73,22 +85,31 @@ import ai.opencode.server.live.requestSwitchAgent
 import ai.opencode.server.live.requestSwitchModel
 import ai.opencode.server.live.requestTranscript
 import ai.opencode.server.live.requestUnarchiveSession
+import ai.opencode.server.live.requestUpsertMcpServer
 import ai.opencode.server.live.requestViewSession
 import ai.opencode.server.live.requestWaitForIdle
 import ai.opencode.server.live.subscribeEventsSharingWindows
 import ai.opencode.server.live.uploadFile
 import ai.opencode.server.model.FileReadTarget
+import ai.opencode.server.model.OpenCodeAgentConfig
 import ai.opencode.server.model.OpenCodeAutocompleteAgent
 import ai.opencode.server.model.OpenCodeAutocompleteCommand
 import ai.opencode.server.model.OpenCodeAutocompleteFile
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeAutocompleteSkill
+import ai.opencode.server.model.OpenCodeConfigDocument
 import ai.opencode.server.model.OpenCodeContextReading
+import ai.opencode.server.model.OpenCodeCredentialInfo
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeDirectoryListing
 import ai.opencode.server.model.OpenCodeFileReference
 import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.model.OpenCodeHomeSnapshot
+import ai.opencode.server.model.OpenCodeIntegrationInfo
+import ai.opencode.server.model.OpenCodeMCPServer
+import ai.opencode.server.model.OpenCodeMcpConfig
+import ai.opencode.server.model.OpenCodeMcpResource
+import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeOAuthAttempt
@@ -97,6 +118,7 @@ import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodePermissionReply
+import ai.opencode.server.model.OpenCodeProviderInfo
 import ai.opencode.server.model.OpenCodeRunMessagesPage
 import ai.opencode.server.model.OpenCodeServerCapabilities
 import ai.opencode.server.model.OpenCodeSession
@@ -226,6 +248,26 @@ data class OpenCodeClient(
     val integrationOAuthStatus: suspend (server: OpenCodeServer, integrationID: String, attemptID: String) -> OpenCodeOAuthStatus,
     val completeIntegrationOAuth: suspend (server: OpenCodeServer, integrationID: String, attemptID: String, code: String) -> Unit,
     val cancelIntegrationOAuth: suspend (server: OpenCodeServer, integrationID: String, attemptID: String) -> Unit,
+    /** Active config sources (`GET /api/config`). */
+    val configDocuments: suspend (server: OpenCodeServer, directory: String?) -> List<OpenCodeConfigDocument> = { _, _ -> emptyList() },
+    /** Reloads loaded config across active locations (`POST /api/location/reload`). */
+    val reloadLocation: suspend (server: OpenCodeServer) -> Boolean = { true },
+    val mcpServers: suspend (server: OpenCodeServer, directory: String?) -> List<ai.opencode.server.model.OpenCodeMCPServer> = { _, _ -> emptyList() },
+    val mcpResources: suspend (server: OpenCodeServer, directory: String?) -> List<OpenCodeMcpResource> = { _, _ -> emptyList() },
+    val upsertMcpServer: suspend (server: OpenCodeServer, config: OpenCodeMcpConfig, directory: String?) -> Unit = { _, _, _ -> },
+    val removeMcpServer: suspend (server: OpenCodeServer, name: String, directory: String?) -> Unit = { _, _, _ -> },
+    /** Full agent definitions (`GET /api/agent`). */
+    val allAgents: suspend (server: OpenCodeServer, directory: String?) -> List<OpenCodeAgentConfig> = { _, _ -> emptyList() },
+    /** Official integrations & auth methods (`GET /api/integration`). */
+    val integrations: suspend (server: OpenCodeServer, directory: String?) -> List<OpenCodeIntegrationInfo> = { _, _ -> emptyList() },
+    /** Active configured providers (`GET /api/provider`). */
+    val providers: suspend (server: OpenCodeServer, directory: String?) -> List<OpenCodeProviderInfo> = { _, _ -> emptyList() },
+    /** Stored credentials metadata (`GET /api/credential`, secrets discarded). */
+    val credentials: suspend (server: OpenCodeServer) -> List<OpenCodeCredentialInfo> = { emptyList() },
+    val connectIntegrationKey: suspend (server: OpenCodeServer, integrationID: String, key: String, label: String?, directory: String?) -> Unit = { _, _, _, _, _ -> },
+    val deleteCredential: suspend (server: OpenCodeServer, credentialID: String) -> Unit = { _, _ -> },
+    val allModels: suspend (server: OpenCodeServer, directory: String?) -> List<OpenCodeModel> = { _, _ -> emptyList() },
+    val defaultModel: suspend (server: OpenCodeServer, directory: String?) -> OpenCodeModel? = { _, _ -> null },
     /** Skills available in `directory` (`GET /api/skill`). */
     val skills: suspend (server: OpenCodeServer, directory: String?) -> List<OpenCodeAutocompleteSkill>,
     /** Subagents available in `directory` (`GET /api/agent`). */
@@ -273,8 +315,6 @@ data class OpenCodeClient(
     val removePushDevice: suspend (server: OpenCodeServer, deviceID: String) -> Unit,
     /** Whether the server sends push notifications at all (`GET /api/experimental/push`). */
     val offersPush: suspend (server: OpenCodeServer) -> Boolean,
-    /** Dynamically registers an MCP server entry on a running OpenCode server (`POST /api/mcp`). */
-    val addMcpServer: suspend (server: OpenCodeServer, name: String, configJson: String) -> Unit = { _, _, _ -> },
 ) {
     companion object Key : DependencyKey<OpenCodeClient> {
         /** The cache key [cachedMarkdownImage] takes for a Markdown image on `server`. */
@@ -348,6 +388,20 @@ data class OpenCodeClient(
             integrationOAuthStatus = ::requestIntegrationOAuthStatus,
             completeIntegrationOAuth = ::requestCompleteIntegrationOAuth,
             cancelIntegrationOAuth = ::requestCancelIntegrationOAuth,
+            configDocuments = ::requestConfigDocuments,
+            reloadLocation = ::requestReloadLocation,
+            mcpServers = ::requestMcpServers,
+            mcpResources = ::requestMcpResources,
+            upsertMcpServer = { server, config, directory -> requestUpsertMcpServer(server, config, directory) },
+            removeMcpServer = ::requestRemoveMcpServer,
+            allAgents = ::requestAllAgents,
+            integrations = ::requestIntegrations,
+            providers = ::requestProviders,
+            credentials = ::requestCredentials,
+            connectIntegrationKey = ::requestConnectIntegrationKey,
+            deleteCredential = ::requestDeleteCredential,
+            allModels = ::requestAllModels,
+            defaultModel = ::requestDefaultModel,
             skills = ::requestSkills,
             agents = ::requestAgents,
             primaryAgents = ::requestPrimaryAgents,
@@ -362,7 +416,6 @@ data class OpenCodeClient(
             registerPushDevice = ::requestRegisterPushDevice,
             removePushDevice = ::requestRemovePushDevice,
             offersPush = ::requestOffersPush,
-            addMcpServer = ::requestAddMCPServer,
         )
 
         /**

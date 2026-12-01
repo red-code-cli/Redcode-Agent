@@ -138,6 +138,32 @@ class AppUpdateTests {
                 candidate = ciRelease,
             ),
         )
+        assertFalse(
+            "Same versionCode must never loop even if label differs",
+            AppVersionComparator.isUpdateAvailable(
+                currentPackageName = "ai.redcode.mobilecode",
+                currentVersionName = "0.2.0-81ea89e",
+                currentVersionCode = 32,
+                candidate = UpdateReleaseMetadata(
+                    versionName = "0.2.0",
+                    versionCode = 32,
+                    apkUrl = "https://example.invalid/redcode-release.apk",
+                ),
+            ),
+        )
+        assertFalse(
+            "Unparseable release title without versionCode must never trigger infinite loop",
+            AppVersionComparator.isUpdateAvailable(
+                currentPackageName = "ai.redcode.mobilecode",
+                currentVersionName = "0.2.0-81ea89e",
+                currentVersionCode = 32,
+                candidate = UpdateReleaseMetadata(
+                    versionName = "Redcode 0.2.0 (81ea89e)",
+                    versionCode = 0,
+                    apkUrl = "https://example.invalid/redcode-release.apk",
+                ),
+            ),
+        )
         assertTrue(
             "Tag-only higher SemVer release triggers update",
             AppVersionComparator.isUpdateAvailable(

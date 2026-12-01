@@ -361,8 +361,9 @@ class LiveUpdateManager(
         }
 
         val verified = verifier.verify(apkFile, release, installed).getOrElse { error ->
+            AppLog.app.error { "update verification failed: ${error.javaClass.simpleName}: ${error.message}" }
             clearCachedApkRef()
-            failUpdate(error.message ?: "Update verification failed.")
+            failUpdate(UpdateInstaller.FRIENDLY_INSTALL_ERROR)
             return
         }
 
@@ -402,7 +403,8 @@ class LiveUpdateManager(
         }
 
         installer.install(apkFile, release).onFailure { error ->
-            failUpdate(error.message ?: "Could not start the Android package installer.")
+            AppLog.app.error { "installer start failed: ${error.javaClass.simpleName}: ${error.message}" }
+            failUpdate(UpdateInstaller.FRIENDLY_INSTALL_ERROR)
         }
     }
 

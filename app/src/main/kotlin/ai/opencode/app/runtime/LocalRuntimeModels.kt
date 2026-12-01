@@ -12,7 +12,7 @@ const val LOCAL_SERVER_PORT = 4440
 const val LOCAL_SERVER_URL = "http://$LOCAL_SERVER_HOST:$LOCAL_SERVER_PORT"
 const val LOCAL_SERVER_USERNAME = "opencode"
 const val LOCAL_SERVER_DEFAULT_PASSWORD = "Redcode"
-const val LOCAL_SERVER_DISPLAY_NAME = "Redcode Local"
+const val LOCAL_SERVER_DISPLAY_NAME = "Redcode"
 
 @Serializable
 enum class RuntimeInstallStep(val order: Int, val title: String) {
@@ -33,6 +33,7 @@ data class RuntimeInstallState(
     val rootfsFileName: String = "",
     val rootfsSha256: String = "",
     val opencodeVersion: String = "",
+    val runtimeVersion: String = "",
     val opencodeTarballName: String = "",
     val opencodeSha256: String = "",
 )
@@ -72,6 +73,7 @@ object LocalRuntimeKeys {
     val serverPassword: SharedKey<String> = SharedKey.keychain("local_runtime_server_password", "")
     val setupComplete: SharedKey<Boolean> = SharedKey.appStorage("local_runtime_setup_complete", false)
     val opencodeVersion: SharedKey<String> = SharedKey.appStorage("local_runtime_opencode_version", "")
+    val runtimeVersion: SharedKey<String> = SharedKey.appStorage("local_runtime_version", "")
     val installStateJson: SharedKey<String> = SharedKey.appStorage("local_runtime_install_state", "")
 }
 
@@ -80,11 +82,14 @@ interface LocalRuntimeClient {
     val state: StateFlow<LocalRuntimeState>
     fun isSetupComplete(): Boolean
     fun hasInstalledRuntimeOnDisk(): Boolean
+    fun needsBundledUpgrade(): Boolean = false
+    fun resolveHostFile(serverPath: String): java.io.File? = null
     fun getOrCreateServerPassword(): String
     fun buildLocalServer(): OpenCodeServer
     suspend fun isServerHealthy(): Boolean
     suspend fun ensureSetupAndStart(): Result<OpenCodeServer>
     suspend fun startServerIfReady(): Result<OpenCodeServer>
+    suspend fun restartServer(): Result<Unit> = startServerIfReady().map {}
     fun stopServer()
     fun markPermissionsPrompted()
 

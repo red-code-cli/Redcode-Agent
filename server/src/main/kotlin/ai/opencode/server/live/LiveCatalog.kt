@@ -269,19 +269,6 @@ internal suspend fun requestSetMCPConnected(server: OpenCodeServer, name: String
     )
 }
 
-/** `POST /api/mcp`: dynamically registers or updates an MCP server entry on a live server. */
-internal suspend fun requestAddMCPServer(server: OpenCodeServer, name: String, configJson: String) {
-    val payload = """{"name":${kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.serializer<String>(), name)},"config":$configJson}"""
-    perform(
-        "/api/mcp",
-        method = "POST",
-        body = payload.toByteArray(Charsets.UTF_8),
-        timeout = 30.seconds,
-        idempotency = RequestIdempotency.Unsafe,
-        server = server,
-    )
-}
-
 /**
  * Connect stops then starts the MCP server, so a repeat restarts it again: retried only when
  * provably unsent. Disconnect sets it Off the same either way.

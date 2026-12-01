@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("opencode.android.application")
 }
@@ -12,10 +14,18 @@ val appLanguages = listOf(
 
 android {
     namespace = "ai.opencode.app"
+    val keystoreProps = Properties().apply {
+        val f = rootProject.file("keystore.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
     val signingKeystorePath = providers.environmentVariable("OC_SIGNING_KEYSTORE").orNull?.takeIf { it.isNotBlank() }
+        ?: keystoreProps.getProperty("storeFile")?.takeIf { it.isNotBlank() }
     val signingKeystorePassword = providers.environmentVariable("OC_SIGNING_KEYSTORE_PASSWORD").orNull
+        ?: keystoreProps.getProperty("storePassword")
     val signingKeyAlias = providers.environmentVariable("OC_SIGNING_KEY_ALIAS").orNull
+        ?: keystoreProps.getProperty("keyAlias")
     val signingKeyPassword = providers.environmentVariable("OC_SIGNING_KEY_PASSWORD").orNull
+        ?: keystoreProps.getProperty("keyPassword")
     val customSigning = if (
         signingKeystorePath != null &&
         !signingKeystorePassword.isNullOrEmpty() &&
@@ -37,10 +47,28 @@ android {
         // CI stamps builds so testers can tell them apart: the version code (each build installs
         // over the last), the release's version (OC_VERSION_NAME) for releases, else the short
         // commit SHA in the name.
-        versionCode = providers.environmentVariable("OC_VERSION_CODE").orNull?.toIntOrNull() ?: 1
+        versionCode = providers.environmentVariable("OC_VERSION_CODE").orNull?.toIntOrNull() ?: 2
         versionName = providers.environmentVariable("OC_VERSION_NAME").orNull
-            ?: ("0.1.0" + (providers.environmentVariable("OC_VERSION_SUFFIX").orNull?.let { "-$it" } ?: ""))
+            ?: ("0.2.0" + (providers.environmentVariable("OC_VERSION_SUFFIX").orNull?.let { "-$it" } ?: ""))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // Play Store AAB uses install-time Play Asset Delivery (:runtime-asset-pack);
+    // direct APK (assemble* or -Pdistribution=apk) embeds runtime assets in base assets/.
+    assetPacks += ":runtime-asset-pack"
+    val bundleTaskRequested = gradle.startParameter.taskNames.any {
+        it.contains("bundle", ignoreCase = true)
+    }
+    val distributionProp = providers.gradleProperty("distribution").orNull
+    val embedRuntimeInBaseAssets = when (distributionProp) {
+        "apk" -> true
+        "aab" -> false
+        else -> !bundleTaskRequested
+    }
+    if (embedRuntimeInBaseAssets) {
+        sourceSets.named("main") {
+            assets.directories.add(rootProject.file("runtime-asset-pack/src/main/assets").path)
+        }
     }
     // The release bundle is built unsigned by default; release.yml signs it with the Play upload key.
     buildTypes {
@@ -80,6 +108,7 @@ android {
         localeFilters += appLanguages
         // Android's per-app language setting lists the languages that have a values-xx folder.
         generateLocaleConfig = true
+        noCompress += listOf("gz", "tgz")
     }
 }
 
@@ -104,7 +133,7 @@ dependencies {
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.work.runtime)
-    implementation(libs.androidx.browser)
+    implementation(libs.play.asset.delivery)
     debugImplementation(libs.compose.ui.tooling)
     // TestIsolationGuard, WireFixture and the network block (see AGENTS.md "Tests").
     testImplementation(testFixtures(project(":server")))

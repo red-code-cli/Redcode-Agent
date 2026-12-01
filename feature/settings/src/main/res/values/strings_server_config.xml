@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MCPs, Agents & Providers -->
+    <string name="settings_config_refresh" translatable="false">Refresh</string>
+    <string name="settings_config_retry" translatable="false">Retry</string>
+    <string name="settings_config_save" translatable="false">Save</string>
+    <string name="settings_config_edit" translatable="false">Edit</string>
+    <string name="settings_config_delete" translatable="false">Delete</string>
+    <string name="settings_config_close" translatable="false">Close</string>
+    <string name="settings_config_clear" translatable="false">Clear</string>
+    <string name="settings_config_dismiss" translatable="false">Dismiss</string>
+    <string name="settings_config_remove_entry" translatable="false">Remove</string>
+    <string name="settings_config_toggle_visibility" translatable="false">Show or hide value</string>
+    <string name="settings_config_saved_status" translatable="false">Configuration Saved</string>
+    <string name="settings_config_restart_required" translatable="false">Configuration saved. Restart Redcode server to apply changes.</string>
+    <string name="settings_config_restart_action" translatable="false">Restart</string>
+
+    <!-- MCPs -->
+    <string name="settings_mcps_title" translatable="false">MCPs</string>
+    <string name="settings_mcps_add" translatable="false">Add MCP</string>
+    <string name="settings_mcps_connected_header" translatable="false">MCP Servers</string>
+    <string name="settings_mcps_load_failed" translatable="false">Could not load MCP servers</string>
+    <string name="settings_mcps_empty_title" translatable="false">No MCP Servers</string>
+    <string name="settings_mcps_empty_desc" translatable="false">Add a local or remote MCP server to extend Redcode.</string>
+    <string name="settings_mcp_add_title" translatable="false">Add MCP</string>
+    <string name="settings_mcp_edit_title" translatable="false">Edit MCP</string>
+    <string name="settings_mcp_field_name" translatable="false">Name</string>
+    <string name="settings_mcp_field_transport" translatable="false">Transport</string>
+    <string name="settings_mcp_transport_local" translatable="false">Local</string>
+    <string name="settings_mcp_transport_remote" translatable="false">Remote</string>
+    <string name="settings_mcp_field_command" translatable="false">Command</string>
+    <string name="settings_mcp_field_args" translatable="false">Arguments</string>
+    <string name="settings_mcp_field_cwd" translatable="false">Working Directory (optional)</string>
+    <string name="settings_mcp_field_env" translatable="false">Environment Variables</string>
+    <string name="settings_mcp_add_var" translatable="false">Add variable</string>
+    <string name="settings_mcp_field_url" translatable="false">Server URL</string>
+    <string name="settings_mcp_field_auth_headers" translatable="false">Authentication Headers</string>
+    <string name="settings_mcp_add_header" translatable="false">Add header</string>
+    <string name="settings_mcp_status_connected" translatable="false">Connected</string>
+    <string name="settings_mcp_status_pending" translatable="false">Connecting</string>
+    <string name="settings_mcp_status_disabled" translatable="false">Disabled</string>
+    <string name="settings_mcp_status_needs_auth" translatable="false">Needs sign-in</string>
+    <string name="settings_mcp_status_failed" translatable="false">Connection Failed</string>
+    <string name="settings_mcp_status_active" translatable="false">Active</string>
+    <string name="settings_mcp_secrets_secured" translatable="false">Credentials secured</string>
+    <string name="settings_mcp_tools_count" translatable="false">%1$d tools available</string>
+    <string name="settings_mcp_resources_count" translatable="false">%1$d resources available</string>
+    <string name="settings_mcp_verify_tools" translatable="false">Verify Tools</string>
+    <string name="settings_mcp_verifying" translatable="false">Verifying…</string>
+    <string name="settings_mcp_delete_title" translatable="false">Delete %1$s?</string>
+    <string name="settings_mcp_delete_message" translatable="false">This removes the MCP server from your configuration and disconnects it.</string>
+
+    <!-- Agents -->
+    <string name="settings_agents_title" translatable="false">Agents</string>
+    <string name="settings_agents_add" translatable="false">Add Agent</string>
+    <string name="settings_agents_primary_header" translatable="false">Primary Agent</string>
+    <string name="settings_agents_subagents_header" translatable="false">Subagents</string>
+    <string name="settings_agents_load_failed" translatable="false">Could not load agents</string>
+    <string name="settings_agents_default_badge" translatable="false">Default</string>
+    <string name="settings_agents_status_active" translatable="false">Active</string>
+    <string name="settings_agents_mode_primary" translatable="false">Primary</string>
+    <string name="settings_agents_mode_subagent" translatable="false">Subagent</string>
+    <string name="settings_agents_inherits_default_model" translatable="false">Default model</string>
+    <string name="settings_agents_set_default" translatable="false">Set as Default</string>
+    <string name="settings_agents_create_title" translatable="false">New Agent</string>
+    <string name="settings_agents_edit_title" translatable="false">Edit Agent</string>
+    <string name="settings_agents_field_name" translatable="false">Name</string>
+    <string name="settings_agents_field_description" translatable="false">Description</string>
+    <string name="settings_agents_field_mode" translatable="false">Mode</string>
+    <string name="settings_agents_field_model" translatable="false">Model</string>
+    <string name="settings_agents_field_instructions" translatable="false">System Instructions</string>
+    <string name="settings_agents_field_temperature" translatable="false">Temperature (optional)</string>
+    <string name="settings_agents_field_permissions" translatable="false">Tools &amp; Permissions</string>
+    <string name="settings_agents_perm_allow" translatable="false">Allow</string>
+    <string name="settings_agents_perm_ask" translatable="false">Ask</string>
+    <string name="settings_agents_perm_deny" translatable="false">Deny</string>
+    <string name="settings_agents_make_default_toggle" translatable="false">Set as default primary agent</string>
+    <string name="settings_agents_delete_title" translatable="false">Delete %1$s?</string>
+    <string name="settings_agents_delete_message" translatable="false">This removes the agent from your configuration.</string>
+
+    <!-- Providers -->
+    <string name="settings_providers_title" translatable="false">Providers</string>
+    <string name="settings_providers_add" translatable="false">Add Provider</string>
+    <string name="settings_providers_search_placeholder" translatable="false">Search providers</string>
+    <string name="settings_providers_search_empty" translatable="false">No matching providers</string>
+    <string name="settings_providers_load_failed" translatable="false">Could not load providers</string>
+    <string name="settings_providers_default_model_header" translatable="false">Default Model</string>
+    <string name="settings_providers_connected_header" translatable="false">Connected</string>
+    <string name="settings_providers_available_header" translatable="false">All Providers</string>
+    <string name="settings_providers_status_connected" translatable="false">Connected</string>
+    <string name="settings_providers_status_disconnected" translatable="false">Disconnected</string>
+    <string name="settings_providers_models_count" translatable="false">%1$d models</string>
+    <string name="settings_providers_connect_button" translatable="false">Connect</string>
+    <string name="settings_providers_update_key" translatable="false">Update Key</string>
+    <string name="settings_providers_disconnect" translatable="false">Disconnect</string>
+    <string name="settings_providers_no_models_yet" translatable="false">No models available yet.</string>
+    <string name="settings_providers_available_models_label" translatable="false">Models</string>
+    <string name="settings_providers_default_badge" translatable="false">Default</string>
+    <string name="settings_providers_set_default" translatable="false">Set Default</string>
+    <string name="settings_providers_api_key_label" translatable="false">API Key</string>
+    <string name="settings_providers_enter_key_hint" translatable="false">Enter your %1$s API key</string>
+    <string name="settings_providers_connected_models_summary" translatable="false">Connected · %1$d models</string>
+    <string name="settings_providers_disconnect_title" translatable="false">Disconnect %1$s?</string>
+    <string name="settings_providers_disconnect_message" translatable="false">Removes credentials for %1$s. Other providers are unaffected.</string>
+</resources>

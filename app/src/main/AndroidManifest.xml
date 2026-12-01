@@ -57,15 +57,6 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="opencode" />
             </intent-filter>
-            <!-- Universal MCP Connector OAuth 2.0/2.1 callback (redcode://oauth/callback). -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="redcode"
-                    android:host="oauth" />
-            </intent-filter>
             <!-- The pairing link's non-fetching deep link (`OpenCodePairingLink.deepLinkURL`). -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

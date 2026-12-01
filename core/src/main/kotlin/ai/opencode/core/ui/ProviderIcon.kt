@@ -1,28 +1,18 @@
 package ai.opencode.core.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.svg.SvgDecoder
@@ -74,25 +64,6 @@ object BrandAssets {
         "postgresql", "sentry", "slack", "stripe", "supabase",
     )
 
-    /** Official cached connector SVG icons in `assets/connector-icons`. */
-    val connectors: Set<String> = setOf(
-        "activepieces", "adobe", "airtable", "anthropic", "asana", "aws", "azure", "azure_devops", "backblaze", "basecamp",
-        "behance", "bitbucket", "box", "brevo", "brex", "calcom", "calendly", "canva", "chargebee", "clickup",
-        "cloudflare", "cohere", "confluence", "datadog", "digitalocean", "discord", "docker_hub", "docusign", "dribbble", "dropbox",
-        "dropbox_sign", "dynamics_365", "excel", "expensify", "facebook", "figjam", "figma", "firebase", "framer", "freshdesk",
-        "freshsales", "github", "gitlab", "gmail", "google", "google_ads", "google_analytics", "google_calendar", "google_cloud", "google_contacts",
-        "google_docs", "google_drive", "google_gemini", "google_maps", "google_meet", "google_photos", "google_search_console", "google_sheets", "google_tasks", "grafana",
-        "groq", "heroku", "hubspot", "hubspot_conversations", "huggingface", "ifttt", "instagram", "intercom", "invision", "jfrog",
-        "jira", "klaviyo", "langsmith", "linear", "linkedin", "mailchimp", "make", "mastodon", "microsoft", "microsoft_365",
-        "microsoft_calendar", "microsoft_graph", "microsoft_teams", "miro", "mistral_ai", "monday", "mongodb_atlas", "n8n", "neon", "netlify",
-        "new_relic", "notion", "npm", "onedrive", "openai", "outlook", "pabbly_connect", "paddle", "paypal", "perplexity",
-        "pinecone", "pinterest", "pipedrive", "plaid", "planetscale", "powerpoint", "pypi", "qdrant", "quickbooks", "railway",
-        "ramp", "razorpay", "reddit", "render", "replicate", "replit", "salesforce", "sendgrid", "sentry", "sharepoint",
-        "shopify", "slack", "snapchat", "sonarcloud", "sourcegraph", "stack_overflow", "stripe", "supabase", "telegram", "threads",
-        "tiktok", "todoist", "together_ai", "trello", "twilio", "twitch", "vercel", "weaviate", "webflow", "weights_and_biases",
-        "wise", "woocommerce", "word", "workato", "x_twitter", "xero", "youtube", "zapier", "zendesk", "zoho_crm", "zoom",
-    )
-
     fun exists(asset: String): Boolean = path(asset) != null
 
     /** The `file:///android_asset/…` URI for an asset name, or null when none is bundled. */
@@ -101,82 +72,7 @@ object BrandAssets {
             ?.let { "file:///android_asset/provider-icons/$it.svg" }
         asset.startsWith("mcp-") -> asset.removePrefix("mcp-").takeIf { it in mcp }
             ?.let { "file:///android_asset/mcp-icons/$it.svg" }
-        asset.startsWith("connector-") -> asset.removePrefix("connector-").takeIf { it in connectors }
-            ?.let { "file:///android_asset/connector-icons/$it.svg" }
         else -> null
-    }
-}
-
-/**
- * Draws a cached connector brand icon preserving its original brand SVG colors on a crisp badge
- * surface, falling back cleanly to a branded monogram tile when no SVG asset is bundled.
- */
-@Composable
-fun ConnectorBrandTile(
-    connectorId: String,
-    displayName: String,
-    brandColorHex: Long,
-    modifier: Modifier = Modifier,
-    size: Dp = 40.dp,
-) {
-    val assetUri = remember(connectorId) { BrandAssets.path("connector-$connectorId") }
-    val shape = RoundedCornerShape(size * 0.26f)
-    val colors = OpenCodeTheme.colors
-    if (assetUri != null) {
-        val context = LocalContext.current
-        val request = remember(assetUri) {
-            ImageRequest.Builder(context)
-                .data(assetUri)
-                .decoderFactory(SvgDecoder.Factory())
-                .build()
-        }
-        val badgeFill = if (colors.isDark) Color(0xFFF6F7F9) else Color.White
-        val borderColor = if (colors.isDark) Color.White.copy(alpha = 0.14f) else colors.border
-        Box(
-            modifier = modifier
-                .size(size)
-                .clearAndSetSemantics {}
-                .background(badgeFill, shape)
-                .border(0.75.dp, borderColor, shape)
-                .padding(size * 0.2f),
-            contentAlignment = Alignment.Center,
-        ) {
-            AsyncImage(
-                model = request,
-                contentDescription = null,
-                modifier = Modifier.size(size * 0.6f),
-                contentScale = ContentScale.Fit,
-            )
-        }
-    } else {
-        val accent = Color(0xFF000000L or (brandColorHex and 0xFFFFFFL))
-        val monogram = remember(displayName) {
-            val words = displayName.split(' ', '-', '_', '.', '/').filter { it.isNotEmpty() }
-            if (words.size >= 2) words.take(2).joinToString("") { it.first().uppercaseChar().toString() }
-            else displayName.take(2).uppercase()
-        }
-        val luminance = (0.2126f * accent.red + 0.7152f * accent.green + 0.0722f * accent.blue)
-        val fg = if (luminance > 0.72f) Color(0xFF111111) else Color.White
-        Box(
-            modifier = modifier
-                .size(size)
-                .clearAndSetSemantics {}
-                .background(
-                    Brush.verticalGradient(listOf(accent.copy(alpha = 0.92f), accent)),
-                    shape,
-                )
-                .border(0.5.dp, Color.Black.copy(alpha = 0.12f), shape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = monogram,
-                color = fg,
-                fontSize = (size.value * 0.36f).sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                softWrap = false,
-            )
-        }
     }
 }
 
@@ -200,5 +96,136 @@ fun TemplateAssetImage(asset: String, modifier: Modifier = Modifier, tint: Color
         modifier = modifier.clearAndSetSemantics {},
         contentScale = ContentScale.Fit,
         colorFilter = ColorFilter.tint(color),
+    )
+}
+
+
+/**
+ * Bundled official provider brand logos under `assets/provider-logos/`.
+ * Color SVGs preserve their original brand palettes (`isColor = true`);
+ * monochrome SVGs adapt to the active light/dark theme tint.
+ */
+object BrandLogos {
+    data class Spec(
+        val key: String,
+        val uri: String,
+        val isColor: Boolean,
+    )
+
+    val colorLogos: Set<String> = setOf(
+        "302ai", "ai21", "aihubmix", "alibaba-cn", "alibaba-coding-plan-cn", "alibaba-coding-plan", "alibaba-token-plan-cn", "alibaba-token-plan", "alibaba", "amazon-bedrock",
+        "anthropic", "arcee", "azure", "cerebras", "cloudflare-ai-gateway", "cloudflare-workers-ai", "cohere", "crusoe", "deepinfra", "deepseek",
+        "fireworks-ai", "gitlab", "google-vertex-anthropic", "google-vertex", "google", "huawei-maas", "huggingface", "kimi-code-plan-cn", "kimi-code-plan-global", "kimi-for-coding",
+        "longcat", "meta", "minimax-cn-coding-plan", "minimax-cn", "minimax-coding-plan", "minimax", "mistral", "modelscope", "morph", "nova",
+        "novita-ai", "nvidia", "perplexity-agent", "perplexity", "poe", "qiniu-ai", "sambanova", "sensenova", "siliconflow-cn", "siliconflow",
+        "snowflake-cortex", "stepfun-ai-step-plan", "stepfun-ai", "stepfun-step-plan", "stepfun", "submodel", "tencent-coding-plan", "tencent-token-plan-intl", "tencent-token-plan", "tencent-tokenhub",
+        "togetherai", "umans-ai-coding-plan", "umans-ai", "upstage", "volcengine-coding-plan", "volcengine", "zeldoc", "zhipuai-coding-plan", "zhipuai",
+    )
+
+    val monochromeLogos: Set<String> = setOf(
+        "abacus", "abliteratedllm", "abliteration-ai", "above", "adaption", "adzuki", "agentrouter", "agnes", "ai-router", "aiand",
+        "aigrow", "aimlapi", "ainetcafe", "aipg", "aistupidlevel", "aixy", "aki-io", "ambient", "amd", "anonrouter",
+        "anyapi", "apiko", "atomic-chat", "augure", "auriko", "autarcho", "bailing", "baseten", "bee", "berget",
+        "blueclaw", "bothub", "boundless", "bumo", "butler", "byteplus", "cedarllm", "cheapaimodel", "cheapest-token", "cheapllm",
+        "chutes", "clarifai", "claudinio", "cline-pass", "cloudcode", "cloudferro-sherlock", "commandcode", "concentrate", "confidential-ai", "coralbricks",
+        "cortecs", "crossmodel", "daoxe", "databricks", "decisionmodels", "digitalocean", "dinference", "dothoosh", "doubleword", "drun",
+        "ebcloud", "echo", "edenai", "elevenlabs", "empiriolabs", "engy", "entrim", "evroc", "ezkielyna", "fastrouter",
+        "fiftyx", "fortytwo", "freemodel", "frequency", "friendli", "frogbot", "gisoo", "github-copilot", "gmicloud", "graphn",
+        "greenpt", "groq", "helicone", "hetzner", "hopper", "hostinger-router", "hpc-ai", "hubris", "humain", "hyper",
+        "impossibl", "inception", "inceptron", "inco", "infer", "inferall", "inference-coop", "inference", "inferenceapis", "inferris",
+        "infersia", "inferx", "infomaniak", "io-net", "isoquant", "iteracompute", "jad-ai", "jalapeno", "jiekou", "joingonka",
+        "jzstoken", "keln", "kenari", "kilo", "kitani", "klavo", "klokintegration", "korouter", "kosmik", "kuae-cloud-coding-plan",
+        "kunavo", "liquid", "lithosai", "llmgateway-providers", "llmgateway", "llmtech", "llmtr", "lmstudio", "logits", "lowrouter",
+        "lucidquery", "lyceum", "lynkr", "mallard", "meganova", "melious", "meragpt", "merge-gateway", "mixlayer", "moark",
+        "modal", "model-oracle-ai", "modelis", "modular", "moneo", "moonshotai-cn", "moonshotai", "munito-eu", "munito", "nan",
+        "nano-gpt", "nearai", "nebius", "neon", "neosmith", "neuralwatt", "nodecode", "nokeep", "oathbreaker", "obscurify",
+        "oci", "ofox", "ollama-cloud", "ollama", "openai", "opencode-go", "opencode", "openreason", "openrouter", "opper",
+        "orcarouter", "outerlabs", "ovhcloud", "paraloncloud", "pareto", "pendra", "phala", "phase", "pioneer", "poolside",
+        "powerspring", "primalabs", "prime", "privatemode-ai", "proxystacks", "qihang-ai", "qvac", "rayline", "reflection", "refuseless",
+        "regolo-ai", "requesty", "routing-run", "ruapi", "runcrate", "runinfra", "sagg", "sakana", "salad-cloud", "sandbase",
+        "sap-ai-core", "sarvam", "scaleway", "scnet-token-plan", "scx-ai", "sokkan", "sparrowcodes", "stackit", "standardcompute", "steadyrouter",
+        "stepping-stone", "subconscious", "superbot-gg", "synthetic", "synthorai", "teamorouter", "teapot-router", "tensorx", "tenstorrent", "the-grid-ai",
+        "therouter", "thinkingmachines", "tinfoil", "toapis", "tokengo", "tokenify", "tokenlab", "tokenrouter", "tokenwatt", "trustedrouter",
+        "trustedtokens", "turion", "typesafe", "unbiased", "uncensuredai", "unorouter", "unrestricted", "uplinkswitch", "vancine", "venice",
+        "vercel", "verda", "vispark", "vivgrid", "vultr", "wafer.ai", "wallaby", "wally", "wandb", "watsonx",
+        "watt", "xai", "xiaomi-token-plan-ams", "xiaomi-token-plan-cn", "xiaomi-token-plan-sgp", "xiaomi", "xpersona", "xxapi", "zai-coding-plan", "zai",
+        "zenifra", "zenmux", "zerogpu", "zro",
+    )
+
+    private val aliases: Map<String, String> = mapOf(
+        "claude" to "anthropic",
+        "claude-cli" to "anthropic",
+        "gemini" to "google",
+        "vertex" to "google-vertex",
+        "vertexai" to "google-vertex",
+        "aws-bedrock" to "amazon-bedrock",
+        "bedrock" to "amazon-bedrock",
+        "azureai" to "azure-cognitive-services",
+        "azure-openai" to "azure",
+        "codex" to "openai",
+        "openai-compatible" to "openai",
+        "x-ai" to "xai",
+        "grok" to "xai",
+        "qwen" to "alibaba-coding-plan",
+        "dashscope" to "alibaba",
+        "bailian" to "alibaba",
+        "kimi" to "kimi-for-coding",
+        "moonshot" to "moonshotai",
+        "zhipu" to "zhipuai",
+        "cloudflare" to "cloudflare-workers-ai",
+        "redcode" to "opencode",
+    )
+
+    fun resolve(providerID: String, canonical: String? = null): Spec? {
+        val candidates = listOfNotNull(
+            providerID.lowercase().takeIf { it.isNotBlank() },
+            aliases[providerID.lowercase()],
+            canonical?.lowercase()?.takeIf { it.isNotBlank() },
+            canonical?.lowercase()?.let { aliases[it] },
+            if (providerID.startsWith("console-")) providerID.drop(8).lowercase() else null,
+        ).distinct()
+
+        for (key in candidates) {
+            if (key in colorLogos) {
+                return Spec(key = key, uri = "file:///android_asset/provider-logos/$key.svg", isColor = true)
+            }
+            if (key in monochromeLogos) {
+                return Spec(key = key, uri = "file:///android_asset/provider-logos/$key.svg", isColor = false)
+            }
+        }
+        return null
+    }
+}
+
+@Composable
+fun BrandLogoImage(
+    spec: BrandLogos.Spec?,
+    modifier: Modifier = Modifier,
+    monochromeTint: Color = OpenCodeTheme.colors.text,
+    fallback: @Composable () -> Unit = {},
+) {
+    if (spec == null) {
+        fallback()
+        return
+    }
+    val context = LocalContext.current
+    var loadFailed by remember(spec.uri) { mutableStateOf(false) }
+    if (loadFailed) {
+        fallback()
+        return
+    }
+    val request = remember(spec.uri) {
+        ImageRequest.Builder(context)
+            .data(spec.uri)
+            .decoderFactory(SvgDecoder.Factory())
+            .build()
+    }
+    AsyncImage(
+        model = request,
+        contentDescription = null,
+        modifier = modifier.clearAndSetSemantics {},
+        contentScale = ContentScale.Fit,
+        colorFilter = if (spec.isColor) null else ColorFilter.tint(monochromeTint),
+        onError = { loadFailed = true },
     )
 }

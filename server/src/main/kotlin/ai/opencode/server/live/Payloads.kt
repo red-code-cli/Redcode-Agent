@@ -222,7 +222,7 @@ internal data class ModelInfoPayload(
     val limit: Limit? = null,
     val variants: List<Variant>? = null,
 ) {
-    @Serializable data class Capabilities(val input: List<String>? = null)
+    @Serializable data class Capabilities(val input: List<String>? = null, val temperature: Boolean? = null)
     @Serializable data class Limit(val context: Int? = null)
     @Serializable data class Variant(val id: String)
 
@@ -236,6 +236,7 @@ internal data class ModelInfoPayload(
             catalogID = id?.takeIf { it != modelID },
             variants = (variants ?: emptyList()).map { it.id }.filter { it != "default" },
             canonicalProviderID = canonical,
+            supportsTemperature = capabilities?.temperature ?: true,
         )
 }
 

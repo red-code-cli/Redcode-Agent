@@ -8,6 +8,19 @@ on:
   push:
     branches: [dev, main]
   workflow_dispatch:
+    inputs:
+      fast_build:
+        description: Fastest incremental release build (Signed Release APK only; skips Debug APK, AAB, lint & unit tests)
+        type: boolean
+        default: true
+      build_aab:
+        description: Also build Play Asset Delivery AAB (bundleRelease)
+        type: boolean
+        default: false
+      publish_release:
+        description: Publish Signed Release APK to GitHub Release (release-latest)
+        type: boolean
+        default: true
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -39,23 +52,44 @@ jobs:
         with:
           packages: platform-tools
 
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        id: sdk-cache
+        with:
+          path: |
+            ${{ env.ANDROID_HOME }}/platforms
+            ${{ env.ANDROID_HOME }}/build-tools
+            ${{ env.ANDROID_HOME }}/licenses
+          key: android-sdk-37-${{ runner.os }}
+
       - name: Install the SDK platform and build tools
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
         run: yes | sdkmanager "platforms;android-37.0" "build-tools;37.0.0" > /dev/null
 
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
         with:
-          # Only dev/main write the cache, so pull requests can't evict or poison it.
-          cache-read-only: ${{ github.ref != 'refs/heads/dev' && github.ref != 'refs/heads/main' }}
+          cache-read-only: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
 
       - name: Prefer Google's Maven Central mirror
         run: install -Dm644 .github/gradle/maven-mirror.init.gradle.kts "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/maven-mirror.init.gradle.kts"
 
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        id: runtime-cache
+        with:
+          path: runtime-asset-pack/src/main/assets/runtime/ubuntu-rootfs.tgz
+          key: bundled-runtime-tgz-${{ hashFiles('runtime-asset-pack/src/main/assets/runtime/runtime-manifest.json') }}
+
+      - name: Fetch pre-built bundled runtime archive for APK/AAB packaging
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
+        run: bash scripts/fetch-bundled-runtime.sh
+
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: github.event_name != 'workflow_dispatch' || !inputs.fast_build
         with:
           path: ~/.android/debug.keystore
           key: redcode-debug-keystore-v1
 
       - name: Ensure persistent debug signing keystore
+        if: github.event_name != 'workflow_dispatch' || !inputs.fast_build
         run: |
           mkdir -p "$HOME/.android"
           if [ ! -f "$HOME/.android/debug.keystore" ]; then
@@ -66,12 +100,89 @@ jobs:
           fi
 
       - name: Check (translations, assemble, lint, unit tests)
+        if: github.event_name != 'workflow_dispatch' || !inputs.fast_build
         run: scripts/check.sh
 
+      - name: Build signed release APK (and optional AAB)
+        id: build_release
+        env:
+          GH_REPO: ${{ github.repository }}
+          BUILD_AAB: ${{ github.event_name != 'workflow_dispatch' || inputs.build_aab }}
+          OC_SIGNING_KEYSTORE_BASE64: ${{ secrets.OC_SIGNING_KEYSTORE_BASE64 }}
+          OC_SIGNING_KEYSTORE_PASSWORD: ${{ secrets.OC_SIGNING_KEYSTORE_PASSWORD }}
+          OC_SIGNING_KEY_ALIAS: ${{ secrets.OC_SIGNING_KEY_ALIAS }}
+          OC_SIGNING_KEY_PASSWORD: ${{ secrets.OC_SIGNING_KEY_PASSWORD }}
+        run: |
+          if [ -z "${OC_SIGNING_KEYSTORE_BASE64:-}" ]; then
+            echo "has_release=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          KEYSTORE_TMP="${RUNNER_TEMP}/release.keystore"
+          printf '%s' "$OC_SIGNING_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_TMP"
+          export OC_SIGNING_KEYSTORE="$KEYSTORE_TMP"
+          ./gradlew :app:assembleRelease -Pdistribution=apk
+          apk_out="redcode-android-${OC_VERSION_SUFFIX}-release.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$apk_out"
+          sha256sum "$apk_out" | awk '{print $1}' > "${apk_out}.sha256"
+          size_bytes=$(stat -c %s "$apk_out")
+          sdk_root="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          apksigner_bin=$(ls -1 "${sdk_root}"/build-tools/*/apksigner | sort -V | tail -n 1)
+          cert_sha256=$("$apksigner_bin" verify --print-certs "$apk_out" | awk -F': ' '/Signer #1 certificate SHA-256 digest:/ {print $2; exit}')
+          python3 - "$GH_REPO" "$OC_VERSION_SUFFIX" "$OC_VERSION_CODE" "$(cat "${apk_out}.sha256")" "$cert_sha256" "$size_bytes" << 'PY'
+          import datetime, json, sys
+          repo, short_sha, code, sha256, cert_sha256, size_bytes = sys.argv[1:]
+          payload = {
+              "versionName": f"0.2.0-{short_sha}",
+              "versionCode": int(code),
+              "tagName": "release-latest",
+              "title": f"Redcode 0.2.0 ({short_sha})",
+              "releaseNotes": f"Signed Release APK (bundled Ubuntu 24.04.5 + OpenCode v2.4.3, build {code}).",
+              "apkUrl": f"https://github.com/{repo}/releases/download/release-latest/redcode-android-release.apk",
+              "assetSizeBytes": int(size_bytes),
+              "sha256": sha256.strip().lower(),
+              "signingCertSha256": cert_sha256.strip().lower(),
+              "mandatory": False,
+              "packageName": "ai.redcode.mobilecode",
+              "prerelease": False,
+              "publishedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "source": "github-release-latest",
+          }
+          with open("redcode-update-release.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, indent=2)
+          PY
+          if [ "$BUILD_AAB" = "true" ]; then
+            ./gradlew :app:bundleRelease -Pdistribution=aab
+            cp app/build/outputs/bundle/release/app-release.aab "redcode-android-${OC_VERSION_SUFFIX}.aab"
+          fi
+          cp app/build/outputs/mapping/release/mapping.txt "redcode-mapping-${OC_VERSION_SUFFIX}.txt"
+          rm -f "$KEYSTORE_TMP"
+          echo "has_release=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.build_release.outputs.has_release == 'true'
+        with:
+          name: redcode-release-${{ env.OC_VERSION_SUFFIX }}
+          path: |
+            redcode-android-${{ env.OC_VERSION_SUFFIX }}-release.apk
+            redcode-android-${{ env.OC_VERSION_SUFFIX }}-release.apk.sha256
+            redcode-update-release.json
+            redcode-android-${{ env.OC_VERSION_SUFFIX }}.aab
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.build_release.outputs.has_release == 'true'
+        with:
+          name: redcode-mapping-${{ env.OC_VERSION_SUFFIX }}
+          path: redcode-mapping-${{ env.OC_VERSION_SUFFIX }}.txt
+          retention-days: 30
+
       - name: Name the APK
+        if: github.event_name != 'workflow_dispatch' || !inputs.fast_build
         run: cp app/build/outputs/apk/debug/app-debug.apk "redcode-android-${OC_VERSION_SUFFIX}.apk"
 
       - name: Generate update metadata and checksum
+        if: github.event_name != 'workflow_dispatch' || !inputs.fast_build
         env:
           GH_REPO: ${{ github.repository }}
         run: |
@@ -85,10 +196,10 @@ jobs:
           import datetime, json, sys
           repo, short_sha, code, sha256, cert_sha256, size_bytes, notes = sys.argv[1:]
           payload = {
-              "versionName": f"0.1.0-{short_sha}",
+              "versionName": f"0.2.0-{short_sha}",
               "versionCode": int(code),
               "tagName": "dev-latest",
-              "title": f"Redcode 0.1.0-{short_sha}",
+              "title": f"Redcode 0.2.0-{short_sha}",
               "releaseNotes": notes.strip(),
               "apkUrl": f"https://github.com/{repo}/releases/download/dev-latest/redcode-android.apk",
               "assetSizeBytes": int(size_bytes),
@@ -105,12 +216,14 @@ jobs:
           PY
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: github.event_name != 'workflow_dispatch' || !inputs.fast_build
         with:
           name: redcode-android-${{ env.OC_VERSION_SUFFIX }}
           path: redcode-android-${{ env.OC_VERSION_SUFFIX }}.apk
           retention-days: 30
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: github.event_name != 'workflow_dispatch' || !inputs.fast_build
         with:
           name: redcode-update-meta-${{ env.OC_VERSION_SUFFIX }}
           path: |
@@ -161,4 +274,46 @@ jobs:
             gh release upload dev-latest redcode-android.apk redcode-android.apk.sha256 redcode-update.json --clobber
           else
             gh release create dev-latest redcode-android.apk redcode-android.apk.sha256 redcode-update.json --prerelease --latest=false --target "${GITHUB_SHA}" --title "$title" --notes "$notes"
+          fi
+
+  github-release:
+    needs: check
+    if: ((github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main') && github.event_name == 'push') || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-release-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Short SHA
+        run: echo "SHORT=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: redcode-release-${{ env.SHORT }}
+
+      - name: Publish Signed Release APK to GitHub Releases
+        run: |
+          cp "redcode-android-${SHORT}-release.apk" redcode-android-release.apk
+          cp "redcode-android-${SHORT}-release.apk.sha256" redcode-android-release.apk.sha256
+          assets=("redcode-android-release.apk" "redcode-android-release.apk.sha256")
+          if [ -f "redcode-update-release.json" ]; then
+            cp "redcode-update-release.json" redcode-update.json
+            assets+=("redcode-update.json")
+          fi
+          if [ -f "redcode-android-${SHORT}.aab" ]; then
+            cp "redcode-android-${SHORT}.aab" redcode-android-release.aab
+            assets+=("redcode-android-release.aab")
+          fi
+          title="Redcode 0.2.0 (${SHORT})"
+          notes="Signed Release APK (bundled Ubuntu 24.04.5 + OpenCode v2.4.3, Firebase Auth gate, per-uid isolation, English UI) from ${GITHUB_REF_NAME} at ${GITHUB_SHA}."
+          if gh release view release-latest > /dev/null 2>&1; then
+            gh api -X PATCH "repos/${GH_REPO}/git/refs/tags/release-latest" -f sha="${GITHUB_SHA}" -F force=true > /dev/null
+            gh release edit release-latest --title "$title" --notes "$notes" --prerelease=false --latest
+            gh release upload release-latest "${assets[@]}" --clobber
+          else
+            gh release create release-latest "${assets[@]}" --latest --target "${GITHUB_SHA}" --title "$title" --notes "$notes"
           fi

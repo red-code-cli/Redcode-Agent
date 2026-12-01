@@ -351,6 +351,8 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
         OpenCodeServerEvent.ModelsChanged -> return Reduced(state, forwardToScreens(state, SessionFeature.Action.ModelsChanged))
 
         OpenCodeServerEvent.AgentsChanged -> return Reduced(state, forwardToScreens(state, SessionFeature.Action.AgentsChanged))
+
+        OpenCodeServerEvent.ConfigChanged, OpenCodeServerEvent.McpChanged -> return Reduced(state)
     }
 }
 

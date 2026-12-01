@@ -31,4 +31,5 @@ include(
     ":feature:media",
     ":feature:system",
     ":devtools",
+    ":runtime-asset-pack",
 )

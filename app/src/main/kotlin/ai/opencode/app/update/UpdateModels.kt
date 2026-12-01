@@ -135,25 +135,21 @@ object AppVersionComparator {
 
         if (currentSemVer != null && remoteSemVer != null) {
             val baseComparison = compareBaseVersions(remoteSemVer, currentSemVer)
-            if (baseComparison > 0) return true
             if (baseComparison < 0) return false
         }
 
+        // Compare integer versionCode primarily so installed builds (>= manifest code) never loop.
         if (candidate.versionCode > 0L && currentVersionCode > 0L) {
-            if (candidate.versionCode > currentVersionCode) return true
-            if (candidate.versionCode < currentVersionCode) return false
-            if (currentSemVer != null && remoteSemVer != null) {
-                return currentSemVer.prerelease != null && remoteSemVer.prerelease == null
-            }
-            return false
+            return candidate.versionCode > currentVersionCode
         }
 
         if (currentSemVer != null && remoteSemVer != null) {
+            val baseComparison = compareBaseVersions(remoteSemVer, currentSemVer)
+            if (baseComparison > 0) return true
             return currentSemVer.prerelease != null && remoteSemVer.prerelease == null
         }
 
-        return candidate.versionName.isNotBlank() &&
-            normalizeVersionLabel(candidate.versionName) != normalizeVersionLabel(currentVersionName)
+        return false
     }
 
     fun isBetterCandidate(

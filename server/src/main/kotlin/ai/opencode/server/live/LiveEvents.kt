@@ -156,7 +156,9 @@ private fun eventSource(server: OpenCodeServer, waiting: AtomicInteger): Flow<Op
                     ) {
                         continue
                     }
-                    if (event == OpenCodeServerEvent.ModelsChanged) OpenCodeReadCache.shared.forgetModelCatalogs(server.persistenceID)
+                    if (event == OpenCodeServerEvent.ModelsChanged || event == OpenCodeServerEvent.ConfigChanged) {
+                        OpenCodeReadCache.shared.forgetModelCatalogs(server.persistenceID)
+                    }
                     batches.receive(event)
                 }
             }
@@ -456,6 +458,8 @@ private val HANDLED_TYPES = setOf(
     "shell.created", "shell.exited", "shell.deleted", "experimental.job.updated",
     "project.updated",
     "model.updated", "provider.updated", "agent.updated",
+    "config.updated", "integration.updated", "credential.updated", "credential.switched",
+    "mcp.status.changed", "mcp.resources.changed",
 )
 
 /**
@@ -553,6 +557,8 @@ private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent?
         }
         "model.updated", "provider.updated" -> OpenCodeServerEvent.ModelsChanged
         "agent.updated" -> OpenCodeServerEvent.AgentsChanged
+        "config.updated", "integration.updated", "credential.updated", "credential.switched" -> OpenCodeServerEvent.ConfigChanged
+        "mcp.status.changed", "mcp.resources.changed" -> OpenCodeServerEvent.McpChanged
         "session.inbox.cancelled" -> {
             val id = data?.sessionID ?: return null
             val inputID = data.inboxID ?: return null

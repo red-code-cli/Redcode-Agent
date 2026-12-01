@@ -14,6 +14,7 @@ import android.system.Os
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -28,18 +30,13 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import org.json.JSONArray
 import java.io.BufferedReader
 import java.io.File
-import java.io.FileInputStream
 import java.io.FileOutputStream
-import java.io.IOException
 import java.io.InputStreamReader
 import java.net.InetSocketAddress
 import java.net.Socket
-import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
-import kotlin.math.roundToLong
 
 class LiveLocalRuntimeClient(
     private val contextProvider: () -> Context = { dependency(AppContext) },
@@ -55,6 +52,7 @@ class LiveLocalRuntimeClient(
     private val operationMutex = Mutex()
     private val passwordLock = Any()
     private val installStateLock = Any()
+    private val supervisorLock = Any()
 
     private val json = Json {
         ignoreUnknownKeys = true
@@ -69,21 +67,18 @@ class LiveLocalRuntimeClient(
     private var serverProcess: Process? = null
 
     @Volatile
+    private var keepServerAlive: Boolean = false
+
+    @Volatile
+    private var supervisorJob: Job? = null
+
+    @Volatile
     private var activeSetupJob: Deferred<Result<OpenCodeServer>>? = null
 
     private val setupJobLock = Any()
 
     private val serverBaseUrl: String
         get() = "http://$LOCAL_SERVER_HOST:$serverPort"
-
-    private val downloadHttpClient: OkHttpClient by lazy {
-        OkHttpClient.Builder()
-            .connectTimeout(25, TimeUnit.SECONDS)
-            .readTimeout(120, TimeUnit.SECONDS)
-            .writeTimeout(30, TimeUnit.SECONDS)
-            .retryOnConnectionFailure(true)
-            .build()
-    }
 
     private val probeHttpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
@@ -105,11 +100,14 @@ class LiveLocalRuntimeClient(
     private val runtimeRootDir: File
         get() = File(filesBaseDir, "ubuntu-rootfs")
 
+    private val runtimeStagingDir: File
+        get() = File(filesBaseDir, "ubuntu-rootfs.staging")
+
     private val runtimeMetaDir: File
         get() = File(filesBaseDir, "redcode-runtime").apply { mkdirs() }
 
-    private val downloadsDir: File
-        get() = File(runtimeMetaDir, "downloads").apply { mkdirs() }
+    private val runtimeVersionFile: File
+        get() = File(runtimeMetaDir, "runtimeVersion")
 
     private val installStateFile: File
         get() = File(runtimeMetaDir, "install-state.json")
@@ -142,6 +140,31 @@ class LiveLocalRuntimeClient(
         isRootfsIntact() &&
             opencodeBinaryFile.exists() &&
             (readyMarkerFile.exists() || RuntimeInstallStep.InstallOpenCode in readInstallState().completedSteps)
+
+    override fun needsBundledUpgrade(): Boolean {
+        if (!hasInstalledRuntimeOnDisk()) return false
+        val stamped = readInstalledRuntimeVersion()
+        return stamped != BundledRuntimeSource.BUNDLED_RUNTIME_VERSION
+    }
+
+    override fun resolveHostFile(serverPath: String): File? {
+        val trimmed = serverPath.trim()
+        if (trimmed.isEmpty()) return null
+        val normalized = if (trimmed.startsWith("/")) trimmed else "/$trimmed"
+        if (normalized.split('/').any { it == ".." }) return null
+        val rootCanonical = runtimeRootDir.canonicalFile
+        val candidate = File(rootCanonical, normalized.removePrefix("/")).canonicalFile
+        val rootPath = rootCanonical.path
+        if (candidate.path != rootPath && !candidate.path.startsWith("$rootPath${File.separator}")) {
+            return null
+        }
+        return candidate
+    }
+
+    override suspend fun restartServer(): Result<Unit> = withContext(Dispatchers.IO) {
+        stopServer()
+        startServerIfReady().map {}
+    }
 
     override fun markPermissionsPrompted() {
         _state.update { it.copy(permissionsPrompted = true) }
@@ -216,7 +239,6 @@ class LiveLocalRuntimeClient(
             if (current != null && current.isActive) {
                 current
             } else {
-                // Run on runtime scope so backgrounding or Activity recreation never cancels an active install.
                 scope.async {
                     operationMutex.withLock {
                         val wakeLock = acquireSetupWakeLock()
@@ -227,14 +249,14 @@ class LiveLocalRuntimeClient(
                                     it.copy(
                                         completedSteps = installState.completedSteps,
                                         currentStep = installState.currentStep,
-                                        opencodeVersion = installState.opencodeVersion.ifBlank { it.opencodeVersion },
+                                        opencodeVersion = installState.opencodeVersion.ifBlank { BundledRuntimeSource.PINNED_OPENCODE_VERSION },
                                     )
                                 }
 
                                 if (!isSetupComplete()) {
                                     performResumableSetupLocked()
-                                } else {
-                                    appendLog("Ubuntu runtime and OpenCode already installed. Preserving user data.")
+                                } else if (needsBundledUpgrade()) {
+                                    upgradeSystemFilesLocked()
                                 }
 
                                 val server = startServerLocked()
@@ -245,12 +267,11 @@ class LiveLocalRuntimeClient(
                             }.onFailure { error ->
                                 val readable = error.message ?: error.javaClass.simpleName
                                 AppLog.app.error { "local runtime setup/start failed: $readable" }
-                                appendLog("ERROR: $readable")
                                 _state.update {
                                     it.copy(
                                         phase = LocalRuntimePhase.Failed,
-                                        stepTitle = "Setup interrupted",
-                                        detail = readable,
+                                        stepTitle = "Could not prepare Redcode",
+                                        detail = "",
                                         errorMessage = readable,
                                         serverReady = false,
                                     )
@@ -287,7 +308,10 @@ class LiveLocalRuntimeClient(
         operationMutex.withLock {
             runCatching {
                 if (!hasInstalledRuntimeOnDisk()) {
-                    throw IllegalStateException("Local Ubuntu runtime is not installed yet")
+                    throw IllegalStateException("Local runtime is not extracted yet")
+                }
+                if (needsBundledUpgrade()) {
+                    upgradeSystemFilesLocked()
                 }
                 val server = startServerLocked()
                 markStepCompleted(RuntimeInstallStep.StartServer)
@@ -297,12 +321,16 @@ class LiveLocalRuntimeClient(
             }.onFailure { error ->
                 val readable = error.message ?: error.javaClass.simpleName
                 AppLog.app.error { "local server auto-start failed: $readable" }
-                appendLog("Server start error: $readable")
             }
         }
     }
 
     override fun stopServer() {
+        keepServerAlive = false
+        synchronized(supervisorLock) {
+            supervisorJob?.cancel()
+            supervisorJob = null
+        }
         val process = serverProcess
         serverProcess = null
         terminateProcessHandle(process)
@@ -316,267 +344,236 @@ class LiveLocalRuntimeClient(
     ) {
         var installState = syncInstallStateWithDisk(readInstallState())
 
-        // Step 1: Prepare runtime
+        // Step 1: Prepare local storage & native libraries
         if (RuntimeInstallStep.PrepareRuntime !in installState.completedSteps) {
             beginStep(
                 step = RuntimeInstallStep.PrepareRuntime,
                 phase = LocalRuntimePhase.CheckingEnvironment,
-                detail = "Checking device compatibility",
+                detail = "",
             )
-            appendLog("Preparing local runtime environment...")
             stepExecutor.prepareRuntime(needRootfsSpace = !isRootfsIntact(), needPackageSpace = !packagesMarkerFile.exists())
             installState = markStepCompleted(RuntimeInstallStep.PrepareRuntime)
-        } else {
-            appendLog("Step 1/8 already completed; skipping environment check.")
         }
 
-        // Step 2: Download Ubuntu 24.04 ARM64
-        val needsRootfsInstall = !isRootfsIntact() || RuntimeInstallStep.VerifyAndExtractRootfs !in installState.completedSteps
-        var resolvedRootfs: RootfsRelease? = null
-        if (needsRootfsInstall) {
-            val savedFile = installState.rootfsFileName.takeIf { it.isNotBlank() }?.let { File(downloadsDir, it) }
-            val savedDownloadedValid = RuntimeInstallStep.DownloadRootfs in installState.completedSteps &&
-                savedFile != null && savedFile.exists() &&
-                installState.rootfsSha256.isNotBlank() &&
-                runCatching { computeSha256(savedFile).equals(installState.rootfsSha256, ignoreCase = true) }.getOrDefault(false)
-
-            if (savedDownloadedValid) {
-                resolvedRootfs = RootfsRelease(
-                    fileName = installState.rootfsFileName,
-                    url = "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/${installState.rootfsFileName}",
-                    sha256 = installState.rootfsSha256,
-                )
-                appendLog("Ubuntu archive already downloaded and verified (${resolvedRootfs.fileName}); resuming extraction.")
-            } else {
-                beginStep(
-                    step = RuntimeInstallStep.DownloadRootfs,
-                    phase = LocalRuntimePhase.DownloadingRootfs,
-                    detail = "Fetching Ubuntu base image",
-                )
-                resolvedRootfs = stepExecutor.downloadRootfs()
-                installState = updateInstallState {
-                    it.copy(
-                        rootfsFileName = resolvedRootfs.fileName,
-                        rootfsSha256 = resolvedRootfs.sha256,
-                        completedSteps = it.completedSteps + RuntimeInstallStep.DownloadRootfs,
-                        currentStep = null,
-                    )
-                }
-            }
-        } else {
-            installState = markStepCompleted(RuntimeInstallStep.DownloadRootfs)
-            appendLog("Step 2/8 skipped; Ubuntu rootfs is already installed.")
-        }
-
-        // Step 3: Verify and extract Ubuntu
+        // Step 2 & 3: Atomic extraction of bundled rootfs + pinned OpenCode + Python + tools
         if (!isRootfsIntact() || RuntimeInstallStep.VerifyAndExtractRootfs !in installState.completedSteps) {
             beginStep(
                 step = RuntimeInstallStep.VerifyAndExtractRootfs,
-                phase = LocalRuntimePhase.VerifyingRootfs,
-                detail = "Checking archive integrity",
+                phase = LocalRuntimePhase.ExtractingRootfs,
+                detail = "",
             )
-            val release = resolvedRootfs ?: run {
-                val r = stepExecutor.downloadRootfs()
-                installState = updateInstallState {
-                    it.copy(
-                        rootfsFileName = r.fileName,
-                        rootfsSha256 = r.sha256,
-                        completedSteps = it.completedSteps + RuntimeInstallStep.DownloadRootfs,
-                    )
-                }
-                r
+            stepExecutor.extractBundledRootfs()
+            installState = updateInstallState {
+                it.copy(
+                    completedSteps = it.completedSteps +
+                        RuntimeInstallStep.DownloadRootfs +
+                        RuntimeInstallStep.VerifyAndExtractRootfs,
+                    currentStep = null,
+                )
             }
-            val archiveFile = File(downloadsDir, release.fileName)
-            if (!archiveFile.exists() || !runCatching { computeSha256(archiveFile).equals(release.sha256, ignoreCase = true) }.getOrDefault(false)) {
-                appendLog("Downloaded rootfs archive missing or incomplete; repairing download step...")
-                archiveFile.delete()
-                invalidateStep(RuntimeInstallStep.DownloadRootfs)
-                val repaired = stepExecutor.downloadRootfs()
-                updateInstallState {
-                    it.copy(
-                        rootfsFileName = repaired.fileName,
-                        rootfsSha256 = repaired.sha256,
-                        completedSteps = it.completedSteps + RuntimeInstallStep.DownloadRootfs,
-                    )
-                }
-            }
-            stepExecutor.verifyAndExtractRootfs(release)
-            installState = markStepCompleted(RuntimeInstallStep.VerifyAndExtractRootfs)
         } else {
-            appendLog("Step 3/8 already completed; preserving existing Ubuntu rootfs.")
+            installState = markStepCompleted(RuntimeInstallStep.DownloadRootfs)
         }
 
-        // Step 4: Configure Android runtime and permissions
+        // Step 4: Configure runtime networking & Python MCP bridge
         if (RuntimeInstallStep.ConfigureRuntime !in installState.completedSteps || !isRuntimeConfigIntact()) {
             beginStep(
                 step = RuntimeInstallStep.ConfigureRuntime,
                 phase = LocalRuntimePhase.ConfiguringUbuntu,
-                detail = "Preparing runtime configuration",
+                detail = "",
             )
             stepExecutor.configureRuntime()
             installState = markStepCompleted(RuntimeInstallStep.ConfigureRuntime)
-        } else {
-            appendLog("Step 4/8 already completed; keeping workspace configuration.")
         }
 
-        // Step 5: Install required packages
+        // Step 5: Verify bundled system packages
         if (RuntimeInstallStep.InstallPackages !in installState.completedSteps || !areCorePackageBinariesPresent()) {
             beginStep(
                 step = RuntimeInstallStep.InstallPackages,
                 phase = LocalRuntimePhase.InstallingPackages,
-                detail = "Checking installed packages",
+                detail = "",
             )
-            stepExecutor.installPackages()
+            stepExecutor.verifyPackages()
             packagesMarkerFile.writeText("packages-v1\n")
             installState = markStepCompleted(RuntimeInstallStep.InstallPackages)
-        } else {
-            appendLog("Step 5/8 already completed; skipping package installation.")
         }
 
-        // Step 6: Install latest compatible OpenCode v2
+        // Step 6: Verify pinned OpenCode binary
         if (RuntimeInstallStep.InstallOpenCode !in installState.completedSteps || !opencodeBinaryFile.exists()) {
             beginStep(
                 step = RuntimeInstallStep.InstallOpenCode,
                 phase = LocalRuntimePhase.InstallingOpenCode,
-                detail = "Checking assistant runtime",
+                detail = "",
             )
-            val version = stepExecutor.installOpenCode()
+            val version = stepExecutor.verifyOrInstallBundledOpenCode()
             sharedStore.reference(LocalRuntimeKeys.opencodeVersion).set(version)
             installState = updateInstallState {
                 it.copy(
                     opencodeVersion = version,
+                    runtimeVersion = BundledRuntimeSource.BUNDLED_RUNTIME_VERSION,
                     completedSteps = it.completedSteps + RuntimeInstallStep.InstallOpenCode,
                     currentStep = null,
                 )
             }
             _state.update { it.copy(opencodeVersion = version) }
-        } else {
-            val savedVer = installState.opencodeVersion.ifBlank {
-                runCatching { sharedStore.reference(LocalRuntimeKeys.opencodeVersion).value }.getOrDefault("v2")
-            }
-            _state.update { it.copy(opencodeVersion = savedVer) }
-            appendLog("Step 6/8 already completed; OpenCode binary preserved.")
         }
 
-        // Step 7: Configure permanent credentials
+        // Step 7: Configure credentials
         if (RuntimeInstallStep.ConfigureCredentials !in installState.completedSteps ||
             sharedStore.reference(LocalRuntimeKeys.serverPassword).value.isBlank()
         ) {
             beginStep(
                 step = RuntimeInstallStep.ConfigureCredentials,
                 phase = LocalRuntimePhase.ConfiguringServer,
-                detail = "Securing permanent credentials",
+                detail = "",
             )
             stepExecutor.configureCredentials()
             installState = markStepCompleted(RuntimeInstallStep.ConfigureCredentials)
-        } else {
-            appendLog("Step 7/8 already completed; permanent credentials preserved.")
         }
 
         readyMarkerFile.writeText("ready-v1\n")
+        writeRuntimeVersionStamp(BundledRuntimeSource.BUNDLED_RUNTIME_VERSION)
         sharedStore.reference(LocalRuntimeKeys.setupComplete).set(true)
         sharedStore.flush()
-        AppLog.app.info { "Resumable Ubuntu runtime + OpenCode v2 setup verified through step 7" }
+        AppLog.app.info { "Bundled Ubuntu runtime + OpenCode verified offline" }
+    }
+
+    /**
+     * Updates system directories (`bin`, `lib`, `usr`, `etc`, `opt`, `sbin`, `var`) when a newer
+     * app version bundles a newer runtime, without ever deleting or overwriting user data in
+     * `ubuntu-rootfs/root/`.
+     */
+    internal fun upgradeSystemFilesLocked(stepExecutor: SetupStepExecutor = defaultSetupStepExecutor()) {
+        runCatching {
+            AppLog.app.info { "Upgrading bundled system files to ${BundledRuntimeSource.BUNDLED_RUNTIME_VERSION}" }
+            stopServerForUpgradeLocked()
+            stepExecutor.upgradeSystemOnly()
+            configureUbuntuEnvironment()
+            readyMarkerFile.writeText("ready-v1\n")
+            packagesMarkerFile.writeText("packages-v1\n")
+            writeRuntimeVersionStamp(BundledRuntimeSource.BUNDLED_RUNTIME_VERSION)
+            sharedStore.reference(LocalRuntimeKeys.opencodeVersion).set(BundledRuntimeSource.PINNED_OPENCODE_VERSION)
+            sharedStore.flush()
+        }.onFailure { err ->
+            AppLog.app.error { "system runtime upgrade skipped (${err.javaClass.simpleName}): keeping existing runtime" }
+        }
+    }
+
+    private fun stopServerForUpgradeLocked() {
+        val process = serverProcess
+        serverProcess = null
+        terminateProcessHandle(process)
+        terminateOwnedProcesses()
+        runCatching { pidFile.delete() }
     }
 
     internal suspend fun tryReuseOrWaitExistingServer(existingVersion: String = ""): OpenCodeServer? {
         return when (val initialProbe = probePort()) {
-            is PortProbeResult.Healthy -> {
-                appendLog("Existing OpenCode server on port $serverPort is healthy; reusing instance.")
-                markServerReady(initialProbe.server, existingVersion)
-            }
-            is PortProbeResult.Starting -> {
-                appendLog("Existing server on port $serverPort is still initializing; waiting for readiness...")
-                val waited = waitForStartingServer(timeoutMs = 25_000L)
-                waited?.let { markServerReady(it, existingVersion) }
+            is PortProbeResult.Healthy -> markServerReady(initialProbe.server, existingVersion)
+            is PortProbeResult.Starting -> waitForStartingServer(timeoutMs = 25_000L)?.let {
+                markServerReady(it, existingVersion)
             }
             PortProbeResult.Unauthorized, is PortProbeResult.Busy, PortProbeResult.Free -> null
         }
     }
 
     private suspend fun startServerLocked(): OpenCodeServer {
-        val existingVersion = runCatching { sharedStore.reference(LocalRuntimeKeys.opencodeVersion).value }.getOrDefault("")
+        val existingVersion = runCatching { sharedStore.reference(LocalRuntimeKeys.opencodeVersion).value }
+            .getOrDefault(BundledRuntimeSource.PINNED_OPENCODE_VERSION)
         beginStep(
             step = RuntimeInstallStep.StartServer,
             phase = LocalRuntimePhase.StartingServer,
-            detail = "Checking port $serverPort availability",
+            detail = "",
         )
 
-        // 1. Check if an OpenCode server is already running or starting on configured port (4440).
-        tryReuseOrWaitExistingServer(existingVersion)?.let { return it }
+        tryReuseOrWaitExistingServer(existingVersion)?.let {
+            keepServerAlive = true
+            ensureSupervisorRunning()
+            return it
+        }
 
-        // 2. Check port occupancy carefully: ONLY terminate processes owned by Redcode itself.
         val beforeRecovery = probePort()
         if (beforeRecovery is PortProbeResult.Unauthorized || beforeRecovery is PortProbeResult.Busy) {
             val owned = hasOwnedServerProcesses()
             if (!owned) {
-                throw IllegalStateException(
-                    "Port $serverPort is currently occupied by an external process outside Redcode. Stop that process on port $serverPort and tap Retry.",
-                )
+                throw IllegalStateException("Local port $serverPort is occupied by another process")
             }
-            appendLog("Found stale Redcode server process on port $serverPort; cleaning up safely...")
         }
 
         val recovered = recoverOwnedPortForLaunch()
         if (recovered is PortProbeResult.Healthy) {
-            appendLog("Recovered and verified Redcode server on port $serverPort.")
+            keepServerAlive = true
+            ensureSupervisorRunning()
             return markServerReady(recovered.server, existingVersion)
         }
         if (recovered is PortProbeResult.Unauthorized || recovered is PortProbeResult.Busy) {
-            throw IllegalStateException(
-                "Port $serverPort is in use by an external server outside Redcode. Stop that external server on port $serverPort and tap Retry.",
-            )
+            throw IllegalStateException("Local port $serverPort is unavailable")
         }
 
         ensureArm64Supported()
         ensureProotAvailable()
 
-        // 3. Launch single-instance server on port 4440 and verify /api/info readiness.
         val password = getOrCreateServerPassword()
         var lastError: Throwable? = null
 
         repeat(MAX_START_ATTEMPTS) { attempt ->
             if (attempt > 0) {
-                appendLog("Retrying server startup on port $serverPort (attempt ${attempt + 1}/$MAX_START_ATTEMPTS)...")
-                updateProgress(
-                    phase = LocalRuntimePhase.StartingServer,
-                    stepTitle = RuntimeInstallStep.StartServer.title,
-                    detail = "Recovering and retrying startup",
-                    progress = 0.96f,
-                )
                 val probeAfterClean = recoverOwnedPortForLaunch()
                 if (probeAfterClean is PortProbeResult.Healthy) {
+                    keepServerAlive = true
+                    ensureSupervisorRunning()
                     return markServerReady(probeAfterClean.server, existingVersion)
-                }
-                if (probeAfterClean is PortProbeResult.Unauthorized || probeAfterClean is PortProbeResult.Busy) {
-                    throw IllegalStateException(
-                        "Port $serverPort is in use by an external process outside Redcode. Stop it and tap Retry.",
-                    )
                 }
                 delay(750L)
             }
 
-            tryReuseOrWaitExistingServer(existingVersion)?.let { return it }
-
-            updateProgress(
-                phase = LocalRuntimePhase.StartingServer,
-                stepTitle = RuntimeInstallStep.StartServer.title,
-                detail = "Waiting for server health check",
-                progress = 0.98f,
-            )
-            appendLog("Starting Redcode OpenCode server on $LOCAL_SERVER_HOST:$serverPort...")
+            tryReuseOrWaitExistingServer(existingVersion)?.let {
+                keepServerAlive = true
+                ensureSupervisorRunning()
+                return it
+            }
 
             val result = launchAndVerifyProcess(password = password, existingVersion = existingVersion)
             if (result.isSuccess) {
+                keepServerAlive = true
+                ensureSupervisorRunning()
                 return result.getOrThrow()
             }
             lastError = result.exceptionOrNull()
         }
 
         throw IllegalStateException(
-            lastError?.message ?: "Could not start local server on port $serverPort after $MAX_START_ATTEMPTS attempts",
+            lastError?.message ?: "Could not start local server on port $serverPort",
             lastError,
         )
+    }
+
+    private fun ensureSupervisorRunning() {
+        synchronized(supervisorLock) {
+            if (supervisorJob?.isActive == true) return
+            supervisorJob = scope.launch {
+                var backoffMs = 1_500L
+                while (isActive && keepServerAlive) {
+                    delay(4_000L)
+                    if (!keepServerAlive) break
+                    val proc = serverProcess
+                    val crashed = proc != null && !proc.isAlive
+                    val unhealthy = crashed || !isTcpPortOpen(LOCAL_SERVER_HOST, serverPort)
+                    if (unhealthy && hasInstalledRuntimeOnDisk()) {
+                        AppLog.app.info { "local server stopped unexpectedly; restarting quietly" }
+                        val res = startServerIfReady()
+                        if (res.isSuccess) {
+                            backoffMs = 1_500L
+                        } else {
+                            delay(backoffMs)
+                            backoffMs = (backoffMs * 2).coerceAtMost(15_000L)
+                        }
+                    } else {
+                        backoffMs = 1_500L
+                    }
+                }
+            }
+        }
     }
 
     private suspend fun launchAndVerifyProcess(
@@ -616,50 +613,35 @@ class LiveLocalRuntimeClient(
         }
 
         var unauthorizedStreak = 0
-        var loggedStarting = false
         val deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(60)
         while (System.nanoTime() < deadlineNanos) {
             if (!process.isAlive) {
                 delay(150)
                 val exitCode = process.exitValue()
                 val tail = synchronized(recentLines) { recentLines.takeLast(3).joinToString(" | ") }
-                val message = if (tail.isNotBlank()) {
-                    "Server exited (code $exitCode): $tail"
-                } else {
-                    "Server exited early with code $exitCode"
-                }
-                throw IllegalStateException(message)
+                throw IllegalStateException("Server exited (code $exitCode): $tail")
             }
             when (val probe = probePort()) {
                 is PortProbeResult.Healthy -> {
-                    appendLog("Server health check passed on port $serverPort.")
                     return@runCatching markServerReady(probe.server, existingVersion)
                 }
-                is PortProbeResult.Starting -> {
-                    unauthorizedStreak = 0
-                    if (!loggedStarting) {
-                        loggedStarting = true
-                        appendLog("Server socket open on port $serverPort; waiting for readiness...")
-                    }
-                }
+                is PortProbeResult.Starting -> unauthorizedStreak = 0
                 PortProbeResult.Unauthorized -> {
                     unauthorizedStreak++
                     if (unauthorizedStreak >= 4) {
                         readerJob.cancel()
                         stopServer()
-                        throw IllegalStateException("Server on port $serverPort rejected configured credentials (HTTP 401)")
+                        throw IllegalStateException("Server rejected credentials")
                     }
                 }
-                else -> {
-                    unauthorizedStreak = 0
-                }
+                else -> unauthorizedStreak = 0
             }
             delay(250)
         }
 
         readerJob.cancel()
         stopServer()
-        throw IllegalStateException("Timed out waiting for server health check on port $serverPort")
+        throw IllegalStateException("Timed out waiting for local server health check")
     }
 
     private suspend fun waitForStartingServer(timeoutMs: Long): OpenCodeServer? {
@@ -684,10 +666,7 @@ class LiveLocalRuntimeClient(
         }
         terminateProcessHandle(serverProcess)
         serverProcess = null
-        val terminatedCount = terminateOwnedProcesses()
-        if (terminatedCount > 0) {
-            appendLog("Terminated $terminatedCount stale Redcode process(es); waiting for port $serverPort release...")
-        }
+        terminateOwnedProcesses()
         waitForPortToClear(timeoutMs = 4_000L)
         return probePort()
     }
@@ -721,95 +700,132 @@ class LiveLocalRuntimeClient(
         override suspend fun prepareRuntime(needRootfsSpace: Boolean, needPackageSpace: Boolean) {
             ensureArm64Supported()
             ensureProotAvailable()
-            downloadsDir.mkdirs()
-            runtimeRootDir.mkdirs()
+            runtimeMetaDir.mkdirs()
             prootTmpDir.mkdirs()
-            val minFreeBytes = when {
-                needRootfsSpace -> 850L * 1024L * 1024L
-                needPackageSpace -> 300L * 1024L * 1024L
-                else -> 64L * 1024L * 1024L
-            }
+            val minFreeBytes = if (needRootfsSpace) 650L * 1024L * 1024L else 64L * 1024L * 1024L
             validateDiskSpace(minFreeBytes)
         }
 
-        override suspend fun downloadRootfs(): RootfsRelease {
-            val release = resolveUbuntuRootfsRelease()
-            val archiveFile = File(downloadsDir, release.fileName)
-            val alreadyValid = archiveFile.exists() &&
-                runCatching { computeSha256(archiveFile).equals(release.sha256, ignoreCase = true) }.getOrDefault(false)
-            if (!alreadyValid) {
-                appendLog("Downloading ${release.fileName} from Ubuntu release mirror...")
-                downloadWithRetry(
-                    url = release.url,
-                    destination = archiveFile,
-                    phase = LocalRuntimePhase.DownloadingRootfs,
-                    stepTitle = RuntimeInstallStep.DownloadRootfs.title,
-                    progressStart = stepBaseProgress(RuntimeInstallStep.DownloadRootfs),
-                    progressEnd = stepEndProgress(RuntimeInstallStep.DownloadRootfs),
-                )
-            }
-            return release
-        }
-
-        override suspend fun verifyAndExtractRootfs(release: RootfsRelease) {
-            val archiveFile = File(downloadsDir, release.fileName)
+        override suspend fun extractBundledRootfs() {
             validateDiskSpace(650L * 1024L * 1024L)
-            updateProgress(
-                phase = LocalRuntimePhase.VerifyingRootfs,
-                stepTitle = RuntimeInstallStep.VerifyAndExtractRootfs.title,
-                detail = "Checking package integrity",
-                progress = stepBaseProgress(RuntimeInstallStep.VerifyAndExtractRootfs),
-            )
-            appendLog("Verifying SHA-256 checksum for ${release.fileName}...")
-            val actualHash = computeSha256(archiveFile)
-            if (!actualHash.equals(release.sha256, ignoreCase = true)) {
-                archiveFile.delete()
-                invalidateStep(RuntimeInstallStep.DownloadRootfs)
-                throw IllegalStateException("Ubuntu archive checksum mismatch. Tap Retry to re-download.")
-            }
-            appendLog("SHA-256 checksum verified OK.")
+            val existingUserHome = File(runtimeRootDir, "root")
+            val hadExistingRootfs = runtimeRootDir.exists()
 
+            // Clean any interrupted partial staging directory and extract atomically into staging.
+            if (runtimeStagingDir.exists()) {
+                runtimeStagingDir.deleteRecursively()
+            }
+            runtimeStagingDir.mkdirs()
+
+            val archive = BundledRuntimeSource(context).openRootfsArchive()
             val base = stepBaseProgress(RuntimeInstallStep.VerifyAndExtractRootfs)
-            val span = stepEndProgress(RuntimeInstallStep.VerifyAndExtractRootfs) - base
-            updateProgress(
-                phase = LocalRuntimePhase.ExtractingRootfs,
-                stepTitle = RuntimeInstallStep.VerifyAndExtractRootfs.title,
-                detail = "Unpacking system files",
-                progress = base,
-            )
-            appendLog("Extracting Ubuntu ARM64 rootfs...")
-            TarExtractor.extractTarGz(archiveFile, runtimeRootDir) { readBytes, totalBytes ->
-                val frac = (readBytes.toDouble() / totalBytes.toDouble()).toFloat().coerceIn(0f, 1f)
-                _state.update {
-                    it.copy(
-                        phase = LocalRuntimePhase.ExtractingRootfs,
-                        stepTitle = RuntimeInstallStep.VerifyAndExtractRootfs.title,
-                        progress = base + frac * span,
-                        detail = "Unpacking system files (${(frac * 100).toInt()}%)",
-                    )
+            val span = 0.78f - base
+            archive.stream.use { input ->
+                TarExtractor.extractTarGz(input, archive.totalBytes, runtimeStagingDir) { readBytes, totalBytes ->
+                    val frac = (readBytes.toDouble() / totalBytes.toDouble()).toFloat().coerceIn(0f, 1f)
+                    _state.update {
+                        it.copy(
+                            phase = LocalRuntimePhase.ExtractingRootfs,
+                            stepTitle = RuntimeInstallStep.VerifyAndExtractRootfs.title,
+                            progress = base + frac * span,
+                            detail = "",
+                        )
+                    }
                 }
             }
-            if (!File(runtimeRootDir, "bin/bash").exists() || !File(runtimeRootDir, "etc/os-release").exists()) {
-                throw IllegalStateException("Extracted rootfs appears incomplete. Tap Retry to repair extraction.")
+
+            if (!File(runtimeStagingDir, "bin/bash").exists() ||
+                !File(runtimeStagingDir, "etc/os-release").exists() ||
+                !File(runtimeStagingDir, "usr/local/bin/opencode").exists()
+            ) {
+                runtimeStagingDir.deleteRecursively()
+                throw IllegalStateException("Bundled runtime archive incomplete")
             }
-            rootfsMarkerFile.writeText("ubuntu-24.04-arm64\n")
-            archiveFile.delete()
-            appendLog("Ubuntu rootfs extracted and verified.")
+
+            File(runtimeStagingDir, "usr/local/bin/opencode").apply {
+                setExecutable(true, false)
+                runCatching { Os.chmod(absolutePath, 493) }
+            }
+            File(runtimeStagingDir, ".rootfs-extracted.ok").writeText("ubuntu-24.04-arm64\n")
+            File(runtimeStagingDir, ".ubuntu-packages.ok").writeText("packages-v1\n")
+
+            if (!hadExistingRootfs) {
+                if (!runtimeStagingDir.renameTo(runtimeRootDir)) {
+                    throw IllegalStateException("Could not finalize runtime directory")
+                }
+            } else {
+                // Preserve any existing user data under ubuntu-rootfs/root while repairing/updating system dirs.
+                replaceSystemDirsFromStaging(staging = runtimeStagingDir, target = runtimeRootDir)
+                if (existingUserHome.exists()) {
+                    File(runtimeRootDir, "root").mkdirs()
+                }
+                runtimeStagingDir.deleteRecursively()
+            }
+        }
+
+        override fun upgradeSystemOnly() {
+            if (runtimeStagingDir.exists()) runtimeStagingDir.deleteRecursively()
+            runtimeStagingDir.mkdirs()
+            val archive = BundledRuntimeSource(context).openRootfsArchive()
+            archive.stream.use { input ->
+                TarExtractor.extractTarGz(input, archive.totalBytes, runtimeStagingDir)
+            }
+            if (!File(runtimeStagingDir, "bin/bash").exists() || !File(runtimeStagingDir, "usr/local/bin/opencode").exists()) {
+                runtimeStagingDir.deleteRecursively()
+                throw IllegalStateException("Staged upgrade incomplete")
+            }
+            File(runtimeStagingDir, "usr/local/bin/opencode").apply {
+                setExecutable(true, false)
+                runCatching { Os.chmod(absolutePath, 493) }
+            }
+            replaceSystemDirsFromStaging(staging = runtimeStagingDir, target = runtimeRootDir)
+            File(runtimeRootDir, ".rootfs-extracted.ok").writeText("ubuntu-24.04-arm64\n")
+            runtimeStagingDir.deleteRecursively()
         }
 
         override suspend fun configureRuntime() {
             configureUbuntuEnvironment()
         }
 
-        override suspend fun installPackages() {
-            installUbuntuPackagesWithResume()
+        override suspend fun verifyPackages() {
+            if (!areCorePackageBinariesPresent()) {
+                throw IllegalStateException("Required bundled tools missing")
+            }
         }
 
-        override suspend fun installOpenCode(): String = installOrVerifyOpenCodeV2()
+        override suspend fun verifyOrInstallBundledOpenCode(): String {
+            if (!opencodeBinaryFile.exists()) {
+                throw IllegalStateException("Bundled OpenCode binary missing")
+            }
+            opencodeBinaryFile.setExecutable(true, false)
+            runCatching { Os.chmod(opencodeBinaryFile.absolutePath, 493) }
+            return BundledRuntimeSource.PINNED_OPENCODE_VERSION
+        }
 
         override suspend fun configureCredentials() {
             getOrCreateServerPassword()
-            appendLog("Permanent default server credentials stored securely.")
+        }
+    }
+
+    private fun replaceSystemDirsFromStaging(staging: File, target: File) {
+        target.mkdirs()
+        for (dirName in SYSTEM_DIRS_TO_REPLACE) {
+            val src = File(staging, dirName)
+            if (!src.exists()) continue
+            val dst = File(target, dirName)
+            val backup = File(target, "$dirName.old")
+            if (backup.exists()) backup.deleteRecursively()
+            if (dst.exists()) {
+                if (!dst.renameTo(backup)) {
+                    dst.deleteRecursively()
+                }
+            }
+            if (src.renameTo(dst)) {
+                if (backup.exists()) backup.deleteRecursively()
+            } else {
+                src.copyRecursively(dst, overwrite = true)
+                if (backup.exists()) backup.deleteRecursively()
+            }
         }
     }
 
@@ -820,7 +836,7 @@ class LiveLocalRuntimeClient(
         if (availableBytes < minRequiredBytes) {
             val availMb = availableBytes / (1024 * 1024)
             val reqMb = minRequiredBytes / (1024 * 1024)
-            throw IllegalStateException("Low storage space: ${availMb} MB available, at least ${reqMb} MB required.")
+            throw IllegalStateException("Low storage space: ${availMb} MB available, ${reqMb} MB required.")
         }
     }
 
@@ -833,18 +849,38 @@ class LiveLocalRuntimeClient(
     private fun isRuntimeConfigIntact(): Boolean =
         File(runtimeRootDir, "tmp").isDirectory &&
             File(runtimeRootDir, "etc/resolv.conf").exists() &&
-            File(runtimeRootDir, "etc/apt/apt.conf.d/99redcode").exists()
+            File(runtimeRootDir, "etc/apt/apt.conf.d/99redcode").exists() &&
+            File(runtimeRootDir, "opt/redcode-mcp/redcode_mcp_bridge.py").exists()
 
     private fun areCorePackageBinariesPresent(): Boolean =
-        packagesMarkerFile.exists() &&
-            File(runtimeRootDir, "usr/bin/curl").exists() &&
+        File(runtimeRootDir, "usr/bin/curl").exists() &&
             File(runtimeRootDir, "usr/bin/git").exists() &&
             File(runtimeRootDir, "usr/bin/rg").exists() &&
             File(runtimeRootDir, "usr/bin/python3").exists()
 
+    private fun readInstalledRuntimeVersion(): String {
+        val fileVal = runCatching { runtimeVersionFile.takeIf { it.exists() }?.readText()?.trim() }.getOrNull()
+        if (!fileVal.isNullOrBlank()) return fileVal
+        return runCatching { sharedStore.reference(LocalRuntimeKeys.runtimeVersion).value }.getOrDefault("")
+    }
+
+    private fun writeRuntimeVersionStamp(version: String) {
+        runtimeMetaDir.mkdirs()
+        val tmp = File(runtimeMetaDir, "runtimeVersion.tmp")
+        tmp.writeText("$version\n")
+        if (runtimeVersionFile.exists()) runtimeVersionFile.delete()
+        if (!tmp.renameTo(runtimeVersionFile)) {
+            tmp.copyTo(runtimeVersionFile, overwrite = true)
+            tmp.delete()
+        }
+        runCatching {
+            sharedStore.reference(LocalRuntimeKeys.runtimeVersion).set(version)
+            sharedStore.flush()
+        }
+    }
+
     private fun syncInstallStateWithDisk(current: RuntimeInstallState): RuntimeInstallState {
         val repaired = current.completedSteps.toMutableSet()
-        // Repair broken markers if disk files were deleted/corrupted while preserving valid steps.
         if (RuntimeInstallStep.VerifyAndExtractRootfs in repaired && !isRootfsIntact()) {
             repaired.remove(RuntimeInstallStep.VerifyAndExtractRootfs)
             repaired.remove(RuntimeInstallStep.ConfigureRuntime)
@@ -857,7 +893,6 @@ class LiveLocalRuntimeClient(
         if (RuntimeInstallStep.InstallOpenCode in repaired && !opencodeBinaryFile.exists()) {
             repaired.remove(RuntimeInstallStep.InstallOpenCode)
         }
-        // Adopt disk markers from previous builds cleanly so completed steps never re-run.
         if (isRootfsIntact()) {
             repaired += RuntimeInstallStep.PrepareRuntime
             repaired += RuntimeInstallStep.DownloadRootfs
@@ -929,10 +964,6 @@ class LiveLocalRuntimeClient(
         )
     }
 
-    private fun invalidateStep(step: RuntimeInstallStep): RuntimeInstallState = updateInstallState { state ->
-        state.copy(completedSteps = state.completedSteps - step)
-    }
-
     private fun beginStep(
         step: RuntimeInstallStep,
         phase: LocalRuntimePhase,
@@ -949,9 +980,6 @@ class LiveLocalRuntimeClient(
 
     private fun stepBaseProgress(step: RuntimeInstallStep): Float =
         ((step.order - 1).toFloat() / RuntimeInstallStep.entries.size.toFloat()).coerceIn(0.02f, 0.96f)
-
-    private fun stepEndProgress(step: RuntimeInstallStep): Float =
-        (step.order.toFloat() / RuntimeInstallStep.entries.size.toFloat()).coerceIn(0.05f, 0.99f)
 
     private fun hasOwnedServerProcesses(): Boolean =
         serverProcess?.isAlive == true || findOwnedRuntimePids().isNotEmpty()
@@ -1002,7 +1030,7 @@ class LiveLocalRuntimeClient(
         val targetPids = findOwnedRuntimePids()
         for (pid in targetPids) {
             val sentTerm = runCatching {
-                AndroidProcess.sendSignal(pid, 15) // SIGTERM
+                AndroidProcess.sendSignal(pid, 15)
                 true
             }.getOrDefault(false)
             if (sentTerm) killed++
@@ -1011,7 +1039,7 @@ class LiveLocalRuntimeClient(
             runCatching { Thread.sleep(450) }
             for (pid in targetPids) {
                 if (File("/proc/$pid").exists()) {
-                    runCatching { AndroidProcess.killProcess(pid) } // SIGKILL
+                    runCatching { AndroidProcess.killProcess(pid) }
                 }
             }
         }
@@ -1047,23 +1075,24 @@ class LiveLocalRuntimeClient(
     }
 
     private fun configureUbuntuEnvironment() {
-        val dirs = listOf("tmp", "root", "dev/shm", "proc", "sys", "sdcard", "etc/apt/apt.conf.d", "usr/local/bin")
+        val dirs = listOf(
+            "tmp", "root", "workspace", "dev/shm", "proc", "sys", "sdcard",
+            "etc/apt/apt.conf.d", "usr/local/bin", "opt/redcode-mcp",
+        )
         for (rel in dirs) {
             File(runtimeRootDir, rel).mkdirs()
         }
         val tmpDir = File(runtimeRootDir, "tmp")
-        runCatching { Os.chmod(tmpDir.absolutePath, 1023) } // 01777
+        runCatching { Os.chmod(tmpDir.absolutePath, 1023) }
 
-        val resolv = File(runtimeRootDir, "etc/resolv.conf")
-        resolv.writeText("nameserver 1.1.1.1\nnameserver 8.8.8.8\nnameserver 9.9.9.9\n")
+        File(runtimeRootDir, "etc/resolv.conf").writeText("nameserver 1.1.1.1\nnameserver 8.8.8.8\nnameserver 9.9.9.9\n")
 
         val hosts = File(runtimeRootDir, "etc/hosts")
         if (!hosts.exists() || !hosts.readText().contains("localhost")) {
             hosts.writeText("127.0.0.1 localhost\n::1 localhost\n")
         }
 
-        val aptConf = File(runtimeRootDir, "etc/apt/apt.conf.d/99redcode")
-        aptConf.writeText(
+        File(runtimeRootDir, "etc/apt/apt.conf.d/99redcode").writeText(
             """
             APT::Sandbox::User "root";
             Acquire::Retries "3";
@@ -1072,248 +1101,6 @@ class LiveLocalRuntimeClient(
             DPkg::Options { "--force-confdef"; "--force-confold"; };
             """.trimIndent() + "\n",
         )
-        appendLog("Configured workspace networking, hosts, and apt settings.")
-    }
-
-    private fun clearStaleAptLocks() {
-        val locks = listOf(
-            "var/lib/dpkg/lock",
-            "var/lib/dpkg/lock-frontend",
-            "var/lib/apt/lists/lock",
-            "var/cache/apt/archives/lock",
-        )
-        for (rel in locks) {
-            runCatching { File(runtimeRootDir, rel).takeIf { it.exists() }?.delete() }
-        }
-    }
-
-    private suspend fun findMissingUbuntuPackages(): List<String> {
-        val lines = ArrayList<String>()
-        val args = listOf(
-            "/bin/bash",
-            "-c",
-            "dpkg-query -W -f='\${Package}:\${db:Status-Abbrev}\\n' ${REQUIRED_UBUNTU_PACKAGES.joinToString(" ")} 2>/dev/null || true",
-        )
-        runProotLoggedCommand(
-            guestArgs = args,
-            phase = LocalRuntimePhase.InstallingPackages,
-            stepTitle = RuntimeInstallStep.InstallPackages.title,
-            detailFallback = "Checking installed packages",
-            progressBase = stepBaseProgress(RuntimeInstallStep.InstallPackages),
-            progressSpan = 0.02f,
-            timeoutSeconds = 30,
-            capturedOutput = lines,
-            appendLinesToTerminal = false,
-        )
-        val installed = HashSet<String>()
-        for (line in lines) {
-            val parts = line.trim().split(':')
-            if (parts.size >= 2 && parts[1].startsWith("ii")) {
-                installed += parts[0].trim()
-            }
-        }
-        return REQUIRED_UBUNTU_PACKAGES.filter { it !in installed }
-    }
-
-    private suspend fun installUbuntuPackagesWithResume() {
-        validateDiskSpace(300L * 1024L * 1024L)
-        clearStaleAptLocks()
-
-        // Finish any half-configured dpkg work from a crashed previous install before checking packages.
-        runCatching {
-            runProotLoggedCommand(
-                guestArgs = listOf("/bin/bash", "-c", "DEBIAN_FRONTEND=noninteractive dpkg --configure -a"),
-                phase = LocalRuntimePhase.InstallingPackages,
-                stepTitle = RuntimeInstallStep.InstallPackages.title,
-                detailFallback = "Recovering package state",
-                progressBase = stepBaseProgress(RuntimeInstallStep.InstallPackages),
-                progressSpan = 0.02f,
-                timeoutSeconds = 180,
-            )
-        }
-
-        val initialMissing = findMissingUbuntuPackages()
-        if (initialMissing.isEmpty()) {
-            appendLog("All required system packages are already installed; skipping apt.")
-            return
-        }
-
-        appendLog("Installing missing system packages: ${initialMissing.joinToString(", ")}")
-        val base = stepBaseProgress(RuntimeInstallStep.InstallPackages)
-        val span = stepEndProgress(RuntimeInstallStep.InstallPackages) - base
-
-        var lastError: Throwable? = null
-        repeat(2) { attempt ->
-            if (attempt > 0) {
-                appendLog("Retrying missing package installation (attempt ${attempt + 1}/2)...")
-                delay(1500)
-                clearStaleAptLocks()
-            }
-            try {
-                val missingNow = findMissingUbuntuPackages()
-                if (missingNow.isEmpty()) return
-
-                val aptScript = """
-                    export DEBIAN_FRONTEND=noninteractive
-                    apt-get update -o Acquire::Retries=3 && \
-                    apt-get install -y --no-install-recommends ${missingNow.joinToString(" ")}
-                """.trimIndent()
-
-                val exit = runProotLoggedCommand(
-                    guestArgs = listOf("/bin/bash", "-c", aptScript),
-                    phase = LocalRuntimePhase.InstallingPackages,
-                    stepTitle = RuntimeInstallStep.InstallPackages.title,
-                    detailFallback = "Installing core utilities",
-                    progressBase = base,
-                    progressSpan = span,
-                    timeoutSeconds = 600,
-                )
-                if (exit == 0) {
-                    val remaining = findMissingUbuntuPackages()
-                    if (remaining.isEmpty()) return
-                    lastError = IllegalStateException("Missing packages after install: ${remaining.joinToString()}")
-                } else {
-                    lastError = IllegalStateException("Package installer exited with code $exit")
-                    runCatching {
-                        runProotLoggedCommand(
-                            guestArgs = listOf("/bin/bash", "-c", "DEBIAN_FRONTEND=noninteractive dpkg --configure -a && apt-get install -f -y"),
-                            phase = LocalRuntimePhase.InstallingPackages,
-                            stepTitle = RuntimeInstallStep.InstallPackages.title,
-                            detailFallback = "Repairing package database",
-                            progressBase = base + span * 0.7f,
-                            progressSpan = span * 0.2f,
-                            timeoutSeconds = 180,
-                        )
-                    }
-                }
-            } catch (t: Throwable) {
-                lastError = t
-            }
-        }
-        throw IllegalStateException("Failed to install core utilities: ${lastError?.message}", lastError)
-    }
-
-    private suspend fun verifyInstalledOpenCodeVersion(): String? {
-        if (!opencodeBinaryFile.exists()) return null
-        val versionLines = ArrayList<String>()
-        val exit = runCatching {
-            runProotLoggedCommand(
-                guestArgs = listOf("/usr/local/bin/opencode", "--version"),
-                phase = LocalRuntimePhase.InstallingOpenCode,
-                stepTitle = RuntimeInstallStep.InstallOpenCode.title,
-                detailFallback = "Verifying runtime binary",
-                progressBase = stepBaseProgress(RuntimeInstallStep.InstallOpenCode),
-                progressSpan = 0.02f,
-                timeoutSeconds = 20,
-                capturedOutput = versionLines,
-                appendLinesToTerminal = false,
-            )
-        }.getOrDefault(-1)
-        if (exit != 0) return null
-        val ver = versionLines.lastOrNull { it.isNotBlank() }?.trim() ?: return null
-        return ver.takeIf { Regex("""v?2\.\d+""").containsMatchIn(it) }
-    }
-
-    private suspend fun installOrVerifyOpenCodeV2(): String {
-        verifyInstalledOpenCodeVersion()?.let { existingVer ->
-            appendLog("Verified existing OpenCode v2 binary ($existingVer); skipping download.")
-            return existingVer
-        }
-
-        validateDiskSpace(120L * 1024L * 1024L)
-        val release = resolveLatestOpenCodeV2Release()
-        appendLog("Resolved latest OpenCode v2 release: ${release.tagName}")
-
-        val base = stepBaseProgress(RuntimeInstallStep.InstallOpenCode)
-        val span = stepEndProgress(RuntimeInstallStep.InstallOpenCode) - base
-        val tarball = File(downloadsDir, release.assetName)
-        downloadWithRetry(
-            url = release.downloadUrl,
-            destination = tarball,
-            phase = LocalRuntimePhase.InstallingOpenCode,
-            stepTitle = RuntimeInstallStep.InstallOpenCode.title,
-            progressStart = base,
-            progressEnd = base + span * 0.75f,
-        )
-
-        if (!release.expectedSha256.isNullOrBlank()) {
-            appendLog("Verifying OpenCode ${release.tagName} SHA-256 checksum...")
-            val actual = computeSha256(tarball)
-            if (!actual.equals(release.expectedSha256, ignoreCase = true)) {
-                tarball.delete()
-                throw IllegalStateException("Assistant binary checksum mismatch for ${release.tagName}")
-            }
-            appendLog("SHA-256 checksum verified OK.")
-        }
-
-        updateProgress(
-            phase = LocalRuntimePhase.InstallingOpenCode,
-            stepTitle = RuntimeInstallStep.InstallOpenCode.title,
-            detail = "Installing binary into workspace",
-            progress = base + span * 0.85f,
-        )
-        TarExtractor.extractSingleBinaryFromTarGz(
-            archiveFile = tarball,
-            binaryName = "opencode",
-            destinationFile = opencodeBinaryFile,
-        )
-        tarball.delete()
-
-        val verifiedVersion = verifyInstalledOpenCodeVersion()
-            ?: throw IllegalStateException("Installed OpenCode binary failed v2 verification")
-        appendLog("Verified OpenCode runtime: $verifiedVersion")
-        return verifiedVersion
-    }
-
-    private suspend fun runProotLoggedCommand(
-        guestArgs: List<String>,
-        phase: LocalRuntimePhase,
-        stepTitle: String,
-        detailFallback: String,
-        progressBase: Float,
-        progressSpan: Float,
-        timeoutSeconds: Long,
-        capturedOutput: MutableList<String>? = null,
-        appendLinesToTerminal: Boolean = true,
-    ): Int = withContext(Dispatchers.IO) {
-        val builder = ProcessBuilder(buildProotCommand(guestArgs))
-        builder.redirectErrorStream(true)
-        applyProotHostEnvironment(builder.environment(), password = null)
-
-        val process = builder.start()
-        var lineCount = 0
-        val readerJob = scope.launch {
-            runCatching {
-                BufferedReader(InputStreamReader(process.inputStream)).use { reader ->
-                    while (true) {
-                        val line = reader.readLine() ?: break
-                        capturedOutput?.add(line)
-                        if (appendLinesToTerminal && line.isNotBlank()) {
-                            appendLog(line)
-                            lineCount++
-                            val frac = (lineCount.coerceAtMost(250) / 250f)
-                            _state.update {
-                                it.copy(
-                                    phase = phase,
-                                    stepTitle = stepTitle,
-                                    detail = detailFallback,
-                                    progress = progressBase + progressSpan * frac,
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        val finished = process.waitFor(timeoutSeconds, TimeUnit.SECONDS)
-        if (!finished) {
-            process.destroyForcibly()
-            readerJob.cancel()
-            throw IllegalStateException("Operation timed out after ${timeoutSeconds}s")
-        }
-        readerJob.join()
-        process.exitValue()
     }
 
     private fun buildProotEnvLibDir(): String =
@@ -1325,7 +1112,7 @@ class LiveLocalRuntimeClient(
         val tmpBind = File(runtimeRootDir, "tmp").apply { mkdirs() }
         val shmBind = File(runtimeRootDir, "dev/shm").apply { mkdirs() }
 
-        val cmd = ArrayList<String>(40 + guestArgs.size)
+        val cmd = ArrayList<String>(48 + guestArgs.size)
         cmd += prootBin.absolutePath
         cmd += "--link2symlink"
         cmd += "-0"
@@ -1351,7 +1138,6 @@ class LiveLocalRuntimeClient(
         cmd += "-w"
         cmd += "/root"
         cmd += "/usr/bin/env"
-        // Unset host Android/PRoot variables explicitly instead of `-i` so OPENCODE_SERVER_PASSWORD passes via env cleanly.
         for (unsetVar in PROOT_UNSET_ENV_VARS) {
             cmd += "-u"
             cmd += unsetVar
@@ -1376,245 +1162,13 @@ class LiveLocalRuntimeClient(
         if (!password.isNullOrBlank()) {
             env["OPENCODE_SERVER_PASSWORD"] = password
             env["OPENCODE_PASSWORD"] = password
-            val connectorEnv = runCatching {
-                (dependency(ai.opencode.server.connectors.ConnectorMarketplaceClient)
-                    as? ai.opencode.app.connectors.UniversalConnectorManager)?.buildOpenCodeEnvVars()
-            }.getOrNull().orEmpty()
-            env.putAll(connectorEnv)
         }
-    }
-
-    private suspend fun resolveUbuntuRootfsRelease(): RootfsRelease {
-        val checksumUrl = "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/SHA256SUMS"
-        appendLog("Fetching Ubuntu release manifest...")
-        val body = runCatching { fetchTextWithRetry(checksumUrl) }.getOrNull()
-        if (!body.isNullOrBlank()) {
-            val regex = Regex("""^([0-9a-fA-F]{64})\s+\*?(ubuntu-base-24\.04(?:\.\d+)?-base-arm64\.tar\.gz)$""")
-            for (line in body.lineSequence()) {
-                val match = regex.find(line.trim()) ?: continue
-                val sha = match.groupValues[1]
-                val file = match.groupValues[2]
-                return RootfsRelease(
-                    fileName = file,
-                    url = "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/$file",
-                    sha256 = sha,
-                )
-            }
-        }
-        appendLog("Manifest lookup unavailable; using verified Ubuntu 24.04.5 release.")
-        return RootfsRelease(
-            fileName = "ubuntu-base-24.04.5-base-arm64.tar.gz",
-            url = "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-arm64.tar.gz",
-            sha256 = "a91d5a93010193712d346d761372b7c9db6dfcf093893161c64ca107f05914f2",
-        )
-    }
-
-    private suspend fun resolveLatestOpenCodeV2Release(): OpenCodeRelease {
-        val apiUrl = "https://api.github.com/repos/anomalyco/opencode/releases?per_page=25"
-        val jsonBody = runCatching {
-            fetchTextWithRetry(
-                url = apiUrl,
-                headers = mapOf(
-                    "Accept" to "application/vnd.github+json",
-                    "User-Agent" to "Redcode-Android",
-                ),
-            )
-        }.getOrNull()
-
-        if (!jsonBody.isNullOrBlank()) {
-            val array = runCatching { JSONArray(jsonBody) }.getOrNull()
-            if (array != null) {
-                for (i in 0 until array.length()) {
-                    val obj = array.optJSONObject(i) ?: continue
-                    if (obj.optBoolean("draft", false) || obj.optBoolean("prerelease", false)) continue
-                    val tag = obj.optString("tag_name")
-                    if (!tag.startsWith("v2.")) continue
-
-                    val assets = obj.optJSONArray("assets") ?: continue
-                    var assetUrl: String? = null
-                    var assetName: String? = null
-                    var shaAssetUrl: String? = null
-                    for (j in 0 until assets.length()) {
-                        val asset = assets.optJSONObject(j) ?: continue
-                        val name = asset.optString("name")
-                        if (name == "opencode-linux-arm64.tar.gz") {
-                            assetName = name
-                            assetUrl = asset.optString("browser_download_url")
-                        } else if (name.equals("SHA256SUMS", ignoreCase = true) ||
-                            name.equals("checksums.txt", ignoreCase = true) ||
-                            name == "opencode-linux-arm64.tar.gz.sha256"
-                        ) {
-                            shaAssetUrl = asset.optString("browser_download_url")
-                        }
-                    }
-
-                    if (!assetUrl.isNullOrBlank() && !assetName.isNullOrBlank()) {
-                        val expectedSha = shaAssetUrl?.let { url ->
-                            runCatching { parseSha256ForFile(fetchTextWithRetry(url), assetName) }.getOrNull()
-                        }
-                        return OpenCodeRelease(tag, assetName, assetUrl, expectedSha)
-                    }
-                }
-            }
-        }
-
-        appendLog("Using pinned OpenCode v2.4.3 release.")
-        return OpenCodeRelease(
-            tagName = "v2.4.3",
-            assetName = "opencode-linux-arm64.tar.gz",
-            downloadUrl = "https://github.com/anomalyco/opencode/releases/download/v2.4.3/opencode-linux-arm64.tar.gz",
-            expectedSha256 = null,
-        )
-    }
-
-    private fun parseSha256ForFile(sumsText: String, fileName: String): String? {
-        for (line in sumsText.lineSequence()) {
-            val parts = line.trim().split(Regex("""\s+"""))
-            if (parts.isEmpty()) continue
-            val hash = parts[0]
-            if (!Regex("""^[0-9a-fA-F]{64}$""").matches(hash)) continue
-            if (parts.size == 1 || parts.last().trimStart('*').endsWith(fileName)) {
-                return hash
-            }
-        }
-        return null
-    }
-
-    private suspend fun fetchTextWithRetry(
-        url: String,
-        headers: Map<String, String> = emptyMap(),
-    ): String {
-        var lastError: Throwable? = null
-        repeat(3) { attempt ->
-            try {
-                val reqBuilder = Request.Builder().url(url).get()
-                for ((k, v) in headers) reqBuilder.header(k, v)
-                downloadHttpClient.newCall(reqBuilder.build()).execute().use { response ->
-                    if (!response.isSuccessful) {
-                        throw IOException("HTTP ${response.code} for $url")
-                    }
-                    return response.body?.string() ?: throw IOException("Empty response body for $url")
-                }
-            } catch (t: Throwable) {
-                lastError = t
-                if (attempt < 2) delay(1000L * (attempt + 1))
-            }
-        }
-        throw IOException("Failed to fetch $url: ${lastError?.message}", lastError)
-    }
-
-    private suspend fun downloadWithRetry(
-        url: String,
-        destination: File,
-        phase: LocalRuntimePhase,
-        stepTitle: String,
-        progressStart: Float,
-        progressEnd: Float,
-    ) {
-        val partFile = File(destination.parentFile, "${destination.name}.part")
-        var lastError: Throwable? = null
-
-        repeat(3) { attempt ->
-            if (attempt > 0) {
-                appendLog("Retrying download (${attempt + 1}/3)...")
-                delay(1500L * attempt)
-            }
-            try {
-                val existingBytes = if (partFile.exists()) partFile.length() else 0L
-                val reqBuilder = Request.Builder().url(url).get()
-                if (existingBytes > 0L) {
-                    reqBuilder.header("Range", "bytes=$existingBytes-")
-                }
-
-                downloadHttpClient.newCall(reqBuilder.build()).execute().use { response ->
-                    if (response.code == 416) {
-                        partFile.delete()
-                        throw IOException("Partial download out of range; restarting cleanly")
-                    }
-                    val isPartial = response.code == 206
-                    if (!response.isSuccessful && !isPartial) {
-                        throw IOException("Download failed with HTTP ${response.code}")
-                    }
-                    val body = response.body ?: throw IOException("Empty download response")
-                    val contentLength = body.contentLength()
-                    val append = isPartial && existingBytes > 0L
-                    val totalBytes = when {
-                        contentLength <= 0L -> -1L
-                        append -> existingBytes + contentLength
-                        else -> contentLength
-                    }
-
-                    if (!append && partFile.exists()) partFile.delete()
-
-                    var downloaded = if (append) existingBytes else 0L
-                    var lastReportMs = 0L
-                    var unsyncedBytes = 0L
-                    body.byteStream().use { input ->
-                        FileOutputStream(partFile, append).use { output ->
-                            val buffer = ByteArray(64 * 1024)
-                            while (true) {
-                                val read = input.read(buffer)
-                                if (read < 0) break
-                                output.write(buffer, 0, read)
-                                downloaded += read
-                                unsyncedBytes += read
-                                if (unsyncedBytes >= 512L * 1024L) {
-                                    unsyncedBytes = 0L
-                                    output.flush()
-                                }
-                                val now = System.currentTimeMillis()
-                                if (now - lastReportMs >= 200L) {
-                                    lastReportMs = now
-                                    val fraction = if (totalBytes > 0L) {
-                                        (downloaded.toDouble() / totalBytes.toDouble()).toFloat().coerceIn(0f, 1f)
-                                    } else {
-                                        null
-                                    }
-                                    val mbRead = ((downloaded / (1024.0 * 1024.0)) * 10).roundToLong() / 10.0
-                                    val detailText = if (totalBytes > 0L) {
-                                        val mbTotal = ((totalBytes / (1024.0 * 1024.0)) * 10).roundToLong() / 10.0
-                                        "$mbRead MB of $mbTotal MB"
-                                    } else {
-                                        "$mbRead MB downloaded"
-                                    }
-                                    _state.update {
-                                        it.copy(
-                                            phase = phase,
-                                            stepTitle = stepTitle,
-                                            detail = detailText,
-                                            bytesDownloaded = downloaded,
-                                            totalBytes = totalBytes.coerceAtLeast(0L),
-                                            progress = fraction?.let { f -> progressStart + f * (progressEnd - progressStart) },
-                                        )
-                                    }
-                                }
-                            }
-                            output.flush()
-                            runCatching { output.fd.sync() }
-                        }
-                    }
-                }
-
-                if (destination.exists()) destination.delete()
-                if (!partFile.renameTo(destination)) {
-                    partFile.copyTo(destination, overwrite = true)
-                    partFile.delete()
-                }
-                return
-            } catch (t: Throwable) {
-                lastError = t
-                if (t is IOException && partFile.exists() && partFile.length() == 0L) {
-                    partFile.delete()
-                }
-            }
-        }
-        throw IOException("Network download failed: ${lastError?.message}", lastError)
     }
 
     private fun ensureArm64Supported() {
         val abis = Build.SUPPORTED_ABIS.toList()
         if (abis.none { it.equals("arm64-v8a", ignoreCase = true) }) {
-            throw IllegalStateException("Local runtime requires an arm64-v8a device (found: ${abis.joinToString()})")
+            throw IllegalStateException("Local runtime requires an arm64-v8a device")
         }
     }
 
@@ -1623,21 +1177,8 @@ class LiveLocalRuntimeClient(
         val required = listOf("libproot.so", "libtalloc_2.so", "libproot-loader.so")
         val missing = required.filter { !File(nativeLibDir, it).exists() }
         if (missing.isNotEmpty()) {
-            throw IllegalStateException("Bundled runtime libraries missing (${missing.joinToString()})")
+            throw IllegalStateException("Bundled runtime libraries missing")
         }
-    }
-
-    private fun computeSha256(file: File): String {
-        val digest = MessageDigest.getInstance("SHA-256")
-        FileInputStream(file).use { input ->
-            val buffer = ByteArray(64 * 1024)
-            while (true) {
-                val read = input.read(buffer)
-                if (read < 0) break
-                digest.update(buffer, 0, read)
-            }
-        }
-        return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
     private fun sanitizeLogLine(line: String, secret: String): String =
@@ -1669,11 +1210,11 @@ class LiveLocalRuntimeClient(
 
     internal interface SetupStepExecutor {
         suspend fun prepareRuntime(needRootfsSpace: Boolean, needPackageSpace: Boolean)
-        suspend fun downloadRootfs(): RootfsRelease
-        suspend fun verifyAndExtractRootfs(release: RootfsRelease)
+        suspend fun extractBundledRootfs()
+        fun upgradeSystemOnly() {}
         suspend fun configureRuntime()
-        suspend fun installPackages()
-        suspend fun installOpenCode(): String
+        suspend fun verifyPackages()
+        suspend fun verifyOrInstallBundledOpenCode(): String
         suspend fun configureCredentials()
     }
 
@@ -1685,45 +1226,19 @@ class LiveLocalRuntimeClient(
         data class Busy(val detail: String) : PortProbeResult
     }
 
-    internal data class RootfsRelease(
-        val fileName: String,
-        val url: String,
-        val sha256: String,
-    )
-
-    private data class OpenCodeRelease(
-        val tagName: String,
-        val assetName: String,
-        val downloadUrl: String,
-        val expectedSha256: String?,
-    )
-
     companion object {
         private const val MAX_TERMINAL_LINES = 350
         private const val MAX_START_ATTEMPTS = 3
 
+        private val SYSTEM_DIRS_TO_REPLACE = listOf("bin", "etc", "lib", "lib64", "opt", "sbin", "usr", "var")
+
         private val CORE_INSTALL_STEPS = setOf(
             RuntimeInstallStep.PrepareRuntime,
-            RuntimeInstallStep.DownloadRootfs,
             RuntimeInstallStep.VerifyAndExtractRootfs,
             RuntimeInstallStep.ConfigureRuntime,
             RuntimeInstallStep.InstallPackages,
             RuntimeInstallStep.InstallOpenCode,
             RuntimeInstallStep.ConfigureCredentials,
-        )
-
-        private val REQUIRED_UBUNTU_PACKAGES = listOf(
-            "ca-certificates",
-            "curl",
-            "tar",
-            "gzip",
-            "xz-utils",
-            "git",
-            "bash",
-            "coreutils",
-            "procps",
-            "ripgrep",
-            "python3",
         )
 
         private val PROOT_UNSET_ENV_VARS = listOf(

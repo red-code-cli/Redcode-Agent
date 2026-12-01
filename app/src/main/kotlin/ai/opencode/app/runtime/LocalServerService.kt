@@ -58,14 +58,14 @@ class LocalServerService : Service() {
 
         val isInstallRequest = intent?.action == ACTION_INSTALL_AND_START || !runtime.isSetupComplete()
         if (isInstallRequest) {
-            promoteToForeground("Installing Redcode runtime...")
+            promoteToForeground(getString(R.string.runtime_preparing_title))
             startObservingSetupProgress(runtime)
             if (activeTaskJob?.isActive != true) {
                 activeTaskJob = scope.launch {
                     val outcome = runtime.ensureSetupAndStart()
                     progressObserverJob?.cancel()
                     if (outcome.isSuccess) {
-                        updateNotification("Redcode OpenCode server running locally")
+                        updateNotification("Redcode active")
                     } else {
                         stopForeground(STOP_FOREGROUND_REMOVE)
                         stopSelf()
@@ -75,19 +75,19 @@ class LocalServerService : Service() {
             return START_STICKY
         }
 
-        promoteToForeground("Redcode local Ubuntu runtime active")
+        promoteToForeground("Redcode active")
         scope.launch {
             if (runtime.isServerHealthy() && runtime.state.value.serverReady) {
-                updateNotification("Redcode OpenCode server running locally")
+                updateNotification("Redcode active")
                 return@launch
             }
             runtime.startServerIfReady()
                 .onSuccess {
-                    updateNotification("Redcode OpenCode server running locally")
+                    updateNotification("Redcode active")
                 }
                 .onFailure { error ->
                     AppLog.app.error { "foreground service server start error: ${error.message ?: error.javaClass.simpleName}" }
-                    updateNotification("Waiting to restart local server")
+                    updateNotification("Starting Redcode...")
                 }
         }
         return START_STICKY
@@ -100,7 +100,7 @@ class LocalServerService : Service() {
             var lastPercent = -1
             runtime.state.collectLatest { st ->
                 val pct = st.progress?.let { (it.coerceIn(0f, 1f) * 100).toInt() } ?: -1
-                val title = st.stepTitle.ifBlank { "Installing Redcode runtime..." }
+                val title = getString(R.string.runtime_preparing_title)
                 val text = if (pct in 0..100 && st.phase != LocalRuntimePhase.Running && st.phase != LocalRuntimePhase.Failed) {
                     "$title ($pct%)"
                 } else {

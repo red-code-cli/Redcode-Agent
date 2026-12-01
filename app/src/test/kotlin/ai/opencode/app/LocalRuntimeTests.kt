@@ -1,5 +1,6 @@
 package ai.opencode.app
 
+import ai.opencode.app.runtime.BundledRuntimeSource
 import ai.opencode.app.runtime.LOCAL_SERVER_DEFAULT_PASSWORD
 import ai.opencode.app.runtime.LOCAL_SERVER_DISPLAY_NAME
 import ai.opencode.app.runtime.LOCAL_SERVER_HOST
@@ -122,7 +123,6 @@ class LocalRuntimeTests {
         assertEquals(
             listOf(
                 RuntimeInstallStep.PrepareRuntime,
-                RuntimeInstallStep.DownloadRootfs,
                 RuntimeInstallStep.VerifyAndExtractRootfs,
                 RuntimeInstallStep.ConfigureRuntime,
                 RuntimeInstallStep.InstallPackages,
@@ -165,6 +165,63 @@ class LocalRuntimeTests {
     }
 
     @Test
+    fun bundledVersionUpgradeUpdatesSystemFilesWithoutTouchingUserDataOrSetupScreen() = runBlocking {
+        val baseDir = tempFolder.newFolder("runtime-upgrade")
+        val shared = AppTestShared()
+        val executed = ArrayList<RuntimeInstallStep>()
+        val client = LiveLocalRuntimeClient(
+            contextProvider = { error("context not required") },
+            storeProvider = { shared.store },
+            runtimeBaseDirOverride = baseDir,
+            nativeLibDirOverride = tempFolder.newFolder("native-libs"),
+        )
+
+        client.performResumableSetupLocked(recordingExecutor(baseDir, executed))
+        assertTrue(client.isSetupComplete())
+        assertFalse(client.needsBundledUpgrade())
+
+        // Create user data in /root home, then simulate an older runtimeVersion stamp.
+        val userConfig = File(baseDir, "ubuntu-rootfs/root/.config/opencode/opencode.json").apply {
+            parentFile?.mkdirs()
+            writeText("{\"provider\":\"keep\"}")
+        }
+        val legacyFile = File(baseDir, "ubuntu-rootfs/root/legacy.txt").apply {
+            parentFile?.mkdirs()
+            writeText("legacy-keep")
+        }
+        File(baseDir, "redcode-runtime/runtimeVersion").apply {
+            parentFile?.mkdirs()
+            writeText("2025.01.01-old\n")
+        }
+        assertTrue(client.needsBundledUpgrade())
+
+        var upgradedSystemCalled = false
+        client.upgradeSystemFilesLocked(
+            object : LiveLocalRuntimeClient.SetupStepExecutor {
+                private val rootfs = File(baseDir, "ubuntu-rootfs")
+                override suspend fun prepareRuntime(needRootfsSpace: Boolean, needPackageSpace: Boolean) {}
+                override suspend fun extractBundledRootfs() {
+                    error("Full extractBundledRootfs must not run during system-only upgrade")
+                }
+                override fun upgradeSystemOnly() {
+                    upgradedSystemCalled = true
+                    File(rootfs, "usr/local/bin/opencode").writeText("#!/bin/sh\necho upgraded\n")
+                }
+                override suspend fun configureRuntime() {}
+                override suspend fun verifyPackages() {}
+                override suspend fun verifyOrInstallBundledOpenCode(): String = BundledRuntimeSource.PINNED_OPENCODE_VERSION
+                override suspend fun configureCredentials() {}
+            },
+        )
+
+        assertTrue(upgradedSystemCalled)
+        assertFalse(client.needsBundledUpgrade())
+        assertTrue(client.isSetupComplete())
+        assertEquals("{\"provider\":\"keep\"}", userConfig.readText())
+        assertEquals("legacy-keep", legacyFile.readText())
+    }
+
+    @Test
     fun corruptedRootfsRepairsOnlyAffectedExtractionWhilePreservingUserFiles() = runBlocking {
         val baseDir = tempFolder.newFolder("runtime-repair")
         val shared = AppTestShared()
@@ -173,6 +230,7 @@ class LocalRuntimeTests {
             contextProvider = { error("context not required") },
             storeProvider = { shared.store },
             runtimeBaseDirOverride = baseDir,
+            nativeLibDirOverride = tempFolder.newFolder("native-libs"),
         )
 
         client.performResumableSetupLocked(recordingExecutor(baseDir, executed))
@@ -446,21 +504,10 @@ class LocalRuntimeTests {
         override suspend fun prepareRuntime(needRootfsSpace: Boolean, needPackageSpace: Boolean) {
             executed += RuntimeInstallStep.PrepareRuntime
             beforeStep(RuntimeInstallStep.PrepareRuntime)
-            downloads.mkdirs()
             rootfs.mkdirs()
         }
 
-        override suspend fun downloadRootfs(): LiveLocalRuntimeClient.RootfsRelease {
-            executed += RuntimeInstallStep.DownloadRootfs
-            beforeStep(RuntimeInstallStep.DownloadRootfs)
-            val tarball = File(downloads, "ubuntu-base-24.04.5-base-arm64.tar.gz")
-            val content = "fake-tarball".toByteArray()
-            tarball.writeBytes(content)
-            val sha = MessageDigest.getInstance("SHA-256").digest(content).joinToString("") { "%02x".format(it) }
-            return LiveLocalRuntimeClient.RootfsRelease("ubuntu-base-24.04.5-base-arm64.tar.gz", "https://example.invalid/rootfs", sha)
-        }
-
-        override suspend fun verifyAndExtractRootfs(release: LiveLocalRuntimeClient.RootfsRelease) {
+        override suspend fun extractBundledRootfs() {
             executed += RuntimeInstallStep.VerifyAndExtractRootfs
             beforeStep(RuntimeInstallStep.VerifyAndExtractRootfs)
             File(rootfs, "bin").mkdirs()
@@ -470,7 +517,6 @@ class LocalRuntimeTests {
             File(rootfs, "etc/os-release").writeText("VERSION_ID=\"24.04\"\n")
             File(rootfs, "usr/bin/dpkg").writeText("dpkg\n")
             File(rootfs, ".rootfs-extracted.ok").writeText("ok\n")
-            File(downloads, release.fileName).delete()
         }
 
         override suspend fun configureRuntime() {
@@ -480,9 +526,11 @@ class LocalRuntimeTests {
             File(rootfs, "etc/apt/apt.conf.d").mkdirs()
             File(rootfs, "etc/resolv.conf").writeText("nameserver 1.1.1.1\n")
             File(rootfs, "etc/apt/apt.conf.d/99redcode").writeText("APT::Sandbox::User \"root\";\n")
+            File(rootfs, "opt/redcode-mcp").mkdirs()
+            File(rootfs, "opt/redcode-mcp/redcode_mcp_bridge.py").writeText("# bridge\n")
         }
 
-        override suspend fun installPackages() {
+        override suspend fun verifyPackages() {
             executed += RuntimeInstallStep.InstallPackages
             beforeStep(RuntimeInstallStep.InstallPackages)
             File(rootfs, "usr/bin").mkdirs()
@@ -491,12 +539,12 @@ class LocalRuntimeTests {
             }
         }
 
-        override suspend fun installOpenCode(): String {
+        override suspend fun verifyOrInstallBundledOpenCode(): String {
             executed += RuntimeInstallStep.InstallOpenCode
             beforeStep(RuntimeInstallStep.InstallOpenCode)
             File(rootfs, "usr/local/bin").mkdirs()
             File(rootfs, "usr/local/bin/opencode").writeText("#!/bin/sh\necho 2.4.3\n")
-            return "2.4.3"
+            return BundledRuntimeSource.PINNED_OPENCODE_VERSION
         }
 
         override suspend fun configureCredentials() {

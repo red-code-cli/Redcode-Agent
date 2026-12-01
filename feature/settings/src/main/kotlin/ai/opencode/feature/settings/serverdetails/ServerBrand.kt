@@ -4,6 +4,9 @@ import ai.opencode.core.motion.AmbientTimeline
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.BrandAssets
+import ai.opencode.core.ui.BrandLogoImage
+import ai.opencode.core.ui.BrandLogos
+import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.TemplateAssetImage
 import ai.opencode.feature.settings.SettingsTint
@@ -82,10 +85,48 @@ data class ServerBrand(
             "opencode" to (0xF4F4F5L to 0x121212L),
             "opencode-go" to (0xF4F4F5L to 0x121212L),
             "github-copilot" to (0x2B3137L to 0xFFFFFFL),
+            "github-models" to (0x2B3137L to 0xFFFFFFL),
             "google" to (0xFFFFFFL to 0x1A73E8L),
+            "google-vertex" to (0xFFFFFFL to 0x1A73E8L),
+            "google-vertex-anthropic" to (0xD97757L to 0x1D1007L),
             "xai" to (0x111111L to 0xFFFFFFL),
             "openrouter" to (0x6467F2L to 0xFFFFFFL),
+            "deepseek" to (0x4D6BFEL to 0xFFFFFFL),
+            "groq" to (0xF55036L to 0xFFFFFFL),
+            "mistral" to (0xFA520FL to 0xFFFFFFL),
+            "togetherai" to (0x0F6FFFL to 0xFFFFFFL),
+            "fireworks-ai" to (0x7C3AEDL to 0xFFFFFFL),
+            "perplexity" to (0x20808DL to 0xFFFFFFL),
+            "cohere" to (0x39594DL to 0xFFFFFFL),
+            "nvidia" to (0x76B900L to 0x111111L),
+            "huggingface" to (0xFFD21EL to 0x111111L),
+            "amazon-bedrock" to (0xFF9900L to 0x111111L),
+            "azure" to (0x0078D4L to 0xFFFFFFL),
+            "cerebras" to (0xFF6B00L to 0xFFFFFFL),
+            "moonshotai" to (0x16181DL to 0xFFFFFFL),
+            "zhipuai" to (0x3859FFL to 0xFFFFFFL),
+            "gitlab" to (0xFC6D26L to 0xFFFFFFL),
+            "vercel" to (0x111111L to 0xFFFFFFL),
         )
+
+        fun displayProviderName(id: String, rawName: String): String = when (id.lowercase()) {
+            "opencode" -> "Redcode"
+            "opencode-go" -> "Redcode Go"
+            else -> rawName.ifBlank {
+                id.split('-', '_', '/').filter { it.isNotBlank() }
+                    .joinToString(" ") { part -> part.replaceFirstChar { it.uppercase() } }
+            }
+        }
+
+        fun integration(id: String, name: String, assetExists: (String) -> Boolean = bundledAssets): ServerBrand {
+            val cleanName = displayProviderName(id, name)
+            val asset = listOf(id, id.removePrefix("console-"))
+                .map { "provider-$it" }
+                .firstOrNull(assetExists)
+            if (asset == null) return monogramBrand(cleanName)
+            val (fill, glyph) = providerFills[id.lowercase()] ?: (0x27272AL to 0xFFFFFFL)
+            return ServerBrand(cleanName, asset, fill, glyph, monogram(cleanName))
+        }
 
         /** Muted tile colours for monograms, picked by a stable hash of the name. */
         private val monogramFills: List<Long> = listOf(0x46526A, 0x4F5D4A, 0x6A4A5E, 0x4A5F6A, 0x6A5A46, 0x584A6A)
@@ -180,6 +221,51 @@ fun BrandTile(
                 softWrap = false,
             )
         }
+    }
+}
+
+/**
+ * Official provider logo tile for Redcode Settings: renders authentic full-color or
+ * theme-adaptive monochrome SVG logos inside a hairline-bordered card badge with clean fallback.
+ */
+@Composable
+fun ProviderLogoTile(
+    providerID: String,
+    displayName: String,
+    modifier: Modifier = Modifier,
+    canonical: String? = null,
+    size: Dp = 36.dp,
+) {
+    val colors = OpenCodeTheme.colors
+    val spec = BrandLogos.resolve(providerID, canonical)
+    val shape = RoundedCornerShape(OpenCodeRadius.control)
+    val bg = when {
+        spec?.isColor == true -> if (colors.isDark) Color(0xFF1F2127) else Color.White
+        else -> colors.inlineCodeFill
+    }
+    Box(
+        modifier = modifier
+            .size(size)
+            .clearAndSetSemantics {}
+            .background(bg, shape)
+            .border(1.dp, colors.border, shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        BrandLogoImage(
+            spec = spec,
+            modifier = Modifier.size(size * 0.58f),
+            monochromeTint = colors.text,
+            fallback = {
+                Text(
+                    text = ServerBrand.monogram(displayName),
+                    color = colors.secondaryText,
+                    fontSize = (size.value * 0.34f).sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            },
+        )
     }
 }
 

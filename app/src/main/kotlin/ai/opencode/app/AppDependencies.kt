@@ -1,9 +1,10 @@
 package ai.opencode.app
 
-import ai.opencode.app.connectors.UniversalConnectorManager
+import ai.opencode.app.runtime.LOCAL_SERVER_PORT
+import ai.opencode.app.runtime.LOCAL_SERVER_URL
+import ai.opencode.app.runtime.LocalRuntimeClient
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.dependencies.dependency
-import ai.opencode.server.connectors.ConnectorMarketplaceClient
 import ai.opencode.core.diagnostics.DiagnosticsErrorCategory
 import ai.opencode.core.diagnostics.DiagnosticsRecorder
 import ai.opencode.core.diagnostics.LabMarks
@@ -19,6 +20,8 @@ import ai.opencode.feature.voice.VoiceDiagnostics
 import ai.opencode.feature.voice.VoiceLogUploader
 import ai.opencode.feature.voice.VoiceScreenActivityRegistry
 import ai.opencode.server.DeveloperModeUploads
+import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.config.OpenCodeConfigHostBridge
 import ai.opencode.devtools.SavedVoiceLogUploads
 import ai.opencode.feature.voice.AudioSessionOwner
 import ai.opencode.feature.voice.VoiceCallLogClient
@@ -104,10 +107,20 @@ internal object AppDependencies {
                 },
             )
             this[VoiceScreenActivityRegistry] = registry
-            this[ConnectorMarketplaceClient] = UniversalConnectorManager()
-        }
-        uploadScope.launch {
-            runCatching { dependency(ConnectorMarketplaceClient).refreshAll(queryRegistry = false) }
+            this[OpenCodeConfigHostBridge] = object : OpenCodeConfigHostBridge {
+                private fun isLocalServer(server: OpenCodeServer): Boolean =
+                    server.url.startsWith(LOCAL_SERVER_URL) || server.url.contains("127.0.0.1:$LOCAL_SERVER_PORT")
+
+                override fun resolveHostFile(server: OpenCodeServer, serverPath: String) =
+                    if (isLocalServer(server)) dependency(LocalRuntimeClient).resolveHostFile(serverPath) else null
+
+                override suspend fun restartServer(server: OpenCodeServer): Result<Unit> =
+                    if (isLocalServer(server)) {
+                        dependency(LocalRuntimeClient).restartServer()
+                    } else {
+                        super.restartServer(server)
+                    }
+            }
         }
         // The call's screen hold goes to whichever activity is in front.
         application.registerActivityLifecycleCallbacks(

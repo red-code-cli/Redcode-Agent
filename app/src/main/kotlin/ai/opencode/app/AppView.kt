@@ -268,7 +268,7 @@ private fun LocalRuntimeStartingView() {
                 strokeWidth = 2.2.dp,
             )
             Text(
-                text = "Starting local Redcode server...",
+                text = "Starting Redcode...",
                 style = OpenCodeTextStyles.subheadline,
                 color = OpenCodeTheme.colors.secondaryText,
             )
