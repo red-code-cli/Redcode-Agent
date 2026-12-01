@@ -10,8 +10,8 @@ import java.io.InputStream
 
 @Serializable
 data class BundledRuntimeManifest(
-    val runtimeVersion: String = BUNDLED_RUNTIME_VERSION,
-    val opencodeVersion: String = PINNED_OPENCODE_VERSION,
+    val runtimeVersion: String = BundledRuntimeSource.BUNDLED_RUNTIME_VERSION,
+    val opencodeVersion: String = BundledRuntimeSource.PINNED_OPENCODE_VERSION,
     val rootfsSha256: String = "",
     val rootfsSizeBytes: Long = 0L,
 )
