@@ -79,6 +79,35 @@ data class ConnectorOAuthSpec(
     val requiresCustomClientId: Boolean = false,
     val developerConsoleUrl: String = "",
     val extraAuthorizeParams: Map<String, String> = emptyMap(),
+    val bundledClientId: String = "",
+    val redirectUri: String = "",
+    val requiresSecretExchange: Boolean = false,
+    val supportsLoginHint: Boolean = false,
+)
+
+@Serializable
+data class BundledProviderEntry(
+    val id: String,
+    val name: String,
+    val authType: String = "oauth2",
+    val authUrl: String = "",
+    val tokenUrl: String = "",
+    val revokeUrl: String = "",
+    val scopes: List<String> = emptyList(),
+    val redirectUri: String = "",
+    val clientId: String = "",
+    val requiresSecretExchange: Boolean = false,
+    val supportsLoginHint: Boolean = false,
+    val plainCapabilities: String = "",
+    val description: String = "",
+    val tokenSetupUrl: String = "",
+    val verificationUrl: String = "",
+)
+
+@Serializable
+data class BundledProvidersConfig(
+    val cloudFunctionBaseUrl: String = "",
+    val providers: List<BundledProviderEntry> = emptyList(),
 )
 
 @Serializable
@@ -119,6 +148,7 @@ data class ConnectorMetadata(
     val secondaryFieldLabel: String? = null,
     val requiresFinancialConfirmation: Boolean = false,
     val aliases: Set<String> = emptySet(),
+    val plainCapabilities: String = "",
 ) {
     val logoAsset: String get() = "connector-$id"
 
@@ -144,6 +174,8 @@ data class ConnectorCredentialRecord(
     val revocationEndpoint: String = "",
     val tokenEndpoint: String = "",
     val accountLabel: String = "",
+    val requiresSecretExchange: Boolean = false,
+    val cloudFunctionBaseUrl: String = "",
 )
 
 @Serializable
@@ -199,7 +231,21 @@ data class ConnectorMarketplaceState(
             return ConnectorConnectionStatus.Connecting
         }
         val runtime = runtimeById[connector.id]
-        if (runtime != null) return runtime.connectionStatus
+        if (runtime != null) {
+            // Surface failed OAuth attempts cleanly as Available/Reconnect rather than scary red Error.
+            return when (runtime.connectionStatus) {
+                ConnectorConnectionStatus.Error -> ConnectorConnectionStatus.Available
+                else -> runtime.connectionStatus
+            }
+        }
+        val oauth = connector.oauthSpec
+        if (oauth != null &&
+            (connector.authType == ConnectorAuthType.OAuth2Pkce || connector.authType == ConnectorAuthType.OAuth21PkceDcr) &&
+            !oauth.supportsDcr &&
+            oauth.bundledClientId.isBlank()
+        ) {
+            return ConnectorConnectionStatus.ComingSoon
+        }
         return when (connector.supportStatus) {
             ConnectorSupportStatus.Available -> ConnectorConnectionStatus.Available
             ConnectorSupportStatus.ComingSoon -> ConnectorConnectionStatus.ComingSoon
@@ -216,8 +262,17 @@ object ConnectorKeys {
     val registryCacheJson: SharedKey<String> = SharedKey.appStorage("redcode_connectors_registry_cache", "")
     val oauthPendingStateJson: SharedKey<String> = SharedKey.inMemory("redcode_connectors_oauth_pending", "")
 
+    fun sanitizeUid(uid: String): String =
+        uid.trim().ifEmpty { "anonymous" }.replace(Regex("[^A-Za-z0-9._-]"), "_")
+
+    fun runtimeRecordsKey(uid: String): SharedKey<String> =
+        SharedKey.appStorage("redcode_connectors_runtime_${sanitizeUid(uid)}_json", "")
+
     fun credentialKey(connectorId: String): SharedKey<String> =
         SharedKey.keychain("redcode_connector_cred_$connectorId", "")
+
+    fun credentialKey(uid: String, connectorId: String): SharedKey<String> =
+        SharedKey.keychain("redcode_cred_${sanitizeUid(uid)}_$connectorId", "")
 }
 
 interface ConnectorMarketplaceClient {

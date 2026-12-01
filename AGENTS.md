@@ -206,6 +206,10 @@ Add a new library only with a one-line justification here.
 - `androidx.profileinstaller:profileinstaller` (app): installs the packaged app and library Baseline Profiles for ART compilation, including sideloaded builds.
 - `androidx.fragment:fragment` (app, constraint only): raises the fragment 1.1.0 that Firebase Messaging's Play services libraries pull in, which Google Play's SDK index flags as outdated; the app has no Fragments of its own.
 - `androidx.navigationevent:navigationevent` (app, constraint only): raises the 1.1.x that Compose 1.13 and Navigation 3 pull in, which crashes when a focusable popup closes during a predictive back gesture; 1.2.0 ignores back events sent to a removed input.
+- `com.google.firebase:firebase-auth` / `firebase-firestore` (app): Email/Password + Google Firebase Auth gate and per-uid profile & connector metadata sync.
+- `androidx.credentials:credentials` / `credentials-play-services-auth` / `googleid` (app): Credential Manager Google Sign-In flow for Firebase Auth.
+- `net.openid:appauth` (app): OAuth 2.0/2.1 Authorization Code + PKCE S256 connector sign-in via Chrome Custom Tabs.
+- `com.google.android.play:asset-delivery-ktx` (app): reads the install-time Play Asset Delivery runtime pack on Play Store AAB installs.
 
 ## Check and run
 

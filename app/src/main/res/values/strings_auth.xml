@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_welcome_title" translatable="false">Redcode</string>
+    <string name="auth_welcome_subtitle" translatable="false">Shuru karne ke liye sign in karein</string>
+    <string name="auth_continue_google" translatable="false">Continue with Google</string>
+    <string name="auth_continue_email" translatable="false">Email se continue karein</string>
+    <string name="auth_login_title" translatable="false">Login</string>
+    <string name="auth_signup_title" translatable="false">Naya Account</string>
+    <string name="auth_forgot_title" translatable="false">Password Reset</string>
+    <string name="auth_forgot_subtitle" translatable="false">Apna email daalein, hum reset link bhejenge</string>
+    <string name="auth_verify_title" translatable="false">Email Verify Karein</string>
+    <string name="auth_verify_subtitle" translatable="false">%1$s par verification link bheja gaya hai</string>
+    <string name="auth_field_name" translatable="false">Naam</string>
+    <string name="auth_field_name_placeholder" translatable="false">Apna naam</string>
+    <string name="auth_field_email" translatable="false">Email</string>
+    <string name="auth_field_email_placeholder" translatable="false">aap@example.com</string>
+    <string name="auth_field_password" translatable="false">Password</string>
+    <string name="auth_field_password_placeholder" translatable="false">Kam se kam 8 characters</string>
+    <string name="auth_login_button" translatable="false">Login</string>
+    <string name="auth_signup_button" translatable="false">Account banayein</string>
+    <string name="auth_forgot_button" translatable="false">Reset link bhejein</string>
+    <string name="auth_verify_done_button" translatable="false">Verify ho gaya</string>
+    <string name="auth_verify_resend_button" translatable="false">Dobara bhejein</string>
+    <string name="auth_forgot_password_link" translatable="false">Password bhool gaye?</string>
+    <string name="auth_create_account_link" translatable="false">Naya account banayein</string>
+    <string name="auth_already_have_account_link" translatable="false">Pehle se account hai? Login</string>
+    <string name="auth_back_to_login" translatable="false">Login par wapas jaayein</string>
+    <string name="auth_use_other_account" translatable="false">Doosre account se login karein</string>
+</resources>

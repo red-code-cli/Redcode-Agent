@@ -22,10 +22,6 @@ import java.net.URI
 enum class ConnectorStatusFilter(val label: String) {
     All("All"),
     Connected("Connected"),
-    Available("Available"),
-    Disconnected("Disconnected"),
-    ComingSoon("Coming Soon"),
-    Unsupported("Unsupported"),
 }
 
 class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, ConnectorMarketplaceFeature.Action> {
@@ -47,7 +43,9 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
         val testResultSuccess: Boolean? = null,
     ) {
         val activeConnector: ConnectorMetadata?
-            get() = activeConnectorId?.let(ConnectorCatalog::findById)
+            get() = activeConnectorId?.let { id ->
+                marketplace.catalog.firstOrNull { it.id == id } ?: ConnectorCatalog.findById(id)
+            }
 
         val activeRuntime: ConnectorRuntimeRecord?
             get() = activeConnectorId?.let { marketplace.runtimeById[it] }
@@ -59,14 +57,11 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
             val categories = selectedCategory?.let { listOf(it) } ?: ConnectorCategory.entries
             val query = searchQuery.trim()
             return categories.mapNotNull { category ->
-                val list = ConnectorCatalog.forCategory(category).filter { connector ->
+                val list = marketplace.catalog.filter { connector ->
+                    if (category !in connector.allCategories) return@filter false
                     val statusMatches = when (statusFilter) {
                         ConnectorStatusFilter.All -> true
                         ConnectorStatusFilter.Connected -> effectiveStatus(connector) == ConnectorConnectionStatus.Connected
-                        ConnectorStatusFilter.Available -> effectiveStatus(connector) == ConnectorConnectionStatus.Available
-                        ConnectorStatusFilter.Disconnected -> effectiveStatus(connector) == ConnectorConnectionStatus.Disconnected
-                        ConnectorStatusFilter.ComingSoon -> effectiveStatus(connector) == ConnectorConnectionStatus.ComingSoon
-                        ConnectorStatusFilter.Unsupported -> effectiveStatus(connector) == ConnectorConnectionStatus.Unsupported
                     }
                     if (!statusMatches) return@filter false
                     if (query.isEmpty()) return@filter true
@@ -75,8 +70,7 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
                         connector.id.lowercase().contains(q) ||
                         connector.description.lowercase().contains(q) ||
                         connector.primaryCategory.title.lowercase().contains(q) ||
-                        connector.aliases.any { it.lowercase().contains(q) } ||
-                        connector.supportedTools.any { it.name.lowercase().contains(q) }
+                        connector.aliases.any { it.lowercase().contains(q) }
                 }
                 if (list.isEmpty()) null else category to list
             }
@@ -89,7 +83,7 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
         data class SearchQueryChanged(val query: String) : Action
         data class CategorySelected(val category: ConnectorCategory?) : Action
         data class StatusFilterSelected(val filter: ConnectorStatusFilter) : Action
-        data class RefreshTapped(val queryRegistry: Boolean = true) : Action
+        data class RefreshTapped(val queryRegistry: Boolean = false) : Action
         data class ConnectorTapped(val connectorId: String) : Action
         data class PlusTapped(val connectorId: String) : Action
         data object DismissSheet : Action
@@ -111,6 +105,7 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
             val connectorId: String,
             val success: Boolean,
             val message: String,
+            val closeSheet: Boolean = false,
         ) : Action
     }
 
@@ -170,9 +165,9 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
 
         is Action.AuthTypeSelected -> Reduced(state.copy(selectedAuthType = action.authType, testResultMessage = null))
 
-        is Action.SecretChanged -> Reduced(state.copy(secretInput = action.value))
+        is Action.SecretChanged -> Reduced(state.copy(secretInput = action.value, testResultMessage = null))
 
-        is Action.SecondarySecretChanged -> Reduced(state.copy(secondarySecretInput = action.value))
+        is Action.SecondarySecretChanged -> Reduced(state.copy(secondarySecretInput = action.value, testResultMessage = null))
 
         is Action.CustomClientIdChanged -> Reduced(state.copy(customClientIdInput = action.value))
 
@@ -182,6 +177,9 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
 
         Action.ConnectSubmitted -> {
             val connector = state.activeConnector ?: return Reduced(state)
+            if (state.marketplace.busyConnectorId != null || state.marketplace.authInProgressConnectorId != null) {
+                return Reduced(state)
+            }
             val authType = state.selectedAuthType ?: connector.authType
             val input = ConnectorConnectInput(
                 connectorId = connector.id,
@@ -198,25 +196,31 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
                     dependency(HapticsClient).play(Haptic.confirm)
                     val result = dependency(ConnectorMarketplaceClient).connect(input)
                     result.fold(
-                        onSuccess = { record ->
+                        onSuccess = {
                             dependency(HapticsClient).play(Haptic.success)
                             send(
                                 Action.OperationFinished(
                                     connectorId = connector.id,
                                     success = true,
-                                    message = "Verified & registered '${connector.uniqueMcpKey}' in OpenCode MCP.",
+                                    message = "",
+                                    closeSheet = true,
                                 ),
                             )
                         },
                         onFailure = { error ->
-                            dependency(HapticsClient).play(Haptic.error)
-                            send(
-                                Action.OperationFinished(
-                                    connectorId = connector.id,
-                                    success = false,
-                                    message = error.message ?: "Couldn’t connect ${connector.displayName}.",
-                                ),
-                            )
+                            val isCancelled = error.javaClass.simpleName == "OAuthCancelledException"
+                            if (isCancelled) {
+                                send(Action.OperationFinished(connector.id, false, ""))
+                            } else {
+                                dependency(HapticsClient).play(Haptic.error)
+                                send(
+                                    Action.OperationFinished(
+                                        connectorId = connector.id,
+                                        success = false,
+                                        message = "Connect nahi ho paya. Dobara try karein.",
+                                    ),
+                                )
+                            }
                         },
                     )
                 },
@@ -225,6 +229,7 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
 
         is Action.ReconnectTapped -> {
             val connectorId = action.connectorId
+            if (state.marketplace.busyConnectorId != null) return Reduced(state)
             Reduced(
                 state.copy(testResultMessage = null, testResultSuccess = null),
                 Effect.run { send ->
@@ -233,11 +238,16 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
                     result.fold(
                         onSuccess = {
                             dependency(HapticsClient).play(Haptic.success)
-                            send(Action.OperationFinished(connectorId, true, "Reconnected and synced with OpenCode."))
+                            send(Action.OperationFinished(connectorId, true, "", closeSheet = true))
                         },
                         onFailure = { error ->
-                            dependency(HapticsClient).play(Haptic.error)
-                            send(Action.OperationFinished(connectorId, false, error.message ?: "Reconnect failed."))
+                            val isCancelled = error.javaClass.simpleName == "OAuthCancelledException"
+                            if (isCancelled) {
+                                send(Action.OperationFinished(connectorId, false, ""))
+                            } else {
+                                dependency(HapticsClient).play(Haptic.error)
+                                send(Action.OperationFinished(connectorId, false, "Connect nahi ho paya. Dobara try karein."))
+                            }
                         },
                     )
                 },
@@ -246,6 +256,7 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
 
         is Action.DisconnectTapped -> {
             val connectorId = action.connectorId
+            if (state.marketplace.busyConnectorId != null) return Reduced(state)
             Reduced(
                 state.copy(testResultMessage = null, testResultSuccess = null),
                 Effect.run { send ->
@@ -254,52 +265,20 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
                     result.fold(
                         onSuccess = {
                             dependency(HapticsClient).play(Haptic.cancel)
-                            send(Action.OperationFinished(connectorId, true, "Disconnected & removed from OpenCode MCP."))
+                            send(Action.OperationFinished(connectorId, true, "", closeSheet = true))
                         },
-                        onFailure = { error ->
+                        onFailure = {
                             dependency(HapticsClient).play(Haptic.error)
-                            send(Action.OperationFinished(connectorId, false, error.message ?: "Disconnect failed."))
+                            send(Action.OperationFinished(connectorId, false, "Connect nahi ho paya. Dobara try karein."))
                         },
                     )
                 },
             )
         }
 
-        is Action.TestConnectionTapped -> {
-            val connectorId = action.connectorId
-            Reduced(
-                state.copy(testResultMessage = "Verifying live endpoint…", testResultSuccess = null),
-                Effect.run { send ->
-                    dependency(HapticsClient).play(Haptic.tap)
-                    val result = dependency(ConnectorMarketplaceClient).checkHealth(connectorId)
-                    result.fold(
-                        onSuccess = { record ->
-                            dependency(HapticsClient).play(Haptic.success)
-                            val toolCount = record.discoveredTools.size
-                            send(
-                                Action.OperationFinished(
-                                    connectorId,
-                                    true,
-                                    if (toolCount > 0) "Healthy ($toolCount MCP tools verified)" else "Live API check passed.",
-                                ),
-                            )
-                        },
-                        onFailure = { error ->
-                            dependency(HapticsClient).play(Haptic.error)
-                            send(Action.OperationFinished(connectorId, false, error.message ?: "Health check failed."))
-                        },
-                    )
-                },
-            )
-        }
+        is Action.TestConnectionTapped -> Reduced(state)
 
-        Action.RollbackConfigTapped -> Reduced(
-            state,
-            Effect.run { _ ->
-                dependency(HapticsClient).play(Haptic.tap)
-                dependency(ConnectorMarketplaceClient).rollbackOpenCodeConfig()
-            },
-        )
+        Action.RollbackConfigTapped -> Reduced(state)
 
         is Action.OpenUrlTapped -> Reduced(
             state,
@@ -317,19 +296,23 @@ class ConnectorMarketplaceFeature : Reducer<ConnectorMarketplaceFeature.State, C
 
         is Action.OperationFinished -> {
             val clearSecrets = action.success && state.activeConnectorId == action.connectorId
+            val shouldClose = action.closeSheet && state.activeConnectorId == action.connectorId
             Reduced(
                 state.copy(
+                    activeConnectorId = if (shouldClose) null else state.activeConnectorId,
                     secretInput = if (clearSecrets) "" else state.secretInput,
                     secondarySecretInput = if (clearSecrets) "" else state.secondarySecretInput,
-                    testResultMessage = action.message,
-                    testResultSuccess = action.success,
+                    testResultMessage = action.message.ifBlank { null },
+                    testResultSuccess = if (action.message.isBlank()) null else action.success,
                 ),
             )
         }
     }
 
     private fun openSheet(state: State, connectorId: String, haptic: Haptic): Reduced<State, Action> {
-        val connector = ConnectorCatalog.findById(connectorId) ?: return Reduced(state)
+        val connector = state.marketplace.catalog.firstOrNull { it.id == connectorId }
+            ?: ConnectorCatalog.findById(connectorId)
+            ?: return Reduced(state)
         val runtime = state.marketplace.runtimeById[connectorId]
         return Reduced(
             state.copy(

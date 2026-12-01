@@ -91,6 +91,9 @@ class UniversalOAuthManager(
     private val browserLauncher: OAuthBrowserLauncher,
     private val timeoutMillis: Long = 180_000L,
     private val allowInsecureHttpForTests: Boolean = false,
+    private val appAuthLauncher: (suspend (AppAuthLaunchRequest) -> AppAuthResult)? = null,
+    private val cloudFunctionBaseUrlProvider: () -> String = { "" },
+    private val firebaseIdTokenProvider: suspend () -> String? = { null },
 ) {
     private val random = SecureRandom()
     private val json = Json { ignoreUnknownKeys = true }
@@ -100,6 +103,7 @@ class UniversalOAuthManager(
         connector: ConnectorMetadata,
         customClientId: String = "",
         customEndpointUrl: String = "",
+        loginHint: String? = null,
     ): Result<ConnectorCredentialRecord> = withContext(Dispatchers.IO) {
         runCatching {
             val spec = connector.oauthSpec
@@ -112,104 +116,232 @@ class UniversalOAuthManager(
             validateHttps(resolvedEndpoints.authorizationEndpoint)
             validateHttps(resolvedEndpoints.tokenEndpoint)
 
-            val callbackServer = ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))
-            val loopbackPort = callbackServer.localPort
-            val redirectUri = "http://127.0.0.1:$loopbackPort/oauth/callback"
+            val configuredRedirect = spec.redirectUri.trim()
+            val useAppAuth = appAuthLauncher != null &&
+                configuredRedirect.isNotEmpty() &&
+                !configuredRedirect.startsWith("http://127.0.0.1") &&
+                !configuredRedirect.startsWith("http://localhost")
 
-            try {
-                val clientId = resolveClientId(
+            if (useAppAuth) {
+                authenticateWithAppAuth(
                     connector = connector,
                     spec = spec,
                     endpoints = resolvedEndpoints,
                     customClientId = customClientId,
-                    redirectUri = redirectUri,
-                )
-
-                val stateToken = randomUrlSafeString(24)
-                val codeVerifier = randomUrlSafeString(48)
-                val codeChallenge = sha256Base64Url(codeVerifier)
-
-                val deferredCallback = CompletableDeferred<Map<String, String>>()
-                pendingStates[stateToken] = deferredCallback
-
-                val loopbackAcceptJob = Thread {
-                    runCatching {
-                        callbackServer.soTimeout = timeoutMillis.toInt()
-                        callbackServer.accept().use { socket ->
-                            val reader = BufferedReader(InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8))
-                            val requestLine = reader.readLine().orEmpty()
-                            val pathAndQuery = requestLine.split(" ").getOrNull(1).orEmpty()
-                            val params = parseQueryParams(pathAndQuery.substringAfter("?", ""))
-                            val ok = !params["code"].isNullOrBlank() && params["state"] == stateToken
-                            val html = if (ok) {
-                                """<html><body style="font-family:sans-serif;text-align:center;padding:48px;"><h2>Connected to Redcode</h2><p>Authorization verified. You can return to the Redcode app now.</p></body></html>"""
-                            } else {
-                                """<html><body style="font-family:sans-serif;text-align:center;padding:48px;"><h2>Authorization Error</h2><p>Invalid or cancelled authorization response.</p></body></html>"""
-                            }
-                            val respBytes = html.toByteArray(StandardCharsets.UTF_8)
-                            val headers = "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: ${respBytes.size}\r\nConnection: close\r\n\r\n"
-                            socket.getOutputStream().apply {
-                                write(headers.toByteArray(StandardCharsets.US_ASCII))
-                                write(respBytes)
-                                flush()
-                            }
-                            if (params["state"] == stateToken || params.containsKey("error")) {
-                                deferredCallback.complete(params)
-                            }
-                        }
-                    }
-                }.apply { isDaemon = true; start() }
-
-                val authUrl = buildAuthorizeUrl(
-                    base = resolvedEndpoints.authorizationEndpoint,
-                    clientId = clientId,
-                    redirectUri = redirectUri,
-                    state = stateToken,
-                    codeChallenge = codeChallenge,
-                    spec = spec,
-                    scopes = (spec.scopes.ifEmpty { resolvedEndpoints.scopesSupported }).distinct(),
-                )
-
-                browserLauncher.openUrl(authUrl)
-
-                val callbackParams = try {
-                    withTimeout(timeoutMillis) { deferredCallback.await() }
-                } finally {
-                    pendingStates.remove(stateToken)
-                    runCatching { loopbackAcceptJob.interrupt() }
-                }
-
-                val oauthError = callbackParams["error"]
-                if (!oauthError.isNullOrBlank()) {
-                    val desc = callbackParams["error_description"].orEmpty()
-                    error("OAuth authorization declined ($oauthError): $desc".trim())
-                }
-
-                val returnedState = callbackParams["state"].orEmpty()
-                if (returnedState != stateToken) {
-                    throw SecurityException("OAuth CSRF state validation failed")
-                }
-
-                val authCode = callbackParams["code"].orEmpty()
-                if (authCode.isBlank()) {
-                    error("OAuth callback did not contain an authorization code")
-                }
-
-                exchangeCodeForToken(
-                    connectorId = connector.id,
-                    authType = if (spec.supportsDcr) ConnectorAuthType.OAuth21PkceDcr else ConnectorAuthType.OAuth2Pkce,
-                    tokenEndpoint = resolvedEndpoints.tokenEndpoint,
-                    revocationEndpoint = resolvedEndpoints.revocationEndpoint,
-                    clientId = clientId,
-                    code = authCode,
-                    redirectUri = redirectUri,
-                    codeVerifier = if (spec.pkceRequired) codeVerifier else null,
                     customEndpointUrl = customEndpointUrl,
+                    redirectUri = configuredRedirect,
+                    loginHint = loginHint,
                 )
-            } finally {
-                runCatching { callbackServer.close() }
+            } else {
+                authenticateWithLoopback(
+                    connector = connector,
+                    spec = spec,
+                    endpoints = resolvedEndpoints,
+                    customClientId = customClientId,
+                    customEndpointUrl = customEndpointUrl,
+                    loginHint = loginHint,
+                )
             }
         }
+    }
+
+    private suspend fun authenticateWithAppAuth(
+        connector: ConnectorMetadata,
+        spec: ConnectorOAuthSpec,
+        endpoints: ResolvedOAuthEndpoints,
+        customClientId: String,
+        customEndpointUrl: String,
+        redirectUri: String,
+        loginHint: String?,
+    ): ConnectorCredentialRecord {
+        val clientId = resolveClientId(
+            connector = connector,
+            spec = spec,
+            endpoints = endpoints,
+            customClientId = customClientId,
+            redirectUri = redirectUri,
+        )
+        val stateToken = randomUrlSafeString(24)
+        val codeVerifier = randomUrlSafeString(48)
+        val scopes = (spec.scopes.ifEmpty { endpoints.scopesSupported }).distinct()
+        val hint = if (spec.supportsLoginHint) loginHint?.trim()?.takeIf { it.isNotEmpty() } else null
+
+        val result = appAuthLauncher!!.invoke(
+            AppAuthLaunchRequest(
+                authEndpoint = endpoints.authorizationEndpoint,
+                tokenEndpoint = endpoints.tokenEndpoint,
+                clientId = clientId,
+                redirectUri = redirectUri,
+                scopes = scopes,
+                state = stateToken,
+                codeVerifier = codeVerifier,
+                loginHint = hint,
+                extraParams = spec.extraAuthorizeParams,
+            ),
+        )
+        if (result.state.isNotEmpty() && result.state != stateToken) {
+            throw SecurityException("OAuth CSRF state validation failed")
+        }
+        return finishTokenExchange(
+            connector = connector,
+            spec = spec,
+            endpoints = endpoints,
+            clientId = clientId,
+            code = result.code,
+            redirectUri = redirectUri,
+            codeVerifier = if (spec.pkceRequired) codeVerifier else null,
+            customEndpointUrl = customEndpointUrl,
+        )
+    }
+
+    private suspend fun authenticateWithLoopback(
+        connector: ConnectorMetadata,
+        spec: ConnectorOAuthSpec,
+        endpoints: ResolvedOAuthEndpoints,
+        customClientId: String,
+        customEndpointUrl: String,
+        loginHint: String?,
+    ): ConnectorCredentialRecord {
+        val callbackServer = ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))
+        val loopbackPort = callbackServer.localPort
+        val redirectUri = "http://127.0.0.1:$loopbackPort/oauth/callback"
+
+        try {
+            val clientId = resolveClientId(
+                connector = connector,
+                spec = spec,
+                endpoints = endpoints,
+                customClientId = customClientId,
+                redirectUri = redirectUri,
+            )
+
+            val stateToken = randomUrlSafeString(24)
+            val codeVerifier = randomUrlSafeString(48)
+            val codeChallenge = sha256Base64Url(codeVerifier)
+
+            val deferredCallback = CompletableDeferred<Map<String, String>>()
+            pendingStates[stateToken] = deferredCallback
+
+            val loopbackAcceptJob = Thread {
+                runCatching {
+                    callbackServer.soTimeout = timeoutMillis.toInt()
+                    callbackServer.accept().use { socket ->
+                        val reader = BufferedReader(InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8))
+                        val requestLine = reader.readLine().orEmpty()
+                        val pathAndQuery = requestLine.split(" ").getOrNull(1).orEmpty()
+                        val params = parseQueryParams(pathAndQuery.substringAfter("?", ""))
+                        val ok = !params["code"].isNullOrBlank() && params["state"] == stateToken
+                        val html = if (ok) {
+                            """<html><body style="font-family:sans-serif;text-align:center;padding:48px;"><h2>Connected to Redcode</h2><p>Authorization verified. You can return to the Redcode app now.</p></body></html>"""
+                        } else {
+                            """<html><body style="font-family:sans-serif;text-align:center;padding:48px;"><h2>Authorization Error</h2><p>Invalid or cancelled authorization response.</p></body></html>"""
+                        }
+                        val respBytes = html.toByteArray(StandardCharsets.UTF_8)
+                        val headers = "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: ${respBytes.size}\r\nConnection: close\r\n\r\n"
+                        socket.getOutputStream().apply {
+                            write(headers.toByteArray(StandardCharsets.US_ASCII))
+                            write(respBytes)
+                            flush()
+                        }
+                        if (params["state"] == stateToken || params.containsKey("error")) {
+                            deferredCallback.complete(params)
+                        }
+                    }
+                }
+            }.apply { isDaemon = true; start() }
+
+            val hint = if (spec.supportsLoginHint) loginHint?.trim()?.takeIf { it.isNotEmpty() } else null
+            val authUrl = buildAuthorizeUrl(
+                base = endpoints.authorizationEndpoint,
+                clientId = clientId,
+                redirectUri = redirectUri,
+                state = stateToken,
+                codeChallenge = codeChallenge,
+                spec = spec,
+                scopes = (spec.scopes.ifEmpty { endpoints.scopesSupported }).distinct(),
+                loginHint = hint,
+            )
+
+            browserLauncher.openUrl(authUrl)
+
+            val callbackParams = try {
+                withTimeout(timeoutMillis) { deferredCallback.await() }
+            } finally {
+                pendingStates.remove(stateToken)
+                runCatching { loopbackAcceptJob.interrupt() }
+            }
+
+            val oauthError = callbackParams["error"]
+            if (!oauthError.isNullOrBlank()) {
+                if (oauthError.equals("access_denied", ignoreCase = true)) {
+                    throw OAuthCancelledException()
+                }
+                val desc = callbackParams["error_description"].orEmpty()
+                error("OAuth authorization declined ($oauthError): $desc".trim())
+            }
+
+            val returnedState = callbackParams["state"].orEmpty()
+            if (returnedState != stateToken) {
+                throw SecurityException("OAuth CSRF state validation failed")
+            }
+
+            val authCode = callbackParams["code"].orEmpty()
+            if (authCode.isBlank()) {
+                error("OAuth callback did not contain an authorization code")
+            }
+
+            return finishTokenExchange(
+                connector = connector,
+                spec = spec,
+                endpoints = endpoints,
+                clientId = clientId,
+                code = authCode,
+                redirectUri = redirectUri,
+                codeVerifier = if (spec.pkceRequired) codeVerifier else null,
+                customEndpointUrl = customEndpointUrl,
+            )
+        } finally {
+            runCatching { callbackServer.close() }
+        }
+    }
+
+    private suspend fun finishTokenExchange(
+        connector: ConnectorMetadata,
+        spec: ConnectorOAuthSpec,
+        endpoints: ResolvedOAuthEndpoints,
+        clientId: String,
+        code: String,
+        redirectUri: String,
+        codeVerifier: String?,
+        customEndpointUrl: String,
+    ): ConnectorCredentialRecord {
+        val authType = if (spec.supportsDcr) ConnectorAuthType.OAuth21PkceDcr else ConnectorAuthType.OAuth2Pkce
+        val baseFnUrl = cloudFunctionBaseUrlProvider().trim().trimEnd('/')
+        if (spec.requiresSecretExchange && baseFnUrl.isNotEmpty()) {
+            return exchangeCodeViaCloudFunction(
+                connectorId = connector.id,
+                authType = authType,
+                cloudFnBaseUrl = baseFnUrl,
+                tokenEndpoint = endpoints.tokenEndpoint,
+                revocationEndpoint = endpoints.revocationEndpoint,
+                clientId = clientId,
+                code = code,
+                redirectUri = redirectUri,
+                codeVerifier = codeVerifier,
+                customEndpointUrl = customEndpointUrl,
+            )
+        }
+        return exchangeCodeForToken(
+            connectorId = connector.id,
+            authType = authType,
+            tokenEndpoint = endpoints.tokenEndpoint,
+            revocationEndpoint = endpoints.revocationEndpoint,
+            clientId = clientId,
+            code = code,
+            redirectUri = redirectUri,
+            codeVerifier = codeVerifier,
+            customEndpointUrl = customEndpointUrl,
+        )
     }
 
     fun handleRedirectUri(uriString: String): Boolean {
@@ -230,6 +362,9 @@ class UniversalOAuthManager(
             if (!needsRefresh) return@runCatching credential
             if (credential.refreshToken.isBlank() || credential.tokenEndpoint.isBlank()) {
                 return@runCatching credential
+            }
+            if (credential.requiresSecretExchange && credential.cloudFunctionBaseUrl.isNotBlank()) {
+                return@runCatching refreshViaCloudFunction(credential)
             }
             validateHttps(credential.tokenEndpoint)
             val formBuilder = FormBody.Builder()
@@ -319,7 +454,6 @@ class UniversalOAuthManager(
 
         for (metaUrl in discoveryCandidates) {
             val fetched = runCatching { fetchJson(metaUrl) }.getOrNull() ?: continue
-            // Handle RFC 9728 protected-resource indirection
             val authServers = (fetched["authorization_servers"] as? JsonArray)
                 ?.mapNotNull { it.jsonPrimitive.contentOrNull }
                 .orEmpty()
@@ -366,7 +500,7 @@ class UniversalOAuthManager(
         customClientId: String,
         redirectUri: String,
     ): String {
-        val supplied = customClientId.trim()
+        val supplied = customClientId.trim().ifEmpty { spec.bundledClientId.trim() }
         if (supplied.isNotEmpty()) return supplied
 
         if (endpoints.registrationEndpoint.isNotBlank()) {
@@ -374,9 +508,7 @@ class UniversalOAuthManager(
             return registerDynamicClient(endpoints.registrationEndpoint, redirectUri)
         }
 
-        error(
-            "Enter an OAuth Client ID for ${connector.displayName} (create a Mobile/Desktop OAuth client at ${spec.developerConsoleUrl} with redirect URI http://127.0.0.1/oauth/callback).",
-        )
+        error("OAuth client not configured for ${connector.displayName}")
     }
 
     internal fun registerDynamicClient(registrationEndpoint: String, redirectUri: String): String {
@@ -403,6 +535,97 @@ class UniversalOAuthManager(
             }
             val parsed = json.parseToJsonElement(raw).jsonObject
             return parsed.str("client_id") ?: throw IOException("DCR response missing client_id")
+        }
+    }
+
+    private suspend fun exchangeCodeViaCloudFunction(
+        connectorId: String,
+        authType: ConnectorAuthType,
+        cloudFnBaseUrl: String,
+        tokenEndpoint: String,
+        revocationEndpoint: String,
+        clientId: String,
+        code: String,
+        redirectUri: String,
+        codeVerifier: String?,
+        customEndpointUrl: String,
+    ): ConnectorCredentialRecord {
+        val endpoint = "$cloudFnBaseUrl/exchangeOAuthToken"
+        validateHttps(endpoint)
+        val idToken = firebaseIdTokenProvider() ?: error("Firebase ID token required")
+        val bodyObj = buildJsonObject {
+            put("providerId", connectorId)
+            put("code", code)
+            put("redirectUri", redirectUri)
+            put("clientId", clientId)
+            if (!codeVerifier.isNullOrBlank()) put("codeVerifier", codeVerifier)
+        }
+        val req = Request.Builder()
+            .url(endpoint)
+            .header("Accept", "application/json")
+            .header("Authorization", "Bearer $idToken")
+            .header("User-Agent", USER_AGENT)
+            .post(json.encodeToString(JsonObject.serializer(), bodyObj).toRequestBody("application/json".toMediaType()))
+            .build()
+        httpClient.newCall(req).execute().use { response ->
+            val raw = response.body.string()
+            if (!response.isSuccessful) {
+                throw IOException("Backend token exchange failed (HTTP ${response.code})")
+            }
+            val obj = json.parseToJsonElement(raw).jsonObject
+            val accessToken = obj.str("access_token") ?: throw IOException("Missing access_token")
+            val refreshToken = obj.str("refresh_token").orEmpty()
+            val tokenType = obj.str("token_type") ?: "Bearer"
+            val expiresIn = obj["expires_in"]?.jsonPrimitive?.longOrNull ?: 3600L
+            val scopeList = obj.str("scope")?.split(" ", ",")?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+            return ConnectorCredentialRecord(
+                connectorId = connectorId,
+                authType = authType,
+                accessToken = accessToken,
+                refreshToken = refreshToken,
+                customClientId = clientId,
+                customEndpointUrl = customEndpointUrl,
+                tokenType = tokenType,
+                expiresAtMillis = if (expiresIn > 0L) System.currentTimeMillis() + expiresIn * 1000L else 0L,
+                grantedScopes = scopeList,
+                revocationEndpoint = revocationEndpoint,
+                tokenEndpoint = tokenEndpoint,
+                requiresSecretExchange = true,
+                cloudFunctionBaseUrl = cloudFnBaseUrl,
+            )
+        }
+    }
+
+    private suspend fun refreshViaCloudFunction(credential: ConnectorCredentialRecord): ConnectorCredentialRecord {
+        val endpoint = "${credential.cloudFunctionBaseUrl.trimEnd('/')}/refreshOAuthToken"
+        validateHttps(endpoint)
+        val idToken = firebaseIdTokenProvider() ?: error("Firebase ID token required")
+        val bodyObj = buildJsonObject {
+            put("providerId", credential.connectorId)
+            put("refreshToken", credential.refreshToken)
+            put("clientId", credential.customClientId)
+        }
+        val req = Request.Builder()
+            .url(endpoint)
+            .header("Accept", "application/json")
+            .header("Authorization", "Bearer $idToken")
+            .header("User-Agent", USER_AGENT)
+            .post(json.encodeToString(JsonObject.serializer(), bodyObj).toRequestBody("application/json".toMediaType()))
+            .build()
+        httpClient.newCall(req).execute().use { response ->
+            val raw = response.body.string()
+            if (!response.isSuccessful) {
+                throw IOException("Backend refresh failed (HTTP ${response.code})")
+            }
+            val obj = json.parseToJsonElement(raw).jsonObject
+            val newAccess = obj.str("access_token") ?: throw IOException("Refresh response missing access_token")
+            val newRefresh = obj.str("refresh_token") ?: credential.refreshToken
+            val expiresIn = obj["expires_in"]?.jsonPrimitive?.longOrNull ?: 3600L
+            return credential.copy(
+                accessToken = newAccess,
+                refreshToken = newRefresh,
+                expiresAtMillis = System.currentTimeMillis() + expiresIn * 1000L,
+            )
         }
     }
 
@@ -481,6 +704,7 @@ class UniversalOAuthManager(
         codeChallenge: String,
         spec: ConnectorOAuthSpec,
         scopes: List<String>,
+        loginHint: String? = null,
     ): String {
         val params = LinkedHashMap<String, String>()
         params["response_type"] = "code"
@@ -493,6 +717,9 @@ class UniversalOAuthManager(
         if (spec.pkceRequired) {
             params["code_challenge"] = codeChallenge
             params["code_challenge_method"] = "S256"
+        }
+        if (!loginHint.isNullOrBlank()) {
+            params["login_hint"] = loginHint
         }
         for ((k, v) in spec.extraAuthorizeParams) {
             params[k] = v
@@ -529,7 +756,7 @@ class UniversalOAuthManager(
     }
 
     private fun baseOrigin(url: String): String {
-        val u = java.net.URI(url)
+        val u = URI(url)
         val port = if (u.port != -1) ":${u.port}" else ""
         return "${u.scheme}://${u.host}$port"
     }

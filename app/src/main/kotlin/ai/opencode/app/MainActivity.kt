@@ -135,8 +135,10 @@ class MainActivity : ComponentActivity() {
                         store.send(AppFeature.Action.ForegroundChanged(true))
                         runCatching { dependency(UpdateClient).checkOnAppLaunch() }
                         val runtime = runCatching { dependency(LocalRuntimeClient) }.getOrNull()
+                        val authedUid = runCatching { dependency(ai.opencode.core.auth.AuthClient).currentUid }.getOrNull()
                         if (runtime != null && runtime.isManagedRuntimeEnabled) {
-                            if (runtime.isSetupComplete()) {
+                            if (authedUid != null && runtime.isSetupComplete()) {
+                                runtime.setActiveUser(authedUid)
                                 LocalServerService.startSafely(this)
                             } else if (store.state.localRuntimeMode == AppFeature.State.LocalRuntimeMode.Setup) {
                                 LocalServerService.startInstallAndServe(this)
@@ -359,7 +361,12 @@ class MainActivity : ComponentActivity() {
     private fun handle(intent: Intent?) {
         if (intent?.action == Intent.ACTION_VIEW) {
             val data = intent.data
-            if (data != null && data.scheme.equals("redcode", ignoreCase = true) && data.host.equals("oauth", ignoreCase = true)) {
+            val isRedcodeOAuth = data != null && (
+                (data.scheme.equals("redcode", ignoreCase = true) && data.host.equals("oauth", ignoreCase = true)) ||
+                    (data.scheme.equals("ai.redcode.mobile", ignoreCase = true) && data.host.equals("oauth", ignoreCase = true)) ||
+                    (data.scheme.orEmpty().startsWith("com.googleusercontent.apps.", ignoreCase = true))
+                )
+            if (isRedcodeOAuth) {
                 val callbackUri = intent.dataString ?: return
                 lifecycleScope.launch {
                     dependency(ConnectorMarketplaceClient).handleOAuthRedirectUri(callbackUri)

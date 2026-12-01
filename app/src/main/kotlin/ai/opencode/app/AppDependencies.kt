@@ -1,6 +1,8 @@
 package ai.opencode.app
 
+import ai.opencode.app.auth.FirebaseAuthClient
 import ai.opencode.app.connectors.UniversalConnectorManager
+import ai.opencode.core.auth.AuthClient
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.connectors.ConnectorMarketplaceClient
@@ -104,6 +106,7 @@ internal object AppDependencies {
                 },
             )
             this[VoiceScreenActivityRegistry] = registry
+            this[AuthClient] = FirebaseAuthClient()
             this[ConnectorMarketplaceClient] = UniversalConnectorManager()
         }
         uploadScope.launch {

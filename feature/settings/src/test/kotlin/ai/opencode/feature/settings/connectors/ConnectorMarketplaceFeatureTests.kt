@@ -125,13 +125,15 @@ class ConnectorMarketplaceFeatureTests {
             ConnectorMarketplaceFeature.Action.OperationFinished(
                 connectorId = "github",
                 success = true,
-                message = "Verified & registered '${github.uniqueMcpKey}' in OpenCode MCP.",
+                message = "",
+                closeSheet = true,
             ),
         ) {
             it.copy(
+                activeConnectorId = null,
                 secretInput = "",
-                testResultMessage = "Verified & registered '${github.uniqueMcpKey}' in OpenCode MCP.",
-                testResultSuccess = true,
+                testResultMessage = null,
+                testResultSuccess = null,
             )
         }
         assertEquals("github", capturedInput?.connectorId)

@@ -1,5 +1,6 @@
 package ai.opencode.app.connectors
 
+import ai.opencode.app.runtime.UserDataPaths
 import ai.opencode.core.log.AppLog
 import ai.opencode.server.connectors.ConnectorCatalog
 import ai.opencode.server.connectors.ConnectorCredentialRecord
@@ -20,6 +21,7 @@ import java.io.FileOutputStream
 
 class OpenCodeMcpConfigManager(
     private val runtimeBaseDirProvider: () -> File,
+    private val activeUidProvider: () -> String? = { null },
 ) {
     private val lock = Any()
     private val prettyJson = Json {
@@ -32,8 +34,14 @@ class OpenCodeMcpConfigManager(
     private val ubuntuRootDir: File
         get() = File(runtimeBaseDirProvider(), "ubuntu-rootfs")
 
-    fun openCodeConfigDir(): File =
-        File(ubuntuRootDir, "root/.config/opencode")
+    fun openCodeConfigDir(): File {
+        val uid = activeUidProvider()?.trim()?.takeIf { it.isNotEmpty() }
+        return if (uid != null) {
+            UserDataPaths.openCodeConfigDir(runtimeBaseDirProvider(), uid)
+        } else {
+            File(ubuntuRootDir, "root/.config/opencode")
+        }
+    }
 
     fun primaryConfigFile(): File {
         val dir = openCodeConfigDir()
@@ -50,13 +58,20 @@ class OpenCodeMcpConfigManager(
 
     fun backupFile(): File = File(openCodeConfigDir(), "opencode.json.bak")
 
-    private fun isolatedSecretsDir(): File = File(ubuntuRootDir, "root/.local/share/opencode/redcode-secrets")
+    private fun isolatedSecretsDir(): File {
+        val uid = activeUidProvider()?.trim()?.takeIf { it.isNotEmpty() }
+        return if (uid != null) {
+            UserDataPaths.openCodeSecretsDir(runtimeBaseDirProvider(), uid)
+        } else {
+            File(ubuntuRootDir, "root/.local/share/opencode/redcode-secrets")
+        }
+    }
 
     private fun bridgeFile(): File = File(ubuntuRootDir, "opt/redcode-mcp/redcode_mcp_bridge.py")
 
     fun hasBackup(): Boolean = backupFile().exists()
 
-    fun isRuntimePresentOnDisk(): Boolean = ubuntuRootDir.exists()
+    fun isRuntimePresentOnDisk(): Boolean = ubuntuRootDir.exists() || activeUidProvider() != null
 
     fun readExistingMcpKeys(): Set<String> = synchronized(lock) {
         val root = readRootConfigOrNull() ?: return@synchronized emptySet()
@@ -250,6 +265,7 @@ class OpenCodeMcpConfigManager(
         val tmp = File(dir, "$connectorId.json.tmp")
         val payload = buildJsonObject {
             put("connectorId", connectorId)
+            put("authType", credential.authType.name)
             put("accessToken", credential.accessToken)
             put("secondarySecret", credential.secondarySecret)
             put("customEndpointUrl", credential.customEndpointUrl)

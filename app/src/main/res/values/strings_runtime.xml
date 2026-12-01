@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="runtime_setup_title" translatable="false">Setting up Redcode</string>
-    <string name="runtime_setup_output_header" translatable="false">Output</string>
-    <string name="runtime_setup_retry" translatable="false">Retry Setup</string>
-    <string name="runtime_setup_use_remote" translatable="false">Connect Remote Server Instead</string>
-    <string name="runtime_setup_storage_grant" translatable="false">Allow Storage Access</string>
+    <string name="runtime_preparing_title" translatable="false">App taiyar ho raha hai..</string>
+    <string name="runtime_preparing_retry" translatable="false">Dobara try karein</string>
+    <string name="runtime_preparing_error" translatable="false">App taiyar karne me dikkat aayi. Dobara try karein.</string>
     <string name="runtime_notification_channel_name" translatable="false">Redcode Local Server</string>
-    <string name="runtime_notification_channel_desc" translatable="false">Keeps the local Ubuntu OpenCode server running in the background</string>
+    <string name="runtime_notification_channel_desc" translatable="false">Keeps Redcode ready in the background</string>
 </resources>

@@ -50,6 +50,26 @@ jobs:
       - name: Prefer Google's Maven Central mirror
         run: install -Dm644 .github/gradle/maven-mirror.init.gradle.kts "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/maven-mirror.init.gradle.kts"
 
+      - name: Restore Firebase google-services configs from secrets
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          GOOGLE_SERVICES_DEBUG_JSON: ${{ secrets.GOOGLE_SERVICES_DEBUG_JSON }}
+        run: |
+          if [ -n "${GOOGLE_SERVICES_JSON:-}" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" | base64 -d > app/google-services.json
+          fi
+          if [ -n "${GOOGLE_SERVICES_DEBUG_JSON:-}" ]; then
+            mkdir -p app/src/debug
+            printf '%s' "$GOOGLE_SERVICES_DEBUG_JSON" | base64 -d > app/src/debug/google-services.json
+          fi
+          if [ ! -f app/google-services.json ]; then
+            echo "ERROR: app/google-services.json missing (set GOOGLE_SERVICES_JSON secret)." >&2
+            exit 1
+          fi
+
+      - name: Fetch pre-built bundled runtime archive for APK/AAB packaging
+        run: bash scripts/fetch-bundled-runtime.sh
+
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.android/debug.keystore
@@ -67,6 +87,39 @@ jobs:
 
       - name: Check (translations, assemble, lint, unit tests)
         run: scripts/check.sh
+
+      - name: Build release AAB (Play Asset Delivery) and signed release APK
+        id: build_release
+        env:
+          OC_SIGNING_KEYSTORE_BASE64: ${{ secrets.OC_SIGNING_KEYSTORE_BASE64 }}
+          OC_SIGNING_KEYSTORE_PASSWORD: ${{ secrets.OC_SIGNING_KEYSTORE_PASSWORD }}
+          OC_SIGNING_KEY_ALIAS: ${{ secrets.OC_SIGNING_KEY_ALIAS }}
+          OC_SIGNING_KEY_PASSWORD: ${{ secrets.OC_SIGNING_KEY_PASSWORD }}
+        run: |
+          if [ -z "${OC_SIGNING_KEYSTORE_BASE64:-}" ]; then
+            echo "has_release=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          KEYSTORE_TMP="${RUNNER_TEMP}/release.keystore"
+          printf '%s' "$OC_SIGNING_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_TMP"
+          export OC_SIGNING_KEYSTORE="$KEYSTORE_TMP"
+          ./gradlew :app:bundleRelease -Pdistribution=aab
+          ./gradlew :app:assembleRelease -Pdistribution=apk
+          cp app/build/outputs/bundle/release/app-release.aab "redcode-android-${OC_VERSION_SUFFIX}.aab"
+          cp app/build/outputs/apk/release/app-release.apk "redcode-android-${OC_VERSION_SUFFIX}-release.apk"
+          cp app/build/outputs/mapping/release/mapping.txt "redcode-mapping-${OC_VERSION_SUFFIX}.txt"
+          rm -f "$KEYSTORE_TMP"
+          echo "has_release=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.build_release.outputs.has_release == 'true'
+        with:
+          name: redcode-release-${{ env.OC_VERSION_SUFFIX }}
+          path: |
+            redcode-android-${{ env.OC_VERSION_SUFFIX }}.aab
+            redcode-android-${{ env.OC_VERSION_SUFFIX }}-release.apk
+            redcode-mapping-${{ env.OC_VERSION_SUFFIX }}.txt
+          retention-days: 30
 
       - name: Name the APK
         run: cp app/build/outputs/apk/debug/app-debug.apk "redcode-android-${OC_VERSION_SUFFIX}.apk"

@@ -223,4 +223,14 @@
     <string name="settings_pairing_point_camera">Point your camera at the QR code</string>
     <string name="settings_pairing_paste_link">Paste Pairing Link</string>
     <string name="settings_pairing_computer_hint">On your computer, open Redcode’s Settings → Pairing, or run %1$s in a terminal.</string>
+
+    <!-- Account -->
+    <string name="settings_account_section" translatable="false">Account</string>
+    <string name="settings_account_logout" translatable="false">Logout</string>
+    <string name="settings_account_logout_confirm_title" translatable="false">Logout karein?</string>
+    <string name="settings_account_logout_confirm_message" translatable="false">Aapko dobara login karna hoga.</string>
+    <string name="settings_account_delete" translatable="false">Account Delete Karein</string>
+    <string name="settings_account_delete_confirm_title" translatable="false">Account delete karein?</string>
+    <string name="settings_account_delete_confirm_message" translatable="false">Isse aapka account, connectors aur local data hamesha ke liye delete ho jayenge.</string>
+    <string name="settings_account_delete_error" translatable="false">Account delete nahi ho paya. Dobara login karke try karein.</string>
 </resources>

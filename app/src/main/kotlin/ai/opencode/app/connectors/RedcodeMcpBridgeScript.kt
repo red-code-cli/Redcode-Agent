@@ -70,11 +70,12 @@ def http_json(url: str, method: str = "GET", headers: dict | None = None, body: 
 def build_auth_headers(provider: str, secret: dict) -> dict:
     token = (secret.get("accessToken") or "").strip()
     secondary = (secret.get("secondarySecret") or "").strip()
+    auth_type = (secret.get("authType") or "").strip()
     if provider == "anthropic":
         return {"x-api-key": token, "anthropic-version": "2023-06-01"}
     if provider == "google_gemini":
         return {"x-goog-api-key": token}
-    if provider in ("google_maps", "youtube"):
+    if provider == "google_maps" or (provider == "youtube" and auth_type == "ApiKey"):
         return {"X-Goog-Api-Key": token}
     if provider == "figjam":
         return {"X-Figma-Token": token}
@@ -127,8 +128,29 @@ PROVIDER_TOOLS = {
     "google_drive": [
         ("drive_search_files", "Search Google Drive files", {"type": "object", "properties": {"q": {"type": "string"}}}),
     ],
+    "google_docs": [
+        ("docs_get_document", "Read a Google Doc by document ID", {"type": "object", "properties": {"document_id": {"type": "string"}}, "required": ["document_id"]}),
+    ],
+    "google_sheets": [
+        ("sheets_get_values", "Read cell range from Google Sheets", {"type": "object", "properties": {"spreadsheet_id": {"type": "string"}, "range": {"type": "string"}}, "required": ["spreadsheet_id", "range"]}),
+    ],
+    "google_slides": [
+        ("slides_get_presentation", "Get Google Slides presentation", {"type": "object", "properties": {"presentation_id": {"type": "string"}}, "required": ["presentation_id"]}),
+    ],
     "google_calendar": [
         ("calendar_list_events", "List upcoming Google Calendar events", {"type": "object", "properties": {}}),
+    ],
+    "google_tasks": [
+        ("tasks_list_tasklists", "List Google Tasks lists", {"type": "object", "properties": {}}),
+    ],
+    "google_contacts": [
+        ("contacts_list", "List Google Contacts", {"type": "object", "properties": {}}),
+    ],
+    "google_forms": [
+        ("forms_get_form", "Get Google Form metadata", {"type": "object", "properties": {"form_id": {"type": "string"}}, "required": ["form_id"]}),
+    ],
+    "youtube": [
+        ("youtube_my_channels", "Get authenticated YouTube channel details", {"type": "object", "properties": {}}),
     ],
     "openai": [
         ("openai_list_models", "List available OpenAI models", {"type": "object", "properties": {}}),
@@ -196,8 +218,27 @@ def execute_tool(provider: str, tool_name: str, args: dict, secret: dict) -> dic
     if provider == "google_drive" and tool_name == "drive_search_files":
         q = urllib.parse.quote(args.get("q", "trashed = false"))
         return http_json(f"https://www.googleapis.com/drive/v3/files?pageSize=20&q={q}", headers=hdrs, secret=secret)
+    if provider == "google_docs" and tool_name == "docs_get_document":
+        doc_id = urllib.parse.quote(args.get("document_id", ""))
+        return http_json(f"https://docs.googleapis.com/v1/documents/{doc_id}", headers=hdrs, secret=secret)
+    if provider == "google_sheets" and tool_name == "sheets_get_values":
+        sid = urllib.parse.quote(args.get("spreadsheet_id", ""))
+        rng = urllib.parse.quote(args.get("range", "A1:Z50"))
+        return http_json(f"https://sheets.googleapis.com/v4/spreadsheets/{sid}/values/{rng}", headers=hdrs, secret=secret)
+    if provider == "google_slides" and tool_name == "slides_get_presentation":
+        pid = urllib.parse.quote(args.get("presentation_id", ""))
+        return http_json(f"https://slides.googleapis.com/v1/presentations/{pid}", headers=hdrs, secret=secret)
     if provider == "google_calendar" and tool_name == "calendar_list_events":
         return http_json("https://www.googleapis.com/calendar/v3/calendars/primary/events?maxResults=15", headers=hdrs, secret=secret)
+    if provider == "google_tasks" and tool_name == "tasks_list_tasklists":
+        return http_json("https://tasks.googleapis.com/tasks/v1/users/@me/lists", headers=hdrs, secret=secret)
+    if provider == "google_contacts" and tool_name == "contacts_list":
+        return http_json("https://people.googleapis.com/v1/people/me/connections?personFields=names,emailAddresses&pageSize=25", headers=hdrs, secret=secret)
+    if provider == "google_forms" and tool_name == "forms_get_form":
+        fid = urllib.parse.quote(args.get("form_id", ""))
+        return http_json(f"https://forms.googleapis.com/v1/forms/{fid}", headers=hdrs, secret=secret)
+    if provider == "youtube" and tool_name == "youtube_my_channels":
+        return http_json("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true", headers=hdrs, secret=secret)
     if provider == "openai" and tool_name == "openai_list_models":
         return http_json("https://api.openai.com/v1/models", headers=hdrs, secret=secret)
     if provider == "anthropic" and tool_name == "anthropic_list_models":

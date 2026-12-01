@@ -20,16 +20,32 @@ internal object TarExtractor {
         destinationDir: File,
         onProgress: (bytesRead: Long, totalBytes: Long) -> Unit = { _, _ -> },
     ) {
+        val totalBytes = archiveFile.length().coerceAtLeast(1L)
+        FileInputStream(archiveFile).use { rawFile ->
+            extractTarGz(
+                inputStream = rawFile,
+                totalBytes = totalBytes,
+                destinationDir = destinationDir,
+                onProgress = onProgress,
+            )
+        }
+    }
+
+    fun extractTarGz(
+        inputStream: InputStream,
+        totalBytes: Long,
+        destinationDir: File,
+        onProgress: (bytesRead: Long, totalBytes: Long) -> Unit = { _, _ -> },
+    ) {
         if (!destinationDir.exists() && !destinationDir.mkdirs()) {
             throw IllegalStateException("Couldn't create extraction directory ${destinationDir.absolutePath}")
         }
         val canonicalRoot = destinationDir.canonicalPath
-        val totalBytes = archiveFile.length().coerceAtLeast(1L)
+        val safeTotal = totalBytes.coerceAtLeast(1L)
         val hardLinkPending = ArrayList<Pair<File, String>>()
 
-        FileInputStream(archiveFile).use { rawFile ->
-            val counting = CountingInputStream(BufferedInputStream(rawFile, 64 * 1024))
-            GZIPInputStream(counting, 64 * 1024).use { tarStream ->
+        val counting = CountingInputStream(BufferedInputStream(inputStream, 64 * 1024))
+        GZIPInputStream(counting, 64 * 1024).use { tarStream ->
                 val header = ByteArray(BLOCK_SIZE)
                 var gnuLongName: String? = null
                 var gnuLongLink: String? = null
@@ -143,12 +159,11 @@ internal object TarExtractor {
 
                     entriesProcessed++
                     if (entriesProcessed % 64 == 0) {
-                        onProgress(counting.bytesRead.coerceAtMost(totalBytes), totalBytes)
+                        onProgress(counting.bytesRead.coerceAtMost(safeTotal), safeTotal)
                     }
                 }
             }
-            onProgress(totalBytes, totalBytes)
-        }
+            onProgress(safeTotal, safeTotal)
 
         for ((target, relativeSource) in hardLinkPending) {
             val source = File(destinationDir, relativeSource)

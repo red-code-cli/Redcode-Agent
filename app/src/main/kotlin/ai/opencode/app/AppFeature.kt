@@ -1,8 +1,13 @@
 package ai.opencode.app
 
+import ai.opencode.app.auth.AuthFeature
+import ai.opencode.app.connectors.UniversalConnectorManager
 import ai.opencode.app.runtime.LOCAL_SERVER_DISPLAY_NAME
 import ai.opencode.app.runtime.LOCAL_SERVER_URL
 import ai.opencode.app.runtime.LocalRuntimeClient
+import ai.opencode.core.auth.AuthClient
+import ai.opencode.core.auth.AuthState
+import ai.opencode.server.connectors.ConnectorMarketplaceClient
 import ai.opencode.core.dependencies.PasteboardClient
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.haptics.Haptic
@@ -133,6 +138,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val cachedHomeSnapshots: Shared<Map<String, CachedHomeSnapshot>>,
         val lastViewedSessionIDs: Shared<Map<String, String>>,
         val localRuntimeMode: LocalRuntimeMode = LocalRuntimeMode.None,
+        val authState: AuthState = AuthState.Loading,
+        val auth: AuthFeature.State = AuthFeature.State(),
     ) {
         enum class LocalRuntimeMode { None, Setup, Starting }
 
@@ -289,6 +296,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             /** Restores the last server and its cached Home so launch shows it at once. */
             fun initial(): State {
                 migrateBeforeRestore()
+                val authState = dependency(AuthClient).state.value
                 val saved = shared(ServerSharedKeys.savedServer)
                 val cached = shared(ServerSharedKeys.cachedHomeSnapshots)
                 var state = State(
@@ -296,7 +304,14 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                     savedServers = shared(ServerSharedKeys.savedServers),
                     cachedHomeSnapshots = cached,
                     lastViewedSessionIDs = shared(SharedKeys.lastViewedSessionIDs),
+                    authState = authState,
                 )
+                if (authState !is AuthState.Authenticated) return state
+                runCatching {
+                    dependency(LocalRuntimeClient).setActiveUser(authState.user.uid)
+                    (dependency(ConnectorMarketplaceClient) as? UniversalConnectorManager)
+                        ?.setActiveUser(authState.user.uid, authState.user.email)
+                }
                 val server = saved.value ?: return state
                 state = state.load(server)
                 val cache = cached.value[server.persistenceID]
@@ -516,6 +531,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data object LocalRuntimeRetryTapped : Action
         data object LocalRuntimeUseRemoteTapped : Action
         data class LocalRuntimeFinished(val result: Result<OpenCodeServer>) : Action
+        data class Auth(val action: AuthFeature.Action) : Action
+        data class AuthStateObserved(val authState: AuthState) : Action
     }
 
     internal enum class CancelID { Health, Home, Notification, SystemActions, SystemSession, SwitchTimeout, LocalRuntime }
@@ -543,6 +560,13 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             action = { (it as? Action.Welcome)?.action },
             embed = Action::Welcome,
             child = WelcomeFeature(),
+        ),
+        scope(
+            state = { it.auth },
+            setState = { s, auth -> s.copy(auth = auth) },
+            action = { (it as? Action.Auth)?.action },
+            embed = Action::Auth,
+            child = AuthFeature(),
         ),
         welcomeRequests,
     )
@@ -603,32 +627,51 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             migrateSettingsIfNeeded(state.knownServers)
             if (dependency(ExperimentalFeatures).isEnabled(ExperimentalFeature.soundEffects)) dependency(SoundEffectsClient).prepare()
             val runtime = dependency(LocalRuntimeClient)
-            val saved = state.savedServer.value
-            if (runtime.isManagedRuntimeEnabled) {
-                val isLocalSaved = saved == null || saved.isLocalRedcodeServer()
-                if (!runtime.isSetupComplete() && isLocalSaved && state.home == null && state.connection == State.Connection.Idle) {
-                    return startLocalRuntimeSetup(state, runtime)
+            val currentAuth = dependency(AuthClient).state.value
+            val authedUser = (currentAuth as? AuthState.Authenticated)?.user
+            val syncedState = if (state.authState != currentAuth) state.copy(authState = currentAuth) else state
+
+            // Always extract bundled runtime offline on first launch before showing Login/Home.
+            val saved = syncedState.savedServer.value
+            val isLocalSaved = saved == null || saved.isLocalRedcodeServer()
+            if (runtime.isManagedRuntimeEnabled && !runtime.isSetupComplete() && isLocalSaved && syncedState.home == null && syncedState.connection == State.Connection.Idle) {
+                if (authedUser != null) {
+                    runtime.setActiveUser(authedUser.uid)
+                    (dependency(ConnectorMarketplaceClient) as? UniversalConnectorManager)
+                        ?.setActiveUser(authedUser.uid, authedUser.email)
                 }
+                return startLocalRuntimeSetup(syncedState, runtime)
+            }
+
+            if (authedUser == null) {
+                return Reduced(syncedState.withoutHome())
+            }
+
+            runtime.setActiveUser(authedUser.uid)
+            (dependency(ConnectorMarketplaceClient) as? UniversalConnectorManager)
+                ?.setActiveUser(authedUser.uid, authedUser.email)
+
+            if (runtime.isManagedRuntimeEnabled) {
                 if (runtime.isSetupComplete()) {
                     val autoEffect = startLocalRuntimeBackgroundEffect(runtime)
                     val shouldAutoConnectLocal = isLocalSaved &&
-                        state.connection == State.Connection.Idle && state.home == null
+                        syncedState.connection == State.Connection.Idle && syncedState.home == null
                     if (shouldAutoConnectLocal) {
-                        return Reduced(state.copy(localRuntimeMode = State.LocalRuntimeMode.Starting), autoEffect)
+                        return Reduced(syncedState.copy(localRuntimeMode = State.LocalRuntimeMode.Starting), autoEffect)
                     }
                     val existing = when {
-                        state.connection != State.Connection.Idle || state.home != null -> Reduced(state)
-                        saved != null -> connect(state.load(saved))
-                        else -> Reduced(state)
+                        syncedState.connection != State.Connection.Idle || syncedState.home != null -> Reduced(syncedState)
+                        saved != null -> connect(syncedState.load(saved))
+                        else -> Reduced(syncedState)
                     }
                     return Reduced(existing.state, Effect.merge(existing.effect, autoEffect))
                 }
             }
             // Restored home owns revalidation; never replace its cached list with setup.
-            if (state.connection != State.Connection.Idle || state.home != null) Reduced(state)
-            else if (saved != null) connect(state.load(saved))
+            if (syncedState.connection != State.Connection.Idle || syncedState.home != null) Reduced(syncedState)
+            else if (saved != null) connect(syncedState.load(saved))
             // With no last-used server, wait for a scan or an explicit selection.
-            else Reduced(state)
+            else Reduced(syncedState)
         }
         is Action.ForegroundChanged -> {
             if (state.isInForeground != action.isInForeground) AppLog.app.info { if (action.isInForeground) "Foreground" else "Background" }
@@ -726,8 +769,9 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             Effect.cancel(CancelID.LocalRuntime),
         )
         is Action.LocalRuntimeFinished -> localRuntimeFinished(state, action.result)
+        is Action.AuthStateObserved -> handleAuthStateObserved(state, action.authState)
         is Action.Home -> home(state, action.action)
-        is Action.Welcome, is Action.ClientTools, is Action.DelegatorClientTools, is Action.VoiceDelegatorLocated, is Action.VoiceOpenSession -> Reduced(state)
+        is Action.Auth, is Action.Welcome, is Action.ClientTools, is Action.DelegatorClientTools, is Action.VoiceDelegatorLocated, is Action.VoiceOpenSession -> Reduced(state)
     }
 
     private fun startLocalRuntimeSetup(state: State, runtime: LocalRuntimeClient): Reduced<State, Action> = Reduced(
@@ -747,6 +791,9 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         if (server == null) {
             if (!wasWaitingForUi) return Reduced(state)
             return Reduced(state.copy(localRuntimeMode = State.LocalRuntimeMode.Setup))
+        }
+        if (state.authState !is AuthState.Authenticated) {
+            return Reduced(state.copy(localRuntimeMode = State.LocalRuntimeMode.None))
         }
         val activeSaved = state.savedServer.value
         val shouldActivateLocal = wasWaitingForUi || activeSaved == null || activeSaved.isLocalRedcodeServer()
@@ -772,6 +819,66 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             return Reduced(cleared, Effect.send(Action.Home(HomeFeature.Action.RetryConnectionTapped)))
         }
         return Reduced(cleared)
+    }
+
+    private fun handleAuthStateObserved(state: State, authState: AuthState): Reduced<State, Action> {
+        if (state.authState == authState) return Reduced(state)
+        val runtime = dependency(LocalRuntimeClient)
+        val connectors = runCatching { dependency(ConnectorMarketplaceClient) as? UniversalConnectorManager }.getOrNull()
+        val previousUid = (state.authState as? AuthState.Authenticated)?.user?.uid
+        val next = state.copy(authState = authState)
+
+        if (authState !is AuthState.Authenticated) {
+            if (previousUid != null) {
+                runtime.stopServer()
+                runtime.setActiveUser(null)
+                connectors?.setActiveUser(null, null)
+            }
+            return Reduced(
+                next.copy(
+                    connection = State.Connection.Idle,
+                    connectionAttempt = null,
+                    localRuntimeMode = State.LocalRuntimeMode.None,
+                    isEditingServer = false,
+                    isScanningPairingCode = false,
+                ).withoutHome(),
+                Effect.cancel(listOf(CancelID.Health, CancelID.Home, CancelID.LocalRuntime, CancelID.SwitchTimeout)),
+            )
+        }
+
+        val uid = authState.user.uid
+        val switchingUsers = previousUid != null && previousUid != uid
+        runtime.setActiveUser(uid)
+        connectors?.setActiveUser(uid, authState.user.email)
+
+        if (switchingUsers) {
+            val reset = next.copy(
+                connection = State.Connection.Idle,
+                connectionAttempt = null,
+            ).withoutHome()
+            return if (runtime.isManagedRuntimeEnabled && runtime.isSetupComplete()) {
+                Reduced(reset.copy(localRuntimeMode = State.LocalRuntimeMode.Starting), startLocalRuntimeBackgroundEffect(runtime))
+            } else if (runtime.isManagedRuntimeEnabled) {
+                startLocalRuntimeSetup(reset, runtime)
+            } else {
+                Reduced(reset)
+            }
+        }
+
+        if (next.localRuntimeMode == State.LocalRuntimeMode.Setup) {
+            return Reduced(next)
+        }
+        if (runtime.isManagedRuntimeEnabled) {
+            if (!runtime.isSetupComplete()) {
+                return startLocalRuntimeSetup(next, runtime)
+            }
+            val saved = next.savedServer.value
+            val isLocalSaved = saved == null || saved.isLocalRedcodeServer()
+            if (isLocalSaved && next.home == null && next.connection == State.Connection.Idle) {
+                return Reduced(next.copy(localRuntimeMode = State.LocalRuntimeMode.Starting), startLocalRuntimeBackgroundEffect(runtime))
+            }
+        }
+        return Reduced(next)
     }
 
     private fun OpenCodeServer.isLocalRedcodeServer(): Boolean =
