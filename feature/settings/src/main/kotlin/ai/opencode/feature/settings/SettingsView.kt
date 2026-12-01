@@ -54,6 +54,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -302,6 +303,7 @@ private fun SettingsRootPage(store: SettingsStore) {
     var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
     var accountBusy by remember { mutableStateOf(false) }
     var accountError by remember { mutableStateOf<String?>(null) }
+    val accountHeader = stringResource(R.string.settings_account_section)
 
     CompositionLocalProvider(LocalSettingsRowIcons provides true) {
         SettingsPageScaffold(title = stringResource(CoreR.string.common_settings), store = store) {
@@ -316,7 +318,7 @@ private fun SettingsRootPage(store: SettingsStore) {
             if (authedUser != null) {
                 settingsSection(
                     key = "account",
-                    header = stringResource(R.string.settings_account_section),
+                    header = accountHeader,
                 ) {
                     SettingsValueRow(
                         title = authedUser.displayName.ifBlank { authedUser.email },
