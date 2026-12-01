@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.android.asset.pack)
+    id("opencode.android.assetpack")
 }
 
 assetPack {

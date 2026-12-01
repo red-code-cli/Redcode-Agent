@@ -114,3 +114,10 @@ class OpenCodeApplicationPlugin : Plugin<Project> {
         addCommonDependencies()
     }
 }
+
+/** `opencode.android.assetpack`: install-time Play Asset Delivery pack sharing AGP's build-logic classloader. */
+class OpenCodeAssetPackPlugin : Plugin<Project> {
+    override fun apply(target: Project) {
+        target.pluginManager.apply("com.android.asset-pack")
+    }
+}

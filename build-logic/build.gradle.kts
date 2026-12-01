@@ -24,5 +24,9 @@ gradlePlugin {
             id = "opencode.android.application"
             implementationClass = "OpenCodeApplicationPlugin"
         }
+        register("assetpack") {
+            id = "opencode.android.assetpack"
+            implementationClass = "OpenCodeAssetPackPlugin"
+        }
     }
 }
