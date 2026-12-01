@@ -147,6 +147,25 @@ class LiveLocalRuntimeClient(
         return stamped != BundledRuntimeSource.BUNDLED_RUNTIME_VERSION
     }
 
+    override fun resolveHostFile(serverPath: String): File? {
+        val trimmed = serverPath.trim()
+        if (trimmed.isEmpty()) return null
+        val normalized = if (trimmed.startsWith("/")) trimmed else "/$trimmed"
+        if (normalized.split('/').any { it == ".." }) return null
+        val rootCanonical = runtimeRootDir.canonicalFile
+        val candidate = File(rootCanonical, normalized.removePrefix("/")).canonicalFile
+        val rootPath = rootCanonical.path
+        if (candidate.path != rootPath && !candidate.path.startsWith("$rootPath${File.separator}")) {
+            return null
+        }
+        return candidate
+    }
+
+    override suspend fun restartServer(): Result<Unit> = withContext(Dispatchers.IO) {
+        stopServer()
+        startServerIfReady().map {}
+    }
+
     override fun markPermissionsPrompted() {
         _state.update { it.copy(permissionsPrompted = true) }
     }

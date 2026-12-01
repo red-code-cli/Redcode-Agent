@@ -83,11 +83,13 @@ interface LocalRuntimeClient {
     fun isSetupComplete(): Boolean
     fun hasInstalledRuntimeOnDisk(): Boolean
     fun needsBundledUpgrade(): Boolean = false
+    fun resolveHostFile(serverPath: String): java.io.File? = null
     fun getOrCreateServerPassword(): String
     fun buildLocalServer(): OpenCodeServer
     suspend fun isServerHealthy(): Boolean
     suspend fun ensureSetupAndStart(): Result<OpenCodeServer>
     suspend fun startServerIfReady(): Result<OpenCodeServer>
+    suspend fun restartServer(): Result<Unit> = startServerIfReady().map {}
     fun stopServer()
     fun markPermissionsPrompted()
 

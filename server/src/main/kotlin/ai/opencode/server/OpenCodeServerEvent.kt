@@ -67,6 +67,12 @@ sealed interface OpenCodeServerEvent {
     /** `agent.updated`: the server's agents changed. */
     data object AgentsChanged : OpenCodeServerEvent
 
+    /** `config.updated`, `integration.updated`, `credential.*`: configuration or provider auth changed. */
+    data object ConfigChanged : OpenCodeServerEvent
+
+    /** `mcp.status.changed` or `mcp.resources.changed`: MCP connection state or resources changed. */
+    data object McpChanged : OpenCodeServerEvent
+
     /** The single session this event is scoped to, when its ordering depends only on that session's pending deltas. */
     val targetSessionID: String?
         get() = when (this) {
@@ -84,7 +90,7 @@ sealed interface OpenCodeServerEvent {
             is MessageInvalidated -> sessionID
             is RevertChanged -> sessionID
             is ShellStarted -> shell.sessionID
-            Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated, ModelsChanged, AgentsChanged -> null
+            Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated, ModelsChanged, AgentsChanged, ConfigChanged, McpChanged -> null
         }
 }
 

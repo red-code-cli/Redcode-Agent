@@ -82,10 +82,45 @@ data class ServerBrand(
             "opencode" to (0xF4F4F5L to 0x121212L),
             "opencode-go" to (0xF4F4F5L to 0x121212L),
             "github-copilot" to (0x2B3137L to 0xFFFFFFL),
+            "github-models" to (0x2B3137L to 0xFFFFFFL),
             "google" to (0xFFFFFFL to 0x1A73E8L),
+            "google-vertex" to (0xFFFFFFL to 0x1A73E8L),
+            "google-vertex-anthropic" to (0xD97757L to 0x1D1007L),
             "xai" to (0x111111L to 0xFFFFFFL),
             "openrouter" to (0x6467F2L to 0xFFFFFFL),
+            "deepseek" to (0x4D6BFEL to 0xFFFFFFL),
+            "groq" to (0xF55036L to 0xFFFFFFL),
+            "mistral" to (0xFA520FL to 0xFFFFFFL),
+            "togetherai" to (0x0F6FFFL to 0xFFFFFFL),
+            "fireworks-ai" to (0x7C3AEDL to 0xFFFFFFL),
+            "perplexity" to (0x20808DL to 0xFFFFFFL),
+            "cohere" to (0x39594DL to 0xFFFFFFL),
+            "nvidia" to (0x76B900L to 0x111111L),
+            "huggingface" to (0xFFD21EL to 0x111111L),
+            "amazon-bedrock" to (0xFF9900L to 0x111111L),
+            "azure" to (0x0078D4L to 0xFFFFFFL),
+            "cerebras" to (0xFF6B00L to 0xFFFFFFL),
+            "moonshotai" to (0x16181DL to 0xFFFFFFL),
+            "zhipuai" to (0x3859FFL to 0xFFFFFFL),
+            "gitlab" to (0xFC6D26L to 0xFFFFFFL),
+            "vercel" to (0x111111L to 0xFFFFFFL),
         )
+
+        fun displayProviderName(id: String, rawName: String): String = when (id.lowercase()) {
+            "opencode" -> "Redcode"
+            "opencode-go" -> "Redcode Go"
+            else -> rawName.ifBlank { id }
+        }
+
+        fun integration(id: String, name: String, assetExists: (String) -> Boolean = bundledAssets): ServerBrand {
+            val cleanName = displayProviderName(id, name)
+            val asset = listOf(id, id.removePrefix("console-"))
+                .map { "provider-$it" }
+                .firstOrNull(assetExists)
+            if (asset == null) return monogramBrand(cleanName)
+            val (fill, glyph) = providerFills[id.lowercase()] ?: (0x27272AL to 0xFFFFFFL)
+            return ServerBrand(cleanName, asset, fill, glyph, monogram(cleanName))
+        }
 
         /** Muted tile colours for monograms, picked by a stable hash of the name. */
         private val monogramFills: List<Long> = listOf(0x46526A, 0x4F5D4A, 0x6A4A5E, 0x4A5F6A, 0x6A5A46, 0x584A6A)

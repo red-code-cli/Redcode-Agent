@@ -26,6 +26,9 @@ import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
 import ai.opencode.feature.settings.onboarding.OnboardingPlaygroundView
+import ai.opencode.feature.settings.serverconfig.AgentsSettingsView
+import ai.opencode.feature.settings.serverconfig.McpSettingsView
+import ai.opencode.feature.settings.serverconfig.ProvidersSettingsView
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewDetailPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewListPage
@@ -154,6 +157,9 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         is SettingsPage.WhatsNewDetail -> WhatsNewDetailPage(store, page.entryID)
         SettingsPage.WhatsNewSmallerChanges -> WhatsNewSmallerListPage(store)
         SettingsPage.ServerDetails -> ServerDetailsPage(store)
+        SettingsPage.Mcps -> McpSettingsView(store)
+        SettingsPage.Agents -> AgentsSettingsView(store)
+        SettingsPage.Providers -> ProvidersSettingsView(store)
         is SettingsPage.Experimental -> ExperimentalSettingsView(store, focus = page.focus?.let(ExperimentalFeature::fromRawValue))
         SettingsPage.Developer -> DeveloperSettingsView(store)
         SettingsPage.Playgrounds -> PlaygroundsSettingsView(store)
@@ -292,6 +298,28 @@ private fun SettingsRootPage(store: SettingsStore) {
                     onOpen = { returnFocus.opened(SettingsPage.Server) },
                     focusRequest = returnFocus.request(SettingsPage.Server),
                 )
+            }
+            settingsSection(key = "redcode-config") {
+                SettingsRow(
+                    stringResource(R.string.settings_mcps_title),
+                    "point.3.connected.trianglepath.dotted",
+                    SettingsTint.Green,
+                    modifier = returnFocus.on(SettingsPage.Mcps),
+                ) { push(SettingsPage.Mcps) }
+                SettingsDivider(inset = true)
+                SettingsRow(
+                    stringResource(R.string.settings_agents_title),
+                    "person.2",
+                    SettingsTint.Purple,
+                    modifier = returnFocus.on(SettingsPage.Agents),
+                ) { push(SettingsPage.Agents) }
+                SettingsDivider(inset = true)
+                SettingsRow(
+                    stringResource(R.string.settings_providers_title),
+                    "key.fill",
+                    SettingsTint.Blue,
+                    modifier = returnFocus.on(SettingsPage.Providers),
+                ) { push(SettingsPage.Providers) }
             }
             // Preferences: Appearance, Language, Sessions, Models, Voice and Notifications.
             settingsSection(key = "preferences") {

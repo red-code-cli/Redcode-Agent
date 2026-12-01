@@ -9,6 +9,7 @@ import ai.opencode.core.store.ifLet
 import ai.opencode.core.store.map
 import ai.opencode.core.store.scope
 import ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature
+import ai.opencode.feature.settings.serverconfig.ServerConfigFeature
 import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
 import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
@@ -63,6 +64,12 @@ sealed interface SettingsPage {
     data object WhatsNewSmallerChanges : SettingsPage
     /** Settings › Developer › Server Details. */
     data object ServerDetails : SettingsPage
+    /** Settings › MCPs. */
+    data object Mcps : SettingsPage
+    /** Settings › Agents. */
+    data object Agents : SettingsPage
+    /** Settings › Providers. */
+    data object Providers : SettingsPage
     /** Settings › Experimental; [focus] scrolls to and tints that experiment's row (What's New). */
     data class Experimental(val focus: String? = null) : SettingsPage
     /** Settings › Developer. */
@@ -98,6 +105,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val path: List<SettingsPage> = emptyList(),
         val whatsNew: WhatsNewFeature.State = WhatsNewFeature.State(),
         val serverDetails: ServerDetailsFeature.State? = null,
+        val serverConfig: ServerConfigFeature.State? = null,
         val modelVisibility: ModelVisibilityFeature.State? = null,
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
         val onboardingPlayground: OnboardingPlaygroundFeature.State? = null,
@@ -148,6 +156,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class Settings(val action: HomeSettingsFeature.Action) : Action
         data class WhatsNew(val action: WhatsNewFeature.Action) : Action
         data class ServerDetails(val action: ServerDetailsFeature.Action) : Action
+        data class ServerConfig(val action: ServerConfigFeature.Action) : Action
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
         data class OnboardingPlayground(val action: PresentationAction<OnboardingPlaygroundFeature.Action>) : Action
@@ -204,19 +213,27 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         ifLet(
             parent = ifLet(
                 parent = ifLet(
-                    id = OnboardingSlot,
-                    parent = core,
-                    state = { it.onboardingPlayground },
-                    setState = { s, c -> s.copy(onboardingPlayground = c) },
-                    action = { (it as? Action.OnboardingPlayground)?.action },
-                    embed = { Action.OnboardingPlayground(it) },
-                    child = OnboardingPlaygroundFeature(),
+                    parent = ifLet(
+                        id = OnboardingSlot,
+                        parent = core,
+                        state = { it.onboardingPlayground },
+                        setState = { s, c -> s.copy(onboardingPlayground = c) },
+                        action = { (it as? Action.OnboardingPlayground)?.action },
+                        embed = { Action.OnboardingPlayground(it) },
+                        child = OnboardingPlaygroundFeature(),
+                    ),
+                    state = { it.serverDetails },
+                    setState = { s, c -> s.copy(serverDetails = c) },
+                    action = { (it as? Action.ServerDetails)?.action },
+                    embed = { Action.ServerDetails(it) },
+                    child = ServerDetailsFeature(),
+                    childID = { it.server.persistenceID },
                 ),
-                state = { it.serverDetails },
-                setState = { s, c -> s.copy(serverDetails = c) },
-                action = { (it as? Action.ServerDetails)?.action },
-                embed = { Action.ServerDetails(it) },
-                child = ServerDetailsFeature(),
+                state = { it.serverConfig },
+                setState = { s, c -> s.copy(serverConfig = c) },
+                action = { (it as? Action.ServerConfig)?.action },
+                embed = { Action.ServerConfig(it) },
+                child = ServerConfigFeature(),
                 childID = { it.server.persistenceID },
             ),
             state = { it.modelVisibility },
@@ -251,6 +268,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             if (serverChanged && next.serverDetails != null) {
                 next = next.copy(serverDetails = action.server?.let { ServerDetailsFeature.State(it) })
             }
+            if (serverChanged && next.serverConfig != null) {
+                next = next.copy(serverConfig = action.server?.let { ServerConfigFeature.State(it) })
+            }
             if (serverChanged && next.modelVisibility != null) {
                 next = next.copy(modelVisibility = action.server?.let { ModelVisibilityFeature.State(it) })
             }
@@ -259,6 +279,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 if (serverChanged) {
                     Effect.merge(
                         leaveServerDetails(state.serverDetails),
+                        if (next.serverConfig != null) Effect.send(Action.ServerConfig(ServerConfigFeature.Action.Task)) else Effect.none(),
                         if (next.modelVisibility != null) Effect.send(Action.ModelVisibility(ModelVisibilityFeature.Action.Task)) else Effect.none(),
                     )
                 } else {
@@ -279,7 +300,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             else -> Reduced(state)
         }
         is Action.WhatsNew -> whatsNew(state, action.action)
-        is Action.ServerDetails, is Action.ModelVisibility, is Action.Voice -> Reduced(state)
+        is Action.ServerDetails, is Action.ServerConfig, is Action.ModelVisibility, is Action.Voice -> Reduced(state)
         is Action.OnboardingPlayground -> Reduced(state)
         is Action.Delegate -> when (action.action) {
             else -> Reduced(state)
@@ -306,6 +327,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 if (server != null && next.serverDetails?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(serverDetails = ServerDetailsFeature.State(server))
                 }
+            SettingsPage.Mcps, SettingsPage.Agents, SettingsPage.Providers ->
+                if (server != null && next.serverConfig?.server?.persistenceID != server.persistenceID) {
+                    next = next.copy(serverConfig = ServerConfigFeature.State(server))
+                }
             SettingsPage.Models ->
                 if (server != null && next.modelVisibility?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(modelVisibility = ModelVisibilityFeature.State(server))
@@ -319,6 +344,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     private fun setPath(state: State, path: List<SettingsPage>): Reduced<State, Action> {
         var next = state.copy(path = path)
         if (SettingsPage.ServerDetails !in path) next = next.copy(serverDetails = null)
+        if (path.none { it == SettingsPage.Mcps || it == SettingsPage.Agents || it == SettingsPage.Providers }) {
+            next = next.copy(serverConfig = null)
+        }
         if (path.none { it == SettingsPage.Models || it is SettingsPage.ModelProvider }) next = next.copy(modelVisibility = null)
         var effect: Effect<Action> = Effect.none()
         if (SettingsPage.CallVoicePicker in state.path && SettingsPage.CallVoicePicker !in path) {
