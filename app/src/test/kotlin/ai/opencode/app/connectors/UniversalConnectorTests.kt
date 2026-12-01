@@ -83,7 +83,7 @@ class UniversalConnectorTests {
                 """.trimIndent(),
             )
 
-            val manager = OpenCodeMcpConfigManager { tempRoot }
+            val manager = OpenCodeMcpConfigManager(runtimeBaseDirProvider = { tempRoot })
             val github = ConnectorCatalog.findById("github")!!
             val secretToken = "ghp_super_secret_token_do_not_leak"
             val result = manager.upsertConnector(

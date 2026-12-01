@@ -182,7 +182,7 @@ class LocalRuntimeTests {
 
         // Create user data across per-uid storage + legacy /root home, then simulate an older runtimeVersion stamp.
         UserDataPaths.ensureUserDirs(baseDir, "uid-alpha")
-        val userConfig = File(UserDataPaths.userOpenCodeConfigDir(baseDir, "uid-alpha"), "opencode.json").apply {
+        val userConfig = File(UserDataPaths.openCodeConfigDir(baseDir, "uid-alpha"), "opencode.json").apply {
             parentFile?.mkdirs()
             writeText("{\"provider\":\"keep\"}")
         }
