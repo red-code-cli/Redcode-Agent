@@ -51,26 +51,36 @@ class BundledRuntimeSource(
     }
 
     fun openRootfsArchive(): OpenedRuntimeArchive {
+        val candidatePaths = listOf(
+            BUNDLED_ROOTFS_ASSET_PATH,
+            "runtime/ubuntu-rootfs.tar.gz",
+            "runtime/ubuntu-rootfs.tar",
+        )
         val packAssetsPath = resolveAssetPackDir()
         if (packAssetsPath != null) {
-            val packArchive = File(packAssetsPath, BUNDLED_ROOTFS_ASSET_PATH)
-            if (packArchive.exists() && packArchive.length() > 0L) {
-                return OpenedRuntimeArchive(
-                    stream = FileInputStream(packArchive),
-                    totalBytes = packArchive.length(),
-                    sourceLabel = "asset-pack",
-                )
+            for (path in candidatePaths) {
+                val packArchive = File(packAssetsPath, path)
+                if (packArchive.exists() && packArchive.length() > 0L) {
+                    return OpenedRuntimeArchive(
+                        stream = FileInputStream(packArchive),
+                        totalBytes = packArchive.length(),
+                        sourceLabel = "asset-pack",
+                    )
+                }
             }
         }
-        val length = runCatching {
-            context.assets.openFd(BUNDLED_ROOTFS_ASSET_PATH).use { it.length }
-        }.getOrDefault(-1L)
-        val stream = context.assets.open(BUNDLED_ROOTFS_ASSET_PATH)
-        return OpenedRuntimeArchive(
-            stream = stream,
-            totalBytes = if (length > 0L) length else 140L * 1024L * 1024L,
-            sourceLabel = "assets",
-        )
+        for (path in candidatePaths) {
+            val length = runCatching {
+                context.assets.openFd(path).use { it.length }
+            }.getOrDefault(-1L)
+            val stream = runCatching { context.assets.open(path) }.getOrNull() ?: continue
+            return OpenedRuntimeArchive(
+                stream = stream,
+                totalBytes = if (length > 0L) length else 235_054_743L,
+                sourceLabel = "assets",
+            )
+        }
+        throw IllegalStateException("Bundled runtime archive not found in asset pack or APK assets")
     }
 
     private fun resolveAssetPackDir(): File? = runCatching {
@@ -82,7 +92,7 @@ class BundledRuntimeSource(
 
     companion object {
         const val ASSET_PACK_NAME = "runtime_asset_pack"
-        const val BUNDLED_ROOTFS_ASSET_PATH = "runtime/ubuntu-rootfs.tar.gz"
+        const val BUNDLED_ROOTFS_ASSET_PATH = "runtime/ubuntu-rootfs.tgz"
         const val BUNDLED_MANIFEST_ASSET_PATH = "runtime/runtime-manifest.json"
         const val BUNDLED_RUNTIME_VERSION = "2026.12.01-ubuntu24.04.5-opencode-v2.4.3"
         const val PINNED_OPENCODE_VERSION = "v2.4.3"

@@ -4,7 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 MANIFEST="runtime-asset-pack/src/main/assets/runtime/runtime-manifest.json"
-OUT="runtime-asset-pack/src/main/assets/runtime/ubuntu-rootfs.tar.gz"
+OUT="runtime-asset-pack/src/main/assets/runtime/ubuntu-rootfs.tgz"
+rm -f runtime-asset-pack/src/main/assets/runtime/ubuntu-rootfs.tar.gz
 DEFAULT_TAG="runtime-bundle-2026.12.01-ubuntu24.04.5-opencode-v2.4.3"
 REPO="${GITHUB_REPOSITORY:-red-code-cli/Redcode-Agent}"
 

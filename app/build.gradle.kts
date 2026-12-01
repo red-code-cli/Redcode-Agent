@@ -112,7 +112,7 @@ android {
         localeFilters += appLanguages
         // Android's per-app language setting lists the languages that have a values-xx folder.
         generateLocaleConfig = true
-        noCompress += listOf("gz")
+        noCompress += listOf("gz", "tgz")
     }
 }
 

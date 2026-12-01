@@ -44,8 +44,16 @@ internal object TarExtractor {
         val safeTotal = totalBytes.coerceAtLeast(1L)
         val hardLinkPending = ArrayList<Pair<File, String>>()
 
-        val counting = CountingInputStream(BufferedInputStream(inputStream, 64 * 1024))
-        GZIPInputStream(counting, 64 * 1024).use { tarStream ->
+        val buffered = BufferedInputStream(inputStream, 64 * 1024)
+        buffered.mark(2)
+        val b0 = buffered.read()
+        val b1 = buffered.read()
+        buffered.reset()
+        val isGzip = (b0 == 0x1F && b1 == 0x8B)
+
+        val counting = CountingInputStream(buffered)
+        val rawTarStream: InputStream = if (isGzip) GZIPInputStream(counting, 64 * 1024) else counting
+        rawTarStream.use { tarStream ->
                 val header = ByteArray(BLOCK_SIZE)
                 var gnuLongName: String? = null
                 var gnuLongLink: String? = null
