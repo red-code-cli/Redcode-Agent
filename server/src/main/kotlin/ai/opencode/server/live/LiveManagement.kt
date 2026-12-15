@@ -382,7 +382,7 @@ internal suspend fun requestAllModels(server: OpenCodeServer, directory: String?
         timeout = LOCATION_BOOT_TIMEOUT,
         server = server,
     )
-    return payload.data.filter { it.enabled && it.status == "active" }.map { it.model }
+    return payload.data.filter { it.enabled && it.status == "active" }.map { it.model(null) }
 }
 
 internal suspend fun requestDefaultModel(server: OpenCodeServer, directory: String?): OpenCodeModel? {
@@ -392,7 +392,7 @@ internal suspend fun requestDefaultModel(server: OpenCodeServer, directory: Stri
             query = locationQuery(directory),
             timeout = LOCATION_BOOT_TIMEOUT,
             server = server,
-        ).data?.model
+        ).data?.model(null)
     } catch (_: OpenCodeClientError) {
         null
     }

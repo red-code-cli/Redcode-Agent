@@ -79,6 +79,8 @@ data class OpenCodeModel(
     /** `canonical`: the provider this one stands for, for its icon. */
     val canonicalProviderID: String? = null,
     val providerName: String? = null,
+    /** Whether the model accepts a temperature parameter. */
+    val supportsTemperature: Boolean = true,
 ) {
     val providerTitle: String get() = providerName ?: ModelProviderGroup.title(providerID)
 
