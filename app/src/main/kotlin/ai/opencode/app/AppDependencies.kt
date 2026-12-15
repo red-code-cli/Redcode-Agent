@@ -1,16 +1,12 @@
 package ai.opencode.app
 
 import ai.opencode.app.runtime.LOCAL_SERVER_PORT
+import ai.opencode.app.runtime.LOCAL_SERVER_URL
 import ai.opencode.app.runtime.LiveOpenCodePluginManager
 import ai.opencode.app.runtime.LiveToolchainManager
 import ai.opencode.app.runtime.LiveWorkspaceTerminalManager
-import ai.opencode.app.update.LiveUnifiedUpdateManager
-import ai.opencode.feature.settings.PluginManagerClient
-import ai.opencode.feature.settings.ToolchainClient
-import ai.opencode.feature.settings.UnifiedUpdateClient
-import ai.opencode.feature.settings.WorkspaceTerminalClient
-import ai.opencode.app.runtime.LOCAL_SERVER_URL
 import ai.opencode.app.runtime.LocalRuntimeClient
+import ai.opencode.app.update.LiveUnifiedUpdateManager
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.diagnostics.DiagnosticsErrorCategory
@@ -20,6 +16,10 @@ import ai.opencode.core.tuning.DeveloperMode
 import ai.opencode.feature.composer.PendingPrompt
 import ai.opencode.feature.composer.PromptOutbox
 import ai.opencode.feature.composer.ComposerFileAttachment
+import ai.opencode.feature.settings.PluginManagerClient
+import ai.opencode.feature.settings.ToolchainClient
+import ai.opencode.feature.settings.UnifiedUpdateClient
+import ai.opencode.feature.settings.WorkspaceTerminalClient
 import ai.opencode.feature.voice.ShutterSystemSound
 import ai.opencode.feature.voice.VoiceAdmissionRecorder
 import ai.opencode.feature.voice.VoiceCallDiagnostics

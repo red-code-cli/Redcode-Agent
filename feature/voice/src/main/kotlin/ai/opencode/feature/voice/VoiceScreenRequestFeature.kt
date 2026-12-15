@@ -61,7 +61,7 @@ class VoiceScreenRequestFeature : Reducer<VoiceScreenRequestFeature.State, Voice
         const val otherRequest = "The user is already answering another request on the phone."
         const val noCall = "Screen sharing works only during a voice call in the Redcode Android app."
         const val background = "The Redcode Android app is in the background, so the user can’t see the screen request."
-        const val covered = "The user has another screen open in the Redcode Android app, so they can’t see the screen request."
+        const val covered = "The user has another screen open in the OpenCode Android app, so they can’t see the screen request."
 
         fun failed(failure: VoiceScreenshotClient.Failure): String = when (failure) {
             VoiceScreenshotClient.Failure.credentials ->

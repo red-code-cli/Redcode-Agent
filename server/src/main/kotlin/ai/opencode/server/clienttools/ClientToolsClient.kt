@@ -98,7 +98,7 @@ enum class ClientTool(val rawValue: String) {
             voiceAudioControl ->
                 "Pause, resume or stop the audio playing on the user's voice call (started with voice_play_audio)."
             voiceOpenURL ->
-                "During a voice call, open a link on the user's Android phone: an https link (app links open their app when it's installed, such as https://m.uber.com/ul/…, else the browser) or an app's own link scheme. They see a card with Open and Not Now; you hear whether it opened. Refused when they say no, don't answer within a minute, the call ends, the phone isn't showing Redcode (then text them the link), or the link isn't https or an app link (no http, javascript, file, content, intent, data, tel, sms or mailto)."
+                "During a voice call, open a link on the user's Android phone: an https link (app links open their app when it's installed, such as https://m.uber.com/ul/…, else the browser) or an app's own link scheme. They see a card with Open and Not Now; you hear whether it opened. Refused when they say no, don't answer within a minute, the call ends, the phone isn't showing OpenCode (then text them the link), or the link isn't https or an app link (no http, javascript, file, content, intent, data, tel, sms or mailto)."
         }
 
     /** MCP hints: only the screen request is read-only. */

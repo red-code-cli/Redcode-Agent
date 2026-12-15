@@ -32,7 +32,7 @@ object AskOpenCodeIntent {
 /**
  * Android has no phrase-based shortcut provider; each maps to a door in `res/xml/shortcuts.xml`.
  *
- * - Ask OpenCode → [AskOpenCodeActivity] (App Action `actions.intent.CREATE_MESSAGE`).
+ * - Ask Redcode → [AskOpenCodeActivity] (App Action `actions.intent.CREATE_MESSAGE`).
  * - Start Voice Call, Background Call, New Session, Open Session → App Action
  *   `actions.intent.OPEN_APP_FEATURE` into [SystemActionActivity], whose feature name
  *   [feature] reads back; and the Start Call / Open Session / New Session tiles and widgets.

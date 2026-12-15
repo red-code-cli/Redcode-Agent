@@ -195,6 +195,12 @@ sealed interface ComposerAutocompleteAction {
     data class CatalogFailed(val directoryKey: String) : ComposerAutocompleteAction
     data class CommandsLoaded(val directoryKey: String, val commands: List<OpenCodeAutocompleteCommand>) : ComposerAutocompleteAction
     data class CommandsFailed(val directoryKey: String) : ComposerAutocompleteAction
+
+    /** The server's skills or agents changed, so the loaded ones are out of date. */
+    data object CatalogChanged : ComposerAutocompleteAction
+
+    /** The server's commands changed, so the loaded ones are out of date. */
+    data object CommandsChanged : ComposerAutocompleteAction
     data class FilesLoaded(
         val generation: Int,
         val directory: String,
@@ -287,6 +293,7 @@ class ComposerAutocompleteEnvironment<A>(
     val sendTapped: () -> A,
     val refreshRequestedOpen: () -> A,
     val replyCompleted: (sessionID: String) -> A,
+    val openConnections: () -> A,
 )
 
 /** Pure reducer helpers for Composer Autocomplete, called from `SessionFeature`. */
@@ -412,7 +419,7 @@ object ComposerAutocompleteReducer {
                             clock.sleep(fileSearchDebounce)
                             if (!stillActive()) return@run
                             try {
-                                val files = client.findFiles(server, directory, query, limit)
+                                val files = client.findMentionPaths(server, directory, query, limit)
                                 if (!stillActive()) return@run
                                 send(env.embed(ComposerAutocompleteAction.FilesLoaded(generation, directory, query, files)))
                             } catch (cancellation: CancellationException) {
@@ -435,26 +442,42 @@ object ComposerAutocompleteReducer {
                     state = state.copy(sessionSearch = null)
                     effects += Effect.cancel(env.cancelSessionsID)
                 }
-                if (state.loadedCommandsDirectoryKey != dirKey &&
-                    (!state.isLoadingCommands || state.loadingCommandsDirectoryKey != dirKey)
-                ) {
-                    state = state.copy(isLoadingCommands = true, loadingCommandsDirectoryKey = dirKey)
-                    effects += Effect.run<A> { send ->
-                        try {
-                            val commands = client.commands(server, directory)
-                            if (!stillActive()) return@run
-                            send(env.embed(ComposerAutocompleteAction.CommandsLoaded(dirKey, commands)))
-                        } catch (cancellation: CancellationException) {
-                            throw cancellation
-                        } catch (_: Exception) {
-                            send(env.embed(ComposerAutocompleteAction.CommandsFailed(dirKey)))
-                        }
-                    }.cancellable(env.cancelCommandsID, cancelInFlight = true)
-                }
+                val commands = loadCommands(state, host, env)
+                state = commands.autocomplete
+                effects += commands.effect
             }
         }
 
         return outcome(state, draft, Effect.merge(effects))
+    }
+
+    /** Reads the folder's commands, unless they are loaded or on their way. */
+    fun <A> loadCommands(
+        autocomplete: ComposerAutocompleteState,
+        host: ComposerAutocompleteHost,
+        env: ComposerAutocompleteEnvironment<A>,
+    ): ComposerAutocompleteOutcome<A> {
+        val server = host.server
+        val directory = host.effectiveDirectory
+        val dirKey = directoryKey(directory)
+        val client = env.client
+        if (autocomplete.loadedCommandsDirectoryKey == dirKey) return outcome(autocomplete, host.draft, Effect.none())
+        if (autocomplete.isLoadingCommands && autocomplete.loadingCommandsDirectoryKey == dirKey) {
+            return outcome(autocomplete, host.draft, Effect.none())
+        }
+        val loading = autocomplete.copy(isLoadingCommands = true, loadingCommandsDirectoryKey = dirKey)
+        val read = Effect.run<A> { send ->
+            try {
+                val commands = client.commands(server, directory)
+                if (!stillActive()) return@run
+                send(env.embed(ComposerAutocompleteAction.CommandsLoaded(dirKey, commands)))
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (_: Exception) {
+                send(env.embed(ComposerAutocompleteAction.CommandsFailed(dirKey)))
+            }
+        }.cancellable(env.cancelCommandsID, cancelInFlight = true)
+        return outcome(loading, host.draft, read)
     }
 
     /** The value, or null on any failure but cancellation. */
@@ -520,6 +543,14 @@ object ComposerAutocompleteReducer {
 
             is ComposerAutocompleteAction.CommandsFailed ->
                 outcome(state.finishCommandsLoading(action.directoryKey), draft, Effect.none())
+
+            // An open list asks again now; a closed one asks when it next opens.
+            ComposerAutocompleteAction.CatalogChanged -> {
+                val stale = state.copy(loadedCatalogDirectoryKey = null)
+                if (state.activeTrigger?.mode == AutocompleteTrigger.Mode.Mention) draftChanged(stale, host, env) else outcome(stale, draft, Effect.none())
+            }
+
+            ComposerAutocompleteAction.CommandsChanged -> loadCommands(state.copy(loadedCommandsDirectoryKey = null), host, env)
 
             is ComposerAutocompleteAction.FilesLoaded -> {
                 val trigger = state.activeTrigger
@@ -652,6 +683,24 @@ object ComposerAutocompleteReducer {
         val end = trigger.utf16Start + max(0, trigger.utf16End - trigger.utf16Start)
         if (start < 0 || end > draft.length) return outcome(autocomplete, draft, Effect.none())
 
+        val wasSearching = autocomplete.isSearchingFiles
+        val wasSearchingSessions = autocomplete.sessionSearch != null
+        val cancelEffect: Effect<A> = Effect.merge(
+            if (wasSearching) Effect.cancel(env.cancelFilesID) else Effect.none(),
+            if (wasSearchingSessions) Effect.cancel(env.cancelSessionsID) else Effect.none(),
+        )
+
+        if ((item.payload as? AutocompleteItem.Payload.Command)?.command?.name.equals(connectCommand, ignoreCase = true)) {
+            val removeEnd = if (draft.getOrNull(end) == ' ') end + 1 else end
+            val nextDraft = draft.removeRange(start, removeEnd)
+            env.haptics.play(Haptic.tap)
+            return outcome(
+                autocomplete.setCaret(start, nextDraft.length).closePopover(dismissed = false),
+                nextDraft,
+                Effect.merge(cancelEffect, Effect.send(env.openConnections())),
+            )
+        }
+
         val chip = ComposerAutocompleteChip(item = item, id = env.uuid.next())
         val replacement = "${chip.token} "
         val nextDraft = draft.substring(0, start) + replacement + draft.substring(end)
@@ -663,14 +712,8 @@ object ComposerAutocompleteReducer {
             lastChosenRowID = item.id,
         )
 
-        val wasSearching = state.isSearchingFiles
-        val wasSearchingSessions = state.sessionSearch != null
         state = state.closePopover(dismissed = false)
         env.haptics.play(Haptic.tap)
-        val cancelEffect: Effect<A> = Effect.merge(
-            if (wasSearching) Effect.cancel(env.cancelFilesID) else Effect.none(),
-            if (wasSearchingSessions) Effect.cancel(env.cancelSessionsID) else Effect.none(),
-        )
         if (item.kind == AutocompleteItem.Kind.Command && ComposerAutocompleteTunables.commandAction == AutocompleteCommandAction.Run) {
             val delay = max(0.01, ComposerAutocompleteTunables.runDelay).seconds
             val clock = env.clock

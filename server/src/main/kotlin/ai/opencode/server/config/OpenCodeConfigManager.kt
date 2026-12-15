@@ -180,7 +180,7 @@ class LiveOpenCodeConfigManager(
         val mcpDeferred = async { runCatching { client.mcpServers(server, null) }.getOrDefault(emptyList()) }
         val resourcesDeferred = async { runCatching { client.mcpResources(server, null) }.getOrDefault(emptyList()) }
         val agentsDeferred = async { runCatching { client.allAgents(server, null) }.getOrDefault(emptyList()) }
-        val integrationsDeferred = async { runCatching { client.integrations(server, null) }.getOrDefault(emptyList()) }
+        val integrationsDeferred = async { runCatching { client.managedIntegrations(server, null) }.getOrDefault(emptyList()) }
         val providersDeferred = async { runCatching { client.providers(server, null) }.getOrDefault(emptyList()) }
         val credentialsDeferred = async { runCatching { client.credentials(server) }.getOrDefault(emptyList()) }
         val modelsDeferred = async { runCatching { client.allModels(server, null) }.getOrDefault(emptyList()) }
@@ -467,7 +467,7 @@ class LiveOpenCodeConfigManager(
                 val saveOutcome = runCatching {
                     val existingCreds = runCatching { client.credentials(server) }.getOrDefault(emptyList())
                         .filter { it.integrationID.equals(providerId, ignoreCase = true) }
-                    client.connectIntegrationKey(server, providerId, cleanKey, null, null)
+                    client.connectManagedIntegrationKey(server, providerId, cleanKey, null, null)
                     // Remove superseded old credentials for the same provider so only the updated key stays.
                     val afterCreds = runCatching { client.credentials(server) }.getOrDefault(emptyList())
                         .filter { it.integrationID.equals(providerId, ignoreCase = true) }
@@ -614,7 +614,7 @@ class LiveOpenCodeConfigManager(
                 )
             }
             if (cleanKey.isNotEmpty()) {
-                runCatching { client.connectIntegrationKey(server, cleanId, cleanKey, null, null) }
+                runCatching { client.connectManagedIntegrationKey(server, cleanId, cleanKey, null, null) }
                 runCatching { client.reloadLocation(server) }
             }
             loadStateInternal(server, requiresRestart = !reloaded)

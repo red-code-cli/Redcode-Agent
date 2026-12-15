@@ -284,7 +284,7 @@ internal suspend fun requestAllAgents(server: OpenCodeServer, directory: String?
     }
 }
 
-internal suspend fun requestIntegrations(server: OpenCodeServer, directory: String?): List<OpenCodeIntegrationInfo> {
+internal suspend fun requestManagedIntegrations(server: OpenCodeServer, directory: String?): List<OpenCodeIntegrationInfo> {
     val wires = request<LocatedPayload<List<IntegrationWire>>>(
         "/api/integration",
         query = locationQuery(directory),
@@ -346,7 +346,7 @@ internal suspend fun requestCredentials(server: OpenCodeServer): List<OpenCodeCr
         )
     }
 
-internal suspend fun requestConnectIntegrationKey(
+internal suspend fun requestConnectManagedIntegrationKey(
     server: OpenCodeServer,
     integrationID: String,
     key: String,

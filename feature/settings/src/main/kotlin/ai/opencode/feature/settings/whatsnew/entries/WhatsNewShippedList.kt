@@ -26,6 +26,9 @@ private var builtEntries: List<WhatsNewEntry> = emptyList()
 
 private fun buildEntries(): List<WhatsNewEntry> =
     listOf(
+        WhatsNewShipped.sendVoiceAsAudio,
+        WhatsNewShipped.connectProviders,
+        WhatsNewShipped.resonanceOnboarding,
         WhatsNewShipped.backgroundScripts,
         WhatsNewShipped.drawerCallPhone,
         WhatsNewShipped.sessionMedia,
@@ -68,7 +71,6 @@ private fun buildEntries(): List<WhatsNewEntry> =
         WhatsNewShipped.wispCallSounds,
         WhatsNewShipped.voiceWaitsForYou,
         WhatsNewShipped.composerTextSelection,
-        WhatsNewShipped.welcomePreview,
         WhatsNewShipped.firstPairingReadySession,
         WhatsNewShipped.inboxSidebarExperiment,
         WhatsNewShipped.drawerDragFollowsFinger,

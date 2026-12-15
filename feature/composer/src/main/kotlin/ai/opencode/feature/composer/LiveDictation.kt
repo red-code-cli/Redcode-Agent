@@ -38,8 +38,8 @@ class LiveDictation(
         val press: Int,
         val output: Channel<String>,
         val sessionToken: Int,
+        val input: DictationInput,
     ) {
-        val input = DictationInput()
         var capture: DictationCapture? = null
         var recognition: Job? = null
         var model: DictationModel? = null
@@ -177,14 +177,14 @@ class LiveDictation(
     }
 
     /** A new press: its recording starts now, off the main thread, and [start] adopts it. Returns the press's token. */
-    fun begin(): Int {
+    fun begin(input: DictationInput = DictationInput()): Int {
         val owner = engine.sessionOwner()
         return synchronized(presses) {
             presses.last += 1
             val press = presses.last
             presses.newest = press
             presses.sessionOwner[press] = owner
-            presses.begun[press] = scope.async { record(press) }
+            presses.begun[press] = scope.async { record(press, input) }
             presses.prune()
             press
         }
@@ -236,7 +236,7 @@ class LiveDictation(
     private suspend fun mayClaimSession(press: Int): Boolean =
         isLive(press) && synchronized(presses) { presses.sessionOwner[press] } == engine.sessionOwner()
 
-    private suspend fun record(press: Int): ReceiveChannel<String> {
+    private suspend fun record(press: Int, input: DictationInput): ReceiveChannel<String> {
         DictationLatency.mark("client_start")
         if (!isLive(press)) throw CancellationException("Dictation press over")
         // A recording still running finishes on its own; the press doesn't wait.
@@ -253,7 +253,7 @@ class LiveDictation(
         if (!mayClaimSession(press)) throw CancellationException("Dictation press yielded")
 
         val output = Channel<String>(Channel.UNLIMITED)
-        val recording = Recording(press, output, engine.claimSession())
+        val recording = Recording(press, output, engine.claimSession(), input)
         if (!isLive(press)) {
             // Releases the session only while this press still owns it.
             release(recording)

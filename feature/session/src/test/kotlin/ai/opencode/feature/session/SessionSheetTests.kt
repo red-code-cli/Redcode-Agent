@@ -648,6 +648,31 @@ class SessionSheetTests {
         assertFalse(File(path).exists())
     }
 
+    @Test fun exportWritesOffTheCallingThread() = sessionTest { h ->
+        val writer = LockIsolated<Thread?>(null)
+        val store = h.sheetStore {
+            this[UuidClient] = UuidClient.incrementing()
+            client { copy(exportSession = { _, _ -> transfer.toByteArray() }) }
+            this[SessionExportClient] = SessionExportClient(
+                write = { _, _, _, _ ->
+                    writer.setValue(Thread.currentThread())
+                    "export.json"
+                },
+                remove = {},
+                share = {},
+            )
+        }
+        openSheet(store)
+        store.send(sheet(SessionSheetFeature.Action.ExportTapped(OpenCodeExportFormat.Json, title = "Sheet"))) {
+            it.updatingSheet { copy(operation = SessionSheetFeature.Operation.Exporting(OpenCodeExportFormat.Json)) }
+        }
+        store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.ExportFinished>()) {
+            it.updatingSheet { copy(operation = null, exportedFile = SessionSheetFeature.ExportedFile("export.json")) }
+        }
+        store.finish()
+        assertTrue(writer.value != null && writer.value != Thread.currentThread())
+    }
+
     @Test fun exportFailuresExplain() = sessionTest { h ->
         val bodies = LockIsolated(listOf(Result.failure(OpenCodeClientError(message = "Offline")), Result.success("{}".toByteArray())))
         val store = h.sheetStore {

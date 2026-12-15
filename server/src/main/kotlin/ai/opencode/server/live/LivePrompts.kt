@@ -63,9 +63,9 @@ private suspend fun postPrompt(
     )
 }
 
-/** The prompt admission body (see [PromptBody]). */
+/** Transient generations have no message ID or transcript display metadata. */
 internal fun promptBody(
-    messageID: String,
+    messageID: String?,
     text: String,
     attachments: List<OpenCodeOutgoingAttachment>,
     files: List<OpenCodeFileReference>,
@@ -75,17 +75,19 @@ internal fun promptBody(
     quotes: List<OpenCodeQuote> = emptyList(),
 ): PromptBody {
     val bounded = page?.bounded
+    val transcript = attachments.firstNotNullOfOrNull { it.voiceTranscript }
+    val modelText = if (transcript == null) text else text.removeSuffix(transcript).trimEnd()
     val attachmentFiles = attachments.map { PromptBody.File(uri = it.promptURI, name = it.name) }
     val mentionFiles = (mentions?.files ?: emptyList()).map { PromptBody.File(it.uri, it.name, it.description, it.mention) }
     val combinedFiles = attachmentFiles + mentionFiles
     return PromptBody(
         id = messageID,
-        text = OpenCodePromptPresentation.modelText(text, files, bounded, quotes),
+        text = OpenCodePromptPresentation.modelText(modelText, files, bounded, quotes),
         files = combinedFiles.ifEmpty { null },
         agents = mentions?.agents?.ifEmpty { null },
         skills = mentions?.skills?.ifEmpty { null },
         delivery = delivery?.rawValue,
-        metadata = PromptBody.Metadata.of(text, files, bounded, quotes),
+        metadata = if (messageID == null) null else PromptBody.Metadata.of(text, files, bounded, quotes, hasVoice = transcript != null),
     )
 }
 
@@ -96,7 +98,7 @@ internal fun promptBody(
  */
 @Serializable
 internal data class PromptBody(
-    val id: String,
+    val id: String? = null,
     val text: String,
     val files: List<File>? = null,
     val agents: List<OpenCodeAgentMention>? = null,
@@ -110,6 +112,7 @@ internal data class PromptBody(
     @Serializable
     data class Metadata(
         val displayText: String? = null,
+        val voice: Boolean? = null,
         /** Desktop only reads `displayText` when `comments` is an array. */
         val comments: List<Comment>? = null,
         val attachments: List<OpenCodeFileReference>? = null,
@@ -127,12 +130,14 @@ internal data class PromptBody(
                 files: List<OpenCodeFileReference>,
                 page: OpenCodePageContext?,
                 quotes: List<OpenCodeQuote> = emptyList(),
+                hasVoice: Boolean = false,
             ): Metadata? {
-                if (files.isEmpty() && page == null && quotes.isEmpty()) return null
+                if (files.isEmpty() && page == null && quotes.isEmpty() && !hasVoice) return null
                 val comments = ArrayList<Comment>()
                 for (quote in quotes) comments += Comment("quote", quote.text, quote.comment?.trim()?.ifEmpty { null })
                 return Metadata(
                     displayText = text,
+                    voice = true.takeIf { hasVoice },
                     comments = comments,
                     attachments = files.ifEmpty { null },
                     page = page?.let { Page(it.url, it.title, it.selection, it.scroll) },

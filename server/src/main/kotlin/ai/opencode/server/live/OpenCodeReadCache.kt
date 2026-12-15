@@ -36,6 +36,15 @@ internal class OpenCodeReadCache {
 
     private val modelCatalogs = HashMap<String, CatalogEntry>()
 
+    private val versions = HashMap<String, String>()
+
+    fun serverVersion(server: String): String? = synchronized(lock) { versions[server] }
+
+    fun storeServerVersion(version: String, server: String) = synchronized(lock) {
+        val previous = versions.put(server, version)
+        if (previous != null && previous != version) forgetModelCatalogs(server)
+    }
+
     fun modelCatalog(key: String): OpenCodeModelCatalog? = synchronized(lock) {
         val entry = modelCatalogs[key] ?: return null
         if (now() - entry.storedAt >= MODEL_CATALOG_LIFETIME) return null

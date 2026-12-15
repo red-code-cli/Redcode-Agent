@@ -11,6 +11,7 @@ import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.composer.DictationHoldRelease
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeOutgoingAttachment
 
 // The mic and dictation. `:feature:composer`'s `DictationFeature` owns the recording's state; this
 // file is the session's glue.
@@ -18,7 +19,7 @@ import ai.opencode.server.model.OpenCodeDelivery
 /** The mic and dictation. Null: the action passes on. */
 internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduced<State, Action>? {
     if (action == Action.SceneEnteredBackground) return sceneEnteredBackground(state)
-    if (action is Action.DeferredSendReady) return sendComposer(action.delivery, isDeferred = true, state = state)
+    if (action is Action.DeferredSendReady) return sendComposer(action.delivery, isDeferred = true, voice = action.voice, state = state)
     val dictationAction = (action as? Action.Dictation)?.action ?: return null
     return when (dictationAction) {
         DictationFeature.Action.MicTapped -> {
@@ -54,6 +55,7 @@ internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduc
         DictationFeature.Action.MicPressLocked,
         DictationFeature.Action.InsertTapped,
         DictationFeature.Action.StopRequested,
+        DictationFeature.Action.ErrorDismissed,
         DictationFeature.Action.SendTapped,
         DictationFeature.Action.QueueTapped,
         DictationFeature.Action.Ready,
@@ -73,9 +75,9 @@ internal fun SessionFeature.reduceDictation(state: State, action: Action): Reduc
 
         is DictationFeature.Action.Stopped ->
             if (dictationAction.recording != state.dictationRecording) {
-                sendingDictationStopped(dictationAction.errorMessage, dictationAction.recording, state)
+                sendingDictationStopped(dictationAction, state)
             } else {
-                dictationStopped(dictationAction.errorMessage, state)
+                dictationStopped(dictationAction, state)
             }
     }
 }
@@ -167,7 +169,8 @@ private fun SessionFeature.sceneEnteredBackground(state: State): Reduced<State, 
 }
 
 /** A recording let go to send while a newer one records: its last words landed. */
-private fun SessionFeature.sendingDictationStopped(errorMessage: String?, recording: Int, state: State): Reduced<State, Action> {
+private fun SessionFeature.sendingDictationStopped(action: DictationFeature.Action.Stopped, state: State): Reduced<State, Action> {
+    val (errorMessage, recording, audio) = action
     val sending = state.sendingDictation
     if (sending == null || sending.recording != recording) return Reduced(state)
     var next = state.withSendingDictation(null)
@@ -184,12 +187,16 @@ private fun SessionFeature.sendingDictationStopped(errorMessage: String?, record
     }
     // Sent through the composer's own path, with the newer recording's composer set aside and left running.
     val composer = next.draftState
-    val sent = sendComposer(sending.delivery, isDeferred = true, keepsDictation = true, state = next.withDraftState(sending.draft))
+    val sent = sendComposer(
+        sending.delivery, isDeferred = true, keepsDictation = true, state = next.withDraftState(sending.draft),
+        voice = voiceAttachment(audio, sending.base, sending.draft.text),
+    )
     return Reduced(sent.state.withDraftState(composer), sent.effect)
 }
 
 /** The live recording ended: its words land, and a send waiting on them goes. */
-private fun SessionFeature.dictationStopped(errorMessage: String?, state: State): Reduced<State, Action> {
+private fun SessionFeature.dictationStopped(action: DictationFeature.Action.Stopped, state: State): Reduced<State, Action> {
+    val errorMessage = action.errorMessage
     if (!(state.isDictating || state.isFinishingDictation)) return Reduced(state)
     val phase = state.dictationPhase
     val delivery = (phase as? DictationFeature.Phase.Finishing)?.send
@@ -201,21 +208,29 @@ private fun SessionFeature.dictationStopped(errorMessage: String?, state: State)
     next = next.applyBarEdit()
     val stop = stopDictation(next)
     next = stop.state
-    val hasPrompt = next.hasPromptContent || next.isAnsweringRequest
     // Never sent from the background: the words wait in the draft.
-    if (delivery == null || errorMessage != null || !hasPrompt || !next.isSceneActive) return stop
+    if (delivery == null || errorMessage != null || !next.isSceneActive) return stop
     // Bound to the request it answered: if that one's gone by then, nothing is sent (never a
     // message draft that came back meanwhile).
     val requestID = next.dockRequestID
     if (next.isAnsweringRequest && requestID != null) {
         return Reduced(next, Effect.merge(stop.effect, Effect.send(Action.requestBarSent(requestID))))
     }
+    val voice = voiceAttachment(action.audio, next.dictationBase, next.draft)
+    if (!next.hasPromptContent && voice == null) return stop
     next = next.withDictationSendPending(true)
-    return Reduced(next, Effect.merge(stop.effect, Effect.send(Action.DeferredSendReady(delivery))))
+    return Reduced(next, Effect.merge(stop.effect, Effect.send(Action.DeferredSendReady(delivery, voice))))
+}
+
+private fun voiceAttachment(audio: ByteArray?, base: String, draft: String): OpenCodeOutgoingAttachment? {
+    if (audio == null) return null
+    val suffix = if (draft.startsWith(base)) draft.removePrefix(base).trim() else ""
+    return OpenCodeOutgoingAttachment(data = audio, mime = "audio/wav", name = "voice.wav", voiceTranscript = suffix)
 }
 
 private fun SessionFeature.startDictation(state: State): Reduced<State, Action> {
-    val started = DictationFeature.start(state.dictation, draft = state.draft, dictation = dictation)
+    val capture = state.sendVoiceAsAudio.value && !state.isAnsweringRequest && state.currentModelReads("audio")
+    val started = DictationFeature.start(state.dictation, draft = state.draft, dictation = dictation, capturesAudio = capture)
     return Reduced(state.copy(dictation = started.state), started.effect.map(Action::Dictation))
 }
 

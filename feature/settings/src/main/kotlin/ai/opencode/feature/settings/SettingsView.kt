@@ -10,10 +10,8 @@ import ai.opencode.core.motion.PageTransitions
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
-import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
-import ai.opencode.core.store.scope
 import ai.opencode.core.ui.OpenCodeLargeTopBar
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
@@ -26,7 +24,6 @@ import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
-import ai.opencode.feature.settings.onboarding.OnboardingPlaygroundView
 import ai.opencode.feature.settings.serverconfig.AgentsSettingsView
 import ai.opencode.feature.settings.serverconfig.McpSettingsView
 import ai.opencode.feature.settings.serverconfig.ProvidersSettingsView
@@ -48,15 +45,11 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -69,10 +62,13 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -87,8 +83,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.coroutines.delay
@@ -144,7 +138,6 @@ fun SettingsView(store: SettingsStore, modifier: Modifier = Modifier) {
             },
         )
     }
-    OnboardingPlaygroundPresentation(store)
 }
 
 @Composable
@@ -155,6 +148,8 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Themes -> ThemesSettingsView(store)
         SettingsPage.Language -> LanguageSettingsView(store)
         SettingsPage.Sessions -> SessionsSettingsView(store)
+        SettingsPage.Connections -> ConnectionsSettingsView(store)
+        SettingsPage.AddProvider -> AddProviderSettingsView(store)
         SettingsPage.Models -> ModelVisibilitySettingsView(store)
         is SettingsPage.ModelProvider -> ModelVisibilityProviderView(store, page.providerID)
         SettingsPage.Voice -> VoiceSettingsView(store)
@@ -180,28 +175,6 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Developer -> DeveloperSettingsView(store)
         SettingsPage.Playgrounds -> PlaygroundsSettingsView(store)
         SettingsPage.MotionPlayground -> MotionPlaygroundSettingsView(store)
-    }
-}
-
-/** The Onboarding playground, full screen over Settings. */
-@Composable
-private fun OnboardingPlaygroundPresentation(store: SettingsStore) {
-    val shown by store.observe { it.onboardingPlayground != null }
-    if (!shown) return
-    Dialog(
-        onDismissRequest = { store.send(SettingsFeature.Action.OnboardingPlayground(PresentationAction.Dismiss)) },
-        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
-    ) {
-        val playground = remember(store) {
-            store.scope<SettingsFeature.State, SettingsFeature.Action, ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature.State, ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature.Action>(
-                state = { it.onboardingPlayground ?: ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature.State() },
-                action = { SettingsFeature.Action.OnboardingPlayground(PresentationAction.Presented(it)) },
-            )
-        }
-        OnboardingPlaygroundView(
-            playground,
-            onClose = { store.send(SettingsFeature.Action.OnboardingPlayground(PresentationAction.Dismiss)) },
-        )
     }
 }
 
@@ -376,6 +349,10 @@ private fun SettingsRootPage(store: SettingsStore) {
                 SettingsRow(stringResource(R.string.settings_sessions_title), "bubble.left.fill", SettingsTint.Blue, modifier = returnFocus.on(SettingsPage.Sessions)) {
                     push(SettingsPage.Sessions)
                 }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_connections_title), "key.fill", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.Connections)) {
+                    push(SettingsPage.Connections)
+                }
                 if (ExperimentalFeature.hideModels.isActive(hideModels)) {
                     SettingsDivider(inset = true)
                     SettingsRow(stringResource(R.string.settings_models_title), "cpu", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.Models)) {
@@ -415,6 +392,10 @@ private fun SettingsRootPage(store: SettingsStore) {
                     SettingsRow(stringResource(R.string.settings_notifications_title), "bell.badge.fill", SettingsTint.Red, modifier = returnFocus.on(SettingsPage.Notifications)) {
                         push(SettingsPage.Notifications)
                     }
+                }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_whats_new_title), "sparkles", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.WhatsNew)) {
+                    push(SettingsPage.WhatsNew)
                 }
                 SettingsDivider(inset = true)
                 ExperimentalSettingsRow(returnFocus.on(SettingsPage.Experimental())) {

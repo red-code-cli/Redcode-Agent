@@ -17,6 +17,7 @@ import ai.opencode.feature.session.modelApplied
 import ai.opencode.feature.session.reconcileInvariants
 import ai.opencode.feature.session.restoreSessionData
 import ai.opencode.feature.session.syncVoiceTarget
+import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.system.share.ShareInboxClient
 import ai.opencode.feature.voice.ReplyWatch
 import ai.opencode.feature.voice.VoiceFeature
@@ -190,7 +191,13 @@ internal fun HomeFeature.reduceSessionDetail(state: State, action: SessionFeatur
         }
 
         is SessionFeature.Action.VisibilityChanged -> {
-            if (action.isVisible || state.selectedTranscriptFetch == null) return Reduced(state)
+            if (action.isVisible) {
+                val detail = state.sessionDetail
+                val listed = state.sessions.firstOrNull { it.id == detail?.session?.id }
+                if (detail == null || !detail.readsOnView || listed == null) return Reduced(state)
+                return Reduced(state.markingReadLocally(listed))
+            }
+            if (state.selectedTranscriptFetch == null) return Reduced(state)
             val s = state.copy(selectedTranscriptFetch = null)
                 .updatingDetail { it.copy(initialTranscriptRequestIsExternal = false, isLoading = false) }
             return Reduced(s, Effect.cancel(HomeFeature.CancelID.SelectedTranscript))
@@ -224,6 +231,7 @@ internal fun HomeFeature.reduceSessionDetail(state: State, action: SessionFeatur
             val s = state.copy(sessions = listOf(session) + state.sessions.filterNot { it.id == session.id })
                 .updatingSessionReadDates { it + (state.sessionKey(session.id) to session.updatedAt) }
                 .updatingLastViewedSessionIDs { it + (state.server.persistenceID to session.id) }
+                .notingSessionOpened(session)
             // `core` persists the snapshot after this action. A draft's send has a session to follow
             // only now.
             val detail = s.sessionDetail
@@ -285,6 +293,8 @@ private fun HomeFeature.reduceSessionDelegate(state: State, delegate: SessionFea
         if (session == null) Reduced(state)
         else Reduced(state.copy(pendingDeletion = session, deletionError = null), Effect.send(Action.DeleteSessionConfirmed))
     }
+    SessionFeature.Delegate.OpenConnections ->
+        Reduced(if (state.settings != null) state else state.presentingSettings(SettingsFeature.State.connections(state.server)))
     SessionFeature.Delegate.ReportProblem -> {
         val context = state.problemReportContext
         Reduced(state, Effect.send(Action.Traces(TraceUploadsFeature.Action.ReportProblemTapped(context, state.problemReportDestination(context)))))

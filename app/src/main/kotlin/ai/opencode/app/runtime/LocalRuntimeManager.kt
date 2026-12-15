@@ -578,7 +578,7 @@ class LiveLocalRuntimeClient(
         writeRuntimeVersionStamp(BundledRuntimeSource.BUNDLED_RUNTIME_VERSION)
         sharedStore.reference(LocalRuntimeKeys.setupComplete).set(true)
         sharedStore.flush()
-        AppLog.app.info { "Bundled Ubuntu runtime + OpenCode verified offline" }
+        AppLog.app.info { "Bundled Ubuntu runtime + Redcode verified offline" }
     }
 
     /**

@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">ស្បែក</string>
+    <string name="settings_themes_search_placeholder">ស្វែងរកស្បែក</string>
+    <string name="settings_themes_no_matches">គ្មានស្បែកដែលត្រូវគ្នា</string>
     <string name="settings_themes_preview_description">ការមើលកំណត់ត្រាសន្ទនាជាមុន</string>
     <string name="settings_themes_preview_user_message">ជួយខ្ញុំកែលម្អអេក្រង់សម័យ។ បង្ហាញអ្វីដែលអ្នករកឃើញ និងពន្យល់ពីការផ្លាស់ប្តូរ។</string>
     <string name="settings_themes_preview_reply">ខ្ញុំបានរកឃើញបញ្ហាប្លង់នៅក្នុង %1$s។ កំណត់ត្រាសន្ទនា និងប្រអប់សរសេរចែកគ្នាប្រើកម្ពស់ដែលមាន ដូច្នេះការបើកក្តារចុចជួយសាកល្បងប្លង់ពេលទំហំចង្អៀត។</string>
@@ -61,10 +63,107 @@
     <string name="settings_sessions_title">សម័យ</string>
     <string name="settings_sessions_composer_header">ប្រអប់សរសេរ</string>
     <string name="settings_sessions_return_key_sends">ចុចបញ្ចូលដើម្បីផ្ញើ</string>
+    <string name="settings_sessions_dictation">ការបញ្ចូលដោយសំឡេង</string>
+    <string name="settings_sessions_send_voice_as_audio">ផ្ញើសំឡេងជាឯកសារអូឌីយ៉ូ</string>
+    <string name="settings_sessions_audio_footer">ម៉ូដែលដែលគាំទ្រអាចស្ដាប់សំឡេងដែលអ្នកបានថត។ ដើម្បីកែអត្ថបទ សូមបញ្ឈប់ការថតមុនពេលផ្ញើ។</string>
+    <string name="settings_sessions_transcript_header">កំណត់ត្រាសន្ទនា</string>
+    <string name="settings_sessions_verbosity">កម្រិតលម្អិត</string>
+    <string name="settings_sessions_verbosity_low">ទាប</string>
+    <string name="settings_sessions_verbosity_medium">មធ្យម</string>
+    <string name="settings_sessions_verbosity_high">ខ្ពស់</string>
+    <string name="settings_sessions_verbosity_low_summary">ការប្រើឧបករណ៍ត្រូវបានបង្រួមចូលក្នុងមួយបន្ទាត់។</string>
+    <string name="settings_sessions_verbosity_medium_summary">ការប្រើឧបករណ៍នីមួយៗមានបន្ទាត់ផ្ទាល់ខ្លួន។</string>
+    <string name="settings_sessions_verbosity_high_summary">ពាក្យបញ្ជាសែល, ការកែសម្រួល និងគំនិត ក៏បង្ហាញព័ត៌មានលម្អិតដែរ។</string>
+    <string name="settings_sessions_show_thinking">បង្ហាញការគិត</string>
     <string name="settings_sessions_new_sessions_header">សម័យថ្មី។</string>
     <string name="settings_sessions_server_default">លំនាំដើមរបស់ម៉ាស៊ីនមេ</string>
     <string name="settings_sessions_default_agent">ភ្នាក់ងារលំនាំដើម</string>
+    <string name="settings_sessions_list_header">បញ្ជីសម័យ</string>
+    <string name="settings_sessions_group_by">ដាក់ជាក្រុមតាម</string>
+    <string name="settings_sessions_open_sessions">សម័យដែលបើក</string>
+    <string name="settings_sessions_open_sessions_footer">«សម័យដែលបើក» រក្សាសម័យដែលអ្នកបើកនៅផ្នែកខាងលើនៃបញ្ជី រហូតដល់អ្នកបិទវា។</string>
+    <string name="settings_sessions_servers_header">បង្ហាញសម័យពី</string>
+    <string name="settings_sessions_servers_footer">បញ្ជីសម័យក៏បង្ហាញសម័យពីម៉ាស៊ីនមេផ្សេងទៀតរបស់អ្នកដែរ។ ការបើកសម័យណាមួយនឹងប្តូរទៅម៉ាស៊ីនមេរបស់វា។</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">បង្ហាញម៉ាស៊ីនមេទាំង %1$d</item>
+    </plurals>
 
+    <!-- Connections -->
+    <string name="settings_connections_title">ការតភ្ជាប់</string>
+    <string name="settings_connections_connected_header">បានភ្ជាប់</string>
+    <string name="settings_connections_none">មិនទាន់ភ្ជាប់អ្នកផ្តល់សេវានៅឡើយទេ</string>
+    <string name="settings_connections_add_provider">បន្ថែមអ្នកផ្តល់សេវា</string>
+    <string name="settings_connections_saved_footer">សោ និងព័ត៌មានចូលគណនីត្រូវបានរក្សាទុកនៅលើ %1$s។</string>
+    <string name="settings_connections_load_failed_title">មិនអាចផ្ទុកការតភ្ជាប់បាន</string>
+    <string name="settings_connections_search_placeholder">ស្វែងរកអ្នកផ្តល់សេវា</string>
+    <string name="settings_connections_popular_header">ពេញនិយម</string>
+    <string name="settings_connections_all_header">អ្នកផ្តល់សេវាទាំងអស់</string>
+    <string name="settings_connections_no_providers">គ្មានអ្នកផ្តល់សេវា</string>
+    <string name="settings_connections_no_results">គ្មានលទ្ធផល</string>
+    <plurals name="settings_connections_count">
+        <item quantity="other">%1$d គណនី</item>
+    </plurals>
+    <string name="settings_connections_method_sign_in">ចូលគណនី</string>
+    <string name="settings_connections_api_key">សោ API</string>
+    <string name="settings_connections_method_external">ខាងក្រៅ</string>
+    <string name="settings_connections_method_environment">បរិស្ថាន</string>
+    <string name="settings_connections_key_from">សោពី %1$s</string>
+    <string name="settings_connections_status_connected">បានភ្ជាប់</string>
+    <string name="settings_connections_account_default">លំនាំដើម</string>
+    <string name="settings_connections_key_footer">សោនេះត្រូវបានផ្ញើទៅ %1$s ហើយរក្សាទុកនៅទីនោះ មិនមែននៅលើ%2$sនេះទេ។</string>
+    <string name="settings_connections_code_label">កូដអនុញ្ញាត</string>
+    <string name="settings_connections_sign_in_expired">ការចូលគណនីទៅ %1$s បានផុតកំណត់ហើយ។ ព្យាយាមម្តងទៀត។</string>
+    <string name="settings_connections_connect_failed">មិនអាចភ្ជាប់ %1$s បាន</string>
+    <string name="settings_connections_code_failed">មិនអាចបញ្ចប់ការចូលគណនីសម្រាប់ %1$s បាន</string>
+    <string name="settings_connections_recommended">បានណែនាំ</string>
+    <string name="settings_connections_connect_title">ភ្ជាប់ %1$s</string>
+    <string name="settings_connections_methods_description">ជ្រើសរើសវិធីភ្ជាប់ %1$s។</string>
+    <string name="settings_connections_environment_only">%1$s ត្រូវបានរៀបចំជាមួយអថេរបរិស្ថាននៅលើ %2$s។ មិនមានអ្វីត្រូវភ្ជាប់ពី %3$s នេះទេ។</string>
+    <string name="settings_connections_key_description">បញ្ចូលសោ API %1$s របស់អ្នក ដើម្បីប្រើម៉ូដែល %1$s ក្នុង Redcode។</string>
+    <string name="settings_connections_key_label">សោ API %1$s</string>
+    <string name="settings_connections_continue">បន្ត</string>
+    <string name="settings_connections_skip">រំលង</string>
+    <string name="settings_connections_cancel">បោះបង់</string>
+    <string name="settings_connections_copy">ចម្លង</string>
+    <string name="settings_connections_form_yes">បាទ/ចាស</string>
+    <string name="settings_connections_form_no">ទេ</string>
+    <string name="settings_connections_form_other">ផ្សេងទៀត</string>
+    <string name="settings_connections_form_open_link">បើកតំណ</string>
+    <string name="settings_connections_form_finished">ខ្ញុំបានបញ្ចប់</string>
+    <string name="settings_connections_form_number">ត្រូវតែជាលេខ</string>
+    <string name="settings_connections_connecting">កំពុងភ្ជាប់…</string>
+    <string name="settings_connections_browser_description">កម្មវិធីរុករករបស់អ្នកនឹងបើកឡើង ដើម្បីឱ្យអ្នកចូលគណនី %1$s។ សូមត្រឡប់មកទីនេះវិញពេលអ្នកធ្វើរួច។</string>
+    <string name="settings_connections_code_description">កម្មវិធីរុករករបស់អ្នកនឹងបើកឡើង ដើម្បីឱ្យអ្នកចូលគណនី %1$s។ សូមបិទភ្ជាប់លេខកូដអនុញ្ញាតដែលវាផ្តល់ឱ្យនៅខាងក្រោម។</string>
+    <string name="settings_connections_waiting">កំពុងរង់ចាំការអនុញ្ញាត</string>
+    <string name="settings_connections_open_browser">បើកកម្មវិធីរុករក</string>
+    <string name="settings_connections_device_code">លេខកូដបញ្ជាក់</string>
+    <string name="settings_connections_paste_header">ទំព័រមិនផ្ទុកបន្ទាប់ពីចូលគណនីមែនទេ? បិទភ្ជាប់អាសយដ្ឋានដែលវាបានទៅដល់។</string>
+    <string name="settings_connections_paste_label">អាសយដ្ឋានបញ្ជូនបន្ត</string>
+    <string name="settings_connections_external_note">វាប្រើការចូលគណនីដែលមានស្រាប់នៅលើ %1$s។</string>
+    <string name="settings_connections_connect">ភ្ជាប់</string>
+    <string name="settings_connections_run_on">ដំណើរការលើ %1$s</string>
+    <string name="settings_connections_command_note">%1$s ដំណើរការពាក្យបញ្ជានេះដើម្បីចូលគណនី។</string>
+    <string name="settings_connections_run_command">ដំណើរការពាក្យបញ្ជា</string>
+    <string name="settings_connections_command_waiting">កំពុងរង់ចាំពាក្យបញ្ជាបញ្ចប់</string>
+    <string name="settings_connections_claude_description">ប្រើកញ្ចប់ Claude របស់អ្នក ឬការចូលគណនី Claude Code ផ្សេងទៀត។ ដំឡើង Claude Code នៅលើ %1$s ហើយចូលគណនីនៅទីនោះជាមុនសិន។</string>
+    <string name="settings_connections_connected_title">បានភ្ជាប់ %1$s</string>
+    <string name="settings_connections_loading_models">កំពុងផ្ទុកម៉ូដែល…</string>
+    <string name="settings_connections_choose_model">ជ្រើសរើសម៉ូដែល</string>
+    <string name="settings_connections_available_models">ម៉ូដែលដែលអាចប្រើបាន</string>
+    <string name="settings_connections_models_note">ឥឡូវនេះ ម៉ូដែលរបស់វាមាននៅក្នុងកន្លែងជ្រើសរើសម៉ូដែលហើយ។</string>
+    <string name="settings_connections_show_all_models">បង្ហាញទាំងអស់ %1$d</string>
+    <string name="settings_connections_done">រួចរាល់</string>
+    <string name="settings_connections_accounts_header">គណនី</string>
+    <string name="settings_connections_add_account">បន្ថែមគណនី</string>
+    <string name="settings_connections_account_options">ជម្រើសរបស់ %1$s</string>
+    <string name="settings_connections_rename">ប្តូរឈ្មោះ</string>
+    <string name="settings_connections_rename_label">ឈ្មោះគណនី</string>
+    <string name="settings_connections_save">រក្សាទុក</string>
+    <string name="settings_connections_remove">ដកចេញ</string>
+    <string name="settings_connections_remove_title">ដក %1$s ចេញ?</string>
+    <string name="settings_connections_sign_out_title">ចេញពីគណនី %1$s នៅគ្រប់ទីកន្លែង?</string>
+    <string name="settings_connections_remove_description">%1$s នឹងឈប់ប្រើគណនីនេះនៅលើ %2$s។</string>
+    <string name="settings_connections_needs_sign_in">ត្រូវការចូលគណនី</string>
     <!-- Shared values -->
     <string name="settings_value_on">បើក</string>
     <string name="settings_value_off">បិទ</string>
@@ -116,6 +215,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">គណនី OpenAI របស់អ្នក</string>
     <string name="settings_voice_account_place">លើទូរសព្ទនេះ</string>
+    <string name="settings_voice_account_place_tablet">លើថេប្លេតនេះ</string>
     <string name="settings_voice_account_key_footer">ការហៅប្រើគណនី OpenAI របស់អ្នកជំនួសម៉ាស៊ីនមេ។</string>
     <string name="settings_voice_account_use_for_calls">ប្រើសម្រាប់ការហៅ</string>
 

@@ -224,53 +224,6 @@ fun BrandTile(
     }
 }
 
-/**
- * Official provider logo tile for Redcode Settings: renders authentic full-color or
- * theme-adaptive monochrome SVG logos inside a hairline-bordered card badge with clean fallback.
- */
-@Composable
-fun ProviderLogoTile(
-    providerID: String,
-    displayName: String,
-    modifier: Modifier = Modifier,
-    canonical: String? = null,
-    size: Dp = 36.dp,
-) {
-    val colors = OpenCodeTheme.colors
-    val spec = BrandLogos.resolve(providerID, canonical)
-    val shape = RoundedCornerShape(OpenCodeRadius.control)
-    val bg = when {
-        spec?.isColor == true -> if (colors.isDark) Color(0xFF1F2127) else Color.White
-        else -> colors.inlineCodeFill
-    }
-    Box(
-        modifier = modifier
-            .size(size)
-            .clearAndSetSemantics {}
-            .background(bg, shape)
-            .border(1.dp, colors.border, shape),
-        contentAlignment = Alignment.Center,
-    ) {
-        BrandLogoImage(
-            spec = spec,
-            modifier = Modifier.size(size * 0.58f),
-            monochromeTint = colors.text,
-            fallback = {
-                Text(
-                    text = ServerBrand.monogram(displayName),
-                    color = colors.secondaryText,
-                    fontSize = (size.value * 0.34f).sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    softWrap = false,
-                )
-            },
-        )
-    }
-}
-
-private val SystemGray5Light = Color(0xFFE5E5EA)
-
 private fun Color.lighten(amount: Float) = Color(
     red + (1 - red) * amount, green + (1 - green) * amount, blue + (1 - blue) * amount, alpha,
 )
@@ -400,3 +353,50 @@ private fun travellingArc(color: Color, turn: Float): Array<Pair<Float, Color>> 
     val alpha = if (base <= 0.6f) 0f else (base - 0.6f) / 0.4f
     position to color.copy(alpha = alpha * color.alpha)
 }
+
+/**
+ * Official provider logo tile for Redcode Settings: renders authentic full-color or
+ * theme-adaptive monochrome SVG logos inside a hairline-bordered card badge with clean fallback.
+ */
+@Composable
+fun ProviderLogoTile(
+    providerID: String,
+    displayName: String,
+    modifier: Modifier = Modifier,
+    canonical: String? = null,
+    size: Dp = 36.dp,
+) {
+    val colors = OpenCodeTheme.colors
+    val spec = BrandLogos.resolve(providerID, canonical)
+    val shape = RoundedCornerShape(OpenCodeRadius.control)
+    val bg = when {
+        spec?.isColor == true -> if (colors.isDark) Color(0xFF1F2127) else Color.White
+        else -> colors.inlineCodeFill
+    }
+    Box(
+        modifier = modifier
+            .size(size)
+            .clearAndSetSemantics {}
+            .background(bg, shape)
+            .border(1.dp, colors.border, shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        BrandLogoImage(
+            spec = spec,
+            modifier = Modifier.size(size * 0.58f),
+            monochromeTint = colors.text,
+            fallback = {
+                Text(
+                    text = ServerBrand.monogram(displayName),
+                    color = colors.secondaryText,
+                    fontSize = (size.value * 0.34f).sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            },
+        )
+    }
+}
+
+private val SystemGray5Light = Color(0xFFE5E5EA)

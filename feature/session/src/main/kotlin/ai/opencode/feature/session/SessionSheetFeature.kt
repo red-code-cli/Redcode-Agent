@@ -22,6 +22,8 @@ import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.SessionTitle
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
@@ -236,7 +238,7 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
                         val result = clientResult {
                             val body = client.exportSession(server, sessionID)
                             try {
-                                sessionExport.write(body, format, title, exportID)
+                                withContext(Dispatchers.IO) { sessionExport.write(body, format, title, exportID) }
                             } catch (cancellation: CancellationException) {
                                 throw cancellation
                             } catch (_: Exception) {

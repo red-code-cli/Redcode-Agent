@@ -266,7 +266,10 @@ internal fun SessionFeature.retry(failed: FailedSend, state: State): Reduced<Sta
     // The same ID and delivery: the server admits an ID once, so a send that landed after all can't arrive twice.
     val pending = failed.pending
     return submit(
-        messageID = failed.id, text = pending.text, attachments = pending.attachments, files = pending.files,
+        messageID = failed.id, text = pending.text, files = pending.files,
+        attachments = pending.attachments.filter {
+            it.voiceTranscript == null || (state.sendVoiceAsAudio.value && state.currentModelReads("audio"))
+        },
         delivery = pending.delivery, page = pending.page, mentions = pending.mentions, chips = pending.chips,
         quotes = pending.quotes, isRetry = true, state = next,
     )

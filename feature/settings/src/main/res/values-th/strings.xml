@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">ธีม</string>
+    <string name="settings_themes_search_placeholder">ค้นหาธีม</string>
+    <string name="settings_themes_no_matches">ไม่พบธีมที่ตรงกัน</string>
     <string name="settings_themes_preview_description">ตัวอย่างบันทึกการสนทนา</string>
     <string name="settings_themes_preview_user_message">ช่วยปรับปรุงหน้าจอเซสชันให้หน่อย บอกสิ่งที่พบและอธิบายการเปลี่ยนแปลงด้วย</string>
     <string name="settings_themes_preview_reply">พบปัญหาการจัดวางใน %1$s บันทึกการสนทนาและช่องเขียนข้อความใช้พื้นที่แนวตั้งร่วมกัน การเปิดแป้นพิมพ์จึงช่วยทดสอบเมื่อพื้นที่จำกัดได้ดี</string>
@@ -61,10 +63,107 @@
     <string name="settings_sessions_title">เซสชัน</string>
     <string name="settings_sessions_composer_header">ช่องเขียนข้อความ</string>
     <string name="settings_sessions_return_key_sends">กด Enter เพื่อส่ง</string>
+    <string name="settings_sessions_dictation">การพิมพ์ด้วยเสียง</string>
+    <string name="settings_sessions_send_voice_as_audio">ส่งเสียงพูดเป็นไฟล์เสียง</string>
+    <string name="settings_sessions_audio_footer">โมเดลที่รองรับจะได้ยินเสียงที่คุณบันทึก หากต้องการแก้ไขข้อความ ให้หยุดบันทึกก่อนส่ง</string>
+    <string name="settings_sessions_transcript_header">บันทึกการสนทนา</string>
+    <string name="settings_sessions_verbosity">ระดับรายละเอียด</string>
+    <string name="settings_sessions_verbosity_low">ต่ำ</string>
+    <string name="settings_sessions_verbosity_medium">ปานกลาง</string>
+    <string name="settings_sessions_verbosity_high">สูง</string>
+    <string name="settings_sessions_verbosity_low_summary">ยุบการเรียกใช้เครื่องมือรวมเป็นบรรทัดเดียว</string>
+    <string name="settings_sessions_verbosity_medium_summary">แสดงการเรียกใช้เครื่องมือแต่ละครั้งแยกบรรทัด</string>
+    <string name="settings_sessions_verbosity_high_summary">แสดงรายละเอียดของคำสั่งเชลล์ การแก้ไข และความคิดด้วย</string>
+    <string name="settings_sessions_show_thinking">แสดงการคิด</string>
     <string name="settings_sessions_new_sessions_header">เซสชันใหม่</string>
     <string name="settings_sessions_server_default">ค่าเริ่มต้นของเซิร์ฟเวอร์</string>
     <string name="settings_sessions_default_agent">เอเจนต์เริ่มต้น</string>
+    <string name="settings_sessions_list_header">รายการเซสชัน</string>
+    <string name="settings_sessions_group_by">จัดกลุ่มตาม</string>
+    <string name="settings_sessions_open_sessions">เซสชันที่เปิดอยู่</string>
+    <string name="settings_sessions_open_sessions_footer">เซสชันที่เปิดอยู่จะเก็บเซสชันที่คุณเปิดไว้ด้านบนของรายการจนกว่าคุณจะปิด</string>
+    <string name="settings_sessions_servers_header">แสดงเซสชันจาก</string>
+    <string name="settings_sessions_servers_footer">รายการเซสชันจะแสดงเซสชันจากเซิร์ฟเวอร์อื่นของคุณด้วย เมื่อเปิดเซสชัน ระบบจะสลับไปยังเซิร์ฟเวอร์นั้น</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">แสดงเซิร์ฟเวอร์ทั้ง %1$d เครื่อง</item>
+    </plurals>
 
+    <!-- Connections -->
+    <string name="settings_connections_title">การเชื่อมต่อ</string>
+    <string name="settings_connections_connected_header">เชื่อมต่อแล้ว</string>
+    <string name="settings_connections_none">ยังไม่ได้เชื่อมต่อผู้ให้บริการ</string>
+    <string name="settings_connections_add_provider">เพิ่มผู้ให้บริการ</string>
+    <string name="settings_connections_saved_footer">คีย์และข้อมูลการลงชื่อเข้าใช้บันทึกไว้บน %1$s</string>
+    <string name="settings_connections_load_failed_title">โหลดการเชื่อมต่อไม่ได้</string>
+    <string name="settings_connections_search_placeholder">ค้นหาผู้ให้บริการ</string>
+    <string name="settings_connections_popular_header">ยอดนิยม</string>
+    <string name="settings_connections_all_header">ผู้ให้บริการทั้งหมด</string>
+    <string name="settings_connections_no_providers">ไม่มีผู้ให้บริการ</string>
+    <string name="settings_connections_no_results">ไม่มีผลลัพธ์</string>
+    <plurals name="settings_connections_count">
+        <item quantity="other">%1$d บัญชี</item>
+    </plurals>
+    <string name="settings_connections_method_sign_in">ลงชื่อเข้าใช้</string>
+    <string name="settings_connections_api_key">คีย์ API</string>
+    <string name="settings_connections_method_external">ภายนอก</string>
+    <string name="settings_connections_method_environment">สภาพแวดล้อม</string>
+    <string name="settings_connections_key_from">คีย์จาก %1$s</string>
+    <string name="settings_connections_status_connected">เชื่อมต่อแล้ว</string>
+    <string name="settings_connections_account_default">ค่าเริ่มต้น</string>
+    <string name="settings_connections_key_footer">คีย์จะถูกส่งไปยัง %1$s และบันทึกไว้ที่นั่น ไม่ใช่บน%2$sเครื่องนี้</string>
+    <string name="settings_connections_code_label">รหัสการอนุญาต</string>
+    <string name="settings_connections_sign_in_expired">การลงชื่อเข้าใช้ %1$s หมดอายุแล้ว ลองอีกครั้ง</string>
+    <string name="settings_connections_connect_failed">เชื่อมต่อ %1$s ไม่ได้</string>
+    <string name="settings_connections_code_failed">ลงชื่อเข้าใช้ %1$s ไม่สำเร็จ</string>
+    <string name="settings_connections_recommended">แนะนำ</string>
+    <string name="settings_connections_connect_title">เชื่อมต่อ %1$s</string>
+    <string name="settings_connections_methods_description">เลือกวิธีเชื่อมต่อ %1$s</string>
+    <string name="settings_connections_environment_only">%1$s ตั้งค่าไว้ด้วยตัวแปรสภาพแวดล้อมบน %2$s แล้ว ไม่ต้องเชื่อมต่อจาก %3$s นี้</string>
+    <string name="settings_connections_key_description">ป้อนคีย์ API %1$s ของคุณเพื่อใช้โมเดล %1$s ใน Redcode</string>
+    <string name="settings_connections_key_label">คีย์ API %1$s</string>
+    <string name="settings_connections_continue">ดำเนินการต่อ</string>
+    <string name="settings_connections_skip">ข้าม</string>
+    <string name="settings_connections_cancel">ยกเลิก</string>
+    <string name="settings_connections_copy">คัดลอก</string>
+    <string name="settings_connections_form_yes">ใช่</string>
+    <string name="settings_connections_form_no">ไม่</string>
+    <string name="settings_connections_form_other">อื่น ๆ</string>
+    <string name="settings_connections_form_open_link">เปิดลิงก์</string>
+    <string name="settings_connections_form_finished">เสร็จแล้ว</string>
+    <string name="settings_connections_form_number">ต้องเป็นตัวเลข</string>
+    <string name="settings_connections_connecting">กำลังเชื่อมต่อ…</string>
+    <string name="settings_connections_browser_description">เบราว์เซอร์จะเปิดขึ้นเพื่อให้คุณลงชื่อเข้าใช้ %1$s เมื่อเสร็จแล้วให้กลับมาที่นี่</string>
+    <string name="settings_connections_code_description">เบราว์เซอร์จะเปิดขึ้นเพื่อให้คุณลงชื่อเข้าใช้ %1$s วางรหัสการอนุญาตที่ได้รับลงด้านล่าง</string>
+    <string name="settings_connections_waiting">กำลังรอการอนุญาต</string>
+    <string name="settings_connections_open_browser">เปิดเบราว์เซอร์</string>
+    <string name="settings_connections_device_code">รหัสยืนยัน</string>
+    <string name="settings_connections_paste_header">หน้าไม่โหลดหลังลงชื่อเข้าใช้ใช่ไหม? วางที่อยู่ของหน้านั้น</string>
+    <string name="settings_connections_paste_label">ที่อยู่เปลี่ยนเส้นทาง</string>
+    <string name="settings_connections_external_note">ใช้การเข้าสู่ระบบที่มีอยู่แล้วบน %1$s</string>
+    <string name="settings_connections_connect">เชื่อมต่อ</string>
+    <string name="settings_connections_run_on">เรียกใช้บน %1$s</string>
+    <string name="settings_connections_command_note">%1$s จะเรียกใช้คำสั่งนี้เพื่อลงชื่อเข้าใช้</string>
+    <string name="settings_connections_run_command">เรียกใช้คำสั่ง</string>
+    <string name="settings_connections_command_waiting">กำลังรอคำสั่งทำงานเสร็จ</string>
+    <string name="settings_connections_claude_description">ใช้แผน Claude ของคุณหรือการลงชื่อเข้าใช้ Claude Code อื่น ติดตั้ง Claude Code บน %1$s แล้วลงชื่อเข้าใช้ที่นั่นก่อน</string>
+    <string name="settings_connections_connected_title">เชื่อมต่อ %1$s แล้ว</string>
+    <string name="settings_connections_loading_models">กำลังโหลดโมเดล…</string>
+    <string name="settings_connections_choose_model">เลือกโมเดล</string>
+    <string name="settings_connections_available_models">โมเดลที่ใช้ได้</string>
+    <string name="settings_connections_models_note">โมเดลพร้อมให้เลือกในตัวเลือกโมเดลแล้ว</string>
+    <string name="settings_connections_show_all_models">แสดงทั้งหมด %1$d</string>
+    <string name="settings_connections_done">เสร็จสิ้น</string>
+    <string name="settings_connections_accounts_header">บัญชี</string>
+    <string name="settings_connections_add_account">เพิ่มบัญชี</string>
+    <string name="settings_connections_account_options">ตัวเลือกของ %1$s</string>
+    <string name="settings_connections_rename">เปลี่ยนชื่อ</string>
+    <string name="settings_connections_rename_label">ชื่อบัญชี</string>
+    <string name="settings_connections_save">บันทึก</string>
+    <string name="settings_connections_remove">เอาออก</string>
+    <string name="settings_connections_remove_title">เอา %1$s ออกไหม?</string>
+    <string name="settings_connections_sign_out_title">ออกจากระบบ %1$s ทุกที่ไหม?</string>
+    <string name="settings_connections_remove_description">%1$s จะหยุดใช้บัญชีนี้บน %2$s</string>
+    <string name="settings_connections_needs_sign_in">ต้องลงชื่อเข้าใช้</string>
     <!-- Shared values -->
     <string name="settings_value_on">เปิด</string>
     <string name="settings_value_off">ปิด</string>
@@ -116,6 +215,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">บัญชี OpenAI ของคุณ</string>
     <string name="settings_voice_account_place">บนมือถือเครื่องนี้</string>
+    <string name="settings_voice_account_place_tablet">บนแท็บเล็ตเครื่องนี้</string>
     <string name="settings_voice_account_key_footer">การโทรใช้บัญชี OpenAI ของคุณแทนเซิร์ฟเวอร์</string>
     <string name="settings_voice_account_use_for_calls">ใช้สำหรับการโทร</string>
 

@@ -29,18 +29,19 @@ import android.app.UiModeManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import androidx.activity.result.contract.ActivityResultContracts
-import kotlinx.coroutines.CompletableDeferred
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.Process
 import android.os.SystemClock
 import android.provider.Settings
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.CompletableDeferred
 import android.view.KeyEvent
 import android.view.ViewGroup
 import android.view.Window
@@ -80,11 +81,11 @@ class MainActivity : ComponentActivity() {
         localNetworkRequest?.complete(granted)
         localNetworkRequest = null
     }
+    private var removeRequesters: List<() -> Unit> = emptyList()
     private var runtimeStorageGranted by mutableStateOf(false)
     private val runtimePermissionsLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         runtimeStorageGranted = hasRuntimeStoragePermission(this)
     }
-    private var removeRequesters: List<() -> Unit> = emptyList()
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
@@ -116,6 +117,12 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // A process started for a backup or restore runs a plain Application, so nothing is installed.
+        if (application !is OpenCodeApplication) {
+            super.onCreate(savedInstanceState)
+            Process.killProcess(Process.myPid())
+            return
+        }
         // Debug lab hooks run before anything reads the store.
         if (savedInstanceState == null) LabLaunch.apply(intent)
         // The transcript cache decodes off the main thread; the store's first read takes it.
@@ -336,6 +343,11 @@ class MainActivity : ComponentActivity() {
         val shown = root.shown ?: root.pendingTarget ?: return
         outState.putString(SessionWindowTarget.EXTRA_SERVER_ID, shown.serverID)
         outState.putString(SessionWindowTarget.EXTRA_SESSION_ID, shown.sessionID)
+    }
+
+    override fun onTopResumedActivityChanged(isTopResumedActivity: Boolean) {
+        super.onTopResumedActivityChanged(isTopResumedActivity)
+        if (isTopResumedActivity) SceneWindows.resumed(root)
     }
 
     override fun onDestroy() {

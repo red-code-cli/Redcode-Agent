@@ -61,7 +61,7 @@ class VoiceOpenLinkFeature : Reducer<VoiceOpenLinkFeature.State, VoiceOpenLinkFe
         const val busy = "The user is already answering another request on the phone, so the link wasn’t opened."
         const val noCall = "Opening links works only during a voice call in the Redcode Android app."
         const val background = "The phone isn’t showing Redcode, so I couldn’t open it. Text the link instead."
-        const val covered = "The user has another screen open in the Redcode Android app, so they can’t see the request. Text the link instead."
+        const val covered = "The user has another screen open in the OpenCode Android app, so they can’t see the request. Text the link instead."
         const val missing = "Pass the link to open as `url`."
         const val invalid = "That isn’t a link the phone can open. Pass a full https link or an app link."
         const val failed = "The user tapped Open, but nothing on the phone could open the link. Text it instead."

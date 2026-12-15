@@ -307,7 +307,7 @@ class OpenCodeConfigManagerTests {
                             ),
                         )
                     },
-                    connectIntegrationKey = { _, id, key, _, _ ->
+                    connectManagedIntegrationKey = { _, id, key, _, _ ->
                         savedCreds += id to key
                     },
                     credentials = { _ ->
@@ -370,7 +370,7 @@ class OpenCodeConfigManagerTests {
                 this[OpenCodeConfigHostBridge] = hostBridgeFor(runtimeRoot)
                 this[OpenCodeClient] = OpenCodeClient.testValue.copy(
                     configDocuments = { _, _ -> docs },
-                    connectIntegrationKey = { _, id, key, _, _ -> savedCreds += id to key },
+                    connectManagedIntegrationKey = { _, id, key, _, _ -> savedCreds += id to key },
                     reloadLocation = { _ -> true },
                 )
             }) {

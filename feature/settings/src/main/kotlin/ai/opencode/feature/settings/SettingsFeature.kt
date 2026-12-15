@@ -1,14 +1,12 @@
 package ai.opencode.feature.settings
 
 import ai.opencode.core.store.Effect
-import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.combine
 import ai.opencode.core.store.ifLet
 import ai.opencode.core.store.map
 import ai.opencode.core.store.scope
-import ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature
 import ai.opencode.feature.settings.serverconfig.ServerConfigFeature
 import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
@@ -20,7 +18,9 @@ import ai.opencode.feature.system.notifications.PushLevel
 import ai.opencode.feature.voice.VoiceCallLog
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.model.OpenCodeOAuthStatus
 import ai.opencode.server.friendlyName
+import ai.opencode.server.model.OpenCodeModel
 
 /**
  * Home's connection, as Settings shows it. Home owns the stream and passes the status in
@@ -39,6 +39,10 @@ sealed interface SettingsPage {
     data object Language : SettingsPage
     /** Settings › Sessions: the transcript and composer preferences. */
     data object Sessions : SettingsPage
+    /** Settings › Connections: the server's providers and their connections. */
+    data object Connections : SettingsPage
+    /** Settings › Connections › Add Provider. */
+    data object AddProvider : SettingsPage
     /** Settings › Models (experimental `hideModels`). */
     data object Models : SettingsPage
     /** Settings › Models › one provider (`ModelVisibilityProviderView`). */
@@ -114,9 +118,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val whatsNew: WhatsNewFeature.State = WhatsNewFeature.State(),
         val serverDetails: ServerDetailsFeature.State? = null,
         val serverConfig: ServerConfigFeature.State? = null,
+        val connections: ConnectionsFeature.State? = null,
         val modelVisibility: ModelVisibilityFeature.State? = null,
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
-        val onboardingPlayground: OnboardingPlaygroundFeature.State? = null,
     ) {
         enum class Root { settings, whatsNew }
 
@@ -127,6 +131,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
              * Opened from the drawer's Manage Servers…: Settings arrives showing the server page.
              */
             fun focusingServers(server: OpenCodeServer?) = State(server = server, path = listOf(SettingsPage.Server))
+
+            /** Opened by the composer's `/connect`: Settings arrives showing Connections. */
+            fun connections(server: OpenCodeServer) =
+                State(server = server, path = listOf(SettingsPage.Connections), connections = ConnectionsFeature.State(server, picksModel = true))
 
             /** What's New opened from the drawer's row, pushed the same way as Settings. */
             fun whatsNew(server: OpenCodeServer?) = State(server = server, root = Root.whatsNew)
@@ -165,9 +173,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class WhatsNew(val action: WhatsNewFeature.Action) : Action
         data class ServerDetails(val action: ServerDetailsFeature.Action) : Action
         data class ServerConfig(val action: ServerConfigFeature.Action) : Action
+        data class Connections(val action: ConnectionsFeature.Action) : Action
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
-        data class OnboardingPlayground(val action: PresentationAction<OnboardingPlaygroundFeature.Action>) : Action
 
         data class Delegate(val action: SettingsDelegate) : Action
     }
@@ -188,11 +196,13 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class NotificationsToggled(val isOn: Boolean) : SettingsDelegate
         data class NotifyAboutPicked(val level: PushLevel) : SettingsDelegate
         data object AndroidNotificationSettingsTapped : SettingsDelegate
+        /** A provider connected: the server's models changed. */
+        data object ConnectionsChanged : SettingsDelegate
+        /** A model picked in Connections after `/connect`: Home gives it to the session and closes Settings. */
+        data class ModelChosen(val model: OpenCodeModel) : SettingsDelegate
         /** What's New's action that leaves Settings for a session (`HomeFeature.tryWhatsNew`). */
         data class TryWhatsNew(val destination: WhatsNewEntry.Destination, val entryID: String) : SettingsDelegate
     }
-
-    private object OnboardingSlot
 
     private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
 
@@ -222,26 +232,26 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             parent = ifLet(
                 parent = ifLet(
                     parent = ifLet(
-                        id = OnboardingSlot,
                         parent = core,
-                        state = { it.onboardingPlayground },
-                        setState = { s, c -> s.copy(onboardingPlayground = c) },
-                        action = { (it as? Action.OnboardingPlayground)?.action },
-                        embed = { Action.OnboardingPlayground(it) },
-                        child = OnboardingPlaygroundFeature(),
+                        state = { it.serverDetails },
+                        setState = { s, c -> s.copy(serverDetails = c) },
+                        action = { (it as? Action.ServerDetails)?.action },
+                        embed = { Action.ServerDetails(it) },
+                        child = ServerDetailsFeature(),
+                        childID = { it.server.persistenceID },
                     ),
-                    state = { it.serverDetails },
-                    setState = { s, c -> s.copy(serverDetails = c) },
-                    action = { (it as? Action.ServerDetails)?.action },
-                    embed = { Action.ServerDetails(it) },
-                    child = ServerDetailsFeature(),
+                    state = { it.serverConfig },
+                    setState = { s, c -> s.copy(serverConfig = c) },
+                    action = { (it as? Action.ServerConfig)?.action },
+                    embed = { Action.ServerConfig(it) },
+                    child = ServerConfigFeature(),
                     childID = { it.server.persistenceID },
                 ),
-                state = { it.serverConfig },
-                setState = { s, c -> s.copy(serverConfig = c) },
-                action = { (it as? Action.ServerConfig)?.action },
-                embed = { Action.ServerConfig(it) },
-                child = ServerConfigFeature(),
+                state = { it.connections },
+                setState = { s, c -> s.copy(connections = c) },
+                action = { (it as? Action.Connections)?.action },
+                embed = { Action.Connections(it) },
+                child = ConnectionsFeature(),
                 childID = { it.server.persistenceID },
             ),
             state = { it.modelVisibility },
@@ -282,6 +292,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             if (serverChanged && next.modelVisibility != null) {
                 next = next.copy(modelVisibility = action.server?.let { ModelVisibilityFeature.State(it) })
             }
+            if (serverChanged && next.connections != null) {
+                next = next.copy(connections = action.server?.let { ConnectionsFeature.State(it) })
+            }
             Reduced(
                 next,
                 if (serverChanged) {
@@ -289,6 +302,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                         leaveServerDetails(state.serverDetails),
                         if (next.serverConfig != null) Effect.send(Action.ServerConfig(ServerConfigFeature.Action.Task)) else Effect.none(),
                         if (next.modelVisibility != null) Effect.send(Action.ModelVisibility(ModelVisibilityFeature.Action.Task)) else Effect.none(),
+                        if (next.connections != null) Effect.send(Action.Connections(ConnectionsFeature.Action.Task)) else Effect.none(),
                     )
                 } else {
                     Effect.none()
@@ -302,14 +316,19 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         Action.ShowSettingsRoot -> Reduced(
             state.copy(root = State.Root.settings, path = emptyList(), whatsNew = state.whatsNew.copy(isPresented = false)),
         )
-        is Action.Settings -> when (action.action) {
-            HomeSettingsFeature.Action.OnboardingPlaygroundOpened ->
-                Reduced(state.copy(onboardingPlayground = OnboardingPlaygroundFeature.State()))
-            else -> Reduced(state)
-        }
+        is Action.Settings -> Reduced(state)
         is Action.WhatsNew -> whatsNew(state, action.action)
         is Action.ServerDetails, is Action.ServerConfig, is Action.ModelVisibility, is Action.Voice -> Reduced(state)
-        is Action.OnboardingPlayground -> Reduced(state)
+        is Action.Connections -> {
+            val child = action.action
+            val connected = child is ConnectionsFeature.Action.ConnectFinished && child.status == OpenCodeOAuthStatus.Complete
+            val accountChanged = child is ConnectionsFeature.Action.AccountChanged && child.error == null
+            when {
+                child is ConnectionsFeature.Action.ModelPicked -> Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.ModelChosen(child.model))))
+                connected || accountChanged -> Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.ConnectionsChanged)))
+                else -> Reduced(state)
+            }
+        }
         is Action.Delegate -> when (action.action) {
             else -> Reduced(state)
         }
@@ -339,6 +358,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 if (server != null && next.serverConfig?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(serverConfig = ServerConfigFeature.State(server))
                 }
+            SettingsPage.Connections ->
+                if (server != null && next.connections?.server?.persistenceID != server.persistenceID) {
+                    next = next.copy(connections = ConnectionsFeature.State(server))
+                }
             SettingsPage.Models ->
                 if (server != null && next.modelVisibility?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(modelVisibility = ModelVisibilityFeature.State(server))
@@ -355,6 +378,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         if (path.none { it == SettingsPage.Mcps || it == SettingsPage.Agents || it == SettingsPage.Providers || it == SettingsPage.Skills }) {
             next = next.copy(serverConfig = null)
         }
+        if (SettingsPage.Connections !in path) next = next.copy(connections = null)
         if (path.none { it == SettingsPage.Models || it is SettingsPage.ModelProvider }) next = next.copy(modelVisibility = null)
         var effect: Effect<Action> = Effect.none()
         if (SettingsPage.CallVoicePicker in state.path && SettingsPage.CallVoicePicker !in path) {
@@ -399,6 +423,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
 fun WhatsNewEntry.SettingsDestination.settingsPage(): SettingsPage = when (this) {
     WhatsNewEntry.SettingsDestination.Themes -> SettingsPage.Themes
     WhatsNewEntry.SettingsDestination.Sessions -> SettingsPage.Sessions
+    WhatsNewEntry.SettingsDestination.Connections -> SettingsPage.Connections
     WhatsNewEntry.SettingsDestination.Voice -> SettingsPage.Voice
     WhatsNewEntry.SettingsDestination.Notifications -> SettingsPage.Notifications
     WhatsNewEntry.SettingsDestination.Servers -> SettingsPage.Server

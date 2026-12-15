@@ -78,6 +78,7 @@ import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeRunError
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
+import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeToolCall
@@ -321,6 +322,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val voiceModelsByServer: Shared<Map<String, ServerVoiceModelsAnswer>> = shared(VoiceSharedKeys.voiceModelsByServer),
         val uploadUnsupportedServerIDs: Shared<Set<String>> = shared(SharedKeys.uploadUnsupportedServerIDs),
         val returnKeySends: Shared<Boolean> = shared(SharedKeys.returnKeySends),
+        val sendVoiceAsAudio: Shared<Boolean> = shared(SharedKeys.sendVoiceAsAudio),
         /**
          * Plain optional, not `@Presents`: the Session sheet's state outlives the sheet so the
          * header's `…` menu can run its actions without opening it, and in-flight fork/export work
@@ -347,6 +349,12 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val jobs: Map<String, OpenCodeJob> = emptyMap(),
         /** Jobs that started (the job) or settled (null) since the latest jobs read began. */
         val jobChangesDuringRefresh: Map<String, OpenCodeJob?> = emptyMap(),
+        /** What `/goal` set for the session, kept by `rpc.opencode.goal.changed`. */
+        val goal: OpenCodeGoal? = null,
+        /** Pause, Resume or Clear is on its way. */
+        val isSendingGoalCommand: Boolean = false,
+        /** The session's `/btw` questions, oldest first. */
+        val sideQuestions: List<SideQuestion> = emptyList(),
         /** Background rows whose Stop is on its way: script job IDs and subagent session IDs. */
         val stoppingIDs: Set<String> = emptySet(),
         /** Restored live arrivals predate the next list and must be removable by it. */
@@ -608,7 +616,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** Home: what's on screen changed; a link tap still waiting here opens nothing. */
         data object VisibleScreenChanged : Action
         /** A send asked for earlier, once its last words or uploads landed. */
-        data class DeferredSendReady(val delivery: OpenCodeDelivery) : Action
+        data class DeferredSendReady(val delivery: OpenCodeDelivery, val voice: OpenCodeOutgoingAttachment? = null) : Action
         data object InterruptTapped : Action
         /** The server took Stop: [interrupted] is false when nothing was running. */
         data class InterruptAcknowledged(val sessionID: String, val generation: Int, val interrupted: Boolean) : Action
@@ -699,6 +707,17 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class ShellOutputTapped(val shellID: String) : Action
         data class JobsResponse(val sessionID: String, val jobs: List<OpenCodeJob>) : Action
         data class JobUpdated(val job: OpenCodeJob) : Action
+        data class GoalChanged(val sessionID: String, val goal: OpenCodeGoal?) : Action
+        data class GoalCommandTapped(val command: GoalCommand) : Action
+        data class GoalCommandFinished(val sessionID: String, val failed: Boolean) : Action
+        /** A side question's answer, or [failure] when there is none. */
+        data class SideQuestionFinished(val id: String, val answer: String?, val failure: String?) : Action
+        /** The panel showed the question's answer or failure. */
+        data class SideQuestionRead(val id: String) : Action
+        data class SideQuestionRetryTapped(val id: String) : Action
+        data class SideQuestionCopyTapped(val id: String) : Action
+        /** Forgets the question, stopping it if it is still being answered. */
+        data class SideQuestionForgetTapped(val id: String) : Action
         /** Stops a background script: cancels its job. */
         data class BackgroundScriptStopTapped(val jobID: String) : Action
         /** Interrupts the subagent if it runs and cancels every running job in its tree. */
@@ -885,6 +904,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** A recording's words for another session's composer, unsent. */
         data class KeepDraft(val target: SharedDraftTarget, val draft: SharedComposerDraft) : Delegate
         data object ReportProblem : Delegate
+        /** The composer's `/connect`: Home opens Settings › Connections. */
+        data object OpenConnections : Delegate
     }
 
     /** One authoritative read's result. */
@@ -919,6 +940,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val shells: List<OpenCodeShell>,
         /** Running jobs in the tree, kept by `experimental.job.updated` while away. */
         val jobs: Map<String, OpenCodeJob> = emptyMap(),
+        val goal: OpenCodeGoal? = null,
+        val sideQuestions: List<SideQuestion> = emptyList(),
         val permissions: List<ai.opencode.server.model.OpenCodePermissionRequest>,
         val forms: List<ai.opencode.server.model.OpenCodeFormRequest>,
         val formAnswers: Map<String, Map<String, OpenCodeFormValue>>,
@@ -968,6 +991,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object FamilyRefresh : CancelID
         data object Shells : CancelID
         data object Jobs : CancelID
+        data object Goal : CancelID
+        data class SideQuestion(val id: String) : CancelID
         data object Revert : CancelID
         data object MissingFolderMove : CancelID
         data class Interrupt(val generation: Int) : CancelID
@@ -1021,6 +1046,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             SessionFeature::reduceModelsAndFamily,
             SessionFeature::reduceBrowserAndBackgroundWork,
             SessionFeature::reduceJobs,
+            SessionFeature::reduceGoal,
+            SessionFeature::reduceSideQuestions,
             SessionFeature::reduceAttachments,
             SessionFeature::reduceRequests,
             SessionFeature::reduceHistory,

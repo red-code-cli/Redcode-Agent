@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">थीम</string>
+    <string name="settings_themes_search_placeholder">थीम खोजें</string>
+    <string name="settings_themes_no_matches">कोई मेल खाती थीम नहीं</string>
     <string name="settings_themes_preview_description">बातचीत के टेक्स्ट का पूर्वावलोकन</string>
     <string name="settings_themes_preview_user_message">सेशन स्क्रीन बेहतर बनाने में मेरी मदद करें। जो मिले, वह दिखाएँ और बदलाव समझाएँ।</string>
     <string name="settings_themes_preview_reply">मुझे %1$s में लेआउट की समस्या मिली। बातचीत का टेक्स्ट और संदेश लेखन उपलब्ध ऊँचाई साझा करते हैं, इसलिए कीबोर्ड खोलकर इसकी अच्छी जाँच हो जाती है।</string>
@@ -62,10 +64,109 @@
     <string name="settings_sessions_title">सेशन</string>
     <string name="settings_sessions_composer_header">संदेश लेखन</string>
     <string name="settings_sessions_return_key_sends">रिटर्न कुंजी से भेजें</string>
+    <string name="settings_sessions_dictation">बोलकर लिखना</string>
+    <string name="settings_sessions_send_voice_as_audio">आवाज़ को ऑडियो के रूप में भेजें</string>
+    <string name="settings_sessions_audio_footer">संगत मॉडल आपकी रिकॉर्डिंग सुनते हैं। टेक्स्ट में बदलाव करने के लिए भेजने से पहले रिकॉर्डिंग रोकें।</string>
+    <string name="settings_sessions_transcript_header">बातचीत का टेक्स्ट</string>
+    <string name="settings_sessions_verbosity">विवरण स्तर</string>
+    <string name="settings_sessions_verbosity_low">कम</string>
+    <string name="settings_sessions_verbosity_medium">मध्यम</string>
+    <string name="settings_sessions_verbosity_high">उच्च</string>
+    <string name="settings_sessions_verbosity_low_summary">टूल कॉल एक पंक्ति में सिमट जाते हैं।</string>
+    <string name="settings_sessions_verbosity_medium_summary">हर टूल कॉल को अपनी अलग पंक्ति मिलती है।</string>
+    <string name="settings_sessions_verbosity_high_summary">शेल कमांड, संपादन और विचारों का विवरण भी दिखता है।</string>
+    <string name="settings_sessions_show_thinking">विचार दिखाएँ</string>
     <string name="settings_sessions_new_sessions_header">नए सेशन</string>
     <string name="settings_sessions_server_default">सर्वर का डिफ़ॉल्ट</string>
     <string name="settings_sessions_default_agent">डिफ़ॉल्ट एजेंट</string>
+    <string name="settings_sessions_list_header">सेशन सूची</string>
+    <string name="settings_sessions_group_by">समूहित करें</string>
+    <string name="settings_sessions_open_sessions">खुले सेशन</string>
+    <string name="settings_sessions_open_sessions_footer">खुले सेशन से आपके खोले हुए सेशन तब तक सूची में सबसे ऊपर रहते हैं, जब तक आप उन्हें बंद न करें।</string>
+    <string name="settings_sessions_servers_header">इन सर्वर के सेशन दिखाएँ</string>
+    <string name="settings_sessions_servers_footer">सेशन सूची में आपके अन्य सर्वर के सेशन भी दिखते हैं। कोई सेशन खोलने पर आप उसके सर्वर पर स्विच हो जाते हैं।</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">सभी %1$d सर्वर दिखाएँ</item>
+        <item quantity="other">सभी %1$d सर्वर दिखाएँ</item>
+    </plurals>
 
+    <!-- Connections -->
+    <string name="settings_connections_title">कनेक्शन</string>
+    <string name="settings_connections_connected_header">कनेक्टेड</string>
+    <string name="settings_connections_none">अभी तक कोई प्रोवाइडर कनेक्ट नहीं है</string>
+    <string name="settings_connections_add_provider">प्रोवाइडर जोड़ें</string>
+    <string name="settings_connections_saved_footer">कुंजियाँ और साइन-इन %1$s पर सहेजे जाते हैं।</string>
+    <string name="settings_connections_load_failed_title">कनेक्शन लोड नहीं हो सके</string>
+    <string name="settings_connections_search_placeholder">प्रोवाइडर खोजें</string>
+    <string name="settings_connections_popular_header">लोकप्रिय</string>
+    <string name="settings_connections_all_header">सभी प्रोवाइडर</string>
+    <string name="settings_connections_no_providers">कोई प्रोवाइडर नहीं</string>
+    <string name="settings_connections_no_results">कोई परिणाम नहीं</string>
+    <plurals name="settings_connections_count">
+        <item quantity="one">%1$d खाता</item>
+        <item quantity="other">%1$d खाते</item>
+    </plurals>
+    <string name="settings_connections_method_sign_in">साइन-इन</string>
+    <string name="settings_connections_api_key">API कुंजी</string>
+    <string name="settings_connections_method_external">बाहरी</string>
+    <string name="settings_connections_method_environment">एनवायरनमेंट</string>
+    <string name="settings_connections_key_from">%1$s से कुंजी</string>
+    <string name="settings_connections_status_connected">कनेक्टेड</string>
+    <string name="settings_connections_account_default">डिफ़ॉल्ट</string>
+    <string name="settings_connections_key_footer">कुंजी %1$s को भेजी जाती है और वहीं सहेजी जाती है, इस %2$s पर नहीं।</string>
+    <string name="settings_connections_code_label">ऑथराइज़ेशन कोड</string>
+    <string name="settings_connections_sign_in_expired">%1$s में साइन-इन का समय समाप्त हो गया। फिर से कोशिश करें।</string>
+    <string name="settings_connections_connect_failed">%1$s कनेक्ट नहीं हो सका</string>
+    <string name="settings_connections_code_failed">%1$s के लिए साइन-इन पूरा नहीं हो सका</string>
+    <string name="settings_connections_recommended">अनुशंसित</string>
+    <string name="settings_connections_connect_title">%1$s कनेक्ट करें</string>
+    <string name="settings_connections_methods_description">%1$s को कनेक्ट करने का तरीका चुनें।</string>
+    <string name="settings_connections_environment_only">%1$s को %2$s पर एनवायरनमेंट वेरिएबल से सेट किया गया है। इस %3$s से कनेक्ट करने के लिए कुछ नहीं है।</string>
+    <string name="settings_connections_key_description">Redcode में %1$s मॉडल का उपयोग करने के लिए अपनी %1$s API कुंजी दर्ज करें।</string>
+    <string name="settings_connections_key_label">%1$s API कुंजी</string>
+    <string name="settings_connections_continue">जारी रखें</string>
+    <string name="settings_connections_skip">छोड़ें</string>
+    <string name="settings_connections_cancel">रद्द करें</string>
+    <string name="settings_connections_copy">कॉपी करें</string>
+    <string name="settings_connections_form_yes">हाँ</string>
+    <string name="settings_connections_form_no">नहीं</string>
+    <string name="settings_connections_form_other">अन्य</string>
+    <string name="settings_connections_form_open_link">लिंक खोलें</string>
+    <string name="settings_connections_form_finished">मैंने पूरा कर लिया</string>
+    <string name="settings_connections_form_number">संख्या अपेक्षित है</string>
+    <string name="settings_connections_connecting">कनेक्ट हो रहा है…</string>
+    <string name="settings_connections_browser_description">%1$s में साइन इन करने के लिए आपका ब्राउज़र खुलेगा। पूरा होने पर यहाँ वापस आएँ।</string>
+    <string name="settings_connections_code_description">%1$s में साइन इन करने के लिए आपका ब्राउज़र खुलेगा। वहाँ से मिला प्रमाणीकरण कोड नीचे पेस्ट करें।</string>
+    <string name="settings_connections_waiting">प्रमाणीकरण की प्रतीक्षा है</string>
+    <string name="settings_connections_open_browser">ब्राउज़र खोलें</string>
+    <string name="settings_connections_device_code">पुष्टि कोड</string>
+    <string name="settings_connections_paste_header">साइन इन के बाद पेज लोड नहीं हुआ? वह पता पेस्ट करें जिस पर वह गया था।</string>
+    <string name="settings_connections_paste_label">रीडायरेक्ट पता</string>
+    <string name="settings_connections_external_note">यह %1$s पर पहले से मौजूद लॉगिन का उपयोग करता है।</string>
+    <string name="settings_connections_connect">कनेक्ट करें</string>
+    <string name="settings_connections_run_on">%1$s पर चलाएँ</string>
+    <string name="settings_connections_command_note">साइन इन करने के लिए %1$s यह कमांड चलाता है।</string>
+    <string name="settings_connections_run_command">कमांड चलाएँ</string>
+    <string name="settings_connections_command_waiting">कमांड के पूरा होने की प्रतीक्षा है</string>
+    <string name="settings_connections_claude_description">अपने Claude प्लान या किसी अन्य Claude Code लॉगिन का उपयोग करें। पहले %1$s पर Claude Code इंस्टॉल करें और वहाँ साइन इन करें।</string>
+    <string name="settings_connections_connected_title">%1$s कनेक्ट हो गया</string>
+    <string name="settings_connections_loading_models">मॉडल लोड हो रहे हैं…</string>
+    <string name="settings_connections_choose_model">मॉडल चुनें</string>
+    <string name="settings_connections_available_models">उपलब्ध मॉडल</string>
+    <string name="settings_connections_models_note">इसके मॉडल अब मॉडल पिकर में हैं।</string>
+    <string name="settings_connections_show_all_models">सभी %1$d दिखाएँ</string>
+    <string name="settings_connections_done">हो गया</string>
+    <string name="settings_connections_accounts_header">खाते</string>
+    <string name="settings_connections_add_account">खाता जोड़ें</string>
+    <string name="settings_connections_account_options">%1$s के विकल्प</string>
+    <string name="settings_connections_rename">नाम बदलें</string>
+    <string name="settings_connections_rename_label">खाते का नाम</string>
+    <string name="settings_connections_save">सहेजें</string>
+    <string name="settings_connections_remove">हटाएँ</string>
+    <string name="settings_connections_remove_title">%1$s हटाएँ?</string>
+    <string name="settings_connections_sign_out_title">सभी जगह %1$s से साइन आउट करें?</string>
+    <string name="settings_connections_remove_description">%1$s अब %2$s पर इस खाते का उपयोग नहीं करेगा।</string>
+    <string name="settings_connections_needs_sign_in">साइन इन आवश्यक</string>
     <!-- Shared values -->
     <string name="settings_value_on">चालू</string>
     <string name="settings_value_off">बंद</string>
@@ -118,6 +219,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">आपका OpenAI खाता</string>
     <string name="settings_voice_account_place">इस फ़ोन पर</string>
+    <string name="settings_voice_account_place_tablet">इस टैबलेट पर</string>
     <string name="settings_voice_account_key_footer">कॉल के लिए सर्वर के बजाय आपका OpenAI खाता इस्तेमाल होता है।</string>
     <string name="settings_voice_account_use_for_calls">कॉल के लिए उपयोग करें</string>
 

@@ -7,6 +7,8 @@
 
     <!-- Appearance › Themes -->
     <string name="settings_themes_title">Teemat</string>
+    <string name="settings_themes_search_placeholder">Hae teemoja</string>
+    <string name="settings_themes_no_matches">Ei vastaavia teemoja</string>
     <string name="settings_themes_preview_description">Keskustelulokin esikatselu</string>
     <string name="settings_themes_preview_user_message">Auta parantamaan istuntonäkymää. Näytä, mitä löydät, ja selitä muutokset.</string>
     <string name="settings_themes_preview_reply">Löysin asetteluongelman tiedostosta %1$s. Keskusteluloki ja viestikenttä jakavat käytettävissä olevan korkeuden, joten näppäimistö on hyvä rasitustesti.</string>
@@ -62,10 +64,109 @@
     <string name="settings_sessions_title">Istunnot</string>
     <string name="settings_sessions_composer_header">Viestikenttä</string>
     <string name="settings_sessions_return_key_sends">Lähetä Enterillä</string>
+    <string name="settings_sessions_dictation">Sanelu</string>
+    <string name="settings_sessions_send_voice_as_audio">Lähetä puhe äänenä</string>
+    <string name="settings_sessions_audio_footer">Yhteensopivat mallit kuulevat tallenteesi. Jos haluat muokata tekstiä, pysäytä tallennus ennen lähettämistä.</string>
+    <string name="settings_sessions_transcript_header">Keskusteluloki</string>
+    <string name="settings_sessions_verbosity">Yksityiskohtaisuus</string>
+    <string name="settings_sessions_verbosity_low">Matala</string>
+    <string name="settings_sessions_verbosity_medium">Keskitaso</string>
+    <string name="settings_sessions_verbosity_high">Korkea</string>
+    <string name="settings_sessions_verbosity_low_summary">Työkalukutsut tiivistyvät yhdelle riville.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Jokainen työkalukutsu näkyy omalla rivillään.</string>
+    <string name="settings_sessions_verbosity_high_summary">Myös shell-komentojen, muokkausten ja ajatusten tiedot näkyvät.</string>
+    <string name="settings_sessions_show_thinking">Näytä pohdinta</string>
     <string name="settings_sessions_new_sessions_header">Uudet istunnot</string>
     <string name="settings_sessions_server_default">Palvelimen oletus</string>
     <string name="settings_sessions_default_agent">Oletusagentti</string>
+    <string name="settings_sessions_list_header">Istuntoluettelo</string>
+    <string name="settings_sessions_group_by">Ryhmittele</string>
+    <string name="settings_sessions_open_sessions">Avoimet istunnot</string>
+    <string name="settings_sessions_open_sessions_footer">Avoimet istunnot -asetus pitää avaamasi istunnot luettelon yläosassa, kunnes suljet ne.</string>
+    <string name="settings_sessions_servers_header">Näytä istunnot palvelimilta</string>
+    <string name="settings_sessions_servers_footer">Istuntoluettelossa näkyvät myös muiden palvelintesi istunnot. Istunnon avaaminen vaihtaa sen palvelimelle.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Näytä %1$d palvelin</item>
+        <item quantity="other">Näytä kaikki %1$d palvelinta</item>
+    </plurals>
 
+    <!-- Connections -->
+    <string name="settings_connections_title">Yhteydet</string>
+    <string name="settings_connections_connected_header">Yhdistetty</string>
+    <string name="settings_connections_none">Ei vielä yhdistettyjä palveluntarjoajia</string>
+    <string name="settings_connections_add_provider">Lisää palveluntarjoaja</string>
+    <string name="settings_connections_saved_footer">Avaimet ja kirjautumiset tallennetaan kohteeseen %1$s.</string>
+    <string name="settings_connections_load_failed_title">Yhteyksien lataus epäonnistui</string>
+    <string name="settings_connections_search_placeholder">Etsi palveluntarjoajia</string>
+    <string name="settings_connections_popular_header">Suositut</string>
+    <string name="settings_connections_all_header">Kaikki palveluntarjoajat</string>
+    <string name="settings_connections_no_providers">Ei palveluntarjoajia</string>
+    <string name="settings_connections_no_results">Ei tuloksia</string>
+    <plurals name="settings_connections_count">
+        <item quantity="one">%1$d tili</item>
+        <item quantity="other">%1$d tiliä</item>
+    </plurals>
+    <string name="settings_connections_method_sign_in">Kirjautuminen</string>
+    <string name="settings_connections_api_key">API-avain</string>
+    <string name="settings_connections_method_external">Ulkoinen</string>
+    <string name="settings_connections_method_environment">Ympäristö</string>
+    <string name="settings_connections_key_from">Avain lähteestä %1$s</string>
+    <string name="settings_connections_status_connected">Yhdistetty</string>
+    <string name="settings_connections_account_default">Oletus</string>
+    <string name="settings_connections_key_footer">Avain lähetetään kohteeseen %1$s ja tallennetaan sinne, eikä tämä %2$s tallenna sitä.</string>
+    <string name="settings_connections_code_label">Valtuutuskoodi</string>
+    <string name="settings_connections_sign_in_expired">Kirjautuminen palveluun %1$s vanheni. Yritä uudelleen.</string>
+    <string name="settings_connections_connect_failed">Yhdistäminen palveluun %1$s epäonnistui</string>
+    <string name="settings_connections_code_failed">Kirjautumista palveluun %1$s ei voitu viimeistellä</string>
+    <string name="settings_connections_recommended">Suositeltu</string>
+    <string name="settings_connections_connect_title">Yhdistä %1$s</string>
+    <string name="settings_connections_methods_description">Valitse, miten %1$s yhdistetään.</string>
+    <string name="settings_connections_environment_only">%1$s on määritetty ympäristömuuttujilla kohteessa %2$s. Tämä %3$s ei vaadi yhdistämistä.</string>
+    <string name="settings_connections_key_description">Anna %1$s-API-avaimesi, jotta voit käyttää %1$s-malleja Redcodessa.</string>
+    <string name="settings_connections_key_label">%1$s-API-avain</string>
+    <string name="settings_connections_continue">Jatka</string>
+    <string name="settings_connections_skip">Ohita</string>
+    <string name="settings_connections_cancel">Peruuta</string>
+    <string name="settings_connections_copy">Kopioi</string>
+    <string name="settings_connections_form_yes">Kyllä</string>
+    <string name="settings_connections_form_no">Ei</string>
+    <string name="settings_connections_form_other">Muu</string>
+    <string name="settings_connections_form_open_link">Avaa linkki</string>
+    <string name="settings_connections_form_finished">Valmis</string>
+    <string name="settings_connections_form_number">Syötä numero</string>
+    <string name="settings_connections_connecting">Yhdistetään…</string>
+    <string name="settings_connections_browser_description">Selain avautuu, jotta voit kirjautua palveluun %1$s. Palaa tänne, kun olet valmis.</string>
+    <string name="settings_connections_code_description">Selain avautuu, jotta voit kirjautua palveluun %1$s. Liitä saamasi valtuutuskoodi alle.</string>
+    <string name="settings_connections_waiting">Odotetaan valtuutusta</string>
+    <string name="settings_connections_open_browser">Avaa selain</string>
+    <string name="settings_connections_device_code">Vahvistuskoodi</string>
+    <string name="settings_connections_paste_header">Eikö sivu latautunut kirjautumisen jälkeen? Liitä osoite, johon sinut ohjattiin.</string>
+    <string name="settings_connections_paste_label">Uudelleenohjauksen osoite</string>
+    <string name="settings_connections_external_note">Tämä käyttää kirjautumista, joka on jo palvelimella %1$s.</string>
+    <string name="settings_connections_connect">Yhdistä</string>
+    <string name="settings_connections_run_on">Suorita kohteessa %1$s</string>
+    <string name="settings_connections_command_note">%1$s suorittaa tämän komennon kirjautuakseen.</string>
+    <string name="settings_connections_run_command">Suorita komento</string>
+    <string name="settings_connections_command_waiting">Odotetaan komennon valmistumista</string>
+    <string name="settings_connections_claude_description">Käytä Claude-tilaustasi tai muuta Claude Code -kirjautumista. Asenna ensin Claude Code kohteeseen %1$s ja kirjaudu sisään siellä.</string>
+    <string name="settings_connections_connected_title">%1$s yhdistetty</string>
+    <string name="settings_connections_loading_models">Ladataan malleja…</string>
+    <string name="settings_connections_choose_model">Valitse malli</string>
+    <string name="settings_connections_available_models">Saatavilla olevat mallit</string>
+    <string name="settings_connections_models_note">Sen mallit ovat nyt mallinvalitsimessa.</string>
+    <string name="settings_connections_show_all_models">Näytä kaikki %1$d</string>
+    <string name="settings_connections_done">Valmis</string>
+    <string name="settings_connections_accounts_header">Tilit</string>
+    <string name="settings_connections_add_account">Lisää tili</string>
+    <string name="settings_connections_account_options">%1$s: vaihtoehdot</string>
+    <string name="settings_connections_rename">Nimeä uudelleen</string>
+    <string name="settings_connections_rename_label">Tilin nimi</string>
+    <string name="settings_connections_save">Tallenna</string>
+    <string name="settings_connections_remove">Poista</string>
+    <string name="settings_connections_remove_title">Poistetaanko %1$s?</string>
+    <string name="settings_connections_sign_out_title">Kirjaudutaanko ulos palvelusta %1$s kaikkialla?</string>
+    <string name="settings_connections_remove_description">%1$s lakkaa käyttämästä tätä tiliä kohteessa %2$s.</string>
+    <string name="settings_connections_needs_sign_in">Vaatii kirjautumisen</string>
     <!-- Shared values -->
     <string name="settings_value_on">Käytössä</string>
     <string name="settings_value_off">Pois käytöstä</string>
@@ -118,6 +219,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">OpenAI-tilisi</string>
     <string name="settings_voice_account_place">Tässä puhelimessa</string>
+    <string name="settings_voice_account_place_tablet">Tässä tabletissa</string>
     <string name="settings_voice_account_key_footer">Puhelut käyttävät OpenAI-tiliäsi palvelimen sijaan.</string>
     <string name="settings_voice_account_use_for_calls">Käytä puheluissa</string>
 

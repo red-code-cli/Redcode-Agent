@@ -35,6 +35,28 @@ class PagePromptBodyTests {
 
     private fun JsonObject.string(key: String): String? = this[key]?.jsonPrimitive?.content
 
+    @Test fun voiceSendsOnlyTheWavAndTypedContext() {
+        val voice = OpenCodeOutgoingAttachment(data = byteArrayOf(1, 2), mime = "audio/wav", name = "voice.wav", voiceTranscript = "a guess")
+        for (prefix in listOf("", "Listen: ")) {
+            val body = json(promptBody("msg_1", prefix + "a guess", listOf(voice), emptyList(), OpenCodeDelivery.Steer))
+            assertEquals(prefix.trim(), body.string("text"))
+            assertEquals("data:audio/wav;base64,AQI=", body.getValue("files").jsonArray.single().jsonObject.string("uri"))
+            val metadata = body.getValue("metadata").jsonObject
+            assertEquals(prefix + "a guess", metadata.string("displayText"))
+            assertEquals("true", metadata.string("voice"))
+        }
+    }
+
+    @Test fun voiceRequiresBothAnAudioRouteAndServerSupport() {
+        val payload = """{"modelID":"m","providerID":"p","name":"Voice","enabled":true,"status":"active","package":"@opencode/ai/providers/openai/responses","capabilities":{"input":["text","audio"]}}"""
+        val model = WireJson.decodeFromString(ModelInfoPayload.serializer(), payload)
+        assertTrue(model.acceptsAudio("0.0.0-dev-1437"))
+        assertFalse(model.acceptsAudio("2.5.1"))
+        assertFalse(model.acceptsAudio(null))
+        assertFalse(model.copy(providerPackage = "@opencode/ai/providers/openai-compatible").acceptsAudio("0.0.0-dev-1437"))
+        assertTrue(model.copy(providerPackage = "@opencode/ai/providers/google/interactions").acceptsAudio("2.5.1"))
+    }
+
     @Test
     fun aPageRidesInTheTextWithTheUsersWordsAsDisplayText() {
         val body = json(promptBody(

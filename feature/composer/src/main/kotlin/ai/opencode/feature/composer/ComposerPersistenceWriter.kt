@@ -655,6 +655,7 @@ internal class ComposerPersistenceWriter(
             byteCount = record.byteCount,
             videoDuration = record.videoDuration,
             localVideoURI = record.localVideoURI,
+            voiceTranscript = record.voiceTranscript,
         )
     }
 

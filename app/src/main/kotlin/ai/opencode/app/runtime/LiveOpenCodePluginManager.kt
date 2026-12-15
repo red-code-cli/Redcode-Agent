@@ -285,7 +285,7 @@ echo "[redcode] Uninstalled $safeArg"
             _state.update {
                 it.copy(
                     isCheckingUpdates = false,
-                    statusMessage = "No OpenCode plugins installed yet.",
+                    statusMessage = "No Redcode plugins installed yet.",
                 )
             }
             return

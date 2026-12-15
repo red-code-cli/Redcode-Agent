@@ -409,6 +409,7 @@ internal fun SessionFeature.autocompleteEnvironment(): ComposerAutocompleteEnvir
     sendTapped = { Action.SendTapped },
     refreshRequestedOpen = { Action.RefreshRequested(RefreshReason.Open) },
     replyCompleted = { Action.ReplyCompleted(it) },
+    openConnections = { Action.Delegate(SessionFeature.Delegate.OpenConnections) },
 )
 
 /**
@@ -440,7 +441,7 @@ internal fun applyAutocomplete(state: State, outcome: ComposerAutocompleteOutcom
 private fun SessionFeature.draftEdited(state: State): Reduced<State, Action> {
     var next = state
     if (!next.isOnlyReturn(next.draft)) next = next.applyBarEdit()
-    next = next.clearEditedUndoDraft()
+    next = next.clearEditedUndoDraft().withDictationError(null)
     val stop = stopDictation(next)
     val autocomplete = applyAutocomplete(
         stop.state,
@@ -448,6 +449,10 @@ private fun SessionFeature.draftEdited(state: State): Reduced<State, Action> {
     )
     return Reduced(autocomplete.state, Effect.merge(stop.effect, autocomplete.effect))
 }
+
+/** A command typed by hand is only known once the list is here, so it is read when the screen opens. */
+internal fun SessionFeature.loadCommands(state: State): Reduced<State, Action> =
+    applyAutocomplete(state, ComposerAutocompleteReducer.loadCommands(state.autocomplete, state.autocompleteHost, autocompleteEnvironment()))
 
 private fun SessionFeature.reduceAutocomplete(action: ComposerAutocompleteAction, state: State): Reduced<State, Action> =
     applyAutocomplete(state, ComposerAutocompleteReducer.reduce(action, state.autocomplete, state.autocompleteHost, autocompleteEnvironment()))

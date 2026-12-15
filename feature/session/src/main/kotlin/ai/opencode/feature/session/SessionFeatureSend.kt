@@ -34,11 +34,17 @@ import ai.opencode.core.diagnostics.LabMarks
 import ai.opencode.server.model.PageShareRequest
 import ai.opencode.feature.transcript.SessionLinkTarget
 import ai.opencode.feature.composer.SharedComposerDraft
+import ai.opencode.feature.composer.compactCommand
+import ai.opencode.feature.composer.isConnectText
+import ai.opencode.feature.composer.sideQuestionCommand
+import ai.opencode.feature.composer.withAppCommands
 import ai.opencode.feature.composer.SharedDraftTarget
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeFileMention
+import ai.opencode.server.model.OpenCodeGeneration
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeProject
@@ -301,6 +307,7 @@ internal fun SessionFeature.sendComposer(
     state: State,
     isDeferred: Boolean = false,
     keepsDictation: Boolean = false,
+    voice: OpenCodeOutgoingAttachment? = null,
 ): Reduced<State, Action> {
     var next = state.withDictationSendPending(false)
     // The bar is a pending request's answer: Send answers it.
@@ -310,19 +317,75 @@ internal fun SessionFeature.sendComposer(
     // A recorded message finalizing on its own (`sendingDictation`) was sent before the request
     // arrived: it goes as the message it was.
     if (next.hasPendingRequests && !keepsDictation) return Reduced(next)
+    if (isConnectText(next.draft)) {
+        next = forgetSharedSend(next).withSendAfterUploads(null).withDictationError(null)
+        next = next.copy(autocomplete = next.autocomplete.clearForSend()).withDraft("")
+        if (!isDeferred) haptics.play(Haptic.tap)
+        var stopDictating: Effect<Action> = Effect.none()
+        if (!keepsDictation) {
+            val stopped = stopDictation(next)
+            next = stopped.state
+            stopDictating = stopped.effect
+        }
+        return Reduced(next, Effect.merge(stopDictating, Effect.send(Action.Delegate(SessionFeature.Delegate.OpenConnections))))
+    }
     LabMarks.mark("send_tap", sessionID = next.session?.id)
     // Both delivery modes are admitted to the inbox. Steering promotes at the next step; an explicit
     // queue waits until the response completes.
     val typed = next.draft.trim()
-    val rawDraft = next.draft
+    val typedHead = typed.takeWhile { !it.isWhitespace() }
+    val isSideQuestion = typedHead == "/$sideQuestionCommand"
+    val rawDraft = if (isSideQuestion) typed.drop(typedHead.length).trimStart() else next.draft
+    val content = rawDraft.trim()
     // A shared location rides at the top of the text, where the agent reads it and the transcript
     // turns it into a card.
-    val text = next.pendingLocation?.prompt(typed) ?: typed
-    val attachments = next.pendingAttachments
+    val text = next.pendingLocation?.prompt(content) ?: content
+    // Recheck the model and draft after finalization or waiting for uploads.
+    val recording = voice ?: next.pendingAttachments.firstOrNull { it.voiceTranscript != null }
+    val attachments = if (recording == null) next.pendingAttachments else {
+        val other = next.pendingAttachments.filterNot { it.voiceTranscript != null }
+        val suffix = recording.voiceTranscript
+        if (isDeferred && next.sendVoiceAsAudio.value && next.currentModelReads("audio") && suffix != null && typed.endsWith(suffix)) {
+            other + recording
+        } else other
+    }
     val files = next.pendingFiles
     val quotes = next.pendingQuotes
-    if (!next.hasPromptContent) return Reduced(forgetSharedSend(next))
+    val sentChips = next.autocomplete.chips
+    // A typed command resolves like one picked from the list.
+    var resolvedChips = sentChips
+    if (isSideQuestion) {
+        resolvedChips = sentChips.filterNot { it.item.payload is AutocompleteItem.Payload.Command }
+    } else if (typedHead.startsWith("/")) {
+        for (command in next.autocomplete.commands.withAppCommands()) {
+            val item = AutocompleteItem.command(command)
+            if (item.draftToken == typedHead) {
+                resolvedChips = listOf(ComposerAutocompleteChip(item)) + sentChips
+                break
+            }
+        }
+    }
+    val promptText = if (isSideQuestion) sideQuestionInstructions + "\n\n" + text else text
+    val autocompleteResolution = if (resolvedChips.isNotEmpty()) {
+        ComposerAutocompleteDraftResolution.resolve(draft = rawDraft, sentPromptText = promptText, chips = resolvedChips)
+    } else {
+        null
+    }
+    val command = (autocompleteResolution as? ComposerAutocompleteDraftResolution.Command)?.execution
+    if (text.isEmpty() && attachments.isEmpty() && files.isEmpty() && quotes.isEmpty()) {
+        if (isSideQuestion) haptics.play(Haptic.error)
+        return Reduced(forgetSharedSend(next))
+    }
     if (next.session == null && next.draftProject == null) return Reduced(forgetSharedSend(next).openProjectPicker())
+    if (command?.name == compactCommand && next.session == null) {
+        haptics.play(Haptic.error)
+        return Reduced(next)
+    }
+    val sideQuestionSession = next.session?.id
+    if (isSideQuestion && sideQuestionSession == null) {
+        haptics.play(Haptic.error)
+        return Reduced(next)
+    }
     if (files.any { it.isFailed }) {
         next = forgetSharedSend(next).withSendAfterUploads(null)
         haptics.play(Haptic.error)
@@ -331,6 +394,7 @@ internal fun SessionFeature.sendComposer(
     if (files.any { it.isUploading }) {
         // The message goes as soon as the last upload lands.
         if (!isDeferred) haptics.play(Haptic.tap)
+        if (attachments != next.pendingAttachments) next = next.withPendingAttachments(attachments)
         return Reduced(next.withSendAfterUploads(delivery))
     }
     next = next.withSendAfterUploads(null)
@@ -346,15 +410,12 @@ internal fun SessionFeature.sendComposer(
     }
     next = next.withDictationError(null)
     val savedDraft = next.draftState
-    val sentChips = next.autocomplete.chips
-    val autocompleteResolution = if (sentChips.isNotEmpty()) {
-        ComposerAutocompleteDraftResolution.resolve(draft = rawDraft, sentPromptText = text, chips = sentChips)
-    } else {
-        null
-    }
     next = next.copy(autocomplete = next.autocomplete.clearForSend()).withDraftState(DraftState())
-    if (autocompleteResolution is ComposerAutocompleteDraftResolution.Command) {
-        val command = autocompleteResolution.execution
+    if (command?.name == compactCommand) {
+        val compact = Action.SessionMenu(SessionSheetFeature.Action.CompactTapped)
+        return Reduced(forgetSharedSend(next), Effect.merge(stopDictating, Effect.send(compact)))
+    }
+    if (command != null) {
         next = next.copy(sharedMessageID = null)
         val existingSessionID = next.session?.id
         val draftDirectory = next.draftProject?.directory
@@ -394,16 +455,31 @@ internal fun SessionFeature.sendComposer(
             ),
         )
     }
-    val messageID = next.sharedMessageID ?: serverID.messageID()
-    next = next.copy(sharedMessageID = null)
     var mentions: OpenCodeAutocompleteMentions? = null
-    var sentText = text
+    var sentText = promptText
     if (autocompleteResolution is ComposerAutocompleteDraftResolution.Prompt) {
         val augmentation = autocompleteResolution.augmentation
         if (!augmentation.mentions.isEmpty) mentions = augmentation.mentions
         // Session chips go as `@session:<id>`, as desktop sends them.
         augmentation.text?.let { sentText = it }
     }
+    if (isSideQuestion && sideQuestionSession != null) {
+        // A one-shot answer can't call a tool to open uploaded paths. Send them as file inputs.
+        val uploaded = files.mapNotNull { it.reference }.map {
+            OpenCodeFileMention(ComposerAutocompleteDraftResolution.fileURI(it.path), it.name)
+        }
+        val context = mentions ?: OpenCodeAutocompleteMentions()
+        val prompt = OpenCodeGeneration(
+            text = sentText,
+            attachments = attachments,
+            mentions = context.copy(files = uploaded + context.files),
+            quotes = quotes.map { it.quote },
+        )
+        val title = content.ifEmpty { attachments.firstOrNull()?.name ?: files.firstOrNull()?.name ?: typedHead }
+        return askSideQuestion(forgetSharedSend(next), sideQuestionSession, title, prompt, stopDictating)
+    }
+    val messageID = next.sharedMessageID ?: serverID.messageID()
+    next = next.copy(sharedMessageID = null)
     // Their titles are known: the sent bubble's chips show them at once.
     for (chip in sentChips) {
         val session = (chip.item.payload as? AutocompleteItem.Payload.Session)?.session ?: continue

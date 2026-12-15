@@ -33,6 +33,8 @@ import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeModel
+import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeProject
@@ -101,6 +103,51 @@ class SessionFeatureTestsDictation {
                 items = listOf(OpenCodeTranscriptItem.UserText(id = sentID, text = "Send all final words")),
             ).withDraft("")
         }
+    }
+
+    @Test fun voicePromptKeepsTheTranscriptOnlyForDisplay() = sessionTest { h ->
+        val session = testSession()
+        val model = OpenCodeModel("voice", "example", "Voice", inputs = setOf("audio"))
+        val state = h.makeState(session = session, draft = "Listen:").copy(models = listOf(model), currentModel = model.ref)
+        assertFalse(state.sendVoiceAsAudio.value)
+        state.sendVoiceAsAudio.set(true)
+        val feed = Channel<String>(Channel.UNLIMITED)
+        val sent = CompletableDeferred<Pair<String, List<OpenCodeOutgoingAttachment>>>()
+        val store = h.store(state) {
+            this[DictationClient] = DictationClient(
+                begin = { input ->
+                    val format = DictationAudioFormat(16_000, 1)
+                    input.append(DictationBuffer(shortArrayOf(123, -2), format))
+                    input.connect(BufferConverter(format, format), object : DictationInputSink {
+                        override fun yield(samples: ShortArray) = Unit
+                        override fun finish() = Unit
+                    })
+                    input.end()
+                    1
+                },
+                start = { feed },
+                stop = { feed.trySend("a guess"); feed.close() },
+            )
+            sendClient(session, "Listen: a guess")
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                sendPrompt = { _, _, text, attachments, _, _, _ -> sent.complete(text to attachments) },
+            )
+        }
+        store.exhaustive = false
+        store.send(Action.micPressBegan)
+        store.receive(Action.dictationReady)
+        store.send(Action.micPressReleased)
+        store.receive(Action.DeferredSendReady::class)
+        store.finish()
+        assertTrue(sent.isCompleted)
+        val (text, attachments) = sent.await()
+        assertEquals("Listen: a guess", text)
+        val recording = attachments.single()
+        assertEquals("a guess", recording.voiceTranscript)
+        assertEquals("audio/wav", recording.mime)
+        assertEquals("RIFF", String(recording.data, 0, 4))
+        assertEquals(48, recording.data.size)
+        assertTrue(recording.data.takeLast(4).toByteArray().contentEquals(byteArrayOf(123, 0, -2, -1)))
     }
 
     @Test fun heldMicKeepsWordsOffTheDraftAndSendsOnRelease() = sessionTest { h ->
@@ -226,7 +273,7 @@ class SessionFeatureTestsDictation {
             )
             DictationClient(
                 prepare = { live.prepare() },
-                begin = { live.begin() },
+                begin = { live.begin(it) },
                 start = { live.start(it) },
                 stop = {
                     live.stop(it)

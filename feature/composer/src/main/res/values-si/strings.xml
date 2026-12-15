@@ -163,10 +163,13 @@
     <string name="composer_autocomplete_skill">දක්ෂතාවය</string>
     <string name="composer_autocomplete_subagent">උප නියෝජිතයා</string>
     <string name="composer_autocomplete_command">විධානය</string>
+    <string name="composer_autocomplete_btw">අතුරු ප්‍රශ්නයක් අසන්න</string>
+    <string name="composer_autocomplete_connect">සපයන්නෙකු සම්බන්ධ කරන්න</string>
     <string name="composer_autocomplete_no_matches">“%1$s” සඳහා ගැළපීම් නැත</string>
     <string name="composer_autocomplete_skill_description">දක්ෂතාවය, %1$s</string>
     <string name="composer_autocomplete_subagent_description">උප නියෝජිතයා, %1$s</string>
     <string name="composer_autocomplete_file_description">ගොනුව, %1$s, %2$s</string>
+    <string name="composer_autocomplete_folder_description">ෆෝල්ඩරය, %1$s</string>
     <string name="composer_autocomplete_session_description">සැසිය, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">විධානය, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">විධානය, %1$s, %2$s</string>
@@ -187,8 +190,6 @@
     <!-- File attachments -->
     <string name="composer_file_uploading_description">උඩුගත කරමින්, %1$s</string>
     <!-- Diff preview -->
-    <string name="composer_diff_added_description">එකතු කරන ලදී: %1$s</string>
-    <string name="composer_diff_removed_description">ඉවත් කරන ලදී: %1$s</string>
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">ඉල්ලීම අස් කිරීමට නොහැකි විය</string>
     <string name="composer_request_answer_failed">පිළිතුර යැවීමට නොහැකි විය</string>

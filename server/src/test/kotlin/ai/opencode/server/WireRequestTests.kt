@@ -6,12 +6,18 @@ import ai.opencode.core.dependencies.withDependenciesSuspending
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.LOCATION_BOOT_TIMEOUT
 import ai.opencode.server.live.WAIT_POLL_TIMEOUT
+import ai.opencode.server.live.awaitResponse
 import ai.opencode.server.model.FileReadTarget
+import ai.opencode.server.model.OpenCodeAgentMention
+import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeGeneration
+import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeShellOutputPage
+import ai.opencode.server.model.OpenCodeSkillMention
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
 import kotlinx.coroutines.Dispatchers
@@ -33,6 +39,7 @@ import java.time.Instant
 import java.util.Base64
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.Duration.Companion.seconds
+import okhttp3.ResponseBody.Companion.asResponseBody
 import okhttp3.ResponseBody.Companion.toResponseBody
 
 /** Exact request bodies and failure handling for the live HTTP transport, captured below OkHttp. */
@@ -72,6 +79,29 @@ class WireRequestTests {
     }
 
     @Test
+    fun aCommandTheServerRejectsShowsTheServersReason() = runTest {
+        val body = """{"_tag":"CommandExecutionError","command":"goal","message":"A goal objective is limited to 4000 characters (got 4001)."}"""
+        withFixture(WireFixture { Reply.Json(500, body) }) { fixture ->
+            val error = expectClientError {
+                OpenCodeClient.liveValue.sendCommand(fixture.server, "ses_1", "goal", "x".repeat(4001), OpenCodeAutocompleteMentions(), OpenCodeDelivery.Steer)
+            }
+            assertEquals(500, error.statusCode)
+            assertEquals("A goal objective is limited to 4000 characters (got 4001).", error.message)
+        }
+        withFixture(WireFixture { Reply.Json(500, """{"_tag":"UnknownError","message":"boom"}""") }) { fixture ->
+            val error = expectClientError {
+                OpenCodeClient.liveValue.sendCommand(fixture.server, "ses_1", "goal", "ship it", OpenCodeAutocompleteMentions(), OpenCodeDelivery.Steer)
+            }
+            assertEquals("The server returned HTTP 500.", error.message)
+        }
+        val refused = """{"_tag":"InvalidRequestError","message":"Missing required form field: region","kind":"integration_authorization"}"""
+        withFixture(WireFixture { Reply.Json(400, refused) }) { fixture ->
+            val error = expectClientError { OpenCodeClient.liveValue.connectIntegrationKey(fixture.server, "azure", "sk-1", emptyMap()) }
+            assertEquals("Missing required form field: region", error.message)
+        }
+    }
+
+    @Test
     fun movingASessionPostsItsNewFolderOnce() = runTest {
         withFixture(WireFixture { Reply.status(204) }) { fixture ->
             OpenCodeClient.liveValue.moveSession(fixture.server, "ses_1", "/work/repo")
@@ -95,6 +125,33 @@ class WireRequestTests {
                 json("""{"callbackURL":"$url","expiresAt":1795644290720,"publicKey":"phone-public","platform":"android","name":"Pixel 8","settings":{"default":"attention"}}"""),
                 request.json(),
             )
+        }
+    }
+
+    @Test
+    fun mutingASessionsPushesSetsThisPhonesBellToNone() = runTest {
+        withFixture(WireFixture { Reply.Json(200, """{"data":{"level":"none"}}""") }) { fixture ->
+            OpenCodeClient.liveValue.setPushSessionMuted(fixture.server, "device", "ses_1", true)
+            val request = fixture.requests.first()
+            assertEquals("PUT /api/experimental/push/device/device/session/ses_1", request.route)
+            assertEquals(json("""{"level":"none"}"""), request.json())
+        }
+        withFixture(WireFixture { Reply.status(204) }) { fixture ->
+            OpenCodeClient.liveValue.setPushSessionMuted(fixture.server, "device", "ses_1", false)
+            assertEquals("DELETE /api/experimental/push/device/device/session/ses_1", fixture.requests.first().route)
+        }
+    }
+
+    @Test
+    fun mutedPushSessionsAreThisPhonesBellsAtNone() = runTest {
+        val reply = """{"data":{"settings":{"default":"all"},"sessions":{"ses_shared":{"level":"none"}},"devices":[
+            {"id":"other","name":"Tablet","platform":"android","settings":{"default":"all"},"paused":false,"sessions":{"ses_other":{"level":"none"}}},
+            {"id":"device","name":"Pixel 8","platform":"android","settings":{"default":"all"},"paused":false,"sessions":{"ses_1":{"level":"none"},"ses_2":{"level":"all","until":1795644290720}}}
+        ]}}"""
+        withFixture(WireFixture { Reply.Json(200, reply) }) { fixture ->
+            assertEquals(setOf("ses_1"), OpenCodeClient.liveValue.mutedPushSessions(fixture.server, "device"))
+            assertEquals("GET /api/experimental/push", fixture.requests.first().route)
+            assertEquals(null, OpenCodeClient.liveValue.mutedPushSessions(fixture.server, "unregistered"))
         }
     }
 
@@ -215,6 +272,70 @@ class WireRequestTests {
             assertEquals(listOf("GET /api/experimental/job", "POST /api/experimental/job/cm_1/cancel"), requests.map { it.route })
             assertEquals(listOf("sessionID" to "ses_1", "descendants" to "true", "status" to "running"), requests[0].queryItems)
             assertTrue(requests[1].queryItems.isEmpty())
+        }
+    }
+
+    @Test
+    fun goalReadPostsTheSessionToTheGoalRPC() = runTest {
+        var reply = """{"output":{"id":"g","objective":"Ship it","status":"complete","reason":"Done","rounds":0,"maxRounds":50,"boot":"b","updatedAt":7}}"""
+        val fixture = WireFixture { Reply.Json(200, reply) }
+        withFixture(fixture) {
+            assertEquals(
+                OpenCodeGoal(objective = "Ship it", status = OpenCodeGoal.Status.Complete, reason = "Done"),
+                OpenCodeClient.liveValue.goal(fixture.server, "/work/repo", "ses_1"),
+            )
+            reply = """{"output":null}"""
+            assertNull(OpenCodeClient.liveValue.goal(fixture.server, "/work/repo", "ses_1"))
+
+            val request = fixture.requests.first()
+            assertEquals("POST /api/rpc/opencode.goal/get", request.route)
+            assertEquals(listOf("location[directory]" to "/work/repo"), request.queryItems)
+            assertEquals(json("""{"input":{"sessionID":"ses_1"}}"""), request.json())
+        }
+    }
+
+    @Test
+    fun mentionsSearchFilesAndFoldersTogether() = runTest {
+        val fixture = WireFixture { Reply.Json(200, """{"data":[{"path":"src/ui\\","type":"directory"},"src/ui/main.kt"]}""") }
+        withFixture(fixture) {
+            val paths = OpenCodeClient.liveValue.findMentionPaths(fixture.server, "C:/repo", "src", 10)
+            assertEquals(listOf("C:/repo/src/ui/", "C:/repo/src/ui/main.kt"), paths.map { it.absolutePath })
+            val request = fixture.requests.single()
+            assertEquals("GET /api/fs/find", request.route)
+            assertEquals(listOf("location[directory]" to "C:/repo", "query" to "src", "limit" to "10"), request.queryItems)
+
+            OpenCodeClient.liveValue.findFiles(fixture.server, "/repo", "main.kt", 10)
+            assertTrue(("type" to "file") in fixture.requests.last().queryItems)
+        }
+    }
+
+    @Test
+    fun generatePostsThePromptToTheSession() = runTest {
+        val fixture = WireFixture { Reply.Json(200, """{"data":{"text":"Because the mock was stale.","tokens":{"input":9,"output":5},"cost":0.001}}""") }
+        withFixture(fixture) {
+            assertEquals("Because the mock was stale.", OpenCodeClient.liveValue.generate(fixture.server, "ses_1", OpenCodeGeneration("Why did it fail?")))
+
+            val request = fixture.requests.single()
+            assertEquals("POST /api/session/ses_1/generate", request.route)
+            assertEquals(json("""{"prompt":"Why did it fail?"}"""), request.json())
+        }
+    }
+
+    @Test
+    fun generateSendsFilesAndSkillsAndKeepsAgentNamesInText() = runTest {
+        val fixture = WireFixture { Reply.Json(200, """{"data":{"text":"A typo."}}""") }
+        withFixture(fixture) {
+            val image = OpenCodeOutgoingAttachment(data = byteArrayOf(1), mime = "image/png", name = "shot.png")
+            val mentions = OpenCodeAutocompleteMentions(
+                agents = listOf(OpenCodeAgentMention("explore")),
+                skills = listOf(OpenCodeSkillMention("review")),
+            )
+            val prompt = OpenCodeGeneration("@review What did @explore miss?", listOf(image), mentions = mentions)
+            assertEquals("A typo.", OpenCodeClient.liveValue.generate(fixture.server, "ses_1", prompt))
+
+            val request = fixture.requests.single()
+            assertEquals("POST /api/session/ses_1/generate", request.route)
+            assertEquals(json("""{"prompt":"@review What did @explore miss?","files":[{"uri":"data:image/png;base64,AQ==","name":"shot.png"}],"skills":[{"id":"review"}]}"""), request.json())
         }
     }
 
@@ -445,6 +566,26 @@ class WireRequestTests {
         }
     }
 
+    @Test fun modelCatalogUsesServerProviderNames() = runTest {
+        val model = """{"modelID":"gemini-4-neon","providerID":"opencode","name":"Gemini 4 Neon","enabled":true,"status":"active"}"""
+        for ((name, expected) in listOf("Anomaly / OpenCode" to "Anomaly / OpenCode", "OpenCode Zen" to "OpenCode", "opencode" to "OpenCode")) {
+            val fixture = WireFixture { request ->
+                when (request.route) {
+                    "GET /api/model" -> Reply.Json(200, """{"data":[$model]}""")
+                    "GET /api/model/default" -> Reply.Json(200, """{"data":$model}""")
+                    "GET /api/provider" -> Reply.Json(200, """{"data":[{"id":"google","name":"Google"},{"id":"opencode","name":"$name"}]}""")
+                    else -> Reply.Json(404, "{}")
+                }
+            }
+            withFixture(fixture) {
+                val catalog = OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/app")
+                assertEquals(listOf(expected), catalog.models.map { it.providerTitle })
+                assertEquals(expected, catalog.defaultModel?.providerTitle)
+                assertEquals("opencode/gemini-4-neon", catalog.models.single().id)
+            }
+        }
+    }
+
     @Test
     fun modelCatalogUsesLocationBootTimeout() = runTest {
         val fixture = WireFixture { request ->
@@ -464,7 +605,7 @@ class WireRequestTests {
             val catalog = OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/cold-boot")
             assertEquals(listOf("gpt-5.4"), catalog.models.map { it.modelID })
             assertEquals("gpt-5.4", catalog.defaultModel?.modelID)
-            assertEquals(listOf("GET /api/model", "GET /api/model/default"), fixture.requests.map { it.route }.sorted())
+            assertEquals(listOf("GET /api/model", "GET /api/model/default", "GET /api/provider"), fixture.requests.map { it.route }.sorted())
             assertTrue(fixture.requests.all { it.queryValue("location[directory]") == "/work/cold-boot" })
             assertTrue(fixture.requests.all { it.timeoutInterval == LOCATION_BOOT_TIMEOUT.inWholeMilliseconds / 1000.0 })
         }
@@ -496,11 +637,11 @@ class WireRequestTests {
         withFixture(fixture) {
             val held = launch(Dispatchers.Default) { OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/held") }
             for (attempt in 0 until 500) {
-                if (fixture.requests.size >= 2) break
+                if (fixture.requests.size >= 3) break
                 delay(10)
             }
             held.cancel()
-            assertEquals(setOf("GET /api/model", "GET /api/model/default"), fixture.requests.map { it.route }.toSet())
+            assertEquals(setOf("GET /api/model", "GET /api/model/default", "GET /api/provider"), fixture.requests.map { it.route }.toSet())
         }
 
         val failing = WireFixture { request ->
@@ -513,6 +654,7 @@ class WireRequestTests {
         withFixture(failing) {
             val catalog = OpenCodeClient.liveValue.modelCatalog(failing.server, "/work/no-default")
             assertEquals(listOf("gpt-5.4"), catalog.models.map { it.modelID })
+            assertEquals("OpenAI", catalog.models.single().providerTitle)
             assertNull(catalog.defaultModel)
         }
     }
@@ -554,5 +696,23 @@ class WireRequestTests {
         for (address in allowed) assertTrue("should allow $address", !refused(address))
         for (address in blocked) assertTrue("should block $address", refused(address))
         assertTrue("HTTPS is never refused", !refused("https://8.8.8.8:9"))
+    }
+
+    @Test
+    fun aResponseTooLargeToHoldIsAnError() = runBlocking {
+        fun call(body: okhttp3.ResponseBody): okhttp3.Call {
+            val client = okhttp3.OkHttpClient.Builder()
+                .addInterceptor { chain ->
+                    okhttp3.Response.Builder().request(chain.request()).protocol(okhttp3.Protocol.HTTP_1_1)
+                        .code(200).message("").body(body).build()
+                }
+                .build()
+            return client.newCall(okhttp3.Request.Builder().url("http://127.0.0.1:9/api/session/ses_1/message").build())
+        }
+        val tooLarge = "The server’s response is too large for this device."
+        assertEquals(tooLarge, expectClientError { call(ByteArray(17).toResponseBody()).awaitResponse(maxBytes = 16) }.message)
+        val streamed = okio.Buffer().write(ByteArray(17)).asResponseBody(contentLength = -1)
+        assertEquals(tooLarge, expectClientError { call(streamed).awaitResponse(maxBytes = 16) }.message)
+        assertEquals(16, call(ByteArray(16).toResponseBody()).awaitResponse(maxBytes = 16).body.size)
     }
 }

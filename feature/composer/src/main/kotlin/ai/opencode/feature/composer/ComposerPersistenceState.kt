@@ -50,6 +50,7 @@ data class PersistedComposerState(
         val pasted: PastedTextSummary? = null,
         val videoDuration: Double? = null,
         val localVideoURI: String? = null,
+        val voiceTranscript: String? = null,
     ) {
         constructor(attachment: OpenCodeOutgoingAttachment) : this(
             id = attachmentUUID(attachment.id),
@@ -61,6 +62,7 @@ data class PersistedComposerState(
             pasted = attachment.pasted,
             videoDuration = attachment.videoDuration,
             localVideoURI = attachment.localVideoURI,
+            voiceTranscript = attachment.voiceTranscript,
         )
     }
 

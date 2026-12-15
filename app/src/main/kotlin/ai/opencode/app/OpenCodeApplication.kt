@@ -15,7 +15,15 @@ import ai.opencode.feature.transcript.markdown.withMarkdownStream
 import ai.opencode.server.EventBatcherHooks
 import ai.opencode.server.retry.AppPhase
 import ai.opencode.server.retry.AppPhases
+import android.app.Activity
 import android.app.Application
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.Bundle
+import android.os.Process
+import androidx.core.content.ContextCompat
 import androidx.core.os.UserManagerCompat
 import androidx.work.Configuration
 import androidx.compose.foundation.ComposeFoundationFlags
@@ -49,9 +57,47 @@ class OpenCodeApplication : Application(), Configuration.Provider {
             }
             .build()
 
-    @OptIn(ExperimentalFoundationApi::class)
+    private var started = false
+
     override fun onCreate() {
         super.onCreate()
+        // A WebView renderer can run this class in its isolated process, which has no storage.
+        if (Process.isIsolated()) return
+        if (UserManagerCompat.isUserUnlocked(this)) {
+            startUp()
+            return
+        }
+        // Started before the first unlock: the app's storage opens at unlock.
+        ContextCompat.registerReceiver(
+            this,
+            object : BroadcastReceiver() {
+                override fun onReceive(context: Context, intent: Intent) {
+                    startUp()
+                }
+            },
+            IntentFilter(Intent.ACTION_USER_UNLOCKED),
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+        registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
+            override fun onActivityPreCreated(activity: Activity, savedInstanceState: Bundle?) {
+                startUp()
+            }
+
+            override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
+            override fun onActivityStarted(activity: Activity) {}
+            override fun onActivityResumed(activity: Activity) {}
+            override fun onActivityPaused(activity: Activity) {}
+            override fun onActivityStopped(activity: Activity) {}
+            override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
+            override fun onActivityDestroyed(activity: Activity) {}
+        })
+        if (UserManagerCompat.isUserUnlocked(this)) startUp()
+    }
+
+    @OptIn(ExperimentalFoundationApi::class)
+    private fun startUp() {
+        if (started) return
+        started = true
         // Compose Foundation 1.12.1 crashes on mouse presses after the last of multiple selectable texts.
         ComposeFoundationFlags.isMouseSelectionBetweenTextEnabled = false
         DependencyValues.installRoot { this[AppContext] = applicationContext }
@@ -81,7 +127,7 @@ class OpenCodeApplication : Application(), Configuration.Provider {
         // Verify completed app updates and prune stale installer caches without touching runtime data.
         val updateClient = dependency(UpdateClient)
         launchScope.launch(Dispatchers.IO) { updateClient.verifyPostUpdateCleanup() }
-        // Silently resume the local Ubuntu OpenCode server when setup has already completed.
+        // Silently resume the local Ubuntu Redcode server when setup has already completed.
         val localRuntime = dependency(LocalRuntimeClient)
         if (localRuntime.isManagedRuntimeEnabled && localRuntime.isSetupComplete()) {
             LocalServerService.startSafely(this)

@@ -9,6 +9,8 @@ import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.cancellable
 import ai.opencode.server.model.OpenCodeDelivery
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.channels.consumeEach
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
@@ -209,9 +211,14 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
 
         /** Stop on the dictation notification: finish into the draft, never send. */
         data object StopRequested : Action
+
+        /** Tapped × on the composer's error. */
+        data object ErrorDismissed : Action
         data object Ready : Action
         data class Updated(val transcript: String, val recording: Int = 0) : Action
-        data class Stopped(val errorMessage: String?, val recording: Int = 0) : Action
+        data class Stopped(val errorMessage: String?, val recording: Int = 0, val audio: ByteArray? = null) : Action {
+            override fun toString() = "Stopped(recording=$recording, errorMessage=$errorMessage, audioBytes=${audio?.size})"
+        }
     }
 
     data class CancelID(val recording: Int)
@@ -269,6 +276,8 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
                 return finish(state, send = delivery, dictation = dictation)
             }
 
+            Action.ErrorDismissed -> return Reduced(state.copy(error = null))
+
             Action.Ready -> {
                 if (state.phase != Phase.Preparing) return Reduced(state)
                 return Reduced(state.copy(phase = Phase.Recording))
@@ -294,12 +303,13 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
      * Starts a recording after [draft]'s typed text. The mic starts now, from the
      * touch (`DictationClient.begin`); the effect only adopts the press's recording.
      */
-    fun start(state: State, draft: String, dictation: DictationClient): Reduced<State, Action> {
+    fun start(state: State, draft: String, dictation: DictationClient, capturesAudio: Boolean = false): Reduced<State, Action> {
         // The engine streams whole-session transcripts; they land after whatever
         // was already typed. The base lives in state: a session switch moves the
         // recording to a composer with other text.
         val recording = state.recording
-        val press = dictation.begin()
+        val input = DictationInput(capturesAudio)
+        val press = dictation.begin(input)
         val next = state.copy(error = null, phase = Phase.Preparing, base = State.base(after = draft), press = press)
         val effect = Effect.run<Action>(
             onError = { error, send ->
@@ -321,7 +331,8 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
             send(Action.Ready)
             // Leaving the effect (cancelled) cancels the channel: capture stops.
             transcripts.consumeEach { send(Action.Updated(it, recording = recording)) }
-            send(Action.Stopped(errorMessage = null, recording = recording))
+            val audio = if (capturesAudio) withContext(Dispatchers.Default) { input.takeAudio() } else null
+            send(Action.Stopped(errorMessage = null, recording = recording, audio = audio))
         }.cancellable(CancelID(recording), cancelInFlight = true)
         return Reduced(next, effect)
     }
