@@ -126,9 +126,12 @@
     <string name="settings_skills_delete_title" translatable="false">Delete %1$s?</string>
     <string name="settings_skills_delete_message" translatable="false">Removes this skill folder from Redcode skills directory.</string>
 
-    <!-- Unified Updates -->
+    <!-- Unified Updates & Redcode Health -->
     <string name="settings_updates_title" translatable="false">Check for Updates</string>
     <string name="settings_updates_checking" translatable="false">Checking App &amp; CLI…</string>
+    <string name="settings_updates_badge_available" translatable="false">Update</string>
+    <string name="settings_health_card_title" translatable="false">Redcode Health</string>
+    <string name="settings_health_card_subtitle" translatable="false">On-device runtime</string>
 
     <!-- On-Demand Tools -->
     <string name="settings_tools_title" translatable="false">Tools</string>

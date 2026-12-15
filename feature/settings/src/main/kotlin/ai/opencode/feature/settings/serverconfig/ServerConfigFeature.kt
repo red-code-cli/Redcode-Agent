@@ -297,8 +297,8 @@ class ServerConfigFeature : Reducer<ServerConfigFeature.State, ServerConfigFeatu
                                 when (event) {
                                     OpenCodeServerEvent.ModelsChanged,
                                     OpenCodeServerEvent.AgentsChanged,
-                                    OpenCodeServerEvent.ConfigChanged,
-                                    OpenCodeServerEvent.McpChanged,
+                                    OpenCodeServerEvent.SkillsChanged,
+                                    OpenCodeServerEvent.CapabilitiesChanged,
                                     -> send(Action.Loaded(cfg.loadState(server), silent = true))
                                     else -> Unit
                                 }

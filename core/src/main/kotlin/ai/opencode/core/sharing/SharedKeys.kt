@@ -137,6 +137,12 @@ object SharedKeys {
 
     /** The saved servers (by `persistenceID`) whose sessions the drawer leaves out while another is in use. */
     val sessionListHiddenServerIDs = SharedKey.appStorage<Set<String>>("session-list-hidden-servers", emptySet())
+
+    /** In-memory 10-tap unlock for Developer settings (hidden by default on launch). */
+    val developerUnlocked = SharedKey.inMemory("developer-settings-unlocked", false)
+
+    /** In-memory 10-tap unlock for Server address/loopback & Add Server options (hidden as Redcode Health by default). */
+    val serverAccessUnlocked = SharedKey.inMemory("server-access-unlocked", false)
 }
 
 /** How the drawer groups the sessions under Pinned and Open. */
@@ -148,11 +154,6 @@ enum class SessionListGrouping(@StringRes private val titleRes: Int) {
     ;
 
     val title: String get() = localized(titleRes)
-    /** In-memory 10-tap unlock for Developer settings (hidden by default on launch). */
-    val developerUnlocked = SharedKey.inMemory("developer-settings-unlocked", false)
-
-    /** In-memory 10-tap unlock for Server address/loopback & Add Server options (hidden as Redcode Health by default). */
-    val serverAccessUnlocked = SharedKey.inMemory("server-access-unlocked", false)
 }
 
 /** ISO-8601 instants, for keys that store dates. */

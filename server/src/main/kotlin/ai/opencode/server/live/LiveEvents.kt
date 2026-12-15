@@ -569,7 +569,7 @@ private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent?
         "agent.updated" -> OpenCodeServerEvent.AgentsChanged
         "command.updated" -> OpenCodeServerEvent.CommandsChanged
         "skill.updated" -> OpenCodeServerEvent.SkillsChanged
-        "mcp.status.changed", "integration.updated" -> OpenCodeServerEvent.CapabilitiesChanged
+        "mcp.status.changed", "integration.updated", "config.updated", "credential.updated", "credential.switched", "mcp.resources.changed" -> OpenCodeServerEvent.CapabilitiesChanged
         "session.inbox.cancelled" -> {
             val id = data?.sessionID ?: return null
             val inputID = data.inboxID ?: return null
