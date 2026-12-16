@@ -133,12 +133,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
 
             /** Opened by the composer's `/connect`: Settings arrives showing Connections. */
             fun connections(server: OpenCodeServer) =
-                State(
-                    server = server,
-                    path = listOf(SettingsPage.Connections),
-                    serverConfig = ServerConfigFeature.State(server),
-                    connections = ConnectionsFeature.State(server, picksModel = true),
-                )
+                State(server = server, path = listOf(SettingsPage.Connections), connections = ConnectionsFeature.State(server, picksModel = true))
 
             /** What's New opened from the drawer's row, pushed the same way as Settings. */
             fun whatsNew(server: OpenCodeServer?) = State(server = server, root = Root.whatsNew)
@@ -165,6 +160,8 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
 
         /** Push a page. */
         data class PagePushed(val page: SettingsPage) : Action
+        /** Opens the Custom Provider modal from Settings › Connections cleanly. */
+        data object CustomProviderTapped : Action
         /** Back from the top page; at the root it closes Settings (`SettingsNavigator.escape`). */
         data object BackTapped : Action
         /**
@@ -315,6 +312,15 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         }
         is Action.NotificationsChanged -> Reduced(state.copy(notifications = action.status))
         is Action.PagePushed -> push(state, action.page)
+        Action.CustomProviderTapped -> {
+            val server = state.server ?: return Reduced(state)
+            val initialized = if (state.serverConfig?.server?.persistenceID != server.persistenceID) {
+                state.copy(serverConfig = ServerConfigFeature.State(server))
+            } else {
+                state
+            }
+            Reduced(initialized, Effect.send(Action.ServerConfig(ServerConfigFeature.Action.CustomProviderOpenTapped)))
+        }
         Action.BackTapped ->
             if (state.path.isEmpty()) close(state) else setPath(state, state.path.dropLast(1))
         Action.ShowSettingsRoot -> Reduced(
@@ -376,14 +382,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 if (server != null && next.serverConfig?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(serverConfig = ServerConfigFeature.State(server))
                 }
-            SettingsPage.Connections, SettingsPage.AddProvider -> {
-                if (server != null && next.connections?.server?.persistenceID != server.persistenceID && page == SettingsPage.Connections) {
+            SettingsPage.Connections ->
+                if (server != null && next.connections?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(connections = ConnectionsFeature.State(server))
                 }
-                if (server != null && next.serverConfig?.server?.persistenceID != server.persistenceID) {
-                    next = next.copy(serverConfig = ServerConfigFeature.State(server))
-                }
-            }
             SettingsPage.Models ->
                 if (server != null && next.modelVisibility?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(modelVisibility = ModelVisibilityFeature.State(server))

@@ -139,7 +139,7 @@ fun ConnectionsSettingsView(store: SettingsStore) {
                         SettingsDivider(inset = true)
                         SettingsButtonRow(
                             stringResource(R.string.settings_custom_provider_title),
-                            onClick = { configSend(ServerConfigFeature.Action.CustomProviderOpenTapped) },
+                            onClick = { store.send(SettingsFeature.Action.CustomProviderTapped) },
                             symbol = SFSymbol.SliderHorizontal3,
                         )
                     }
@@ -221,7 +221,7 @@ fun AddProviderSettingsView(store: SettingsStore) {
             settingsSection(key = "custom-provider") {
                 SettingsButtonRow(
                     stringResource(R.string.settings_custom_provider_title),
-                    onClick = { configSend(ServerConfigFeature.Action.CustomProviderOpenTapped) },
+                    onClick = { store.send(SettingsFeature.Action.CustomProviderTapped) },
                     symbol = SFSymbol.SliderHorizontal3,
                 )
             }
