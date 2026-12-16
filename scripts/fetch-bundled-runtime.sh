@@ -28,7 +28,15 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 
 BASE_ARCHIVE="${TMP_DIR}/ubuntu-rootfs-base.tar.gz"
 echo "Fetching base Ubuntu rootfs bundle ($DEFAULT_TAG)..."
-curl -fL --retry 3 --retry-delay 5 -o "$BASE_ARCHIVE" "$RELEASE_URL"
+FALLBACK_RELEASE_URL="https://github.com/redcodecli/Redcode-Agent/releases/download/${DEFAULT_TAG}/ubuntu-rootfs.tar.gz"
+if ! curl -fL --retry 3 --retry-delay 5 -o "$BASE_ARCHIVE" "$RELEASE_URL"; then
+  if [[ "$RELEASE_URL" != "$FALLBACK_RELEASE_URL" ]]; then
+    echo "Fallback: fetching base Ubuntu rootfs bundle from redcodecli/Redcode-Agent..."
+    curl -fL --retry 3 --retry-delay 5 -o "$BASE_ARCHIVE" "$FALLBACK_RELEASE_URL"
+  else
+    exit 1
+  fi
+fi
 ACTUAL_SHA="$(sha256sum "$BASE_ARCHIVE" | awk '{print $1}')"
 if [[ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]]; then
   echo "ERROR: Downloaded base runtime SHA-256 mismatch: $ACTUAL_SHA != $EXPECTED_SHA" >&2
