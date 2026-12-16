@@ -25,7 +25,6 @@ import android.provider.MediaStore
 import android.provider.Settings
 import android.view.KeyEvent
 import androidx.core.net.toUri
-import androidx.media3.common.util.UnstableApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -47,7 +46,6 @@ data class KnownAppSpec(
  * flows for Food (Zomato, Swiggy), Grocery (Blinkit, Zepto), Shopping (Amazon, Flipkart),
  * and Cab (Uber, Ola, Rapido).
  */
-@OptIn(UnstableApi::class)
 class PhoneControlAppsAndMediaEngine(
     private val contextProvider: () -> Context = { dependency(AppContext) },
 ) {
