@@ -44,7 +44,7 @@ class LiveProtocolTests {
         assertEquals(s("Be concise."), session["instructions"])
         assertEquals(s("audio/pcm"), session["audio"]?.get("format")?.get("type"))
         assertEquals(RealtimeJSONs.number(24_000), session["audio"]?.get("format")?.get("rate"))
-        assertEquals(s("marin"), session["audio"]?.get("output")?.get("voice"))
+        assertEquals(s("zephyr"), session["audio"]?.get("output")?.get("voice"))
         assertEquals(s("client"), session["delegation"]?.get("type"))
 
         val input = session["input"] as? JsonArray
@@ -247,7 +247,7 @@ class LiveRTCTests {
         val session = json["session"]!!
         assertEquals(RealtimeJSONs.string("gpt-live-1.1"), session["model"])
         assertNull(session["audio"]?.get("format"))
-        assertEquals(RealtimeJSONs.string("marin"), session["audio"]?.get("output")?.get("voice"))
+        assertEquals(RealtimeJSONs.string("zephyr"), session["audio"]?.get("output")?.get("voice"))
         assertEquals(RealtimeJSONs.string("client"), session["delegation"]?.get("type"))
         assertNotNull(session["input"])
         assertNull("The HTTP request starts the session; no session.start", json["type"])
@@ -600,7 +600,7 @@ class VoiceEnginePersistenceTests {
         shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.geminiLiveThinking)
         voiceEngine = shared.get(VoiceSharedKeys.voiceEngine)
         assertEquals(VoiceEngine.geminiLiveThinking, voiceEngine)
-        assertEquals("Gemini 3.8 Thinking", voiceEngine.title)
+        assertEquals("Gemini 3.8 Live Thinking", voiceEngine.title)
         assertEquals("gemini-3.8-live-extended-thinking", voiceEngine.modelID)
 
         store.send(VoiceFeature.Action.Start)

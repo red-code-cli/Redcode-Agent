@@ -113,7 +113,7 @@ class RealtimeProtocolTests {
         val json = decode(RealtimeCommand.SessionUpdate(config).encoded())
         val session = json["session"] ?: return fail("session missing")
         assertEquals(s("realtime"), session["type"])
-        assertEquals(s("gpt-realtime-2.1"), session["model"])
+        assertEquals(s("gemini-3.8-live"), session["model"])
         assertEquals(n(24_000), session["audio"]?.get("input")?.get("format")?.get("rate"))
         assertEquals(RealtimeJSONs.bool(true), session["audio"]?.get("input")?.get("turn_detection")?.get("create_response"))
         assertEquals(s("gpt-live-transcribe"), session["audio"]?.get("input")?.get("transcription")?.get("model"))

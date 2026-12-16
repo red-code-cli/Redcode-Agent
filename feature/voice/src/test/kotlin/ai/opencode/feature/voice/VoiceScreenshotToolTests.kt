@@ -346,7 +346,7 @@ class VoiceScreenshotToolTests {
         assertEquals(1, message.attachments.size)
         assertTrue(message.attachments.single().data.contentEquals(jpeg))
         assertEquals("Session", appStateJSON(message.text).string("screen"))
-        assertEquals("gpt-live", appStateJSON(message.text).obj("call")?.string("engine"))
+        assertEquals("gemini-live", appStateJSON(message.text).obj("call")?.string("engine"))
         store.skipInFlightEffects()
         effects.skipInFlightEffects()
     }
