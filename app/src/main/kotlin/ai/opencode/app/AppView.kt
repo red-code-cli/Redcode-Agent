@@ -7,7 +7,6 @@ import ai.opencode.app.runtime.LocalRuntimePermissionActions
 import ai.opencode.app.runtime.RuntimeSetupView
 import ai.opencode.app.update.UpdateClient
 import ai.opencode.app.update.UpdateDialogHost
-import ai.opencode.core.R as CoreR
 import ai.opencode.core.ui.OpenCodeErrorText
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSheetHandle
