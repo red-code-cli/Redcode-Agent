@@ -97,11 +97,11 @@ class GeminiLiveAndPhoneControlTests {
             assertTrue(shared(SharedKeys.raiseToTalk).value)
             assertTrue(shared(PhoneControlSharedKeys.phoneControlEnabled).value)
             assertTrue(shared(PhoneControlSharedKeys.accessibilityControlEnabled).value)
-            assertTrue(shared(PhoneControlSharedKeys.callsAndSmsEnabled).value)
+            assertTrue(shared(PhoneControlSharedKeys.callsMessagesEnabled).value)
             assertTrue(shared(PhoneControlSharedKeys.notificationsEnabled).value)
             assertTrue(shared(PhoneControlSharedKeys.systemSettingsEnabled).value)
-            assertTrue(shared(PhoneControlSharedKeys.appsAndMediaEnabled).value)
-            assertTrue(shared(PhoneControlSharedKeys.liveVisionEnabled).value)
+            assertTrue(shared(PhoneControlSharedKeys.appAutomationEnabled).value)
+            assertTrue(shared(PhoneControlSharedKeys.liveScreenVisionEnabled).value)
             assertTrue(shared(PhoneControlSharedKeys.confirmSensitiveActions).value)
         }
     }
@@ -125,7 +125,7 @@ class GeminiLiveAndPhoneControlTests {
             assertTrue(allNames.contains("phone_agent_loop"))
             assertTrue(allNames.contains("phone_permissions"))
 
-            shared(PhoneControlSharedKeys.appsAndMediaEnabled).set(false)
+            shared(PhoneControlSharedKeys.appAutomationEnabled).set(false)
             val withoutApps = PhoneControlToolRegistry.activeTools().map { it.name }
             assertFalse(withoutApps.contains("phone_play_media"))
             assertFalse(withoutApps.contains("phone_app_order_or_launch"))
@@ -134,7 +134,7 @@ class GeminiLiveAndPhoneControlTests {
             assertTrue(PhoneControlToolRegistry.activeTools().isEmpty())
 
             shared(PhoneControlSharedKeys.phoneControlEnabled).set(true)
-            shared(PhoneControlSharedKeys.appsAndMediaEnabled).set(true)
+            shared(PhoneControlSharedKeys.appAutomationEnabled).set(true)
         }
     }
 
@@ -143,16 +143,16 @@ class GeminiLiveAndPhoneControlTests {
         val loop = PhoneControlAgentLoop()
         val start = loop.beginPlan(goal = "Order coffee on Blinkit", steps = listOf("Open Blinkit", "Search coffee", "Add to cart"), currentStepIndex = 1)
         assertEquals(JsonPrimitive("plan_started"), start["status"])
-        assertTrue(PhoneAgentLoopStateStore.state.value.isActive)
-        assertEquals(3, PhoneAgentLoopStateStore.state.value.totalSteps)
+        assertTrue(PhoneAgentLoopStateStore.snapshot.value.isActive)
+        assertEquals(3, PhoneAgentLoopStateStore.snapshot.value.totalSteps)
 
         val ask = loop.askUserForMissingInfo("Which address should I deliver to?")
         assertEquals(JsonPrimitive("awaiting_user_info"), ask["status"])
-        assertEquals("awaiting_user", PhoneAgentLoopStateStore.state.value.status)
+        assertEquals("awaiting_user", PhoneAgentLoopStateStore.snapshot.value.status)
 
         val done = loop.completeGoal("Added coffee to Blinkit cart and paused before payment.", success = true)
         assertEquals(JsonPrimitive("completed"), done["status"])
-        assertFalse(PhoneAgentLoopStateStore.state.value.isActive)
+        assertFalse(PhoneAgentLoopStateStore.snapshot.value.isActive)
         PhoneAgentLoopStateStore.reset()
 
         assertEquals("482910", RedcodeNotificationListenerService.extractOtp("Your Zomato verification code is 482910. Valid for 5 mins."))

@@ -10,7 +10,9 @@ import ai.opencode.server.OpenCodeServer
 sealed interface VoiceRoute {
     data class Server(val server: ServerRoute, override val engine: VoiceEngine? = VoiceEngine.geminiLive) : VoiceRoute
     data class PhoneKey(override val engine: VoiceEngine) : VoiceRoute
-    data class Unavailable(val reason: Reason) : VoiceRoute
+    data class Unavailable(val reason: Reason) : VoiceRoute {
+        override val engine: VoiceEngine? get() = null
+    }
 
     /** Named `ServerRoute`: Kotlin can't nest it beside the `Server` case. */
     sealed interface ServerRoute {
