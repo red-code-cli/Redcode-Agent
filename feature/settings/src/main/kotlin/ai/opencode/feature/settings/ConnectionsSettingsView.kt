@@ -11,6 +11,9 @@ import ai.opencode.core.ui.OpenCodeSearchField
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.ProviderIcon
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.feature.settings.serverconfig.CustomProviderPopup
+import ai.opencode.feature.settings.serverconfig.ServerConfigFeature
+import ai.opencode.feature.settings.serverconfig.rememberServerConfigSend
 import ai.opencode.feature.settings.serverdetails.methodTitle
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeAccount
@@ -67,7 +70,15 @@ private fun rememberConnectionsStore(store: SettingsStore): ConnectionsStore = r
     )
 }
 
-/** Settings › Connections: the providers this server has connected, and Add Provider. */
+@Composable
+private fun rememberConfigStore(store: SettingsStore) = remember(store) {
+    store.scope(
+        state = { it.serverConfig },
+        action = { action: ServerConfigFeature.Action -> SettingsFeature.Action.ServerConfig(action) },
+    )
+}
+
+/** Settings › Connections: the providers this server has connected, Add Provider, and Custom Provider. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ConnectionsSettingsView(store: SettingsStore) {
@@ -75,6 +86,9 @@ fun ConnectionsSettingsView(store: SettingsStore) {
     val stateOrNull by connections.collectState()
     LaunchedEffect(connections) { connections.send(ConnectionsFeature.Action.Task) }
     val send = connections::send
+    val configStore = rememberConfigStore(store)
+    val configState by configStore.collectState()
+    val configSend = rememberServerConfigSend(store)
 
     val refresh = rememberPullToRefreshState()
     var pulled by remember { mutableStateOf(false) }
@@ -122,6 +136,12 @@ fun ConnectionsSettingsView(store: SettingsStore) {
                             onClick = { store.send(SettingsFeature.Action.PagePushed(SettingsPage.AddProvider)) },
                             symbol = SFSymbol.Plus,
                         )
+                        SettingsDivider(inset = true)
+                        SettingsButtonRow(
+                            stringResource(R.string.settings_custom_provider_title),
+                            onClick = { configSend(ServerConfigFeature.Action.CustomProviderOpenTapped) },
+                            symbol = SFSymbol.SliderHorizontal3,
+                        )
                     }
                 }
                 state.error != null -> item(key = "error") {
@@ -144,6 +164,7 @@ fun ConnectionsSettingsView(store: SettingsStore) {
         )
     }
     stateOrNull?.let { ConnectProviderSheet(it, send) }
+    configState?.customProvider?.let { draft -> CustomProviderPopup(draft = draft, send = configSend) }
 }
 
 /** Settings › Connections › Add Provider: every provider the server can connect, with search. */
@@ -153,6 +174,9 @@ fun AddProviderSettingsView(store: SettingsStore) {
     val stateOrNull by connections.collectState()
     LaunchedEffect(connections) { connections.send(ConnectionsFeature.Action.Task) }
     val send = connections::send
+    val configStore = rememberConfigStore(store)
+    val configState by configStore.collectState()
+    val configSend = rememberServerConfigSend(store)
     var query by rememberSaveable { mutableStateOf("") }
 
     val connectedHeader = stringResource(R.string.settings_connections_connected_header)
@@ -194,6 +218,13 @@ fun AddProviderSettingsView(store: SettingsStore) {
             if (others.isNotEmpty()) {
                 providerSection("all", allHeader, others, pick)
             }
+            settingsSection(key = "custom-provider") {
+                SettingsButtonRow(
+                    stringResource(R.string.settings_custom_provider_title),
+                    onClick = { configSend(ServerConfigFeature.Action.CustomProviderOpenTapped) },
+                    symbol = SFSymbol.SliderHorizontal3,
+                )
+            }
             return@SettingsPageScaffold
         }
         val results = state.searchResults(query)
@@ -206,6 +237,7 @@ fun AddProviderSettingsView(store: SettingsStore) {
         }
     }
     stateOrNull?.let { ConnectProviderSheet(it, send) }
+    configState?.customProvider?.let { draft -> CustomProviderPopup(draft = draft, send = configSend) }
 }
 
 @Composable

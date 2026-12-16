@@ -18,6 +18,7 @@ import ai.opencode.feature.system.notifications.PushLevel
 import ai.opencode.feature.voice.VoiceCallLog
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.model.CustomProviderSaveResult
 import ai.opencode.server.model.OpenCodeOAuthStatus
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeModel
@@ -72,8 +73,6 @@ sealed interface SettingsPage {
     data object Mcps : SettingsPage
     /** Settings › Agents. */
     data object Agents : SettingsPage
-    /** Settings › Providers. */
-    data object Providers : SettingsPage
     /** Settings › Skills. */
     data object Skills : SettingsPage
     /** Settings › Plugins. */
@@ -134,7 +133,12 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
 
             /** Opened by the composer's `/connect`: Settings arrives showing Connections. */
             fun connections(server: OpenCodeServer) =
-                State(server = server, path = listOf(SettingsPage.Connections), connections = ConnectionsFeature.State(server, picksModel = true))
+                State(
+                    server = server,
+                    path = listOf(SettingsPage.Connections),
+                    serverConfig = ServerConfigFeature.State(server),
+                    connections = ConnectionsFeature.State(server, picksModel = true),
+                )
 
             /** What's New opened from the drawer's row, pushed the same way as Settings. */
             fun whatsNew(server: OpenCodeServer?) = State(server = server, root = Root.whatsNew)
@@ -318,7 +322,21 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         )
         is Action.Settings -> Reduced(state)
         is Action.WhatsNew -> whatsNew(state, action.action)
-        is Action.ServerDetails, is Action.ServerConfig, is Action.ModelVisibility, is Action.Voice -> Reduced(state)
+        is Action.ServerDetails, is Action.ModelVisibility, is Action.Voice -> Reduced(state)
+        is Action.ServerConfig -> {
+            val child = action.action
+            if (child is ServerConfigFeature.Action.CustomProviderSaveFinished && child.outcome is CustomProviderSaveResult.Saved) {
+                Reduced(
+                    state,
+                    Effect.merge(
+                        if (state.connections != null) Effect.send(Action.Connections(ConnectionsFeature.Action.RefreshPulled)) else Effect.none(),
+                        Effect.send(Action.Delegate(SettingsDelegate.ConnectionsChanged)),
+                    ),
+                )
+            } else {
+                Reduced(state)
+            }
+        }
         is Action.Connections -> {
             val child = action.action
             val connected = child is ConnectionsFeature.Action.ConnectFinished && child.status == OpenCodeOAuthStatus.Complete
@@ -354,14 +372,18 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 if (server != null && next.serverDetails?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(serverDetails = ServerDetailsFeature.State(server))
                 }
-            SettingsPage.Mcps, SettingsPage.Agents, SettingsPage.Providers, SettingsPage.Skills ->
+            SettingsPage.Mcps, SettingsPage.Agents, SettingsPage.Skills ->
                 if (server != null && next.serverConfig?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(serverConfig = ServerConfigFeature.State(server))
                 }
-            SettingsPage.Connections ->
-                if (server != null && next.connections?.server?.persistenceID != server.persistenceID) {
+            SettingsPage.Connections, SettingsPage.AddProvider -> {
+                if (server != null && next.connections?.server?.persistenceID != server.persistenceID && page == SettingsPage.Connections) {
                     next = next.copy(connections = ConnectionsFeature.State(server))
                 }
+                if (server != null && next.serverConfig?.server?.persistenceID != server.persistenceID) {
+                    next = next.copy(serverConfig = ServerConfigFeature.State(server))
+                }
+            }
             SettingsPage.Models ->
                 if (server != null && next.modelVisibility?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(modelVisibility = ModelVisibilityFeature.State(server))
@@ -375,7 +397,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     private fun setPath(state: State, path: List<SettingsPage>): Reduced<State, Action> {
         var next = state.copy(path = path)
         if (SettingsPage.ServerDetails !in path) next = next.copy(serverDetails = null)
-        if (path.none { it == SettingsPage.Mcps || it == SettingsPage.Agents || it == SettingsPage.Providers || it == SettingsPage.Skills }) {
+        if (path.none { it == SettingsPage.Mcps || it == SettingsPage.Agents || it == SettingsPage.Skills || it == SettingsPage.Connections || it == SettingsPage.AddProvider }) {
             next = next.copy(serverConfig = null)
         }
         if (SettingsPage.Connections !in path) next = next.copy(connections = null)

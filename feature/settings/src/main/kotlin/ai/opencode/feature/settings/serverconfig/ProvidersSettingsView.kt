@@ -743,7 +743,7 @@ private fun ProviderQuickAddPopup(
 }
 
 @Composable
-private fun CustomProviderPopup(
+internal fun CustomProviderPopup(
     draft: ServerConfigFeature.CustomProviderDraft,
     send: (ServerConfigFeature.Action) -> Unit,
 ) {
