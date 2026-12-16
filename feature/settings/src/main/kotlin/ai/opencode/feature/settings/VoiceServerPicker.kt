@@ -19,13 +19,13 @@ import ai.opencode.server.OpenCodeServer
 /** The server calls start from: Home's, else the last one used. */
 val VoiceSettingsFeature.State.connectedServer: OpenCodeServer? get() = server ?: savedServer
 
-val VoiceSettingsFeature.State.hasOpenAIKey: Boolean get() = openAIAPIKey.orEmpty().trim().isNotEmpty()
+val VoiceSettingsFeature.State.hasGeminiKey: Boolean get() = geminiAPIKey.orEmpty().trim().isNotEmpty()
 
 val VoiceSettingsFeature.State.readiness: VoiceReadiness
     get() = VoiceReadiness(
         answers = voiceModelsByServer,
         support = serverVoiceSupportByServer,
-        hasPhoneKey = hasOpenAIKey,
+        hasPhoneKey = hasGeminiKey,
         engine = voiceEngine,
     )
 

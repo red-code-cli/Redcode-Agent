@@ -33,27 +33,21 @@ class CallVoiceTests {
 
     private val server = OpenCodeServer(url = "http://localhost:4096", username = "", password = "")
 
-    @Test fun anUnsupportedChoiceFallsBackToTheDefault() {
-        assertEquals("Cedar", CallVoicePicker.rowValue(CallVoice.cedar, engine = VoiceEngine.realtime))
-        assertEquals("Quartz", CallVoicePicker.rowValue(CallVoice.quartz, engine = VoiceEngine.gptLive))
-        assertEquals("Marin · Quartz unavailable", CallVoicePicker.rowValue(CallVoice.quartz, engine = VoiceEngine.realtime))
-        assertEquals("Another provider's voice goes unmentioned", "Eve", CallVoicePicker.rowValue(CallVoice.marin, engine = VoiceEngine.grok))
-        assertEquals("Marin", CallVoicePicker.rowValue(CallVoice.rex, engine = VoiceEngine.realtime))
+    @Test fun geminiVoicesResolveAcrossEngines() {
+        assertEquals("Zephyr", CallVoicePicker.rowValue(CallVoice.zephyr, engine = VoiceEngine.geminiLive))
+        assertEquals("Aoede", CallVoicePicker.rowValue(CallVoice.aoede, engine = VoiceEngine.geminiLiveThinking))
+        assertEquals("Fenrir", CallVoicePicker.rowValue(CallVoice.fenrir, engine = VoiceEngine.geminiLive))
     }
 
-    @Test fun keyRowSwitchesWithProviderAndReflectsMissingSavedVerifiedAndServerKey() = runTest {
+    @Test fun keyRowTracksGeminiKeyAndVerificationState() = runTest {
         val clock = TestClock()
         val shared = SettingsTestShared()
-        shared.set(SharedKeys.voiceEngineMigratedToGPTLive, true)
         shared.set(SharedKeys.voiceModeEnabled, true)
-        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.gptLive)
-        shared.set(SharedKeys.openAIAPIKey, null)
-        shared.set(SharedKeys.xaiAPIKey, null)
+        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.geminiLive)
+        shared.set(SharedKeys.geminiAPIKey, null)
         shared.set(SharedKeys.verifiedVoiceKeyFingerprint, null)
-        // This phone's key rows; the Voice Provider row names the provider.
         shared.set(VoiceSharedKeys.voiceServerChoice, VoiceServerChoice.Phone)
 
-        // Gemini Live, below, runs on the server calls start from.
         val store = TestStore(VoiceSettingsFeature.State(server = server), VoiceSettingsFeature(), this) {
             this[SharedStore] = shared.store
             this[Clock] = clock
@@ -61,60 +55,37 @@ class CallVoiceTests {
         }
 
         store.withDependencies {
-            assertEquals("GPT-Live", store.state.modelRowValue)
-            assertEquals("OpenAI Key", store.state.keyRowTitle)
+            assertEquals("Gemini 3.8 Live", store.state.modelRowValue)
+            assertEquals("Gemini Key", store.state.keyRowTitle)
             assertEquals(VoiceKeyStatus.Missing, store.state.keyStatus)
             assertEquals("Missing", store.state.keyBadgeTitle)
         }
 
-        // Tap the key row to edit OpenAI's key; before verification finishes it shows Saved.
         store.send(Action.KeyRowTapped) { it.copy(isEditingKey = true) }
-        store.send(Action.ApiKeyEdited("sk-openai-123"))
-        assertEquals("sk-openai-123", shared.get(SharedKeys.openAIAPIKey))
+        store.send(Action.ApiKeyEdited("AIza-gemini-123"))
+        assertEquals("AIza-gemini-123", shared.get(SharedKeys.geminiAPIKey))
         store.withDependencies {
-            assertEquals("OpenAI Key", store.state.keyRowTitle)
+            assertEquals("Gemini Key", store.state.keyRowTitle)
             assertEquals(VoiceKeyStatus.Saved, store.state.keyStatus)
             assertEquals("Saved", store.state.keyBadgeTitle)
         }
 
-        // Switching to Grok Voice switches the key row to xAI Key, which is still Missing.
-        store.send(Action.VoiceEngineChanged(VoiceEngine.grok))
-        assertEquals(VoiceEngine.grok, shared.get(VoiceSharedKeys.voiceEngine))
-        store.withDependencies {
-            assertEquals("xAI · Grok Voice", store.state.modelRowValue)
-            assertEquals("xAI Key", store.state.keyRowTitle)
-            assertEquals(VoiceKeyStatus.Missing, store.state.keyStatus)
-            assertEquals("Missing", store.state.keyBadgeTitle)
-        }
-
-        // Enter and verify an xAI key; it becomes Verified for Grok Voice.
-        store.send(Action.ApiKeyEdited("xai-key-456"))
-        assertEquals("xai-key-456", shared.get(SharedKeys.xaiAPIKey))
-        store.withDependencies { assertEquals(VoiceKeyStatus.Saved, store.state.keyStatus) }
-        val xaiFingerprint = VoiceKeyFingerprint.make(key = "xai-key-456", model = VoiceEngine.grok.modelID)
+        val fp = VoiceKeyFingerprint.make(key = "AIza-gemini-123", model = VoiceEngine.geminiLive.modelID)
         clock.advance(800.milliseconds)
-        store.receive(Action.KeyVerificationFinished("xai-key-456", VoiceEngine.grok.modelID, Result.success(xaiFingerprint)))
-        assertEquals(xaiFingerprint, shared.get(SharedKeys.verifiedVoiceKeyFingerprint))
+        store.receive(Action.KeyVerificationFinished("AIza-gemini-123", VoiceEngine.geminiLive.modelID, Result.success(fp)))
+        assertEquals(fp, shared.get(SharedKeys.verifiedVoiceKeyFingerprint))
         store.withDependencies {
             assertEquals(VoiceKeyStatus.Verified, store.state.keyStatus)
             assertEquals("Verified", store.state.keyBadgeTitle)
         }
 
-        // Switching back to GPT-Live shows OpenAI Key (Saved, then Verified after preflight).
-        store.send(Action.VoiceEngineChanged(VoiceEngine.gptLive))
-        assertEquals(VoiceEngine.gptLive, shared.get(VoiceSharedKeys.voiceEngine))
-        store.withDependencies {
-            assertEquals("OpenAI Key", store.state.keyRowTitle)
-            assertEquals(VoiceKeyStatus.Saved, store.state.keyStatus)
-        }
-        val openAIFingerprint = VoiceKeyFingerprint.make(key = "sk-openai-123", model = VoiceEngine.gptLive.modelID)
+        store.send(Action.VoiceEngineChanged(VoiceEngine.geminiLiveThinking))
+        assertEquals(VoiceEngine.geminiLiveThinking, shared.get(VoiceSharedKeys.voiceEngine))
+        val fpThinking = VoiceKeyFingerprint.make(key = "AIza-gemini-123", model = VoiceEngine.geminiLiveThinking.modelID)
         clock.advance(800.milliseconds)
-        store.receive(Action.KeyVerificationFinished("sk-openai-123", VoiceEngine.gptLive.modelID, Result.success(openAIFingerprint)))
-        assertEquals(openAIFingerprint, shared.get(SharedKeys.verifiedVoiceKeyFingerprint))
-        store.withDependencies { assertEquals(VoiceKeyStatus.Verified, store.state.keyStatus) }
+        store.receive(Action.KeyVerificationFinished("AIza-gemini-123", VoiceEngine.geminiLiveThinking.modelID, Result.success(fpThinking)))
 
-        // With the server holding the key, the row becomes "Key on Your Server".
-        shared.set(VoiceSharedKeys.voiceServerChoice, VoiceServerChoice.Automatic)
+        shared.set(VoiceSharedKeys.voiceServerChoice, VoiceServerChoice.Connected)
         shared.set(VoiceSharedKeys.serverVoiceProvider, ServerVoiceProvider.geminiLive)
         store.send(Action.RouteChanged) { it.copy(isEditingKey = false) }
         store.withDependencies {
@@ -131,9 +102,8 @@ class CallVoiceTests {
         val stopCount = Locked(0)
         val shared = SettingsTestShared()
         shared.set(SharedKeys.voiceModeEnabled, true)
-        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.gptLive)
-        shared.set(SharedKeys.openAIAPIKey, null)
-        shared.set(SharedKeys.xaiAPIKey, null)
+        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.geminiLive)
+        shared.set(SharedKeys.geminiAPIKey, null)
         shared.set(SharedKeys.verifiedVoiceKeyFingerprint, null)
 
         val store = TestStore(VoiceSettingsFeature.State(), VoiceSettingsFeature(), this) {
@@ -143,54 +113,47 @@ class CallVoiceTests {
             this[VoicePreviewClient] = VoicePreviewClient(
                 play = { voice, provider, apiKey ->
                     played.update { it + Triple(voice, provider, apiKey) }
-                    if (voice == CallVoice.coral) throw VoicePreviewError.Failed
+                    if (voice == CallVoice.fenrir) throw VoicePreviewError.Failed
                     clock.sleep(10.seconds)
                 },
                 stop = { stopCount.update { it + 1 } },
             )
         }
 
-        // No key: preview is disabled with a hint and tapping is a no-op.
         store.withDependencies {
             assertFalse(store.state.canPreviewVoices)
-            assertEquals("Add your OpenAI key to preview voices", store.state.previewDisabledHint)
+            assertEquals("Add your Gemini key to preview voices", store.state.previewDisabledHint)
         }
-        store.send(Action.PreviewVoiceTapped(CallVoice.marin))
+        store.send(Action.PreviewVoiceTapped(CallVoice.zephyr))
         assertTrue(played.value.isEmpty())
 
-        // Save an OpenAI key: previewing Marin starts playback.
-        val previewKeyFingerprint = VoiceKeyFingerprint.make(key = "sk-preview", model = VoiceEngine.gptLive.modelID)
-        store.send(Action.ApiKeyEdited("sk-preview"))
+        val previewKeyFingerprint = VoiceKeyFingerprint.make(key = "AIza-preview", model = VoiceEngine.geminiLive.modelID)
+        store.send(Action.ApiKeyEdited("AIza-preview"))
         clock.advance(800.milliseconds)
-        store.receive(Action.KeyVerificationFinished("sk-preview", VoiceEngine.gptLive.modelID, Result.success(previewKeyFingerprint)))
-        assertEquals(previewKeyFingerprint, shared.get(SharedKeys.verifiedVoiceKeyFingerprint))
+        store.receive(Action.KeyVerificationFinished("AIza-preview", VoiceEngine.geminiLive.modelID, Result.success(previewKeyFingerprint)))
         store.withDependencies {
             assertTrue(store.state.canPreviewVoices)
             assertNull(store.state.previewDisabledHint)
         }
 
-        store.send(Action.PreviewVoiceTapped(CallVoice.marin)) { it.copy(previewingVoice = CallVoice.marin) }
-        // Starting Cedar while Marin plays cancels Marin and plays only Cedar.
-        store.send(Action.PreviewVoiceTapped(CallVoice.cedar)) { it.copy(previewingVoice = CallVoice.cedar) }
+        store.send(Action.PreviewVoiceTapped(CallVoice.zephyr)) { it.copy(previewingVoice = CallVoice.zephyr) }
+        store.send(Action.PreviewVoiceTapped(CallVoice.aoede)) { it.copy(previewingVoice = CallVoice.aoede) }
         testScheduler.runCurrent()
-        assertEquals(listOf(CallVoice.marin, CallVoice.cedar), played.value.map { it.first })
-        assertEquals(VoiceProvider.openAI, played.value.first().second)
-        assertEquals("sk-preview", played.value.first().third)
+        assertEquals(listOf(CallVoice.zephyr, CallVoice.aoede), played.value.map { it.first })
+        assertEquals(VoiceProvider.gemini, played.value.first().second)
+        assertEquals("AIza-preview", played.value.first().third)
 
-        // Tapping Cedar again while it plays stops it immediately.
-        store.send(Action.PreviewVoiceTapped(CallVoice.cedar)) { it.copy(previewingVoice = null) }
+        store.send(Action.PreviewVoiceTapped(CallVoice.aoede)) { it.copy(previewingVoice = null) }
         testScheduler.runCurrent()
         assertEquals(1, stopCount.value)
 
-        // Starting a preview and leaving the page stops playback.
-        store.send(Action.PreviewVoiceTapped(CallVoice.ash)) { it.copy(previewingVoice = CallVoice.ash) }
+        store.send(Action.PreviewVoiceTapped(CallVoice.puck)) { it.copy(previewingVoice = CallVoice.puck) }
         store.send(Action.VoicePickerDisappeared) { it.copy(previewingVoice = null) }
         testScheduler.runCurrent()
         assertEquals(2, stopCount.value)
 
-        // A failed preview shows "Couldn’t play preview".
-        store.send(Action.PreviewVoiceTapped(CallVoice.coral)) { it.copy(previewingVoice = CallVoice.coral) }
-        store.receive(Action.VoicePreviewFailed(CallVoice.coral)) { it.copy(previewingVoice = null, previewError = "Couldn’t play preview") }
+        store.send(Action.PreviewVoiceTapped(CallVoice.fenrir)) { it.copy(previewingVoice = CallVoice.fenrir) }
+        store.receive(Action.VoicePreviewFailed(CallVoice.fenrir)) { it.copy(previewingVoice = null, previewError = "Couldn’t play preview") }
         store.finish()
     }
 }

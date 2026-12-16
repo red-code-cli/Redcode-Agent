@@ -107,8 +107,8 @@ internal fun VoiceProviderDetailPage(store: SettingsStore, opensAccount: Boolean
     /** Stores [option] as the person's pick, or Automatic when null. */
     fun use(option: VoiceProviderOption?) {
         if (option == null) {
-            if (state.serverVoiceProvider != ServerVoiceProvider.openAI) {
-                settings(HomeSettingsFeature.Action.ServerVoiceProviderChanged(ServerVoiceProvider.openAI))
+            if (state.serverVoiceProvider != ServerVoiceProvider.geminiLive) {
+                settings(HomeSettingsFeature.Action.ServerVoiceProviderChanged(ServerVoiceProvider.geminiLive))
             }
             settings(HomeSettingsFeature.Action.VoiceServerChanged(VoiceServerChoice.Automatic))
             return
@@ -226,7 +226,7 @@ internal fun VoiceProviderAccountPage(store: SettingsStore) {
         ) {
             VoiceKeyEditor(state, voice, settings)
         }
-        if (state.hasOpenAIKey && !isPicked) {
+        if (state.hasGeminiKey && !isPicked) {
             settingsSection(key = "use") {
                 SettingsButtonRow(stringResource(R.string.settings_voice_account_use_for_calls), onClick = {
                     settings(HomeSettingsFeature.Action.VoiceServerChanged(VoiceServerChoice.Phone))
@@ -246,7 +246,7 @@ private fun VoiceProviderHeader(option: VoiceProviderOption?, title: String, sub
             .semantics(mergeDescendants = true) {},
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (option != null) VoiceProviderTile(option, size = VoiceProviderTunables.headerTile.value) else VoiceProviderTile(VoiceProviderTileKind.openAIAccount, size = VoiceProviderTunables.headerTile.value)
+        if (option != null) VoiceProviderTile(option, size = VoiceProviderTunables.headerTile.value) else VoiceProviderTile(VoiceProviderTileKind.geminiAccount, size = VoiceProviderTunables.headerTile.value)
         Text(
             title,
             modifier = Modifier.padding(top = 14.dp).semantics { heading() },

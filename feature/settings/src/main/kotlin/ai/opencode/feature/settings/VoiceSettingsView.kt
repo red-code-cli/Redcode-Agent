@@ -96,8 +96,8 @@ internal fun rememberVoiceSharedRevision(): Any {
         remember { shared(VoiceSharedKeys.voiceEngine).flow }.collectAsState().value,
         remember { shared(VoiceSharedKeys.callVoice).flow }.collectAsState().value,
         remember { shared(SharedKeys.raiseToTalk).flow }.collectAsState().value,
-        remember { shared(SharedKeys.openAIAPIKey).flow }.collectAsState().value,
-        remember { shared(SharedKeys.xaiAPIKey).flow }.collectAsState().value,
+        remember { shared(SharedKeys.geminiAPIKey).flow }.collectAsState().value,
+        remember { shared(SharedKeys.geminiThinkingLevel).flow }.collectAsState().value,
         remember { shared(SharedKeys.verifiedVoiceKeyFingerprint).flow }.collectAsState().value,
         remember { shared(VoiceSharedKeys.serverVoiceProvider).flow }.collectAsState().value,
         remember { shared(VoiceSharedKeys.serverVoiceSupportByServer).flow }.collectAsState().value,
@@ -184,29 +184,44 @@ fun VoiceSettingsView(store: SettingsStore) {
                     divider()
                     VoiceProviderSettingsRow(state) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceProvider())) }
                 }
-                val route = state.route
-                if (route != VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive)) {
-                    if (divider()) SettingsDivider()
+                if (divider()) SettingsDivider()
+                SettingsMenuRow(
+                    title = stringResource(R.string.settings_voice_model),
+                    value = state.modelRowValue,
+                    selection = state.voiceEngine,
+                    sections = VoiceProvider.allCases.map { provider ->
+                        provider.displayName to provider.engines.map { SettingsMenuOption(it, it.title) }
+                    },
+                    onSelect = {
+                        voice.send(VoiceSettingsFeature.Action.VoiceEngineChanged(it))
+                        settings(HomeSettingsFeature.Action.VoiceEngineChanged(it))
+                    },
+                    accessibilityLabel = stringResource(R.string.settings_voice_model_description),
+                )
+                if (state.voiceEngine.supportsExtendedThinking) {
+                    SettingsDivider()
+                    val levels = listOf(
+                        "low" to stringResource(R.string.settings_voice_thinking_low),
+                        "medium" to stringResource(R.string.settings_voice_thinking_medium),
+                        "high" to stringResource(R.string.settings_voice_thinking_high),
+                    )
+                    val selectedLabel = levels.firstOrNull { it.first == state.geminiThinkingLevel }?.second ?: levels.first().second
                     SettingsMenuRow(
-                        title = stringResource(R.string.settings_voice_model),
-                        value = state.modelRowValue,
-                        selection = state.voiceEngine,
-                        sections = VoiceProvider.allCases.map { provider ->
-                            provider.displayName to provider.engines.map { SettingsMenuOption(it, it.title) }
-                        },
+                        title = stringResource(R.string.settings_voice_thinking_level),
+                        value = selectedLabel,
+                        selection = state.geminiThinkingLevel,
+                        sections = listOf(null to levels.map { SettingsMenuOption(it.first, it.second) }),
                         onSelect = {
-                            voice.send(VoiceSettingsFeature.Action.VoiceEngineChanged(it))
-                            settings(HomeSettingsFeature.Action.VoiceEngineChanged(it))
+                            voice.send(VoiceSettingsFeature.Action.ThinkingLevelChanged(it))
+                            settings(HomeSettingsFeature.Action.ThinkingLevelChanged(it))
                         },
-                        accessibilityLabel = stringResource(R.string.settings_voice_model_description),
                     )
                 }
-                if (!state.showsProviderRow) {
-                    if (divider()) SettingsDivider()
+                if (keySource.isPhoneKey) {
+                    SettingsDivider()
                     KeyRow(state, reduceMotion) { voice.send(VoiceSettingsFeature.Action.KeyRowTapped) }
-                    // Under Reduce Motion it fades in place.
                     AnimatedVisibility(
-                        visible = state.isEditingKey && keySource.isPhoneKey,
+                        visible = state.isEditingKey,
                         enter = keyEditorEnter(reduceMotion),
                         exit = keyEditorExit(reduceMotion),
                     ) {
@@ -216,7 +231,7 @@ fun VoiceSettingsView(store: SettingsStore) {
                         }
                     }
                 }
-                if (divider()) SettingsDivider()
+                SettingsDivider()
                 SettingsChoiceRow(
                     stringResource(R.string.settings_voice_call_voice),
                     value = CallVoicePicker.rowValue(state.callVoice, state.voiceEngine),
@@ -226,6 +241,7 @@ fun VoiceSettingsView(store: SettingsStore) {
                     VoiceDelegatorSettingsRow(state) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceDelegator)) }
                 }
             }
+            voicePhoneControlSections()
         }
         settingsSection(key = "options", header = callsHeader) {
             if (state.voiceModeEnabled && showsRaiseToTalk) {
@@ -349,8 +365,7 @@ object CallVoicePicker {
     }
 
     /** A saved voice from the engine's own provider that the engine lacks. */
-    fun isMissing(saved: CallVoice, engine: VoiceEngine): Boolean =
-        saved.provider == engine.provider && !saved.isSupported(engine)
+    fun isMissing(@Suppress("UNUSED_PARAMETER") saved: CallVoice, @Suppress("UNUSED_PARAMETER") engine: VoiceEngine): Boolean = false
 }
 
 @Composable
@@ -361,12 +376,7 @@ fun CallVoicePickerView(store: SettingsStore) {
     val selected = state.callVoice.resolved(engine)
     DisposableEffect(voice) { onDispose { voice.send(VoiceSettingsFeature.Action.VoicePickerDisappeared) } }
     val settings = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
-    val footer = when {
-        !state.canPreviewVoices -> stringResource(R.string.settings_voice_picker_add_key_footer, state.activeProvider.displayName)
-        CallVoicePicker.isMissing(state.callVoice, engine) ->
-            stringResource(R.string.settings_voice_picker_unavailable_footer, state.callVoice.title, engine.title, selected.title)
-        else -> null
-    }
+    val footer = if (!state.canPreviewVoices) stringResource(R.string.settings_voice_picker_add_key_footer, state.activeProvider.displayName) else null
 
     SettingsPageScaffold(title = stringResource(R.string.settings_voice_call_voice), store = store) {
         state.previewError?.let { error ->

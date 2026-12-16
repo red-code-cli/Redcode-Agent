@@ -25,18 +25,22 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import java.security.MessageDigest
 
 /** Which voice provider new calls use when a server brokers them. */
-@Serializable
+@Serializable(with = ServerVoiceProvider.Serializer::class)
 enum class ServerVoiceProvider(val rawValue: String) {
-    @SerialName("openai") openAI("openai"),
     @SerialName("gemini-live") geminiLive("gemini-live");
 
     val id: ServerVoiceProvider get() = this
 
-    val title: String
-        get() = when (this) {
-            openAI -> "OpenAI"
-            geminiLive -> "Gemini Live"
+    val title: String get() = "Gemini Live"
+
+    object Serializer : KSerializer<ServerVoiceProvider> {
+        override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("ServerVoiceProvider", PrimitiveKind.STRING)
+        override fun serialize(encoder: Encoder, value: ServerVoiceProvider) = encoder.encodeString(value.rawValue)
+        override fun deserialize(decoder: Decoder): ServerVoiceProvider {
+            runCatching { decoder.decodeString() }
+            return geminiLive
         }
+    }
 
     companion object {
         val allCases: List<ServerVoiceProvider> get() = entries
@@ -164,8 +168,6 @@ object ServerVoiceModels {
      * model it's asked for: any `gpt-live-…` (`gpt-live-1`, `gpt-live-1.1`) for GPT-Live.
      */
     private fun brokered(model: String): VoiceRoute.ServerRoute? {
-        if (model.startsWith("gpt-live")) return VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)
-        if (model.startsWith("gpt-realtime")) return VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.realtime)
         if (model.startsWith("gemini-") && model.contains("live")) return VoiceRoute.ServerRoute.GeminiLive
         return null
     }

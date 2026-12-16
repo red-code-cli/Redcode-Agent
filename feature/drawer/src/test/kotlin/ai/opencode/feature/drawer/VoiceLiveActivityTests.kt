@@ -79,7 +79,7 @@ class VoiceLiveActivityTests {
     // MARK: Pushing from Home
 
     @Test fun homePushesOnlyWhenWhatTheActivityShowsChanges() = homeTest { h ->
-        h.setShared(SharedKeys.openAIAPIKey, "sk-test")
+        h.setShared(SharedKeys.geminiAPIKey, "AIza-test")
         val pushes = LockIsolated(listOf<VoiceCallActivityAttributes.ContentState?>())
         val clock = TestClock()
         val store = h.store(h.state { home() }) {
@@ -168,7 +168,7 @@ class VoiceLiveActivityTests {
     }
 
     @Test fun homeForwardsCommandsToTheCall() = homeTest { h ->
-        h.setShared(SharedKeys.openAIAPIKey, "sk-test")
+        h.setShared(SharedKeys.geminiAPIKey, "AIza-test")
         val clock = TestClock()
         val ends = LockIsolated(0)
         val store = h.store(h.state { home() }) {

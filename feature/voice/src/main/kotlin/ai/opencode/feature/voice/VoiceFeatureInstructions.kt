@@ -37,13 +37,9 @@ internal fun retargetCall(state: VoiceFeature.State): Reduced<VoiceFeature.State
             Effect.cancel(abandoned.map { VoiceFeature.CancelID.WorkAdmission(it) } + abandoned.map { VoiceFeature.CancelID.WorkCall(it) }),
             Effect.merge(
                 abandoned.map { callID ->
-                    if (engine == VoiceEngine.gptLive) {
-                        Effect.run<VoiceFeature.Action> { voiceCall.closeDelegation(callID, VoiceDelegationCloseReason.movedSession) }
-                    } else {
-                        Effect.run {
-                            voiceCall.completeFunction(callID, VoiceHandoff.failure(abandonedMessage))
-                            voiceCall.closeDelegation(callID, VoiceDelegationCloseReason.movedSession)
-                        }
+                    Effect.run<VoiceFeature.Action> {
+                        voiceCall.completeFunction(callID, VoiceHandoff.failure(abandonedMessage))
+                        voiceCall.closeDelegation(callID, VoiceDelegationCloseReason.movedSession)
                     }
                 },
             ),
@@ -54,7 +50,7 @@ internal fun retargetCall(state: VoiceFeature.State): Reduced<VoiceFeature.State
     if (next.phase != VoiceFeature.State.Phase.Live) {
         return Reduced(next, Effect.merge(Effect.run { voiceCall.retarget() }, release))
     }
-    val sendsDelta = engine == VoiceEngine.gptLive || next.activeProvider == ServerVoiceProvider.geminiLive
+    val sendsDelta = next.activeProvider == ServerVoiceProvider.geminiLive
     val target = next.target
     var context = next.instructionsContext.copy(unpromptedMoveReason = if (next.unpromptedMove != null) next.moveReason else null)
     target.sessionID?.let { sessionID ->

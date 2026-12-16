@@ -24,6 +24,7 @@ import ai.opencode.feature.composer.DictationPermissionClient
 import ai.opencode.feature.system.notifications.NotificationPermission
 import ai.opencode.feature.system.notifications.NotificationPermissionClient
 import ai.opencode.feature.voice.VoiceMicrophonePermission
+import ai.opencode.feature.voice.phonecontrol.PhoneControlPermissionBridge
 import android.Manifest
 import android.app.UiModeManager
 import android.content.Context
@@ -80,6 +81,11 @@ class MainActivity : ComponentActivity() {
     private val localNetworkLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         localNetworkRequest?.complete(granted)
         localNetworkRequest = null
+    }
+    private var phoneControlRequest: CompletableDeferred<Map<String, Boolean>>? = null
+    private val phoneControlLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
+        phoneControlRequest?.complete(results)
+        phoneControlRequest = null
     }
     private var removeRequesters: List<() -> Unit> = emptyList()
     private var runtimeStorageGranted by mutableStateOf(false)
@@ -263,7 +269,16 @@ class MainActivity : ComponentActivity() {
             },
             dependency(DictationPermissionClient).register { requestMicrophone() },
             dependency(LocalNetworkPermission).register { requestLocalNetwork() },
+            dependency(PhoneControlPermissionBridge).register { perms -> requestPhoneControlPermissions(perms) },
         )
+    }
+
+    private suspend fun requestPhoneControlPermissions(permissions: List<String>): Map<String, Boolean> {
+        val pending = phoneControlRequest ?: CompletableDeferred<Map<String, Boolean>>().also {
+            phoneControlRequest = it
+            phoneControlLauncher.launch(permissions.toTypedArray())
+        }
+        return pending.await()
     }
 
     private suspend fun requestLocalNetwork(): Boolean {

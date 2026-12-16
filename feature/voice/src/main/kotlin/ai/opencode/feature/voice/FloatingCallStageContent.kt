@@ -33,6 +33,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import ai.opencode.feature.voice.phonecontrol.PhoneAgentLoopStateStore
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -106,6 +108,12 @@ fun FloatingCallStageContent(
     val currentLayout by rememberUpdatedState(layout)
     val detailsHidden by remember { derivedStateOf { currentLayout().fullness < 0.5f } }
     val details by store.observe { "${it.resolvedEngine.title} · ${it.directoryName}" }
+    val agentLoop by PhoneAgentLoopStateStore.snapshot.collectAsState()
+    val effectiveStatus = if (agentLoop.isActive) {
+        "Step ${agentLoop.currentStepIndex}/${agentLoop.totalSteps} · ${agentLoop.currentStepDescription}"
+    } else {
+        status
+    }
     Layout(
         content = {
             // It drags: up to the sheet, down to the orb.
@@ -129,7 +137,7 @@ fun FloatingCallStageContent(
                     .then(if (detailsHidden) Modifier.semantics { hideFromAccessibility() } else Modifier),
             )
             Text(
-                status,
+                effectiveStatus,
                 style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium),
                 color = OpenCodeTheme.colors.secondaryText,
                 maxLines = 1,

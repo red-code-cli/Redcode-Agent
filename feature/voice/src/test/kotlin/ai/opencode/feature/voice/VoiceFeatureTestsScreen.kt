@@ -276,8 +276,8 @@ class VoiceFeatureTestsScreen {
         )
         val away = listOf(
             VoiceInstructions.buildLive(context),
-            VoiceInstructions.build(context, engine = VoiceEngine.realtime),
-            VoiceInstructions.build(context, engine = VoiceEngine.grok),
+            VoiceInstructions.build(context, engine = VoiceEngine.geminiLive),
+            VoiceInstructions.build(context, engine = VoiceEngine.geminiLiveThinking),
         )
         for (prompt in away) {
             assertTrue(prompt.contains("Screen policy: Assume the user is NOT looking at the screen: they may be walking, driving, cooking, or juggling several things at once."))
@@ -290,7 +290,7 @@ class VoiceFeatureTestsScreen {
         assertTrue(VoiceInstructions.buildLive(context).contains("- The user says they're looking at the screen now, or have stopped: delegate it"))
 
         context = context.copy(userSeesScreen = true)
-        for (prompt in listOf(VoiceInstructions.buildLive(context), VoiceInstructions.build(context, engine = VoiceEngine.realtime))) {
+        for (prompt in listOf(VoiceInstructions.buildLive(context), VoiceInstructions.build(context, engine = VoiceEngine.geminiLive))) {
             assertTrue(prompt.contains("Screen policy: The user said they're looking at the screen, and it shows the session you're attached to: you may refer to what's on it, but still say results in words."))
             assertFalse(prompt.contains("Assume the user is NOT looking"))
         }
@@ -305,14 +305,14 @@ class VoiceFeatureTestsScreen {
             sessionTitle = "HOME", directoryName = "home", recentMessages = emptyList(), previousTail = emptyList(),
             previousEndedAt = null, managesSessions = true,
         )
-        val away = VoiceInstructions.buildRetarget(context, engine = VoiceEngine.gptLive)
+        val away = VoiceInstructions.buildRetarget(context, engine = VoiceEngine.geminiLive)
         assertTrue(away.contains("The user switched screens themselves but may not be looking now: name the session you're on now in a few words, once, without explaining the move."))
         assertFalse(away.contains("can see where they are"))
         context = context.copy(userSeesScreen = true)
-        val looking = VoiceInstructions.buildRetarget(context, engine = VoiceEngine.gptLive)
+        val looking = VoiceInstructions.buildRetarget(context, engine = VoiceEngine.geminiLive)
         assertTrue(looking.contains("The user switched screens themselves and is looking at the screen: don't announce or mention the move."))
         context = context.copy(unpromptedMoveReason = "the session was deleted")
-        assertTrue(VoiceInstructions.buildRetarget(context, engine = VoiceEngine.gptLive).contains("The call moved because the session was deleted"))
+        assertTrue(VoiceInstructions.buildRetarget(context, engine = VoiceEngine.geminiLive).contains("The call moved because the session was deleted"))
     }
 
     /**
@@ -323,7 +323,7 @@ class VoiceFeatureTestsScreen {
     @Test fun serverVoiceInstructionsFollowWhetherTheUserCanSeeTheScreen() = voiceTest { harness ->
         h = harness
         val voice = h.state { State(server, session) }.live().copy(
-            activeRoute = VoiceRoute.serverOpenAI(VoiceRoute.OpenAI.gptLive),
+            activeRoute = VoiceRoute.serverGeminiLive,
             usesDelegator = true,
         )
         val sent = LockIsolated(listOf<String>())
@@ -403,7 +403,7 @@ class VoiceFeatureTestsScreen {
     @Test fun aPhoneKeyCallTellsGPTLiveWhenTheUserStartsLooking() = voiceTest { harness ->
         h = harness
         val voice = h.state { State(server, session) }.live().copy(
-            activeRoute = VoiceRoute.PhoneKey(VoiceEngine.gptLive),
+            activeRoute = VoiceRoute.PhoneKey(VoiceEngine.geminiLive),
             usesDelegator = true,
         )
         val deltas = LockIsolated(listOf<String?>())
@@ -430,7 +430,7 @@ class VoiceFeatureTestsScreen {
     @Test fun aPhoneAtTheEarHidesTheScreenFromACallTheUserIsLookingAt() = voiceTest { harness ->
         h = harness
         val voice = h.state { State(server, session) }.live().copy(
-            activeRoute = VoiceRoute.PhoneKey(VoiceEngine.gptLive),
+            activeRoute = VoiceRoute.PhoneKey(VoiceEngine.geminiLive),
             usesDelegator = true,
             userLooking = true,
         )

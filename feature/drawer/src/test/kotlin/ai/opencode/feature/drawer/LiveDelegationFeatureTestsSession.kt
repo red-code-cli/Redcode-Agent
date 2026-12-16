@@ -146,8 +146,8 @@ class LiveDelegationFeatureTestsSession {
     fun aDelegationKeepsRunningAcrossASessionSwitchAndAReconnect() = homeTest { h ->
         val other = OpenCodeSession(id = "ses_other", serverTitle = "Other session", projectID = "p", directory = "/Users/kit/project", updatedAt = HomeFeatureTestSupport.distantPast)
         val project = OpenCodeProject(id = "p", name = "project", directory = "/Users/kit/project")
-        h.setShared(SharedKeys.openAIAPIKey, "sk-test")
-        h.setShared(VoiceSharedKeys.voiceEngine, VoiceEngine.gptLive)
+        h.setShared(SharedKeys.geminiAPIKey, "AIza-test")
+        h.setShared(VoiceSharedKeys.voiceEngine, VoiceEngine.geminiLive)
         val home = h.state {
             var home = HomeFeature.State(server, OpenCodeHomeSnapshot(projects = listOf(project), sessions = listOf(session, other), activeSessionIDs = emptySet()))
             home = home.openingDetail(session)

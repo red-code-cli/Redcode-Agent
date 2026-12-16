@@ -488,8 +488,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
          */
         private fun voiceSettingsPath(voicePage: VoiceSettingsPage?): List<SettingsPage> {
             voicePage ?: return emptyList()
-            val showsProviderRow = shared(VoiceSharedKeys.voiceEngine).value != VoiceEngine.grok
-            if (!showsProviderRow || voicePage == VoiceSettingsPage.voice) return listOf(SettingsPage.Voice)
+            if (voicePage == VoiceSettingsPage.voice) return listOf(SettingsPage.Voice)
             return listOf(SettingsPage.Voice, SettingsPage.VoiceProvider(opensAccount = voicePage == VoiceSettingsPage.account))
         }
 

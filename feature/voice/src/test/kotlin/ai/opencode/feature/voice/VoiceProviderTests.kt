@@ -38,8 +38,8 @@ class VoiceProviderTests {
         directory = "/Users/kit/code/open-source/opencode-ios",
         updatedAt = Instant.ofEpochSecond(1_700_000_000),
     )
-    private val gptLive = ServerVoiceModel(model = "gpt-live-1", provider = "openai", available = true)
-    private val keyless = ServerVoiceModel(model = "gpt-live-1", provider = "openai", available = false)
+    private val geminiLive = ServerVoiceModel(model = "gemini-3.8-live", provider = "google", available = true)
+    private val keyless = ServerVoiceModel(model = "gemini-3.8-live", provider = "google", available = false)
 
     /** The first ID the incrementing UUID client hands out: Android's call-presence ID. */
     private val presenceID = UUID(0, 0)
@@ -55,8 +55,8 @@ class VoiceProviderTests {
     }
 
     private fun SpeechTestShared.savePhoneKey() = run {
-        shared(SharedKeys.openAIAPIKey).set("sk-phone")
-        shared(SharedKeys.verifiedVoiceKeyFingerprint).set(VoiceKeyFingerprint.make(key = "sk-phone", model = VoiceEngine.gptLive.modelID))
+        shared(SharedKeys.geminiAPIKey).set("AIza-phone")
+        shared(SharedKeys.verifiedVoiceKeyFingerprint).set(VoiceKeyFingerprint.make(key = "AIza-phone", model = VoiceEngine.geminiLive.modelID))
     }
 
     private fun SpeechTestShared.know(
@@ -91,31 +91,21 @@ class VoiceProviderTests {
         preflight?.let { this[RealtimePreflightClient] = it }
     }
 
-    private val gptLiveServerRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive))
+    private val geminiServerRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive, VoiceEngine.geminiLive)
 
     // MARK: States
 
-    /**
-     * Ready, No key, Update OpenCode and Offline come from the models list,
-     * the voice route probe and whether the server answered. A server that
-     * brokers calls but predates the list can't say: no state.
-     */
     @Test fun eachStateComesFromWhatTheServerReports() {
-        val call = VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)
+        val call = VoiceRoute.ServerRoute.GeminiLive
         assertEquals(VoiceProviderState.unknown, VoiceProviderState.server(null, support = null, call = call))
-        assertEquals(VoiceProviderState.ready, VoiceProviderState.server(ServerVoiceModelsAnswer.Listed(listOf(gptLive)), support = null, call = call))
-        assertEquals(VoiceProviderState.ready, VoiceProviderState.server(ServerVoiceModelsAnswer.Listed(listOf(gptLive)), support = ServerVoiceSupport.supported, call = call))
+        assertEquals(VoiceProviderState.ready, VoiceProviderState.server(ServerVoiceModelsAnswer.Listed(listOf(geminiLive)), support = null, call = call))
+        assertEquals(VoiceProviderState.ready, VoiceProviderState.server(ServerVoiceModelsAnswer.Listed(listOf(geminiLive)), support = ServerVoiceSupport.supported, call = call))
         assertEquals(VoiceProviderState.noKey, VoiceProviderState.server(ServerVoiceModelsAnswer.Listed(listOf(keyless)), support = ServerVoiceSupport.supported, call = call))
-        assertEquals(VoiceProviderState.needsUpdate, VoiceProviderState.server(ServerVoiceModelsAnswer.Listed(listOf(gptLive)), support = ServerVoiceSupport.unsupported, call = call))
+        assertEquals(VoiceProviderState.needsUpdate, VoiceProviderState.server(ServerVoiceModelsAnswer.Listed(listOf(geminiLive)), support = ServerVoiceSupport.unsupported, call = call))
         assertEquals("No models route (a 404)", VoiceProviderState.needsUpdate, VoiceProviderState.server(ServerVoiceModelsAnswer.Listed(emptyList()), support = null, call = call))
         assertEquals(VoiceProviderState.unknown, VoiceProviderState.server(ServerVoiceModelsAnswer.Listed(emptyList()), support = ServerVoiceSupport.supported, call = call))
         assertEquals(VoiceProviderState.offline, VoiceProviderState.server(ServerVoiceModelsAnswer.NoAnswer, support = null, call = call))
         assertEquals(VoiceProviderState.needsUpdate, VoiceProviderState.server(null, support = ServerVoiceSupport.unsupported, call = call))
-        assertEquals(
-            "GPT-Live's key isn't Realtime's",
-            VoiceProviderState.noKey,
-            VoiceProviderState.server(ServerVoiceModelsAnswer.Listed(listOf(gptLive)), support = null, call = VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.realtime)),
-        )
         assertEquals(VoiceProviderState.ready, VoiceProviderState.phone(hasKey = true))
         assertEquals(VoiceProviderState.noKey, VoiceProviderState.phone(hasKey = false))
 
@@ -128,17 +118,12 @@ class VoiceProviderTests {
 
     // MARK: Automatic
 
-    /**
-     * Automatic takes the connected server while it can (or can't be known
-     * not to), then this phone's key, then another saved server that's
-     * ready, else the connected server, whose failure says why.
-     */
     @Test fun automaticTriesTheConnectedServerThenThePhoneThenAnotherReadyServer() {
         fun pick(readiness: VoiceReadiness): VoicePick =
-            VoicePick.resolve(VoiceServerChoice.Automatic, ServerVoiceProvider.openAI, connected = server, saved = listOf(server, studio), readiness = readiness)
+            VoicePick.resolve(VoiceServerChoice.Automatic, ServerVoiceProvider.geminiLive, connected = server, saved = listOf(server, studio), readiness = readiness)
         val ready = mapOf(
-            server.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(gptLive)),
-            studio.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(gptLive)),
+            server.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(geminiLive)),
+            studio.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(geminiLive)),
         )
         assertEquals("Not heard from yet: its probe decides", server, pick(VoiceReadiness()).server)
         assertEquals(server, pick(VoiceReadiness(answers = ready, hasPhoneKey = true)).server)
@@ -152,7 +137,7 @@ class VoiceProviderTests {
                 VoiceReadiness(
                     answers = mapOf(
                         server.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(keyless)),
-                        studio.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(gptLive)),
+                        studio.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(geminiLive)),
                     ),
                 ),
             ).server,
@@ -162,7 +147,7 @@ class VoiceProviderTests {
         assertTrue(pick(VoiceReadiness(answers = silent)).isAutomatic)
 
         val picked = VoicePick.resolve(
-            VoiceServerChoice.of(studio), ServerVoiceProvider.openAI, connected = server, saved = listOf(server, studio),
+            VoiceServerChoice.of(studio), ServerVoiceProvider.geminiLive, connected = server, saved = listOf(server, studio),
             readiness = VoiceReadiness(answers = mapOf(studio.persistenceID to ServerVoiceModelsAnswer.NoAnswer), hasPhoneKey = true),
         )
         assertTrue("A pick stays, ready or not", picked.server == studio && !picked.isAutomatic)
@@ -170,7 +155,7 @@ class VoiceProviderTests {
             VoiceServerChoice.Automatic, ServerVoiceProvider.geminiLive, connected = server, saved = emptyList(),
             readiness = VoiceReadiness(hasPhoneKey = true),
         )
-        assertTrue("Gemini Live picked stays", gemini.server == server && gemini.provider == ServerVoiceProvider.geminiLive && !gemini.isAutomatic)
+        assertTrue("Automatic picks connected server while support is unknown", gemini.server == server && gemini.provider == ServerVoiceProvider.geminiLive && gemini.isAutomatic)
     }
 
     /**
@@ -183,7 +168,7 @@ class VoiceProviderTests {
         shared.savePhoneKey()
         shared.know(
             support = mapOf(server.persistenceID to ServerVoiceSupport.unsupported),
-            models = mapOf(studio.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(gptLive))),
+            models = mapOf(studio.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(geminiLive))),
         )
         val keys = Locked(listOf<String>())
         val stream = Channel<VoiceCallEvent>(Channel.UNLIMITED)
@@ -210,8 +195,8 @@ class VoiceProviderTests {
             it.copy(
                 diagnosesFailure = true,
                 startedTarget = VoiceWorkTarget(server = server, sessionID = session.id, directory = session.directory),
-                activeRoute = VoiceRoute.PhoneKey(VoiceEngine.gptLive),
-                activeVoice = CallVoice.marin,
+                activeRoute = VoiceRoute.PhoneKey(VoiceEngine.geminiLive),
+                activeVoice = CallVoice.zephyr,
                 callPresenceID = presenceID,
             )
         }
@@ -224,7 +209,7 @@ class VoiceProviderTests {
         store.receive(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.Ended))
         store.finish()
         effects.cancel()
-        assertEquals(listOf("sk-phone"), keys.value)
+        assertEquals(listOf("AIza-phone"), keys.value)
     }
 
     /**
@@ -236,7 +221,7 @@ class VoiceProviderTests {
         shared.save(listOf(server, studio))
         shared.know(
             support = mapOf(server.persistenceID to ServerVoiceSupport.unsupported, studio.persistenceID to ServerVoiceSupport.supported),
-            models = mapOf(studio.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(gptLive))),
+            models = mapOf(studio.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(geminiLive))),
         )
         val brokers = Locked(listOf<OpenCodeServer?>())
         val stream = Channel<VoiceCallEvent>(Channel.UNLIMITED)
@@ -265,10 +250,10 @@ class VoiceProviderTests {
             it.copy(
                 serverVoiceBroker = studio,
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("Studio", VoiceProviderOption.Brand.openAI),
+                callPlace = VoiceCallPlace("Studio", VoiceProviderOption.Brand.gemini),
                 startedTarget = VoiceWorkTarget(server = server, sessionID = session.id, directory = session.directory),
-                activeRoute = gptLiveServerRoute,
-                activeVoice = CallVoice.marin,
+                activeRoute = geminiServerRoute,
+                activeVoice = CallVoice.zephyr,
                 callPresenceID = presenceID,
             )
         }
@@ -318,10 +303,10 @@ class VoiceProviderTests {
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("My Mac", VoiceProviderOption.Brand.openAI),
+                callPlace = VoiceCallPlace("My Mac", VoiceProviderOption.Brand.gemini),
                 startedTarget = VoiceWorkTarget(server = server, sessionID = session.id, directory = session.directory),
-                activeRoute = gptLiveServerRoute,
-                activeVoice = CallVoice.marin,
+                activeRoute = geminiServerRoute,
+                activeVoice = CallVoice.zephyr,
                 callPresenceID = presenceID,
             )
         }
@@ -331,8 +316,8 @@ class VoiceProviderTests {
         assertEquals(ServerVoiceSupport.unsupported, shared.run { shared(VoiceSharedKeys.serverVoiceSupportByServer).value[server.persistenceID] })
         store.receive(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.ServerVoiceSupportChanged(ServerVoiceSupport.unsupported)))
         store.receive(VoiceFeature.Action.CallPlaceChanged(null)) { it.copy(callPlace = null) }
-        store.receive(VoiceFeature.Action.CallRouteResolved(VoiceRoute.PhoneKey(VoiceEngine.gptLive), usesDelegator = false)) {
-            it.copy(activeRoute = VoiceRoute.PhoneKey(VoiceEngine.gptLive))
+        store.receive(VoiceFeature.Action.CallRouteResolved(VoiceRoute.PhoneKey(VoiceEngine.geminiLive), usesDelegator = false)) {
+            it.copy(activeRoute = VoiceRoute.PhoneKey(VoiceEngine.geminiLive))
         }
         connectGate.complete(Unit)
         store.receive(VoiceFeature.Action.CallEvent(VoiceCallEvent.Connected)) {
@@ -344,15 +329,11 @@ class VoiceProviderTests {
         store.receive(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.Ended))
         store.finish()
         effects.cancel()
-        assertEquals(listOf("sk-phone"), keys.value)
+        assertEquals(listOf("AIza-phone"), keys.value)
     }
 
     // MARK: A pick
 
-    /**
-     * The connected server picked, and too old: the call fails saying so,
-     * with Update OpenCode, and never moves to the phone's key it has.
-     */
     @Test fun aPickedServerThatFailsIsNeverSwappedForThePhoneKey() = runBlocking {
         val shared = reset()
         shared.save(listOf(server), choice = VoiceServerChoice.of(server))
@@ -375,10 +356,10 @@ class VoiceProviderTests {
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("My Mac", VoiceProviderOption.Brand.openAI),
+                callPlace = VoiceCallPlace("My Mac", VoiceProviderOption.Brand.gemini),
                 startedTarget = VoiceWorkTarget(server = server, sessionID = session.id, directory = session.directory),
-                activeRoute = gptLiveServerRoute,
-                activeVoice = CallVoice.marin,
+                activeRoute = geminiServerRoute,
+                activeVoice = CallVoice.zephyr,
                 callPresenceID = presenceID,
             )
         }
@@ -412,12 +393,12 @@ class VoiceProviderTests {
         val shared = reset()
         val readiness = VoiceReadiness(
             answers = mapOf(
-                server.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(gptLive)),
-                studio.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(gptLive)),
+                server.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(geminiLive)),
+                studio.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(geminiLive)),
             ),
             support = mapOf(server.persistenceID to ServerVoiceSupport.supported, studio.persistenceID to ServerVoiceSupport.supported),
         )
-        val catalog = VoiceProviderCatalog(VoiceServerChoice.Automatic, ServerVoiceProvider.openAI, connected = server, others = listOf(studio), readiness = readiness)
+        val catalog = VoiceProviderCatalog(VoiceServerChoice.Automatic, ServerVoiceProvider.geminiLive, connected = server, others = listOf(studio), readiness = readiness)
         assertEquals(VoiceServerChoice.of(server), catalog.active.choice)
 
         shared.save(listOf(server, studio), choice = catalog.active.choice)
@@ -446,10 +427,10 @@ class VoiceProviderTests {
             it.copy(
                 serverVoiceBroker = server,
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("My Mac", VoiceProviderOption.Brand.openAI),
+                callPlace = VoiceCallPlace("My Mac", VoiceProviderOption.Brand.gemini),
                 startedTarget = VoiceWorkTarget(server = studio, sessionID = session.id, directory = session.directory),
-                activeRoute = gptLiveServerRoute,
-                activeVoice = CallVoice.marin,
+                activeRoute = geminiServerRoute,
+                activeVoice = CallVoice.zephyr,
                 callPresenceID = presenceID,
             )
         }
@@ -474,8 +455,8 @@ class VoiceProviderTests {
     @Test fun aLegacyConnectedPinResolvesToThatServer() {
         val pinned = VoiceServerChoice.Connected.pinningConnected(server)
         assertEquals(VoiceServerChoice.of(server), pinned)
-        val pick = VoicePick.resolve(pinned, ServerVoiceProvider.openAI, connected = studio, saved = listOf(server, studio), readiness = VoiceReadiness())
-        assertEquals(VoicePick(VoiceProviderOption.Place.Server(server), ServerVoiceProvider.openAI, isAutomatic = false), pick)
+        val pick = VoicePick.resolve(pinned, ServerVoiceProvider.geminiLive, connected = studio, saved = listOf(server, studio), readiness = VoiceReadiness())
+        assertEquals(VoicePick(VoiceProviderOption.Place.Server(server), ServerVoiceProvider.geminiLive, isAutomatic = false), pick)
         assertEquals(VoiceServerChoice.Automatic, VoiceServerChoice.Automatic.pinningConnected(server))
     }
 
@@ -486,9 +467,9 @@ class VoiceProviderTests {
      * offers the phone's key.
      */
     @Test fun aFailedCallSaysWhyAndOffersTheOneFix() {
-        val serverRoute = gptLiveServerRoute
+        val serverRoute = geminiServerRoute
         fun diagnose(message: String, route: VoiceRoute, place: String? = "My Mac") = VoiceCallDiagnosis.diagnose(message, route, place)
-        val missingServerKey = "Couldn’t start voice: Voice needs an OpenAI API key on the server (a stored key or OPENAI_API_KEY). ChatGPT sign-in can’t start voice sessions."
+        val missingServerKey = "Couldn’t start voice: Voice needs a Gemini API key on the server."
         assertEquals(
             VoiceCallDiagnosis(sentence = "My Mac doesn’t have a key for voice calls.", fix = VoiceCallFix.chooseProvider, place = "My Mac"),
             diagnose(missingServerKey, serverRoute),
@@ -498,12 +479,12 @@ class VoiceProviderTests {
         assertEquals("My Mac couldn’t start the call.", diagnose("Couldn’t start voice: boom", serverRoute).sentence)
         assertEquals(VoiceCallFix.updateOpenCode, diagnose(ServerVoiceError.unsupportedServerNotice, VoiceRoute.Unavailable(VoiceRoute.Reason.ServerUnsupported)).fix)
 
-        val missingPhoneKey = VoiceRoute.Reason.MissingPhoneKey(VoiceEngine.gptLive)
+        val missingPhoneKey = VoiceRoute.Reason.MissingPhoneKey(VoiceEngine.geminiLive)
         assertEquals(
-            VoiceCallDiagnosis(sentence = "Add your OpenAI API key to call from this phone.", fix = VoiceCallFix.setUpOnIPhone, place = null),
+            VoiceCallDiagnosis(sentence = "Add your Gemini API key to call from this phone.", fix = VoiceCallFix.setUpOnIPhone, place = null),
             diagnose(missingPhoneKey.message, VoiceRoute.Unavailable(missingPhoneKey), null),
         )
-        assertEquals(VoiceCallFix.setUpOnIPhone, diagnose(RealtimePreflightError.RejectedAPIKey.message, VoiceRoute.PhoneKey(VoiceEngine.gptLive), null).fix)
+        assertEquals(VoiceCallFix.setUpOnIPhone, diagnose(RealtimePreflightError.RejectedAPIKey.message, VoiceRoute.PhoneKey(VoiceEngine.geminiLive), null).fix)
         assertEquals(VoiceCallFix.openSettings, diagnose(VoiceAudioError.microphoneDenied.message ?: "", serverRoute).fix)
         assertEquals(
             listOf("Set Up on This Phone", "Choose Provider", "Update Redcode"),
@@ -542,10 +523,10 @@ class VoiceProviderTests {
      * A Grok call's plain card: Check API Key opens Settings › Voice, where
      * its xAI key lives.
      */
-    @Test fun aGrokFailureOpensVoiceSettings() = runBlocking {
+    @Test fun aVoiceSettingsFixOpensVoiceSettings() = runBlocking {
         val shared = reset()
         val state = shared.run { VoiceFeature.State(server, session) }
-            .withPhase(VoiceFeature.State.Phase.Failed("Add your xAI API key in Settings to use Voice."))
+            .withPhase(VoiceFeature.State.Phase.Failed("Add your Gemini API key in Settings to use Voice."))
         val effects = detachedScope(coroutineContext)
         val store = TestStore(state, VoiceFeature(), effects) { this[SharedStore] = shared.store }
         assertNull(store.state.failureDiagnosis)

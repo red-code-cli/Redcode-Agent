@@ -26,14 +26,14 @@ class LabVoiceKeysTests {
     fun seedsKeysAtLaunchAndNoneClears() {
         val shared = AppTestShared()
         shared.run {
+            val gemini = shared(SharedKeys.geminiAPIKey)
             val openAI = shared(SharedKeys.openAIAPIKey)
-            val xAI = shared(SharedKeys.xaiAPIKey)
-            xAI.set("old")
-            LabLaunch.apply(Intent().putExtra("lab-openai-key", "sk-lab").putExtra("lab-xai-key", "NONE"))
-            assertEquals("sk-lab", openAI.value)
-            assertNull(xAI.value)
+            openAI.set("old")
+            LabLaunch.apply(Intent().putExtra("lab-gemini-key", "AIza-lab").putExtra("lab-openai-key", "NONE"))
+            assertEquals("AIza-lab", gemini.value)
+            assertNull(openAI.value)
             LabLaunch.apply(Intent())
-            assertEquals("sk-lab", openAI.value)
+            assertEquals("AIza-lab", gemini.value)
         }
     }
 

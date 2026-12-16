@@ -25,7 +25,7 @@ class VoiceRequestDockTests {
     @Test fun theDelegatorsAnswerRereadsTheRequests() = runBlocking<Unit> {
         val shared = SpeechTestShared()
         val voice = shared.run {
-            shared(SharedKeys.openAIAPIKey).set("sk-test")
+            shared(SharedKeys.geminiAPIKey).set("AIza-test")
             VoiceFeature.State(server, session).withPhase(VoiceFeature.State.Phase.Live).copy(usesDelegator = true)
                 .recording(VoiceTranscriptTail.Role.user, "Yes, mark them done", id = "u1")
         }

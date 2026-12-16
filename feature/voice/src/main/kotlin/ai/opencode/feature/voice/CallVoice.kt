@@ -34,80 +34,68 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * A built-in voice a call speaks with. GPT-Live offers every OpenAI case;
- * Realtime offers only the ten it shares; Grok Voice offers xAI's own. All
- * fix the voice when the call starts (Realtime once it has spoken), so a
- * change applies to the next call.
- *
- * Sources: openai-node `LiveAPI.BuiltInVoice` (`resources/live/live.ts`) and
- * `RealtimeAudioConfigOutput.voice` (`resources/realtime/realtime.ts`); OpenAI's
- * Managing GPT-Live sessions and Realtime conversations guides; xAI's Text to
- * Speech voice table (docs.x.ai, the same roster as Speech to Speech).
+ * Prebuilt voices for Gemini Live (`BidiGenerateContent` `prebuiltVoiceConfig`).
+ * Changing the voice applies to the next call.
  */
 @Suppress("EnumEntryName")
-@Serializable
+@Serializable(with = CallVoice.Serializer::class)
 enum class CallVoice {
-    alloy, ash, ballad, beacon, bossa, cedar, cinder, coral, delta, echo, gleam,
-    marin, meridian, quartz, ripple, sage, shimmer, stone, tempo, verse, vesper, willow,
-    altair, ara, atlas, aurora, carina, castor, celeste, cosmo, eve, helios, helix, iris, kepler,
-    leo, liora, lumen, luna, lux, naksh, orion, perseus, rex, rigel, sal, sirius, ursa, zagan, zenith;
+    zephyr, aoede, puck, charon, kore, fenrir, leda, orus;
 
     val rawValue: String get() = name
     val id: CallVoice get() = this
 
     val title: String get() = name.replaceFirstChar(Char::uppercaseChar)
 
-    /** How the regional voices speak; null for the rest. */
+    /** Official Gemini prebuilt voice name (`Zephyr`, `Aoede`, …). */
+    val geminiVoiceName: String get() = title
+
+    /** Expressive character note shown under the voice name. */
     val accent: String?
         get() = when (this) {
-            quartz, ripple, rigel -> localized(R.string.voice_accent_australian_english)
-            vesper, eve, leo -> localized(R.string.voice_accent_british_english)
-            willow, stone -> localized(R.string.voice_accent_irish_english)
-            gleam, meridian -> localized(R.string.voice_accent_north_american_english)
-            bossa, tempo -> localized(R.string.voice_accent_brazilian_portuguese)
-            beacon -> localized(R.string.voice_accent_filipino_english)
-            delta, cinder -> localized(R.string.voice_accent_southern_us_english)
-            naksh -> localized(R.string.voice_accent_indian_english)
-            else -> null
+            zephyr -> localized(R.string.voice_gemini_style_bright)
+            aoede -> localized(R.string.voice_gemini_style_light)
+            puck -> localized(R.string.voice_gemini_style_cheerful)
+            charon -> localized(R.string.voice_gemini_style_informative)
+            kore -> localized(R.string.voice_gemini_style_firm)
+            fenrir -> localized(R.string.voice_gemini_style_excited)
+            leda -> localized(R.string.voice_gemini_style_youthful)
+            orus -> localized(R.string.voice_gemini_style_steady)
         }
 
-    val provider: VoiceProvider get() = if (this in grokVoices) VoiceProvider.xAI else VoiceProvider.openAI
+    val provider: VoiceProvider get() = VoiceProvider.gemini
 
-    fun isSupported(engine: VoiceEngine): Boolean = when (engine) {
-        VoiceEngine.gptLive -> provider == VoiceProvider.openAI
-        VoiceEngine.realtime -> this in realtimeVoices
-        VoiceEngine.grok -> provider == VoiceProvider.xAI
-    }
+    fun isSupported(@Suppress("UNUSED_PARAMETER") engine: VoiceEngine): Boolean = true
 
-    /**
-     * The voice a call on `engine` uses for this saved choice: the choice
-     * itself, or the engine's default when it doesn't offer it.
-     */
     fun resolved(engine: VoiceEngine): CallVoice = if (isSupported(engine)) this else fallback(engine)
 
     /** Short fixed sample spoken when previewing a voice in Settings › Voice. */
     val previewPrompt: String get() = "Hi, I’m $title. Ready when you are."
 
-    companion object {
-        val default = marin
+    object Serializer : kotlinx.serialization.KSerializer<CallVoice> {
+        override val descriptor = kotlinx.serialization.descriptors.PrimitiveSerialDescriptor(
+            "CallVoice",
+            kotlinx.serialization.descriptors.PrimitiveKind.STRING,
+        )
+        override fun serialize(encoder: kotlinx.serialization.encoding.Encoder, value: CallVoice) =
+            encoder.encodeString(value.rawValue)
 
-        /** xAI's default voice. */
-        val grokDefault = eve
+        override fun deserialize(decoder: kotlinx.serialization.encoding.Decoder): CallVoice {
+            val raw = runCatching { decoder.decodeString() }.getOrDefault("")
+            return ofRawValue(raw) ?: default
+        }
+    }
+
+    companion object {
+        val default = zephyr
 
         val allCases: List<CallVoice> get() = entries
 
         fun supported(engine: VoiceEngine): List<CallVoice> = entries.filter { it.isSupported(engine) }
 
-        fun fallback(engine: VoiceEngine): CallVoice = if (engine == VoiceEngine.grok) grokDefault else default
+        fun fallback(@Suppress("UNUSED_PARAMETER") engine: VoiceEngine): CallVoice = default
 
-        fun ofRawValue(rawValue: String): CallVoice? = entries.firstOrNull { it.name == rawValue }
-
-        private val realtimeVoices = setOf(alloy, ash, ballad, coral, echo, sage, shimmer, verse, marin, cedar)
-
-        private val grokVoices = setOf(
-            altair, ara, atlas, aurora, carina, castor, celeste, cosmo, eve, helios, helix, iris, kepler,
-            leo, liora, lumen, luna, lux, naksh, orion, perseus, rex, rigel, sal, sirius, ursa, zagan, zenith,
-        )
+        fun ofRawValue(rawValue: String): CallVoice? = entries.firstOrNull { it.name.equals(rawValue, ignoreCase = true) }
     }
 }
 
@@ -122,64 +110,114 @@ sealed class VoicePreviewError : Exception("Couldn’t play preview") {
 }
 
 /**
- * Builds the TTS synthesis request for each voice provider:
- * - OpenAI: `POST https://api.openai.com/v1/audio/speech` (`gpt-4o-mini-tts`, MP3)
- * - xAI: `POST https://api.x.ai/v1/tts` (`voice_id`, `language: "en"`, MP3)
+ * Builds the TTS synthesis request for Gemini Live prebuilt voices via Gemini's audio output API
+ * (`POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent`),
+ * converting the returned 24 kHz PCM16 audio into a standard WAV clip for playback & caching.
  */
 object VoicePreviewRequest {
-    const val openAISpeechURL = "https://api.openai.com/v1/audio/speech"
-    const val xaiTTSURL = "https://api.x.ai/v1/tts"
-    const val openAITTSModel = "gpt-4o-mini-tts"
+    const val geminiTTSURL =
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent"
 
     /** Applied by the client that sends it. */
     const val timeoutSeconds = 15L
 
-    @Serializable
-    @Suppress("PropertyName")
-    data class OpenAIPayload(
-        val model: String = openAITTSModel,
-        val voice: String,
-        val input: String,
-        val response_format: String = "mp3",
-    )
-
-    @Serializable
-    @Suppress("PropertyName")
-    data class XAIPayload(
-        val text: String,
-        val voice_id: String,
-        val language: String = "en",
-    )
-
     private val encoder = kotlinx.serialization.json.Json { encodeDefaults = true }
 
-    fun make(voice: CallVoice, provider: VoiceProvider, apiKey: String): Request {
+    fun make(voice: CallVoice, @Suppress("UNUSED_PARAMETER") provider: VoiceProvider, apiKey: String): Request {
         val trimmedKey = apiKey.trim()
         if (trimmedKey.isEmpty()) throw VoicePreviewError.MissingAPIKey
-        val url: String
-        val body: String
-        when (provider) {
-            VoiceProvider.openAI -> {
-                url = openAISpeechURL
-                body = encoder.encodeToString(OpenAIPayload.serializer(), OpenAIPayload(voice = voice.rawValue, input = voice.previewPrompt))
-            }
-            VoiceProvider.xAI -> {
-                url = xaiTTSURL
-                body = encoder.encodeToString(XAIPayload.serializer(), XAIPayload(text = voice.previewPrompt, voice_id = voice.rawValue))
-            }
-        }
+        val payload = RealtimeJSONs.obj(
+            "contents" to RealtimeJSONs.array(
+                listOf(
+                    RealtimeJSONs.obj(
+                        "parts" to RealtimeJSONs.array(
+                            listOf(RealtimeJSONs.obj("text" to RealtimeJSONs.string(voice.previewPrompt))),
+                        ),
+                    ),
+                ),
+            ),
+            "generationConfig" to RealtimeJSONs.obj(
+                "responseModalities" to RealtimeJSONs.array(listOf(RealtimeJSONs.string("AUDIO"))),
+                "speechConfig" to RealtimeJSONs.obj(
+                    "voiceConfig" to RealtimeJSONs.obj(
+                        "prebuiltVoiceConfig" to RealtimeJSONs.obj(
+                            "voiceName" to RealtimeJSONs.string(voice.geminiVoiceName),
+                        ),
+                    ),
+                ),
+            ),
+        )
+        val body = encoder.encodeToString(kotlinx.serialization.json.JsonElement.serializer(), payload)
         return Request.Builder()
-            .url(url)
-            .header("Authorization", "Bearer $trimmedKey")
+            .url(geminiTTSURL)
+            .header("x-goog-api-key", trimmedKey)
             .header("Content-Type", "application/json")
             .post(body.toByteArray().toRequestBody(voiceJsonMediaType))
             .build()
+    }
+
+    internal fun extractWavAudio(responseBytes: ByteArray): ByteArray {
+        val root = VoiceWireJson.parseToJsonElement(responseBytes.decodeToString()) as? kotlinx.serialization.json.JsonObject
+            ?: throw VoicePreviewError.Failed
+        val candidates = root["candidates"] as? kotlinx.serialization.json.JsonArray ?: throw VoicePreviewError.Failed
+        val first = candidates.firstOrNull() as? kotlinx.serialization.json.JsonObject ?: throw VoicePreviewError.Failed
+        val content = first["content"] as? kotlinx.serialization.json.JsonObject ?: throw VoicePreviewError.Failed
+        val parts = content["parts"] as? kotlinx.serialization.json.JsonArray ?: throw VoicePreviewError.Failed
+        for (part in parts) {
+            val inline = (part as? kotlinx.serialization.json.JsonObject)?.get("inlineData") as? kotlinx.serialization.json.JsonObject
+                ?: continue
+            val data = inline["data"]?.stringValue ?: continue
+            val mime = inline["mimeType"]?.stringValue ?: ""
+            val decoded = decodeBase64OrNull(data) ?: continue
+            if (decoded.isEmpty()) continue
+            return if (mime.startsWith("audio/wav") || mime.startsWith("audio/mpeg") || mime.startsWith("audio/mp3")) {
+                decoded
+            } else {
+                pcm16ToWav(decoded, sampleRate = 24_000, channels = 1)
+            }
+        }
+        throw VoicePreviewError.Failed
+    }
+
+    internal fun pcm16ToWav(pcm: ByteArray, sampleRate: Int = 24_000, channels: Int = 1): ByteArray {
+        val byteRate = sampleRate * channels * 2
+        val blockAlign = channels * 2
+        val dataSize = pcm.size
+        val chunkSize = 36 + dataSize
+        val header = ByteArray(44)
+        fun writeAscii(offset: Int, value: String) {
+            value.forEachIndexed { index, ch -> header[offset + index] = ch.code.toByte() }
+        }
+        fun writeIntLE(offset: Int, value: Int) {
+            header[offset] = (value and 0xFF).toByte()
+            header[offset + 1] = ((value shr 8) and 0xFF).toByte()
+            header[offset + 2] = ((value shr 16) and 0xFF).toByte()
+            header[offset + 3] = ((value shr 24) and 0xFF).toByte()
+        }
+        fun writeShortLE(offset: Int, value: Int) {
+            header[offset] = (value and 0xFF).toByte()
+            header[offset + 1] = ((value shr 8) and 0xFF).toByte()
+        }
+        writeAscii(0, "RIFF")
+        writeIntLE(4, chunkSize)
+        writeAscii(8, "WAVE")
+        writeAscii(12, "fmt ")
+        writeIntLE(16, 16)
+        writeShortLE(20, 1)
+        writeShortLE(22, channels)
+        writeIntLE(24, sampleRate)
+        writeIntLE(28, byteRate)
+        writeShortLE(32, blockAlign)
+        writeShortLE(34, 16)
+        writeAscii(36, "data")
+        writeIntLE(40, dataSize)
+        return header + pcm
     }
 }
 
 /** On-disk cache for synthesized voice preview clips, keyed by provider and voice. */
 class VoicePreviewCache(val directory: File = defaultDirectory()) {
-    fun fileURL(voice: CallVoice, provider: VoiceProvider): File = File(directory, "${provider.rawValue}-${voice.rawValue}.mp3")
+    fun fileURL(voice: CallVoice, provider: VoiceProvider): File = File(directory, "${provider.rawValue}-${voice.rawValue}.wav")
 
     fun load(voice: CallVoice, provider: VoiceProvider): ByteArray? {
         val data = try { fileURL(voice, provider).readBytes() } catch (_: Exception) { return null }
@@ -252,10 +290,10 @@ class VoicePreviewClient(
             send: suspend (Request) -> VoiceHttpResponse,
         ): ByteArray {
             val request = VoicePreviewRequest.make(voice, provider, apiKey)
-            val label = if (provider == VoiceProvider.xAI) "POST https://api.x.ai/v1/tts" else "POST https://api.openai.com/v1/audio/speech"
+            val label = "POST ${VoicePreviewRequest.geminiTTSURL}"
             val failed = VoicePreviewError.Failed.errorDescription
             try {
-                return NetworkRetry.run(idempotency = RequestIdempotency.Unsafe, label = label) { _ ->
+                val rawResponse = NetworkRetry.run(idempotency = RequestIdempotency.Unsafe, label = label) { _ ->
                     val response = try {
                         send(request)
                     } catch (error: CancellationException) {
@@ -272,6 +310,7 @@ class VoicePreviewClient(
                     }
                     response.body
                 }
+                return VoicePreviewRequest.extractWavAudio(rawResponse)
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {

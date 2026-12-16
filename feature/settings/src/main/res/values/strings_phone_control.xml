@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_voice_thinking_level" translatable="false">Thinking Depth</string>
+    <string name="settings_voice_thinking_low" translatable="false">Low (Faster)</string>
+    <string name="settings_voice_thinking_medium" translatable="false">Medium</string>
+    <string name="settings_voice_thinking_high" translatable="false">High (Deep Plan)</string>
+
+    <!-- Full Phone Control section -->
+    <string name="settings_voice_phone_control_header" translatable="false">Full Phone Control</string>
+    <string name="settings_voice_phone_control_footer" translatable="false">Let Gemini Live operate screens, calls, messages, notifications, settings, YouTube playback, and ordering apps with step-by-step verification.</string>
+    <string name="settings_voice_phone_control_enable" translatable="false">Phone Control Assistant</string>
+    <string name="settings_voice_phone_control_accessibility" translatable="false">Accessibility Screen Control</string>
+    <string name="settings_voice_phone_control_calls_sms" translatable="false">Calls, SMS, Contacts &amp; Chat Apps</string>
+    <string name="settings_voice_phone_control_notifications" translatable="false">Notifications &amp; OTP Reader</string>
+    <string name="settings_voice_phone_control_system_settings" translatable="false">Device Settings &amp; Torch</string>
+    <string name="settings_voice_phone_control_apps_media" translatable="false">YouTube Play &amp; Online Order Apps</string>
+    <string name="settings_voice_phone_control_vision" translatable="false">Live Screen Vision</string>
+    <string name="settings_voice_phone_control_confirm" translatable="false">Confirm Payments &amp; Deletions</string>
+
+    <!-- Permissions -->
+    <string name="settings_voice_permissions_header" translatable="false">Permissions &amp; Access</string>
+    <string name="settings_voice_permissions_summary" translatable="false">%1$d of %2$d Allowed</string>
+    <string name="settings_voice_permissions_footer" translatable="false">Review each permission below and allow only what you want Redcode Voice to control.</string>
+    <string name="settings_voice_permissions_grant_all" translatable="false">Allow All Runtime Permissions</string>
+    <string name="settings_voice_permissions_show_all" translatable="false">Show All Permissions</string>
+    <string name="settings_voice_permissions_hide_all" translatable="false">Hide Permissions</string>
+    <string name="settings_voice_permission_granted" translatable="false">Allowed</string>
+    <string name="settings_voice_permission_enable" translatable="false">Enable</string>
+
+    <string name="settings_voice_perm_accessibility_title" translatable="false">Accessibility Service</string>
+    <string name="settings_voice_perm_accessibility_desc" translatable="false">Reads buttons on screen, taps, scrolls, types, skips ads, and assists in ordering &amp; chat apps.</string>
+    <string name="settings_voice_perm_notifications_title" translatable="false">Notification Access</string>
+    <string name="settings_voice_perm_notifications_desc" translatable="false">Reads alerts aloud, detects OTPs, replies inline, dismisses, and controls media sessions.</string>
+    <string name="settings_voice_perm_microphone_title" translatable="false">Microphone</string>
+    <string name="settings_voice_perm_microphone_desc" translatable="false">Captures your voice for live Gemini conversations.</string>
+    <string name="settings_voice_perm_post_notifications_title" translatable="false">Call &amp; Status Alerts</string>
+    <string name="settings_voice_perm_post_notifications_desc" translatable="false">Keeps live voice calls active with background controls.</string>
+    <string name="settings_voice_perm_calls_title" translatable="false">Phone &amp; Call Log</string>
+    <string name="settings_voice_perm_calls_desc" translatable="false">Places, answers, and ends calls, and checks missed/recent call history.</string>
+    <string name="settings_voice_perm_sms_title" translatable="false">SMS Messages</string>
+    <string name="settings_voice_perm_sms_desc" translatable="false">Reads incoming messages &amp; OTPs and sends SMS when you ask.</string>
+    <string name="settings_voice_perm_contacts_title" translatable="false">Contacts</string>
+    <string name="settings_voice_perm_contacts_desc" translatable="false">Finds callers by name and adds, edits, or deletes contacts.</string>
+    <string name="settings_voice_perm_system_settings_title" translatable="false">Modify System Settings</string>
+    <string name="settings_voice_perm_system_settings_desc" translatable="false">Adjusts screen brightness, auto-rotation, and display timeout.</string>
+    <string name="settings_voice_perm_dnd_title" translatable="false">Do Not Disturb Access</string>
+    <string name="settings_voice_perm_dnd_desc" translatable="false">Switches vibrate, silent, and Do Not Disturb focus modes.</string>
+    <string name="settings_voice_perm_bluetooth_title" translatable="false">Bluetooth</string>
+    <string name="settings_voice_perm_bluetooth_desc" translatable="false">Connects audio devices and manages Bluetooth state.</string>
+    <string name="settings_voice_perm_camera_title" translatable="false">Torch Flashlight</string>
+    <string name="settings_voice_perm_camera_desc" translatable="false">Turns your phone flashlight on or off on command.</string>
+    <string name="settings_voice_perm_overlay_title" translatable="false">Display Over Other Apps</string>
+    <string name="settings_voice_perm_overlay_desc" translatable="false">Allows reliable app launching while Voice runs in background.</string>
+</resources>

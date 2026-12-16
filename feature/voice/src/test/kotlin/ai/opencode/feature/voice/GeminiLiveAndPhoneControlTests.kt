@@ -1,0 +1,162 @@
+package ai.opencode.feature.voice
+
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
+import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.feature.voice.phonecontrol.PhoneAgentLoopStateStore
+import ai.opencode.feature.voice.phonecontrol.PhoneControlAgentLoop
+import ai.opencode.feature.voice.phonecontrol.PhoneControlSharedKeys
+import ai.opencode.feature.voice.phonecontrol.PhoneControlToolRegistry
+import ai.opencode.feature.voice.phonecontrol.RedcodeNotificationListenerService
+import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+/** Unit tests for Gemini Live 3.8 protocol extensions, Phone Control tools, Agent Loop & OTP parsing. */
+class GeminiLiveAndPhoneControlTests {
+    @get:Rule val isolation = TestIsolationRule()
+
+    @Test fun geminiLive38SetupHandlesExtendedThinkingAndNonBlockingBehavior() {
+        val baseConfig = GeminiLiveSessionConfig.from(
+            RealtimeSessionConfig(
+                engine = VoiceEngine.geminiLive,
+                model = GeminiLiveSessionConfig.defaultModel,
+                voice = CallVoice.zephyr,
+                instructions = "Control phone safely.",
+                tools = listOf(VoiceInstructions.delegateTool, VoiceInstructions.endCallTool),
+            ),
+        )
+        val baseGeneration = baseConfig.setupBody["generationConfig"] as JsonObject
+        assertFalse("Standard Gemini Live 3.8 omits thinkingConfig unless extended thinking model", baseGeneration.containsKey("thinkingConfig"))
+        assertTrue(baseConfig.setupBody.containsKey("contextWindowCompression"))
+        assertTrue(baseConfig.setupBody.containsKey("sessionResumption"))
+
+        val thinkingConfig = GeminiLiveSessionConfig.from(
+            RealtimeSessionConfig(
+                engine = VoiceEngine.geminiLiveThinking,
+                model = GeminiLiveSessionConfig.extendedThinkingModel,
+                voice = CallVoice.aoede,
+                instructions = "Plan steps carefully.",
+                tools = PhoneControlToolRegistry.activeTools(),
+                thinkingLevel = "high",
+                resumptionHandle = "resume_abc",
+            ),
+        )
+        assertEquals("models/gemini-3.8-live-extended-thinking", thinkingConfig.modelResourceName)
+        assertTrue(thinkingConfig.supportsExtendedThinking)
+        val thinkingGen = thinkingConfig.setupBody["generationConfig"] as JsonObject
+        val tc = thinkingGen["thinkingConfig"] as? JsonObject
+        assertNotNull(tc)
+        assertEquals(JsonPrimitive("HIGH"), tc?.get("thinkingLevel"))
+        val resumption = thinkingConfig.setupBody["sessionResumption"] as? JsonObject
+        assertEquals(JsonPrimitive("resume_abc"), resumption?.get("handle"))
+
+        val decl = GeminiLiveSessionConfig.toolDeclarationJSON(VoiceInstructions.delegateTool, nonBlocking = true)
+        assertEquals(JsonPrimitive("NON_BLOCKING"), decl["behavior"])
+    }
+
+    @Test fun geminiLiveProtocolEncodesVideoFramesAndDecodesInteractionStatus() {
+        val frame = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0x01, 0x02)
+        val videoCmd = GeminiLiveCommand.RealtimeInputVideo(frame)
+        val videoJson = VoiceWireJson.parseToJsonElement(videoCmd.encoded().decodeToString()) as JsonObject
+        val realtimeInput = videoJson["realtimeInput"] as JsonObject
+        val video = realtimeInput["video"] as JsonObject
+        assertEquals(JsonPrimitive("image/jpeg"), video["mimeType"])
+
+        val statusBytes = """{"serverContent":{"interactionStatus":"INTERRUPTED"}}""".toByteArray()
+        val decodedStatus = GeminiLiveServerEvent.decodeAll(statusBytes)
+        assertTrue(decodedStatus.contains(GeminiLiveServerEvent.InteractionStatusChanged("INTERRUPTED")))
+
+        val resumeBytes = """{"sessionResumptionUpdate":{"newHandle":"h_99","resumable":true}}""".toByteArray()
+        val decodedResume = GeminiLiveServerEvent.decodeAll(resumeBytes)
+        assertTrue(decodedResume.contains(GeminiLiveServerEvent.SessionResumptionUpdated("h_99", true)))
+    }
+
+    @Test fun voicePreviewExtractsGeminiPCMAndWrapsWavHeader() {
+        val pcm = byteArrayOf(10, 20, 30, 40, 50, 60)
+        val encoded = java.util.Base64.getEncoder().encodeToString(pcm)
+        val payload = """{"candidates":[{"content":{"parts":[{"inlineData":{"mimeType":"audio/pcm;rate=24000","data":"$encoded"}}]}}]}""".toByteArray()
+        val wav = VoicePreviewRequest.extractWavAudio(payload)
+        assertEquals(44 + pcm.size, wav.size)
+        assertEquals("RIFF", wav.copyOfRange(0, 4).decodeToString())
+        assertEquals("WAVE", wav.copyOfRange(8, 12).decodeToString())
+        assertEquals("data", wav.copyOfRange(36, 40).decodeToString())
+    }
+
+    @Test fun phoneControlSettingsAndVoiceDefaultsStartEnabled() {
+        SpeechTestShared().run {
+            assertTrue(shared(SharedKeys.voiceModeEnabled).value)
+            assertTrue(shared(SharedKeys.raiseToTalk).value)
+            assertTrue(shared(PhoneControlSharedKeys.phoneControlEnabled).value)
+            assertTrue(shared(PhoneControlSharedKeys.accessibilityControlEnabled).value)
+            assertTrue(shared(PhoneControlSharedKeys.callsAndSmsEnabled).value)
+            assertTrue(shared(PhoneControlSharedKeys.notificationsEnabled).value)
+            assertTrue(shared(PhoneControlSharedKeys.systemSettingsEnabled).value)
+            assertTrue(shared(PhoneControlSharedKeys.appsAndMediaEnabled).value)
+            assertTrue(shared(PhoneControlSharedKeys.liveVisionEnabled).value)
+            assertTrue(shared(PhoneControlSharedKeys.confirmSensitiveActions).value)
+        }
+    }
+
+    @Test fun phoneControlToolRegistryFiltersBySettingsAndIncludesFullPhoneTools() {
+        SpeechTestShared().run {
+            val allNames = PhoneControlToolRegistry.activeTools().map { it.name }
+            assertTrue(allNames.contains("phone_screen_read"))
+            assertTrue(allNames.contains("phone_tap"))
+            assertTrue(allNames.contains("phone_gesture"))
+            assertTrue(allNames.contains("phone_text_action"))
+            assertTrue(allNames.contains("phone_system_nav"))
+            assertTrue(allNames.contains("phone_call"))
+            assertTrue(allNames.contains("phone_sms"))
+            assertTrue(allNames.contains("phone_contacts"))
+            assertTrue(allNames.contains("phone_messaging_app"))
+            assertTrue(allNames.contains("phone_notifications"))
+            assertTrue(allNames.contains("phone_setting"))
+            assertTrue(allNames.contains("phone_play_media"))
+            assertTrue(allNames.contains("phone_app_order_or_launch"))
+            assertTrue(allNames.contains("phone_agent_loop"))
+            assertTrue(allNames.contains("phone_permissions"))
+
+            shared(PhoneControlSharedKeys.appsAndMediaEnabled).set(false)
+            val withoutApps = PhoneControlToolRegistry.activeTools().map { it.name }
+            assertFalse(withoutApps.contains("phone_play_media"))
+            assertFalse(withoutApps.contains("phone_app_order_or_launch"))
+
+            shared(PhoneControlSharedKeys.phoneControlEnabled).set(false)
+            assertTrue(PhoneControlToolRegistry.activeTools().isEmpty())
+
+            shared(PhoneControlSharedKeys.phoneControlEnabled).set(true)
+            shared(PhoneControlSharedKeys.appsAndMediaEnabled).set(true)
+        }
+    }
+
+    @Test fun phoneControlAgentLoopTracksStepsAndOtpExtractionWorks() = runBlocking {
+        PhoneAgentLoopStateStore.reset()
+        val loop = PhoneControlAgentLoop()
+        val start = loop.beginPlan(goal = "Order coffee on Blinkit", steps = listOf("Open Blinkit", "Search coffee", "Add to cart"), currentStepIndex = 1)
+        assertEquals(JsonPrimitive("plan_started"), start["status"])
+        assertTrue(PhoneAgentLoopStateStore.state.value.isActive)
+        assertEquals(3, PhoneAgentLoopStateStore.state.value.totalSteps)
+
+        val ask = loop.askUserForMissingInfo("Which address should I deliver to?")
+        assertEquals(JsonPrimitive("awaiting_user_info"), ask["status"])
+        assertEquals("awaiting_user", PhoneAgentLoopStateStore.state.value.status)
+
+        val done = loop.completeGoal("Added coffee to Blinkit cart and paused before payment.", success = true)
+        assertEquals(JsonPrimitive("completed"), done["status"])
+        assertFalse(PhoneAgentLoopStateStore.state.value.isActive)
+        PhoneAgentLoopStateStore.reset()
+
+        assertEquals("482910", RedcodeNotificationListenerService.extractOtp("Your Zomato verification code is 482910. Valid for 5 mins."))
+        assertEquals("9911", RedcodeNotificationListenerService.extractOtp("9911 is your OTP to confirm login."))
+        assertNull(RedcodeNotificationListenerService.extractOtp("Hey, call me when you reach home!"))
+    }
+}

@@ -321,7 +321,7 @@ class VoiceFeatureTests {
         assertTrue("A reply being spoken carries on", voice.liveAssistantText == "Checking" && voice.liveAssistantItemID == "a1")
         // Neither B's earlier call nor this call's lines are replayed on a switch.
         assertTrue(voice.instructionsContext.previousTail.isEmpty())
-        val delta = VoiceInstructions.buildRetarget(voice.instructionsContext, engine = VoiceEngine.gptLive)
+        val delta = VoiceInstructions.buildRetarget(voice.instructionsContext, engine = VoiceEngine.geminiLive)
         assertTrue(delta.contains("\"Docs\""))
         assertFalse(delta.contains("Old docs question"))
         assertFalse(delta.contains("Check the upload test"))
@@ -329,7 +329,7 @@ class VoiceFeatureTests {
         // Back to A, which this call already wrote to: nothing is replayed.
         voice = h.state { voice.retarget(a, endedAt = date(20)) }
         assertTrue(voice.instructionsContext.previousTail.isEmpty())
-        val back = VoiceInstructions.buildRetarget(voice.instructionsContext, engine = VoiceEngine.gptLive)
+        val back = VoiceInstructions.buildRetarget(voice.instructionsContext, engine = VoiceEngine.geminiLive)
         assertFalse(back.contains("Previous voice call tail"))
         assertEquals(listOf("user: Check the upload test", "assistant: Checking."), voice.tail.lines.takeLast(2))
         // Each session it visited keeps only user turns for the next call's continuity.
@@ -348,7 +348,7 @@ class VoiceFeatureTests {
         voice = voice.copy(tail = captured.tail.accept(captured.capture))
         voice = h.state { voice.retarget(ios, endedAt = date(50)) }
         // Nothing from this call is handed back to the voice model as history.
-        assertFalse(VoiceInstructions.buildRetarget(voice.instructionsContext, engine = VoiceEngine.gptLive).contains("1Password"))
+        assertFalse(VoiceInstructions.buildRetarget(voice.instructionsContext, engine = VoiceEngine.geminiLive).contains("1Password"))
 
         val requests = LockIsolated(listOf<String>())
         val completed = LockIsolated(listOf<String>())
@@ -363,7 +363,7 @@ class VoiceFeatureTests {
         // Back on Home: no replay of what this call already said.
         val back = h.state { store.state.retarget(home, endedAt = date(60)) }
         assertTrue(back.instructionsContext.previousTail.isEmpty())
-        assertFalse(VoiceInstructions.buildRetarget(back.instructionsContext, engine = VoiceEngine.gptLive).contains("1Password"))
+        assertFalse(VoiceInstructions.buildRetarget(back.instructionsContext, engine = VoiceEngine.geminiLive).contains("1Password"))
         assertEquals(1, back.tail.lines.count { it.contains("1Password") })
         store.finish()
     }
@@ -404,8 +404,8 @@ class VoiceFeatureTests {
         assertTrue(voice.instructionsContext.previousTail.isEmpty())
 
         val contextWithRecent = voice.instructionsContext.copy(recentMessages = listOf("assistant: HEX build is green."))
-        val retargetDelta = VoiceInstructions.buildRetarget(contextWithRecent, engine = VoiceEngine.gptLive)
-        val retargetFull = VoiceInstructions.build(contextWithRecent, engine = VoiceEngine.gptLive)
+        val retargetDelta = VoiceInstructions.buildRetarget(contextWithRecent, engine = VoiceEngine.geminiLive)
+        val retargetFull = VoiceInstructions.build(contextWithRecent, engine = VoiceEngine.geminiLive)
         assertTrue(retargetDelta.contains("\"HEX\""))
         assertTrue(retargetDelta.contains("HEX build is green."))
         assertFalse(retargetDelta.contains("Olive"))
@@ -417,13 +417,13 @@ class VoiceFeatureTests {
 
         // Even if a caller passes raw `previousTail` directly to `buildRetarget`, switching sessions never replays it.
         val rawContext = contextWithRecent.copy(previousTail = staleOliveTail)
-        assertFalse(VoiceInstructions.buildRetarget(rawContext, engine = VoiceEngine.gptLive).contains("Olive"))
-        assertFalse(VoiceInstructions.buildRetarget(rawContext, engine = VoiceEngine.realtime).contains("Olive"))
+        assertFalse(VoiceInstructions.buildRetarget(rawContext, engine = VoiceEngine.geminiLive).contains("Olive"))
+        assertFalse(VoiceInstructions.buildRetarget(rawContext, engine = VoiceEngine.geminiLiveThinking).contains("Olive"))
 
         // 2. Starting a brand-new call directly on HEX strips Voice's own `assistant:` / `Voice:` lines from continuity.
         val freshOnHex = h.state { State(server, hex) }
         assertEquals(listOf("user: Did you check notifications?"), freshOnHex.previousCallTail)
-        val startPrompt = VoiceInstructions.build(freshOnHex.instructionsContext, engine = VoiceEngine.gptLive)
+        val startPrompt = VoiceInstructions.build(freshOnHex.instructionsContext, engine = VoiceEngine.geminiLive)
         assertTrue(startPrompt.contains("# Previous Voice Call"))
         assertTrue(startPrompt.contains("silent memory"))
         assertTrue(startPrompt.contains("never completed outcomes or facts"))

@@ -271,7 +271,7 @@ class VoiceSharedWaitTests {
         val issues = Locked(listOf<String>())
         val shared = SpeechTestShared()
         val voice = shared.run {
-            shared(SharedKeys.openAIAPIKey).set("sk-test")
+            shared(SharedKeys.geminiAPIKey).set("AIza-test")
             VoiceFeature.State(server, home).withPhase(VoiceFeature.State.Phase.Live)
         }
         val effects = detachedScope(coroutineContext)

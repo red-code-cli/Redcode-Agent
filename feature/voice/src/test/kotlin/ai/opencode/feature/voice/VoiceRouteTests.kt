@@ -36,25 +36,28 @@ class VoiceRouteTests {
             for (provider in ServerVoiceProvider.allCases) {
                 for (enabled in listOf(false, true)) {
                     for (support in listOf(ServerVoiceSupport.unknown, ServerVoiceSupport.checking, ServerVoiceSupport.supported, ServerVoiceSupport.unsupported)) {
-                        for (openAI in listOf(false, true)) {
-                            for (xai in listOf(false, true)) {
+                        for (geminiKey in listOf(false, true)) {
+                            for (fallsBack in listOf(false, true)) {
                                 val expected: VoiceRoute = when {
-                                    engine == VoiceEngine.grok ->
-                                        if (xai) VoiceRoute.PhoneKey(VoiceEngine.grok) else VoiceRoute.Unavailable(VoiceRoute.Reason.MissingPhoneKey(VoiceEngine.grok))
-                                    enabled && provider == ServerVoiceProvider.geminiLive && support == ServerVoiceSupport.unsupported ->
+                                    enabled && provider == ServerVoiceProvider.geminiLive && support != ServerVoiceSupport.unsupported ->
+                                        VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive, engine)
+                                    enabled && !fallsBack ->
                                         VoiceRoute.Unavailable(VoiceRoute.Reason.ServerUnsupported)
-                                    enabled && provider == ServerVoiceProvider.geminiLive -> VoiceRoute.serverGeminiLive
-                                    enabled && support in listOf(ServerVoiceSupport.unknown, ServerVoiceSupport.checking, ServerVoiceSupport.supported) ->
-                                        VoiceRoute.serverOpenAI(if (engine == VoiceEngine.gptLive) VoiceRoute.OpenAI.gptLive else VoiceRoute.OpenAI.realtime)
-                                    else -> if (openAI) VoiceRoute.PhoneKey(engine) else VoiceRoute.Unavailable(VoiceRoute.Reason.MissingPhoneKey(engine))
+                                    geminiKey ->
+                                        VoiceRoute.PhoneKey(engine)
+                                    else ->
+                                        VoiceRoute.Unavailable(VoiceRoute.Reason.MissingPhoneKey(engine))
                                 }
                                 val route = VoiceRoute.resolve(
                                     selectedEngine = engine,
-                                    serverVoiceEnabled = enabled, serverVoiceProvider = provider, serverVoiceSupport = support,
-                                    hasOpenAIKey = openAI, hasXAIKey = xai,
+                                    serverVoiceEnabled = enabled,
+                                    serverVoiceProvider = provider,
+                                    serverVoiceSupport = support,
+                                    hasGeminiKey = geminiKey,
+                                    fallsBackToPhoneKey = fallsBack,
                                 )
                                 assertEquals(expected, route)
-                                assertEquals(expected == VoiceRoute.PhoneKey(VoiceEngine.gptLive), route.warmsPhoneConnection)
+                                assertFalse(route.warmsPhoneConnection)
                                 count += 1
                             }
                         }
@@ -62,17 +65,18 @@ class VoiceRouteTests {
                 }
             }
         }
-        assertEquals(192, count)
+        assertEquals(64, count)
     }
 
     /** Each test's in-memory shared store starts from these values. */
     private fun preserveSettings(): VoiceTestShared {
         val shared = VoiceTestShared()
         shared.set(SharedKeys.voiceModeEnabled, true)
-        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.gptLive)
+        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.geminiLive)
+        shared.set(SharedKeys.geminiAPIKey, null)
         shared.set(SharedKeys.openAIAPIKey, null)
         shared.set(SharedKeys.xaiAPIKey, null)
-        shared.set(VoiceSharedKeys.serverVoiceProvider, ServerVoiceProvider.openAI)
+        shared.set(VoiceSharedKeys.serverVoiceProvider, ServerVoiceProvider.geminiLive)
         shared.set(VoiceSharedKeys.voiceServerChoice, VoiceServerChoice.Automatic)
         shared.set(VoiceSharedKeys.serverVoiceSupportByServer, emptyMap())
         shared.set(VoiceSharedKeys.voiceTranscripts, emptyMap())
@@ -80,15 +84,16 @@ class VoiceRouteTests {
     }
 
     @Test fun serverEnabledStartupUsesResolvedModelAndCredentials() {
-        for (engine in listOf(VoiceEngine.grok, VoiceEngine.gptLive, VoiceEngine.realtime)) serverEnabledStartupUsesResolvedModelAndCredentials(engine)
+        for (engine in listOf(VoiceEngine.geminiLive, VoiceEngine.geminiLiveThinking)) {
+            serverEnabledStartupUsesResolvedModelAndCredentials(engine)
+        }
     }
 
     private fun serverEnabledStartupUsesResolvedModelAndCredentials(engine: VoiceEngine) = runTest {
         val shared = preserveSettings()
         shared.set(VoiceSharedKeys.voiceEngine, engine)
         shared.set(VoiceSharedKeys.serverVoiceProvider, ServerVoiceProvider.geminiLive)
-        shared.set(SharedKeys.xaiAPIKey, "xai-test")
-        val route: VoiceRoute = if (engine == VoiceEngine.grok) VoiceRoute.PhoneKey(VoiceEngine.grok) else VoiceRoute.serverGeminiLive
+        val route: VoiceRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive, engine)
         val state = shared.read { VoiceFeature.State(server, session) }.copy(serverVoiceSupport = ServerVoiceSupport.supported)
         val configs = mutableListOf<RealtimeSessionConfig>()
         val stream = CallEvents()
@@ -102,10 +107,8 @@ class VoiceRouteTests {
                 this[DateClient] = DateClient.constant(Instant.ofEpochSecond(100))
                 this[UuidClient] = UuidClient { logID }
                 this[VoiceCallLogClient] = VoiceCallLogClient(recorder = recorder)
-                this[RealtimePreflightClient] = RealtimePreflightClient(verify = { key, model ->
-                    if (!(engine == VoiceEngine.grok && key == "xai-test" && model == VoiceEngine.grok.modelID)) {
-                        throw AssertionError("Unexpected preflight for $engine: $model")
-                    }
+                this[RealtimePreflightClient] = RealtimePreflightClient(verify = { _, _ ->
+                    throw AssertionError("Unexpected preflight for server-brokered $engine")
                 })
                 this[VoiceWorkClient] = testVoiceWork()
                 this[ServerVoiceClient] = ServerVoiceClient(
@@ -115,7 +118,7 @@ class VoiceRouteTests {
                 )
                 this[VoiceCallClient] = testVoiceCall(
                     start = { key, config ->
-                        assertEquals(if (engine == VoiceEngine.grok) "xai-test" else "", key)
+                        assertEquals("", key)
                         configs += config
                         stream.yieldEvent(VoiceCallEvent.Connected)
                         stream.flow
@@ -131,9 +134,8 @@ class VoiceRouteTests {
                     startedTarget = state.target,
                     activeRoute = route,
                     activeVoice = activeVoice,
-                    diagnosesFailure = engine != VoiceEngine.grok,
-                    callPlace = if (engine != VoiceEngine.grok) VoiceCallPlace("Localhost", VoiceProviderOption.Brand.gemini) else null,
-                    // Android: the call's ongoing notification, started with the call.
+                    diagnosesFailure = true,
+                    callPlace = VoiceCallPlace("Localhost", VoiceProviderOption.Brand.gemini),
                     callPresenceID = logID,
                 )
             }
@@ -152,12 +154,9 @@ class VoiceRouteTests {
             store.finish()
             val config = configs.firstOrNull() ?: throw AssertionError("The call started ($engine)")
             assertEquals(route.engine, config.engine)
-            assertEquals(if (engine == VoiceEngine.grok) null else server, config.serverVoice)
+            assertEquals(server, config.serverVoice)
             assertEquals(route.logEngine, recorder.list().firstOrNull()?.engine)
-            if (engine != VoiceEngine.grok) {
-                assertTrue(config.instructions.contains("Gemini Live (gemini-3.8-live) from Google"))
-                assertFalse(config.instructions.contains("voice layer is the Realtime model"))
-            }
+            assertTrue(config.instructions.contains("Gemini Live"))
         } finally {
             directory.deleteRecursively()
         }
@@ -165,11 +164,9 @@ class VoiceRouteTests {
 
     @Test fun retargetUsesTheStartedRouteEvenAfterSettingsChange() = runTest {
         val shared = preserveSettings()
-        // A phone-key call must not start updating a server delegator just because
-        // Server Voice is switched on mid-call.
         val state = shared.read { VoiceFeature.State(server, session) }
             .withPhase(VoiceFeature.State.Phase.Live)
-            .copy(usesDelegator = true, activeRoute = VoiceRoute.PhoneKey(VoiceEngine.gptLive))
+            .copy(usesDelegator = true, activeRoute = VoiceRoute.PhoneKey(VoiceEngine.geminiLive))
         var updates = 0
         val store = voiceTestStore(shared, { state }) {
             this[VoiceWorkClient] = testVoiceWork()
@@ -190,7 +187,7 @@ class VoiceRouteTests {
 
     private fun hangingUpDuringProbeOrPreflightNeverStartsTheCall(probing: Boolean) = runTest {
         val shared = preserveSettings()
-        shared.set(SharedKeys.openAIAPIKey, "test-phone")
+        shared.set(SharedKeys.geminiAPIKey, "AIza-phone")
         if (!probing) shared.set(VoiceSharedKeys.voiceServerChoice, VoiceServerChoice.Phone)
         val clock = TestClock()
         val entered = Channel<Unit>(Channel.UNLIMITED)
@@ -220,11 +217,10 @@ class VoiceRouteTests {
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 startedTarget = state.target,
-                activeRoute = if (probing) VoiceRoute.serverOpenAI(VoiceRoute.OpenAI.gptLive) else VoiceRoute.PhoneKey(VoiceEngine.gptLive),
-                activeVoice = CallVoice.marin,
+                activeRoute = if (probing) VoiceRoute.serverGeminiLive else VoiceRoute.PhoneKey(VoiceEngine.geminiLive),
+                activeVoice = CallVoice.zephyr,
                 diagnosesFailure = true,
-                callPlace = if (probing) VoiceCallPlace("Localhost", VoiceProviderOption.Brand.openAI) else null,
-                // Android: the call's ongoing notification, started with the call.
+                callPlace = if (probing) VoiceCallPlace("Localhost", VoiceProviderOption.Brand.gemini) else null,
                 callPresenceID = UUID(0, 0),
             )
         }
@@ -239,39 +235,35 @@ class VoiceRouteTests {
         store.finish()
     }
 
-    /** The server brokers the call's own session and hands back its SDP answer. */
-    @Test fun theServerBrokerSendsTheCallsSessionAndReturnsItsAnswer() = runTest {
-        val config = LiveSessionConfig(instructions = "context")
-        val expectedRequest = ServerVoiceSessionRequest(
-            model = config.model, session = config.sessionPayload(includeAudioFormat = false),
-            transport = ServerVoiceTransportRequest.Webrtc(sdp = "offer", dcid = LiveRTC.dataChannelID),
-        )
+    /** The server brokers a WebSocket transport and preserves refusals. */
+    @Test fun theServerBrokerSendsTheCallsSessionAndReturnsWebSocketTransport() = runTest {
         val values = DependencyValues.testing().update {
             this[ServerVoiceClient] = ServerVoiceClient(
                 checkSupport = { ServerVoiceSupport.supported },
                 models = { null },
-                createSession = { requested, request ->
+                createSession = { requested, _ ->
                     assertEquals(server, requested)
-                    assertEquals(expectedRequest, request)
-                    ServerVoiceTransportResponse.Webrtc(sdp = "server-answer")
+                    ServerVoiceTransportResponse.Websocket(
+                        url = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained",
+                        token = "auth_tokens/test",
+                        expiresAt = 1_900_000_000L,
+                    )
                 },
             )
         }
-        val answer = withContext(values.asContextElement()) { VoiceBrokerTransport(server).exchange(config = config, sdp = "offer") }
-        assertEquals("server-answer", answer)
+        val transport = withContext(values.asContextElement()) {
+            VoiceBrokerTransport(server).webSocket(model = GeminiLiveSessionConfig.defaultModel, session = null)
+        }
+        assertEquals("auth_tokens/test", transport.token)
     }
 
-    /**
-     * A refusal keeps its status: 0 when the server didn't answer, 404 without
-     * the voice route, otherwise the server's own.
-     */
     @Test fun serverBrokerRejectsWrongTransportAndPreservesRefusals() = runTest {
         val refusals: List<Pair<ServerVoiceError, LiveRTCRejected>> = listOf(
             ServerVoiceError.UnsupportedRoute to LiveRTCRejected(status = 404, message = ServerVoiceError.unsupportedServerNotice),
             ServerVoiceError.Rejected(status = 0, message = "Couldn’t start voice: The network connection was lost.") to
                 LiveRTCRejected(status = 0, message = "Couldn’t start voice: The network connection was lost."),
-            ServerVoiceError.Rejected(status = 503, message = "Couldn’t start voice: Voice needs an OpenAI API key on the server") to
-                LiveRTCRejected(status = 503, message = "Couldn’t start voice: Voice needs an OpenAI API key on the server"),
+            ServerVoiceError.Rejected(status = 503, message = "Couldn’t start voice: Voice needs a Gemini API key on the server") to
+                LiveRTCRejected(status = 503, message = "Couldn’t start voice: Voice needs a Gemini API key on the server"),
         )
         suspend fun exchange(createSession: suspend (OpenCodeServer, ServerVoiceSessionRequest) -> ServerVoiceTransportResponse): Throwable? {
             val values = DependencyValues.testing().update {

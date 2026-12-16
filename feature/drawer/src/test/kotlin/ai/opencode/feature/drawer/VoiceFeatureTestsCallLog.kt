@@ -136,7 +136,7 @@ class VoiceFeatureTestsCallLog {
     fun delegatorSendsToOffScreenSessionAndSSEExecutionEndedAnnouncesReplyWhileViewingAnotherSession() = voiceHomeTest { h ->
         val blog = OpenCodeSession(id = "ses_blog", serverTitle = "Blog game", projectID = "p", directory = "/Users/kit/blog-game", updatedAt = HomeFeatureTestSupport.distantPast)
         val session = session.copy(updatedAt = HomeFeatureTestSupport.distantPast)
-        h.setShared(SharedKeys.openAIAPIKey, "sk-test")
+        h.setShared(SharedKeys.geminiAPIKey, "AIza-test")
         val home = h.state {
             var home = HomeFeature.State(server, OpenCodeHomeSnapshot(projects = emptyList(), sessions = listOf(session, blog), activeSessionIDs = emptySet()))
             home = home.copy(transcriptCache = home.transcriptCache + (session.id to emptyList()) + (blog.id to emptyList()))

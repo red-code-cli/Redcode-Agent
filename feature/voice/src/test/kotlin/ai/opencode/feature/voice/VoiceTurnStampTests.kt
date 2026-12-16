@@ -101,7 +101,7 @@ class VoiceTurnStampTests {
      */
     @Test fun thePromptsSayDontWaitMeansDelegateNowAndMoreWorkIsntAPick() {
         val context = VoiceInstructions.Context(sessionTitle = "HOME", directoryName = "home", recentMessages = emptyList(), previousTail = emptyList(), previousEndedAt = null)
-        val live = VoiceInstructions.build(context, engine = VoiceEngine.gptLive)
+        val live = VoiceInstructions.build(context, engine = VoiceEngine.geminiLive)
         assertTrue(live.contains("\"Don't wait for it\" means delegate now: never hold a request back to send with the next one."))
         assertTrue(VoiceDelegator.instructions.contains("Answer a question only with an option the user named; a request for more or other work isn't an answer: dismiss_question with a note in their words, then send."))
     }
@@ -258,7 +258,7 @@ class VoiceTurnStampTests {
         val answered = Locked(false)
         val shared = SpeechTestShared()
         val voice = shared.run {
-            shared(SharedKeys.openAIAPIKey).set("sk-test")
+            shared(SharedKeys.geminiAPIKey).set("AIza-test")
             VoiceFeature.State(server, home)
                 .withPhase(VoiceFeature.State.Phase.Live)
                 .copy(usesDelegator = true)

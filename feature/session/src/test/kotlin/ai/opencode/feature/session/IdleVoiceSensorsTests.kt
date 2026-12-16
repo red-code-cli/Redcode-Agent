@@ -21,7 +21,7 @@ class IdleVoiceSensorsTests {
 
     @Test fun aCoveredScreenStartsNoCallFromTheEar() = sessionTest { h ->
         h.sharedStore.reference(SharedKeys.voiceModeEnabled).set(true)
-        h.sharedStore.reference(SharedKeys.openAIAPIKey).set("sk-test")
+        h.sharedStore.reference(SharedKeys.geminiAPIKey).set("AIza-test")
         val state = h.state { SessionFeature.State.session(server = server, session = session, cachedItems = emptyList()) }.copy(isCovered = true)
         val store = h.store(state)
         store.send(Action.RaisedToEar)
@@ -32,7 +32,7 @@ class IdleVoiceSensorsTests {
     @Test fun startingAPhoneKeyCallWarmsItsConnectionOnce() = sessionTest { h ->
         h.sharedStore.reference(VoiceSharedKeys.voiceServerChoice).set(VoiceServerChoice.Phone)
         h.sharedStore.reference(SharedKeys.voiceModeEnabled).set(true)
-        h.sharedStore.reference(SharedKeys.openAIAPIKey).set(" sk-test ")
+        h.sharedStore.reference(SharedKeys.geminiAPIKey).set(" AIza-test ")
         val state = h.state { SessionFeature.State.draft(server, null, emptyList()) }
         assertTrue(h.state { state.voiceRoute.warmsPhoneConnection })
         val warms = Collections.synchronizedList(mutableListOf<String>())

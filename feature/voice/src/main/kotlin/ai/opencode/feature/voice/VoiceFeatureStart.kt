@@ -38,8 +38,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
     var next = state
     val target = next.target
     val selectedEngine = next.resolvedEngine
-    val openAIKey = next.callAPIKey(VoiceEngine.gptLive)?.trim() ?: ""
-    val xaiKey = next.callAPIKey(VoiceEngine.grok)?.trim() ?: ""
+    val geminiKey = next.callAPIKey(selectedEngine)?.trim() ?: ""
     if (next.voiceServer == VoiceServerChoice.Connected) {
         shared(VoiceSharedKeys.voiceServerChoice).update { it.pinningConnected(target.server) }
     }
@@ -51,14 +50,12 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
         saved = saved,
         answers = next.voiceModelsByServer,
         support = next.serverVoiceSupportByServer,
-        hasOpenAIKey = openAIKey.isNotEmpty(),
+        hasGeminiKey = geminiKey.isNotEmpty(),
         engine = selectedEngine,
     )
     val serverVoiceEnabled = broker.isEnabled
-    // Only the broker moves; the call's session, context and tools stay on its own server.
     val brokerServer = broker.server ?: target.server
     if (serverVoiceEnabled && brokerServer.persistenceID != next.supportServer.persistenceID) {
-        // What the call knew of another server's support says nothing of this one's.
         next = next.copy(
             serverVoiceBroker = if (brokerServer.persistenceID == target.server.persistenceID) null else brokerServer,
             serverVoiceSupport = ServerVoiceSupport.unknown,
@@ -68,10 +65,9 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
     val previousCached = next.serverVoiceSupportByServer[brokerServer.persistenceID]
     val initialSupport = if (previousSupport != ServerVoiceSupport.unknown) previousSupport else previousCached ?: ServerVoiceSupport.unknown
     val resolve: (VoiceBroker, ServerVoiceSupport) -> VoiceRoute = { routeBroker, support ->
-        routeBroker.route(selectedEngine, support, hasOpenAIKey = openAIKey.isNotEmpty(), hasXAIKey = xaiKey.isNotEmpty())
+        routeBroker.route(selectedEngine, support, hasGeminiKey = geminiKey.isNotEmpty())
     }
 
-    /** Automatic, once `server` turns out to have no voice routes: the next provider that can place the call. A pick never moves. */
     val movedOn: (OpenCodeServer) -> VoiceBroker? = movedOn@{ server ->
         if (!broker.isAutomatic) return@movedOn null
         VoiceBroker(
@@ -82,18 +78,17 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
         )
     }
     val place: (VoiceBroker) -> VoiceCallPlace? = place@{ placeBroker ->
-        val server = placeBroker.server
-        if (server == null || selectedEngine == VoiceEngine.grok) return@place null
+        val server = placeBroker.server ?: return@place null
         VoiceCallPlace(name = server.friendlyName, brand = readiness.brand(server, placeBroker.provider))
     }
     val route = resolve(broker, initialSupport)
-    next = next.copy(diagnosesFailure = selectedEngine != VoiceEngine.grok, callPlace = null)
-    val shouldProbe = serverVoiceEnabled && selectedEngine != VoiceEngine.grok && initialSupport != ServerVoiceSupport.supported
+    next = next.copy(diagnosesFailure = true, callPlace = null)
+    val shouldProbe = serverVoiceEnabled && initialSupport != ServerVoiceSupport.supported
     if (route is VoiceRoute.Unavailable && !shouldProbe) {
         next = next.setActiveRoute(route, usesDelegator = false).copy(callPlace = place(broker))
         return Reduced(next.withPhase(VoiceFeature.State.Phase.Failed(route.reason.message)))
     }
-    val key = if (selectedEngine == VoiceEngine.grok) xaiKey else openAIKey
+    val key = geminiKey
     val sounds = dependency(VoiceCallSounds)
     sounds.voice(VoiceCallHaptic.callStarted)
     val voiceCallLog = dependency(VoiceCallLogClient)
@@ -125,36 +120,22 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
     )
     val delegatorEnabled = voiceDelegator.isEnabled && key != "lab"
     val experimentalFeatures = dependency(ExperimentalFeatures)
-    val sessionDelegatorEligible = experimentalFeatures(ExperimentalFeature.voiceSessionDelegator) &&
-        next.voiceDelegatorChoice.usesOpenCodeSession &&
-        key != "lab"
-    val usesSessionDelegatorForRoute: (VoiceRoute) -> Boolean = { resolvedRoute ->
-        sessionDelegatorEligible && resolvedRoute.engine == VoiceEngine.gptLive
-    }
-    val usesBuiltInDelegatorForRoute: (VoiceRoute) -> Boolean = { resolvedRoute ->
-        !usesSessionDelegatorForRoute(resolvedRoute) && resolvedRoute.engine == VoiceEngine.gptLive && delegatorEnabled
-    }
+    val sessionDelegatorEligible = false
+    val usesSessionDelegatorForRoute: (VoiceRoute) -> Boolean = { false }
+    val usesBuiltInDelegatorForRoute: (VoiceRoute) -> Boolean = { false }
     next = next.setActiveRoute(
         route,
-        usesDelegator = usesBuiltInDelegatorForRoute(route),
-        usesSessionDelegator = usesSessionDelegatorForRoute(route),
+        usesDelegator = false,
+        usesSessionDelegator = false,
     ).copy(callPlace = if (route.isServer) place(broker) else null)
     val voice = next.callVoice.resolved(selectedEngine)
-    // On Server Voice with Built-in, OpenAI runs the delegator on the server's
-    // key (Responses delegation); with OpenCode Session or a phone key, the
-    // phone runs client delegation.
     next = next.copy(
         activeVoice = voice,
         delegatorResponseID = null,
-        // Android: the call's ongoing notification, started with the call.
         callPresenceID = uuid.next(),
     )
     val initialContext = next.instructionsContext
-    val responsesDelegation: LiveDelegation? = if (selectedEngine == VoiceEngine.gptLive && key != "lab") {
-        LiveDelegation.responses(VoiceDelegator.responsesDelegation(context = delegatorContext(next, otherRequests = 0)))
-    } else {
-        null
-    }
+    val responsesDelegation: LiveDelegation? = null
     next.atEarBox.current = next.isAtEar
     val atEarBox = next.atEarBox
     // A key Settings already verified for this model skips the preflight
@@ -263,7 +244,6 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                         VoiceProviderOption.Brand.openCode
                     val fallbackDelegation = responsesDelegation
                     if (!useSession ||
-                        route != VoiceRoute.serverOpenAI(VoiceRoute.OpenAI.gptLive) ||
                         fallbackDelegation == null ||
                         !VoiceFeature.shouldFallBackFromClientDelegation(error, hostedByOpenCode)
                     ) {
@@ -316,7 +296,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                             } catch (error: CancellationException) {
                                 throw error
                             } catch (error: Exception) {
-                                if (chosen.provider != ServerVoiceProvider.openAI || !broker.isAutomatic ||
+                                if (!broker.isAutomatic ||
                                     (error.localizedMessage ?: error.message) != ServerVoiceError.unsupportedServerNotice
                                 ) {
                                     throw error

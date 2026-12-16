@@ -57,56 +57,35 @@ class RealtimeProtocolTests {
         assertEquals(RealtimePreflightError.NoConnection, RealtimePreflightError.transport(IOException("The Internet connection appears to be offline.")))
     }
 
-    /** xAI's answers to `GET /v1/api-key`, as the live service sent them. */
-    @Test fun xaiPreflightReadsTheKeyCheck() {
-        val working = """{"redacted_api_key":"xai-…","acls":["api-key:endpoint:*"],"team_blocked":false,"api_key_blocked":false,"api_key_disabled":false}""".toByteArray()
-        RealtimePreflightError.checkXAI(statusCode = 200, data = working)
-        val incorrect = """{"code":"invalid-argument","error":"Incorrect API key provided. You can obtain an API key from https://console.x.ai."}""".toByteArray()
-        expectThrows(RealtimePreflightError.Service("xAI rejected the API key.")) {
-            RealtimePreflightError.checkXAI(statusCode = 400, data = incorrect)
-        }
-        val disabled = """{"team_blocked":false,"api_key_blocked":false,"api_key_disabled":true}""".toByteArray()
-        expectThrows(RealtimePreflightError.Service("This xAI API key is disabled.")) {
-            RealtimePreflightError.checkXAI(statusCode = 200, data = disabled)
-        }
-        val blocked = """{"team_blocked":true,"api_key_blocked":false,"api_key_disabled":false}""".toByteArray()
-        expectThrows(RealtimePreflightError.Service("This xAI API key is blocked.")) {
-            RealtimePreflightError.checkXAI(statusCode = 200, data = blocked)
-        }
-        expectThrows(RealtimePreflightError.Service("xAI couldn’t verify this key (HTTP 503).")) {
-            RealtimePreflightError.checkXAI(statusCode = 503, data = ByteArray(0))
+    /** Google Gemini preflight rejects invalid keys and surfaces quota/network errors. */
+    @Test fun geminiPreflightReadsTheKeyCheck() {
+        assertEquals(RealtimePreflightError.RejectedAPIKey, RealtimePreflightError.geminiResponse(statusCode = 403, data = ByteArray(0)))
+        val invalid = """{"error":{"message":"API key not valid. Please pass a valid API key."}}""".toByteArray()
+        assertEquals(RealtimePreflightError.RejectedAPIKey, RealtimePreflightError.geminiResponse(statusCode = 400, data = invalid))
+        expectThrows(RealtimePreflightError.Service("Google Gemini couldn’t verify this key (HTTP 503).")) {
+            throw RealtimePreflightError.geminiResponse(statusCode = 503, data = ByteArray(0))
         }
     }
 
     /**
-     * Grok Voice's documented `session.update`, checked against the live
-     * service: it delegated through these tools and spoke the result.
+     * Gemini Live 3.8 setup and RealtimeSessionConfig URL mapping.
      */
-    @Test fun grokSessionUpdateUsesXAIsShape() {
+    @Test fun geminiSessionSetupUsesLive38Shape() {
         val config = RealtimeSessionConfig(
-            engine = VoiceEngine.grok,
-            model = VoiceEngine.grok.modelID,
-            voice = CallVoice.eve,
+            engine = VoiceEngine.geminiLive,
+            model = VoiceEngine.geminiLive.modelID,
+            voice = CallVoice.zephyr,
             instructions = "Be brief.",
             tools = VoiceInstructions.tools,
         )
-        assertEquals("wss://api.x.ai/v1/realtime?model=grok-voice-3.0", config.webSocketURL)
-        assertEquals("wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1", RealtimeSessionConfig(instructions = "", tools = emptyList()).webSocketURL)
-        val json = decode(RealtimeCommand.SessionUpdate(config).encoded())
-        assertEquals(s("session.update"), json["type"])
-        val session = json["session"] ?: return fail("session missing")
-        assertNull(session["type"])
-        assertNull("The model rides in the socket's query", session["model"])
-        assertEquals(s("eve"), session["voice"])
-        assertEquals(s("Be brief."), session["instructions"])
-        assertEquals(RealtimeJSONs.obj("type" to s("server_vad")), session["turn_detection"])
-        assertEquals(RealtimeJSONs.obj("type" to s("audio/pcm"), "rate" to n(24_000)), session["audio"]?.get("input")?.get("format"))
-        assertEquals(RealtimeJSONs.obj("type" to s("audio/pcm"), "rate" to n(24_000)), session["audio"]?.get("output")?.get("format"))
-        assertNull("Grok transcribes the user's turns without it", session["audio"]?.get("input")?.get("transcription"))
-        val tools = session["tools"] as? JsonArray ?: return fail("tools missing")
-        assertEquals(listOf(s("delegate"), s("end_voice_session")), tools.map { it["name"] })
-        assertTrue(tools.all { it["type"] == s("function") })
-        assertEquals(config.sessionUpdate, config.sessionUpdate(includeAudioFormat = false))
+        assertEquals(GeminiLiveSessionConfig.directWebSocketURL, config.webSocketURL)
+        val gemini = GeminiLiveSessionConfig.from(config)
+        val json = decode(GeminiLiveCommand.Setup(gemini).encoded())
+        val setup = json["setup"] ?: return fail("setup missing")
+        assertEquals(s("models/gemini-3.8-live"), setup["model"])
+        val tools = setup["tools"] as? JsonArray ?: return fail("tools missing")
+        val declarations = tools.first()["functionDeclarations"] as? JsonArray ?: return fail("declarations missing")
+        assertEquals(listOf(s("delegate"), s("end_voice_session")), declarations.map { it["name"] })
     }
 
     @Test fun decodesTheEventsTheCallDependsOn() {

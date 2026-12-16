@@ -1,5 +1,8 @@
 package ai.opencode.feature.voice
 
+import ai.opencode.feature.voice.phonecontrol.PhoneAgentLoopStateStore
+import ai.opencode.feature.voice.phonecontrol.PhoneControlExecutor
+import ai.opencode.feature.voice.phonecontrol.PhoneControlToolRegistry
 import ai.opencode.core.log.CallTrigger
 import ai.opencode.server.model.VoiceViewingPage
 import ai.opencode.core.dependencies.DateClient
@@ -132,7 +135,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
          */
         val pendingModel: OpenCodeModelRef? = null,
         /** The route locked in when the call starts: its engine and provider are what the call runs on. */
-        val activeRoute: VoiceRoute = VoiceRoute.PhoneKey(VoiceEngine.gptLive),
+        val activeRoute: VoiceRoute = VoiceRoute.PhoneKey(VoiceEngine.geminiLive),
         /** Whether [supportServer] supports `POST /api/experimental/voice/session`. */
         val serverVoiceSupport: ServerVoiceSupport = ServerVoiceSupport.unknown,
         /**
@@ -337,11 +340,8 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 return VoiceCallDiagnosis.diagnose(message = failed.message, route = activeRoute, place = callPlace?.name)
             }
 
-        /** The OpenAI key (GPT-Live, Realtime, and the delegator). */
-        val apiKey: String? get() = shared(SharedKeys.openAIAPIKey).value
-
-        /** The xAI key (Grok Voice). */
-        val xaiAPIKey: String? get() = shared(SharedKeys.xaiAPIKey).value
+        /** The Google Gemini API key for direct phone calls. */
+        val apiKey: String? get() = shared(SharedKeys.geminiAPIKey).value
 
         /** Settings' last accepted key and model: a call skips the preflight then. */
         val verifiedKeyFingerprint: String? get() = shared(SharedKeys.verifiedVoiceKeyFingerprint).value
@@ -367,7 +367,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         fun callAPIKey(engine: VoiceEngine): String? {
             if (VoiceLabFlags.isEnabled || VoiceLabFlags.hasStandInServer) return "lab"
             VoiceLabFlags.labAPIKey?.let { return it }
-            return engine.apiKey(openAI = apiKey, xAI = xaiAPIKey)
+            return engine.apiKey(gemini = apiKey)
         }
 
         val resolvedEngine: VoiceEngine get() = VoiceLabFlags.overrideEngine ?: voiceEngine
@@ -1256,10 +1256,22 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 )
 
                 "end_voice_session" -> {
-                    // The goodbye is a separate response; end when it has drained, or
-                    // after a bounded wait if it never comes.
                     val ending = beginEndingAfterGoodbye(state, timeout = 6.seconds)
                     Reduced(ending.state, Effect.merge(completeFunction(event.callID, "{\"status\":\"ending\"}"), ending.effect))
+                }
+
+                in PhoneControlToolRegistry.toolNames -> {
+                    val executor = dependency(PhoneControlExecutor)
+                    val callID = event.callID
+                    val toolName = event.name
+                    val toolArgs = event.arguments
+                    val runPhoneControl = Effect.run<Action> {
+                        val output = executor.execute(toolName, toolArgs)
+                        if (currentCoroutineContext().isActive) {
+                            voiceCall.completeFunction(callID, output)
+                        }
+                    }
+                    Reduced(state, runPhoneControl)
                 }
 
                 else -> Reduced(state, completeFunction(event.callID, VoiceHandoff.failure("Unknown tool")))
@@ -1398,6 +1410,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         val screen = screenRequest.endCall(next.screenRequest)
         val link = openLink.endCall(next.openLink)
         val audio = callAudio.endCall(next.callAudio)
+        PhoneAgentLoopStateStore.reset()
         next = next.copy(
             screenRequest = screen.state,
             openLink = link.state,

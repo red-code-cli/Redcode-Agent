@@ -58,7 +58,11 @@ internal object LabLaunch {
     }
 
     private fun seedVoiceKeys(intent: Intent) {
-        listOf("lab-openai-key" to SharedKeys.openAIAPIKey, "lab-xai-key" to SharedKeys.xaiAPIKey).forEach { (extra, key) ->
+        listOf(
+            "lab-gemini-key" to SharedKeys.geminiAPIKey,
+            "lab-openai-key" to SharedKeys.openAIAPIKey,
+            "lab-xai-key" to SharedKeys.xaiAPIKey,
+        ).forEach { (extra, key) ->
             if (!intent.hasExtra(extra)) return@forEach
             val next = intent.getStringExtra(extra)?.takeUnless { it.isEmpty() || it == "NONE" }
             val stored = shared(key)

@@ -12,17 +12,17 @@ import ai.opencode.core.sharing.SharedKey
  * `:core`'s `SharedKeys`.
  */
 object VoiceSharedKeys {
-    /** Voice engine for new calls. Defaults to GPT-Live, including for users upgrading from builds that only had Realtime. */
-    val voiceEngine = SharedKey.appStorage("voice-engine", VoiceEngine.gptLive)
+    /** Voice engine for new calls. Defaults to Gemini 3.8 Live. */
+    val voiceEngine = SharedKey.appStorage("voice-engine", VoiceEngine.geminiLive)
 
-    /** The provider a server brokers calls on (Voice Provider). Defaults to OpenAI. */
-    val serverVoiceProvider = SharedKey.appStorage("server-voice-provider", ServerVoiceProvider.openAI)
+    /** The provider a server brokers calls on (Voice Provider). Defaults to Gemini Live. */
+    val serverVoiceProvider = SharedKey.appStorage("server-voice-provider", ServerVoiceProvider.geminiLive)
 
     /** Whether each connected server (by `persistenceID`) offers `POST /api/experimental/voice/session`. */
     val serverVoiceSupportByServer =
         SharedKey.inMemory<Map<String, ServerVoiceSupport>>("server-voice-support", emptyMap())
 
-    /** The voice new calls speak with. A call on an engine that doesn't offer it uses the default instead (`CallVoice.resolved(engine)`). */
+    /** The voice new calls speak with. */
     val callVoice = SharedKey.appStorage("voice-call-voice", CallVoice.default)
 
     /** Settings › Voice › Call Sounds. */

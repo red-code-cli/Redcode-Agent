@@ -218,7 +218,7 @@ class VoiceReconnectReplyTests {
      */
     @Test fun theNextDelegationAfterARecoveredSendHasNoDanglingFunctionCalls() = runTest {
         val shared = VoiceTestShared()
-        shared.set(SharedKeys.openAIAPIKey, "sk-test")
+        shared.set(SharedKeys.geminiAPIKey, "AIza-test")
         val voice = voiceOnCall(shared).copy(delegatorResponseID = "r0")
         // Calls each response made, and the requests it got: (previous, input).
         val pendingCalls = mutableMapOf("r0" to emptyList<String>())

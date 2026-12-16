@@ -70,19 +70,13 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         val voiceEngine: VoiceEngine get() = shared(VoiceSharedKeys.voiceEngine).value
         val callVoice: CallVoice get() = shared(VoiceSharedKeys.callVoice).value
         val raiseToTalk: Boolean get() = shared(SharedKeys.raiseToTalk).value
-        val openAIAPIKey: String? get() = shared(SharedKeys.openAIAPIKey).value
-        val xaiAPIKey: String? get() = shared(SharedKeys.xaiAPIKey).value
+        val geminiAPIKey: String? get() = shared(SharedKeys.geminiAPIKey).value
+        val geminiThinkingLevel: String get() = shared(SharedKeys.geminiThinkingLevel).value
         val verifiedKeyFingerprint: String? get() = shared(SharedKeys.verifiedVoiceKeyFingerprint).value
 
         val activeProvider: VoiceProvider get() = voiceEngine.provider
-        /** The model alone while Voice Provider names who runs it. */
-        val modelRowValue: String get() = if (showsProviderRow) voiceEngine.title else voiceEngine.providerModelTitle
-
-        /**
-         * The Voice Provider row stands in for the key row. Grok always uses this phone's xAI key,
-         * so it keeps its key row.
-         */
-        val showsProviderRow: Boolean get() = voiceEngine != VoiceEngine.grok
+        val modelRowValue: String get() = voiceEngine.title
+        val showsProviderRow: Boolean get() = connectedServer != null || savedServers.isNotEmpty()
 
         val serverVoiceSupport: ServerVoiceSupport get() = broker.support(serverVoiceSupportByServer)
 
@@ -90,16 +84,15 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
             get() = broker.route(
                 engine = voiceEngine,
                 support = serverVoiceSupport,
-                hasOpenAIKey = hasOpenAIKey,
-                hasXAIKey = !xaiAPIKey.orEmpty().trim().isEmpty(),
+                hasGeminiKey = hasGeminiKey,
             )
 
         val keyRowTitle: String get() = keySource.rowTitle
 
-        val activeAPIKey: String get() = voiceEngine.apiKey(openAIAPIKey, xaiAPIKey).orEmpty().trim()
+        val activeAPIKey: String get() = voiceEngine.apiKey(geminiAPIKey).orEmpty().trim()
 
         val isActiveKeyVerified: Boolean
-            get() = voiceEngine.hasVerifiedAPIKey(openAIAPIKey, xaiAPIKey, verifiedKeyFingerprint)
+            get() = voiceEngine.hasVerifiedAPIKey(geminiAPIKey, verifiedKeyFingerprint)
 
         val keyStatus: VoiceKeyStatus
             get() {
@@ -137,6 +130,7 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         data class VoicePreviewFailed(val voice: CallVoice) : Action
         data object VoicePickerDisappeared : Action
         data class RaiseToTalkChanged(val on: Boolean) : Action
+        data class ThinkingLevelChanged(val level: String) : Action
         data class CallSoundPackSelected(val pack: VoiceCallSoundPack) : Action
         data object ProviderPageAppeared : Action
         data class VoiceModelsLoaded(val serverID: String, val asked: Int, val answer: ServerVoiceModelsAnswer) : Action
@@ -181,7 +175,7 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
             }
         }
         is Action.VoiceEngineChanged -> {
-            shared(SharedKeys.voiceEngineMigratedToGPTLive).set(true)
+            shared(SharedKeys.voiceEngineMigratedToGeminiLive).set(true)
             val previousProvider = state.activeProvider
             shared(VoiceSharedKeys.voiceEngine).set(action.engine)
             var next = state
@@ -249,6 +243,10 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
             if (state.raiseToTalk != action.on) shared(SharedKeys.raiseToTalk).set(action.on)
             Reduced(state)
         }
+        is Action.ThinkingLevelChanged -> {
+            if (state.geminiThinkingLevel != action.level) shared(SharedKeys.geminiThinkingLevel).set(action.level)
+            Reduced(state)
+        }
         is Action.CallSoundPackSelected -> {
             if (state.callSoundPack != action.pack) shared(VoiceSharedKeys.callSoundPack).set(action.pack)
             Reduced(state)
@@ -287,13 +285,9 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
     }
 
     private fun apiKeyEdited(state: State, rawValue: String): Reduced<State, Action> {
-        // The selected model's provider: Your OpenAI Account edits it while a server takes calls too.
         val trimmed = rawValue.trim()
         val saved = trimmed.ifEmpty { null }
-        when (state.activeProvider) {
-            VoiceProvider.openAI -> if (state.openAIAPIKey != saved) shared(SharedKeys.openAIAPIKey).set(saved)
-            VoiceProvider.xAI -> if (state.xaiAPIKey != saved) shared(SharedKeys.xaiAPIKey).set(saved)
-        }
+        if (state.geminiAPIKey != saved) shared(SharedKeys.geminiAPIKey).set(saved)
         val next = state.copy(isCheckingKey = false, keyVerificationError = null, previewError = null)
         if (saved == null) {
             val stopped = stopPreview(next)

@@ -27,7 +27,7 @@ class VoiceCallHost {
 
     internal suspend fun installForTesting(coordinator: VoiceCallTestingCoordinator) = withContext(dispatcher) { current = coordinator }
 
-    suspend fun start(apiKey: String, config: RealtimeSessionConfig, realtime: RealtimeClient, live: LiveClient,
+    suspend fun start(apiKey: String, config: RealtimeSessionConfig, @Suppress("UNUSED_PARAMETER") realtime: RealtimeClient, @Suppress("UNUSED_PARAMETER") live: LiveClient,
         gemini: GeminiLiveClient = GeminiLiveClient.testValue, audio: VoiceAudioClient): Flow<VoiceCallEvent> = withContext(dispatcher) {
         val attemptID = dependency(UuidClient).next()
         startingAttemptID = attemptID; pendingAtEar = null
@@ -35,24 +35,8 @@ class VoiceCallHost {
         if (startingAttemptID != attemptID) throw CancellationException()
         val initial = pendingAtEar?.takeIf { it.attemptID == attemptID }?.let { config.copy(isAtEar = it.value) } ?: config
         pendingAtEar = null; startingAttemptID = null
-        if (initial.provider == ServerVoiceProvider.geminiLive) {
-            val coordinator = GeminiCallCoordinator()
-            launch(coordinator) { coordinator.start(apiKey, GeminiLiveSessionConfig.from(initial), gemini, audio) }
-        } else when (initial.engine) {
-            VoiceEngine.gptLive -> {
-                var timing = VoiceCallTiming.live
-                if (initial.unboundSpeechUsesInstructions) {
-                    timing = timing.copy(liveUnbackedClaimWait = VoiceCallTiming.sessionDelegatorUnbackedClaimWait)
-                }
-                val coordinator = LiveCallCoordinator(timing = timing)
-                launch(coordinator) { coordinator.start(apiKey, initial.liveSessionConfig(), live, audio) }
-            }
-            VoiceEngine.realtime, VoiceEngine.grok -> {
-                val coordinator = VoiceCallCoordinator()
-                launch(coordinator) { coordinator.start(apiKey, initial, realtime, audio) }
-            }
-            null -> throw ServerVoiceError.InvalidResponse
-        }
+        val coordinator = GeminiCallCoordinator()
+        launch(coordinator) { coordinator.start(apiKey, GeminiLiveSessionConfig.from(initial), gemini, audio) }
     }
     private suspend fun launch(coordinator: VoiceSessionCoordinator<*, *, *>, start: suspend () -> Flow<VoiceCallEvent>): Flow<VoiceCallEvent> {
         current = coordinator
@@ -73,6 +57,14 @@ class VoiceCallHost {
             is GeminiCallCoordinator -> coordinator.announce(text)
             else -> Unit
         }
+    }
+    suspend fun sendVideoFrame(jpegBytes: ByteArray) = withContext(dispatcher) {
+        (current as? GeminiCallCoordinator)?.sendVideoFrame(jpegBytes)
+        Unit
+    }
+    suspend fun sendRealtimeText(text: String) = withContext(dispatcher) {
+        (current as? GeminiCallCoordinator)?.sendRealtimeText(text)
+        Unit
     }
     suspend fun cancelPendingAnnouncements(promptIDs: List<String>) = withContext(dispatcher) { (current as? LiveCallCoordinator)?.cancelPendingAnnouncements(promptIDs); Unit }
     suspend fun closeDelegation(callID: String, reason: VoiceDelegationCloseReason) = withContext(dispatcher) { coordinator?.closeDelegation(callID, reason); Unit }

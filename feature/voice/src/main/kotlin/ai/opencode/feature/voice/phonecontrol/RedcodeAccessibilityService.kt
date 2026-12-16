@@ -1,0 +1,601 @@
+package ai.opencode.feature.voice.phonecontrol
+
+import ai.opencode.core.log.AppLog
+import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.GestureDescription
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Path
+import android.graphics.Rect
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import android.view.Display
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.Serializable
+import java.io.ByteArrayOutputStream
+import java.lang.ref.WeakReference
+import kotlin.math.max
+import kotlin.math.min
+
+@Serializable
+data class ScreenNodeInfo(
+    val index: Int,
+    val text: String = "",
+    val contentDescription: String = "",
+    val hint: String = "",
+    val viewId: String = "",
+    val className: String = "",
+    val clickable: Boolean = false,
+    val editable: Boolean = false,
+    val scrollable: Boolean = false,
+    val checked: Boolean? = null,
+    val focused: Boolean = false,
+    val bounds: List<Int> = emptyList(),
+    val centerX: Int = 0,
+    val centerY: Int = 0,
+)
+
+@Serializable
+data class ScreenObservation(
+    val connected: Boolean,
+    val packageName: String = "",
+    val windowTitle: String = "",
+    val nodes: List<ScreenNodeInfo> = emptyList(),
+    val popupDetected: Boolean = false,
+    val popupHints: List<String> = emptyList(),
+    val error: String? = null,
+)
+
+/**
+ * Full Phone Control Accessibility engine.
+ * Reads all interactive screen trees, finds controls semantically, dispatches taps/swipes/drags/
+ * pinch-zoom gestures, performs typing/editing/selection/paste, executes system global actions,
+ * captures screenshots for Gemini Live vision, and dismisses intrusive popups & ads.
+ */
+class RedcodeAccessibilityService : AccessibilityService() {
+
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        synchronized(instanceLock) { activeInstance = WeakReference(this) }
+        _isConnected.value = true
+        AppLog.voice.notice("Redcode Accessibility Service connected")
+    }
+
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        val pkg = event?.packageName?.toString()
+        if (!pkg.isNullOrEmpty()) lastObservedPackage = pkg
+    }
+
+    override fun onInterrupt() {
+        AppLog.voice.notice("Redcode Accessibility Service interrupted")
+    }
+
+    override fun onUnbind(intent: Intent?): Boolean {
+        clearInstance()
+        return super.onUnbind(intent)
+    }
+
+    override fun onDestroy() {
+        clearInstance()
+        super.onDestroy()
+    }
+
+    private fun clearInstance() {
+        synchronized(instanceLock) {
+            if (activeInstance?.get() === this) activeInstance = null
+        }
+        _isConnected.value = false
+    }
+
+    fun observeScreen(maxNodes: Int = 140): ScreenObservation {
+        val root = currentRootNode() ?: return ScreenObservation(
+            connected = true,
+            packageName = lastObservedPackage,
+            error = "No active window content available yet.",
+        )
+        val collected = mutableListOf<Pair<ScreenNodeInfo, AccessibilityNodeInfo>>()
+        collectNodes(root, collected, maxNodes)
+        val packageName = root.packageName?.toString()?.ifEmpty { lastObservedPackage } ?: lastObservedPackage
+        val windowTitle = runCatching {
+            windows.firstOrNull { it.isActive }?.title?.toString()
+        }.getOrNull().orEmpty()
+        val popupTerms = listOf(
+            "skip ad", "skip ads", "skip", "no thanks", "not now", "maybe later",
+            "dismiss", "close", "got it", "later", "cancel",
+        )
+        val popupHints = collected.mapNotNull { (info, _) ->
+            val label = listOf(info.text, info.contentDescription).firstOrNull { it.isNotBlank() }?.trim() ?: return@mapNotNull null
+            val lower = label.lowercase()
+            if (info.clickable && popupTerms.any { lower == it || lower.startsWith("$it ") }) label else null
+        }.distinct()
+
+        return ScreenObservation(
+            connected = true,
+            packageName = packageName,
+            windowTitle = windowTitle,
+            nodes = collected.map { it.first },
+            popupDetected = popupHints.isNotEmpty(),
+            popupHints = popupHints,
+        )
+    }
+
+    suspend fun tap(query: String? = null, viewId: String? = null, index: Int? = null, x: Float? = null, y: Float? = null): Boolean {
+        if (x != null && y != null) return dispatchTap(x, y)
+        val node = locateNode(query = query, viewId = viewId, index = index) ?: return false
+        val clickableTarget = findClickableAncestor(node)
+        if (clickableTarget != null && clickableTarget.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
+            return true
+        }
+        val rect = Rect()
+        node.getBoundsInScreen(rect)
+        if (rect.width() > 0 && rect.height() > 0) {
+            return dispatchTap(rect.exactCenterX(), rect.exactCenterY())
+        }
+        return false
+    }
+
+    suspend fun doubleTap(query: String? = null, x: Float? = null, y: Float? = null): Boolean {
+        val (tx, ty) = resolvePoint(query = query, x = x, y = y) ?: return false
+        if (!dispatchTap(tx, ty)) return false
+        delay(95)
+        return dispatchTap(tx, ty)
+    }
+
+    suspend fun longPress(query: String? = null, viewId: String? = null, x: Float? = null, y: Float? = null, durationMs: Long = 750L): Boolean {
+        if (x == null || y == null) {
+            val node = locateNode(query = query, viewId = viewId)
+            if (node != null) {
+                val target = findClickableAncestor(node) ?: node
+                if (target.performAction(AccessibilityNodeInfo.ACTION_LONG_CLICK)) return true
+            }
+        }
+        val (tx, ty) = resolvePoint(query = query, viewId = viewId, x = x, y = y) ?: return false
+        return dispatchStroke(tx, ty, tx, ty, durationMs.coerceIn(550L, 2500L))
+    }
+
+    suspend fun swipe(direction: String, distanceFraction: Float = 0.65f, durationMs: Long = 380L): Boolean {
+        val dm = resources.displayMetrics
+        val w = dm.widthPixels.toFloat()
+        val h = dm.heightPixels.toFloat()
+        val cx = w * 0.5f
+        val cy = h * 0.5f
+        val dx = w * 0.4f * distanceFraction.coerceIn(0.15f, 1.0f)
+        val dy = h * 0.42f * distanceFraction.coerceIn(0.15f, 1.0f)
+        return when (direction.lowercase()) {
+            "up" -> dispatchStroke(cx, cy + dy * 0.5f, cx, cy - dy * 0.5f, durationMs)
+            "down" -> dispatchStroke(cx, cy - dy * 0.5f, cx, cy + dy * 0.5f, durationMs)
+            "left" -> dispatchStroke(cx + dx * 0.5f, cy, cx - dx * 0.5f, cy, durationMs)
+            "right" -> dispatchStroke(cx - dx * 0.5f, cy, cx + dx * 0.5f, cy, durationMs)
+            else -> false
+        }
+    }
+
+    suspend fun scroll(direction: String = "down", toText: String? = null, maxScrolls: Int = 6): Boolean {
+        val lowerDir = direction.lowercase()
+        repeat(if (toText.isNullOrBlank()) 1 else maxScrolls) {
+            if (!toText.isNullOrBlank() && locateNode(query = toText) != null) return true
+            val scrollable = findScrollableNode()
+            val scrolledNode = if (scrollable != null) {
+                val action = when (lowerDir) {
+                    "up", "backward", "left" -> AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
+                    else -> AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+                }
+                scrollable.performAction(action)
+            } else false
+            if (!scrolledNode) {
+                val swipeDir = when (lowerDir) {
+                    "down", "forward" -> "up"
+                    "up", "backward" -> "down"
+                    "right" -> "left"
+                    "left" -> "right"
+                    else -> "up"
+                }
+                if (!swipe(swipeDir, distanceFraction = 0.72f, durationMs = 420L)) return false
+            }
+            delay(450)
+            if (!toText.isNullOrBlank() && locateNode(query = toText) != null) return true
+        }
+        return toText.isNullOrBlank()
+    }
+
+    suspend fun drag(startX: Float, startY: Float, endX: Float, endY: Float, durationMs: Long = 650L): Boolean =
+        dispatchStroke(startX, startY, endX, endY, durationMs.coerceIn(200L, 2500L))
+
+    suspend fun pinchZoom(zoomIn: Boolean, centerX: Float? = null, centerY: Float? = null): Boolean {
+        val dm = resources.displayMetrics
+        val cx = centerX ?: (dm.widthPixels * 0.5f)
+        val cy = centerY ?: (dm.heightPixels * 0.5f)
+        val inner = min(dm.widthPixels, dm.heightPixels) * 0.08f
+        val outer = min(dm.widthPixels, dm.heightPixels) * 0.32f
+        val pts = if (zoomIn) {
+            floatArrayOf(cx - inner, cy - inner, cx - outer, cy - outer, cx + inner, cy + inner, cx + outer, cy + outer)
+        } else {
+            floatArrayOf(cx - outer, cy - outer, cx - inner, cy - inner, cx + outer, cy + outer, cx + inner, cy + inner)
+        }
+        val path1 = Path().apply { moveTo(pts[0], pts[1]); lineTo(pts[2], pts[3]) }
+        val path2 = Path().apply { moveTo(pts[4], pts[5]); lineTo(pts[6], pts[7]) }
+        val gesture = GestureDescription.Builder()
+            .addStroke(GestureDescription.StrokeDescription(path1, 0L, 420L))
+            .addStroke(GestureDescription.StrokeDescription(path2, 0L, 420L))
+            .build()
+        return dispatchGestureAwait(gesture)
+    }
+
+    suspend fun typeText(
+        text: String,
+        targetQuery: String? = null,
+        clearFirst: Boolean = true,
+        submit: Boolean = false,
+    ): Boolean {
+        val target = findEditableNode(targetQuery)
+        if (target != null) {
+            target.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
+            val rect = Rect()
+            target.getBoundsInScreen(rect)
+            if (rect.width() > 0 && rect.height() > 0) dispatchTap(rect.exactCenterX(), rect.exactCenterY())
+            delay(160)
+            val updated = findEditableNode(targetQuery) ?: target
+            val textToSet = if (clearFirst || updated.text.isNullOrEmpty()) text else "${updated.text}$text"
+            val args = Bundle().apply {
+                putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, textToSet)
+            }
+            var ok = updated.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
+            if (!ok) {
+                val cm = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                if (cm != null) {
+                    if (clearFirst && !updated.text.isNullOrEmpty()) {
+                        val sel = Bundle().apply {
+                            putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, 0)
+                            putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, updated.text.length)
+                        }
+                        updated.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, sel)
+                    }
+                    withContext(Dispatchers.Main) {
+                        cm.setPrimaryClip(ClipData.newPlainText("redcode-input", text))
+                    }
+                    ok = updated.performAction(AccessibilityNodeInfo.ACTION_PASTE)
+                }
+            }
+            if (ok && submit) {
+                delay(180)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    updated.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)
+                }
+            }
+            return ok
+        }
+        return false
+    }
+
+    suspend fun editField(action: String, text: String? = null): Boolean {
+        val target = findEditableNode(null) ?: findFocusedNode() ?: return false
+        return when (action.lowercase()) {
+            "select_all" -> {
+                val len = target.text?.length ?: return false
+                target.performAction(
+                    AccessibilityNodeInfo.ACTION_SET_SELECTION,
+                    Bundle().apply {
+                        putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, 0)
+                        putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, len)
+                    },
+                )
+            }
+            "copy" -> target.performAction(AccessibilityNodeInfo.ACTION_COPY)
+            "cut" -> target.performAction(AccessibilityNodeInfo.ACTION_CUT)
+            "paste" -> {
+                if (!text.isNullOrEmpty()) {
+                    val cm = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                    withContext(Dispatchers.Main) {
+                        cm?.setPrimaryClip(ClipData.newPlainText("redcode-paste", text))
+                    }
+                }
+                target.performAction(AccessibilityNodeInfo.ACTION_PASTE)
+            }
+            "clear" -> target.performAction(
+                AccessibilityNodeInfo.ACTION_SET_TEXT,
+                Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, "") },
+            )
+            "replace" -> typeText(text.orEmpty(), clearFirst = true, submit = false)
+            else -> false
+        }
+    }
+
+    fun performSystemAction(action: String): Boolean = when (action.lowercase()) {
+        "back" -> performGlobalAction(GLOBAL_ACTION_BACK)
+        "home" -> performGlobalAction(GLOBAL_ACTION_HOME)
+        "recents" -> performGlobalAction(GLOBAL_ACTION_RECENTS)
+        "split_screen" -> performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN)
+        "notifications" -> performGlobalAction(GLOBAL_ACTION_NOTIFICATIONS)
+        "quick_settings" -> performGlobalAction(GLOBAL_ACTION_QUICK_SETTINGS)
+        "power_menu" -> performGlobalAction(GLOBAL_ACTION_POWER_DIALOG)
+        "lock_screen" -> performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
+        "screenshot" -> performGlobalAction(GLOBAL_ACTION_TAKE_SCREENSHOT)
+        else -> false
+    }
+
+    suspend fun dismissPopupsAndAds(): List<String> {
+        val dismissed = mutableListOf<String>()
+        val candidates = listOf(
+            "Skip Ad", "Skip Ads", "Skip", "No thanks", "Not now", "Maybe later",
+            "Close ad", "Close", "Dismiss", "Got it", "Remind me later", "Continue",
+        )
+        for (term in candidates) {
+            val node = locateNode(query = term, exactFirst = true) ?: continue
+            val clickable = findClickableAncestor(node) ?: continue
+            val label = listOf(node.text?.toString(), node.contentDescription?.toString())
+                .firstOrNull { !it.isNullOrBlank() }?.trim() ?: term
+            if (clickable.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
+                dismissed += label
+                delay(300)
+                break
+            }
+        }
+        return dismissed
+    }
+
+    suspend fun captureScreenJpeg(maxWidth: Int = 720, quality: Int = 62): ByteArray? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+        val deferred = CompletableDeferred<Bitmap?>()
+        try {
+            takeScreenshot(
+                Display.DEFAULT_DISPLAY,
+                mainExecutor,
+                object : TakeScreenshotCallback {
+                    override fun onSuccess(screenshot: ScreenshotResult) {
+                        val bitmap = runCatching {
+                            val hw = Bitmap.wrapHardwareBuffer(screenshot.hardwareBuffer, screenshot.colorSpace)
+                            hw?.copy(Bitmap.Config.ARGB_8888, false).also { hw?.recycle() }
+                        }.getOrNull()
+                        runCatching { screenshot.hardwareBuffer.close() }
+                        deferred.complete(bitmap)
+                    }
+
+                    override fun onFailure(errorCode: Int) {
+                        deferred.complete(null)
+                    }
+                },
+            )
+        } catch (_: Exception) {
+            deferred.complete(null)
+        }
+        val bitmap = withTimeoutOrNull(2_500L) { deferred.await() } ?: return null
+        return withContext(Dispatchers.Default) {
+            try {
+                val scaled = if (bitmap.width > maxWidth) {
+                    val ratio = maxWidth.toFloat() / bitmap.width.toFloat()
+                    val h = max(1, (bitmap.height * ratio).toInt())
+                    Bitmap.createScaledBitmap(bitmap, maxWidth, h, true).also {
+                        if (it !== bitmap) bitmap.recycle()
+                    }
+                } else {
+                    bitmap
+                }
+                ByteArrayOutputStream().use { out ->
+                    scaled.compress(Bitmap.CompressFormat.JPEG, quality.coerceIn(30, 90), out)
+                    scaled.recycle()
+                    out.toByteArray()
+                }
+            } catch (_: Exception) {
+                runCatching { bitmap.recycle() }
+                null
+            }
+        }
+    }
+
+    fun launchIntentSafely(intent: Intent): Boolean = try {
+        startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
+    } catch (_: Exception) {
+        false
+    }
+
+    private fun currentRootNode(): AccessibilityNodeInfo? =
+        rootInActiveWindow ?: runCatching {
+            windows.firstOrNull { it.isActive }?.root ?: windows.firstOrNull()?.root
+        }.getOrNull()
+
+    private fun collectNodes(
+        node: AccessibilityNodeInfo?,
+        out: MutableList<Pair<ScreenNodeInfo, AccessibilityNodeInfo>>,
+        limit: Int,
+    ) {
+        if (node == null || out.size >= limit) return
+        val rect = Rect()
+        node.getBoundsInScreen(rect)
+        val text = node.text?.toString()?.trim().orEmpty()
+        val desc = node.contentDescription?.toString()?.trim().orEmpty()
+        val hint = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) node.hintText?.toString()?.trim().orEmpty() else ""
+        val viewId = node.viewIdResourceName?.substringAfterLast("/")?.trim().orEmpty()
+        val interesting = text.isNotEmpty() || desc.isNotEmpty() || hint.isNotEmpty() ||
+            node.isClickable || node.isEditable || node.isScrollable
+        if (interesting && rect.width() > 0 && rect.height() > 0) {
+            out += ScreenNodeInfo(
+                index = out.size,
+                text = text.take(120),
+                contentDescription = desc.take(120),
+                hint = hint.take(80),
+                viewId = viewId.take(80),
+                className = node.className?.toString()?.substringAfterLast(".")?.take(40).orEmpty(),
+                clickable = node.isClickable,
+                editable = node.isEditable,
+                scrollable = node.isScrollable,
+                checked = if (node.isCheckable) node.isChecked else null,
+                focused = node.isFocused,
+                bounds = listOf(rect.left, rect.top, rect.right, rect.bottom),
+                centerX = rect.centerX(),
+                centerY = rect.centerY(),
+            ) to node
+        }
+        for (i in 0 until node.childCount) {
+            if (out.size >= limit) break
+            collectNodes(node.getChild(i), out, limit)
+        }
+    }
+
+    private fun locateNode(
+        query: String? = null,
+        viewId: String? = null,
+        index: Int? = null,
+        exactFirst: Boolean = false,
+    ): AccessibilityNodeInfo? {
+        val root = currentRootNode() ?: return null
+        val collected = mutableListOf<Pair<ScreenNodeInfo, AccessibilityNodeInfo>>()
+        collectNodes(root, collected, 180)
+        if (index != null) return collected.firstOrNull { it.first.index == index }?.second
+        if (!viewId.isNullOrBlank()) {
+            collected.firstOrNull {
+                it.first.viewId.equals(viewId, ignoreCase = true) ||
+                    it.second.viewIdResourceName.orEmpty().endsWith(viewId, ignoreCase = true)
+            }?.second?.let { return it }
+        }
+        val needle = query?.trim()?.lowercase()?.takeIf { it.isNotEmpty() } ?: return null
+        // 1. Exact text/desc/hint match (clickable prioritized)
+        val exactMatches = collected.filter { (info, _) ->
+            info.text.lowercase() == needle ||
+                info.contentDescription.lowercase() == needle ||
+                info.hint.lowercase() == needle
+        }
+        if (exactMatches.isNotEmpty()) {
+            return exactMatches.firstOrNull { it.first.clickable }?.second ?: exactMatches.first().second
+        }
+        if (exactFirst) return null
+        // 2. Partial contains match (clickable or editable prioritized)
+        val partialMatches = collected.filter { (info, _) ->
+            info.text.lowercase().contains(needle) ||
+                info.contentDescription.lowercase().contains(needle) ||
+                info.hint.lowercase().contains(needle) ||
+                info.viewId.lowercase().contains(needle)
+        }
+        return partialMatches.firstOrNull { it.first.clickable || it.first.editable }?.second
+            ?: partialMatches.firstOrNull()?.second
+    }
+
+    private fun findEditableNode(query: String?): AccessibilityNodeInfo? {
+        val root = currentRootNode() ?: return null
+        val collected = mutableListOf<Pair<ScreenNodeInfo, AccessibilityNodeInfo>>()
+        collectNodes(root, collected, 180)
+        val editables = collected.filter { it.first.editable }
+        if (!query.isNullOrBlank()) {
+            val needle = query.trim().lowercase()
+            editables.firstOrNull { (info, _) ->
+                info.text.lowercase().contains(needle) ||
+                    info.hint.lowercase().contains(needle) ||
+                    info.contentDescription.lowercase().contains(needle) ||
+                    info.viewId.lowercase().contains(needle)
+            }?.second?.let { return it }
+        }
+        return editables.firstOrNull { it.first.focused }?.second ?: editables.firstOrNull()?.second
+    }
+
+    private fun findFocusedNode(): AccessibilityNodeInfo? =
+        currentRootNode()?.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
+
+    private fun findScrollableNode(): AccessibilityNodeInfo? {
+        val root = currentRootNode() ?: return null
+        val collected = mutableListOf<Pair<ScreenNodeInfo, AccessibilityNodeInfo>>()
+        collectNodes(root, collected, 140)
+        return collected.firstOrNull { it.first.scrollable }?.second
+    }
+
+    private fun findClickableAncestor(node: AccessibilityNodeInfo): AccessibilityNodeInfo? {
+        var cur: AccessibilityNodeInfo? = node
+        repeat(6) {
+            val candidate = cur ?: return null
+            if (candidate.isClickable) return candidate
+            cur = candidate.parent
+        }
+        return node
+    }
+
+    private suspend fun resolvePoint(
+        query: String? = null,
+        viewId: String? = null,
+        x: Float? = null,
+        y: Float? = null,
+    ): Pair<Float, Float>? {
+        if (x != null && y != null) return x to y
+        val node = locateNode(query = query, viewId = viewId) ?: return null
+        val rect = Rect()
+        node.getBoundsInScreen(rect)
+        if (rect.width() <= 0 || rect.height() <= 0) return null
+        return rect.exactCenterX() to rect.exactCenterY()
+    }
+
+    private suspend fun dispatchTap(x: Float, y: Float): Boolean = dispatchStroke(x, y, x, y, 55L)
+
+    private suspend fun dispatchStroke(x1: Float, y1: Float, x2: Float, y2: Float, durationMs: Long): Boolean {
+        val safeX1 = max(1f, x1)
+        val safeY1 = max(1f, y1)
+        val safeX2 = max(1f, x2)
+        val safeY2 = max(1f, y2)
+        val path = Path().apply {
+            moveTo(safeX1, safeY1)
+            if (safeX1 != safeX2 || safeY1 != safeY2) lineTo(safeX2, safeY2)
+        }
+        val gesture = GestureDescription.Builder()
+            .addStroke(GestureDescription.StrokeDescription(path, 0L, durationMs.coerceAtLeast(30L)))
+            .build()
+        return dispatchGestureAwait(gesture)
+    }
+
+    private suspend fun dispatchGestureAwait(gesture: GestureDescription): Boolean {
+        val deferred = CompletableDeferred<Boolean>()
+        val accepted = try {
+            dispatchGesture(
+                gesture,
+                object : GestureResultCallback() {
+                    override fun onCompleted(gestureDescription: GestureDescription?) {
+                        deferred.complete(true)
+                    }
+
+                    override fun onCancelled(gestureDescription: GestureDescription?) {
+                        deferred.complete(false)
+                    }
+                },
+                null,
+            )
+        } catch (_: Exception) {
+            false
+        }
+        if (!accepted) return false
+        return withTimeoutOrNull(3_500L) { deferred.await() } ?: false
+    }
+
+    companion object {
+        private val instanceLock = Any()
+        @Volatile
+        private var activeInstance: WeakReference<RedcodeAccessibilityService>? = null
+        @Volatile
+        private var lastObservedPackage: String = ""
+
+        private val _isConnected = MutableStateFlow(false)
+        val isConnected: StateFlow<Boolean> = _isConnected.asStateFlow()
+
+        fun instance(): RedcodeAccessibilityService? = synchronized(instanceLock) { activeInstance?.get() }
+
+        fun isEnabledInSystem(context: Context): Boolean {
+            if (instance() != null) return true
+            val expected = ComponentName(context, RedcodeAccessibilityService::class.java)
+            val enabled = runCatching {
+                Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+            }.getOrNull().orEmpty()
+            return enabled.split(':').any {
+                ComponentName.unflattenFromString(it.trim()) == expected
+            }
+        }
+    }
+}

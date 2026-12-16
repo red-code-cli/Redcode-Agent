@@ -543,7 +543,7 @@ class VoiceLatencyBudgetTests {
             },
             familyPendingRequests = { _, _, _ -> OpenCodePendingRequests(permissions = emptyList(), forms = emptyList()) },
         )
-        val log = VoiceCallLog(id = UUID.randomUUID(), startedAt = date(1_000), title = "Voice lab", engine = "gptLive")
+        val log = VoiceCallLog(id = UUID.randomUUID(), startedAt = date(1_000), title = "Voice lab", engine = "geminiLive")
             .let { it.copy(notes = it.notes + VoiceCallLog.Note(id = 1, t = 1.0, kind = VoiceCallLog.Note.Kind.marker, text = "Marker one")) }
         var result = JsonObject(emptyMap())
         val took = real { elapsed { result = obj(workspace(client, viewing = ear, callLog = log), "send_call_log", """{"note":"Why did it stall?"}""") } }

@@ -121,42 +121,28 @@ data class VoiceReadiness(
     val answers: Map<String, ServerVoiceModelsAnswer> = emptyMap(),
     val support: Map<String, ServerVoiceSupport> = emptyMap(),
     val hasPhoneKey: Boolean = false,
-    val engine: VoiceEngine = VoiceEngine.gptLive,
+    val engine: VoiceEngine = VoiceEngine.geminiLive,
 ) {
     /** The server call a provider on a server would start. */
-    fun call(provider: ServerVoiceProvider): VoiceRoute.ServerRoute =
-        if (provider == ServerVoiceProvider.geminiLive) {
-            VoiceRoute.ServerRoute.GeminiLive
-        } else {
-            VoiceRoute.ServerRoute.OpenAI(if (engine == VoiceEngine.gptLive) VoiceRoute.OpenAI.gptLive else VoiceRoute.OpenAI.realtime)
-        }
+    fun call(@Suppress("UNUSED_PARAMETER") provider: ServerVoiceProvider): VoiceRoute.ServerRoute =
+        VoiceRoute.ServerRoute.GeminiLive
 
-    fun state(server: OpenCodeServer, provider: ServerVoiceProvider = ServerVoiceProvider.openAI): VoiceProviderState =
+    fun state(server: OpenCodeServer, provider: ServerVoiceProvider = ServerVoiceProvider.geminiLive): VoiceProviderState =
         VoiceProviderState.server(answers[server.persistenceID], support[server.persistenceID], call(provider))
 
-    /** Who'd run `provider`'s calls on `server`: OpenCode when its Console connection hosts them there. */
-    fun brand(server: OpenCodeServer, provider: ServerVoiceProvider): VoiceProviderOption.Brand {
-        if (provider == ServerVoiceProvider.geminiLive) return VoiceProviderOption.Brand.gemini
-        val models = answers[server.persistenceID]?.models ?: emptyList()
-        return if (ServerVoiceModels.hostedByOpenCode(call(ServerVoiceProvider.openAI), models)) {
-            VoiceProviderOption.Brand.openCode
-        } else {
-            VoiceProviderOption.Brand.openAI
-        }
-    }
+    fun brand(@Suppress("UNUSED_PARAMETER") server: OpenCodeServer, @Suppress("UNUSED_PARAMETER") provider: ServerVoiceProvider): VoiceProviderOption.Brand =
+        VoiceProviderOption.Brand.gemini
 }
 
 /** A provider calls can use, and where it runs. */
 data class VoiceProviderOption(
     val place: Place,
-    /** Null for a server that can't run calls now: who'd run them isn't known. */
     val brand: Brand?,
     val state: VoiceProviderState,
-    /** What picking it stores in Voice Provider. */
     val choice: VoiceServerChoice,
     val provider: ServerVoiceProvider,
 ) {
-    enum class Brand { openAI, openCode, gemini, openAIAccount }
+    enum class Brand { openCode, gemini, geminiAccount }
 
     sealed interface Place {
         data class Server(val server: OpenCodeServer) : Place
@@ -177,14 +163,12 @@ data class VoiceProviderOption(
 
     val title: String
         get() = when (brand) {
-            Brand.openAI -> "OpenAI"
             Brand.openCode -> "Redcode"
             Brand.gemini -> "Gemini Live"
-            Brand.openAIAccount -> localized(R.string.voice_provider_brand_openai_account)
+            Brand.geminiAccount -> localized(R.string.voice_provider_brand_openai_account)
             null -> placeName
         }
 
-    /** "OpenAI on My Mac", or the server's name alone while it can't run calls. */
     val name: String get() = if (brand == null) title else localized(R.string.voice_provider_name, title, placeName)
     val subtitle: String get() = if (brand == null) state.label ?: "" else localized(R.string.voice_provider_subtitle, placeName)
     val isReady: Boolean get() = state == VoiceProviderState.ready
@@ -219,19 +203,17 @@ class VoiceProviderCatalog(
         isAutomatic = pick.isAutomatic
         account = VoiceProviderOption(
             place = VoiceProviderOption.Place.Phone,
-            brand = VoiceProviderOption.Brand.openAIAccount,
+            brand = VoiceProviderOption.Brand.geminiAccount,
             state = VoiceProviderState.phone(readiness.hasPhoneKey),
             choice = VoiceServerChoice.Phone,
-            provider = ServerVoiceProvider.openAI,
+            provider = ServerVoiceProvider.geminiLive,
         )
 
         fun option(server: OpenCodeServer, provider: ServerVoiceProvider): VoiceProviderOption {
             val state = readiness.state(server, provider)
             return VoiceProviderOption(
-                // Unknown: a server that brokers calls but can't say whose; OpenAI's, as it starts them.
                 place = VoiceProviderOption.Place.Server(server),
                 brand = if (state == VoiceProviderState.ready || state == VoiceProviderState.unknown) readiness.brand(server, provider) else null,
-                // Always the server itself: picking the connected one must survive a switch.
                 state = state,
                 choice = VoiceServerChoice.of(server),
                 provider = provider,
@@ -248,9 +230,7 @@ class VoiceProviderCatalog(
         for (server in servers) {
             val offers = ServerVoiceProvider.entries.map { option(server, it) }.filter { it.isReady }
             if (offers.isEmpty()) {
-                // The server's own state for an OpenAI call says why it can't; one not heard
-                // from yet isn't listed.
-                val shown = option(server, ServerVoiceProvider.openAI)
+                val shown = option(server, ServerVoiceProvider.geminiLive)
                 if (shown.id != activeID && shown.state != VoiceProviderState.unknown) unavailable += shown
             } else {
                 ready += offers.filter { it.id != activeID }
@@ -293,7 +273,7 @@ data class VoicePick(
             readiness: VoiceReadiness,
         ): VoicePick {
             when (choice) {
-                VoiceServerChoice.Phone -> return VoicePick(VoiceProviderOption.Place.Phone, ServerVoiceProvider.openAI, isAutomatic = false)
+                VoiceServerChoice.Phone -> return VoicePick(VoiceProviderOption.Place.Phone, ServerVoiceProvider.geminiLive, isAutomatic = false)
                 VoiceServerChoice.Connected ->
                     if (connected != null) return VoicePick(VoiceProviderOption.Place.Server(connected), provider, isAutomatic = false)
                 is VoiceServerChoice.Saved -> {
@@ -302,23 +282,20 @@ data class VoicePick(
                         return VoicePick(VoiceProviderOption.Place.Server(connected), provider, isAutomatic = false)
                     }
                 }
-                VoiceServerChoice.Automatic ->
-                    // Gemini Live picked as the provider is a pick too: it stays on the
-                    // connected server (before Voice Provider, that's where it ran).
-                    if (provider == ServerVoiceProvider.geminiLive && connected != null) {
-                        return VoicePick(VoiceProviderOption.Place.Server(connected), provider, isAutomatic = false)
-                    }
+                VoiceServerChoice.Automatic -> Unit
             }
-            if (connected != null && readiness.state(connected) in setOf(VoiceProviderState.ready, VoiceProviderState.unknown)) {
-                return VoicePick(VoiceProviderOption.Place.Server(connected), ServerVoiceProvider.openAI, isAutomatic = true)
+            if (connected != null && readiness.state(connected, ServerVoiceProvider.geminiLive) == VoiceProviderState.ready) {
+                return VoicePick(VoiceProviderOption.Place.Server(connected), ServerVoiceProvider.geminiLive, isAutomatic = true)
             }
-            if (readiness.hasPhoneKey) return VoicePick(VoiceProviderOption.Place.Phone, ServerVoiceProvider.openAI, isAutomatic = true)
+            if (readiness.hasPhoneKey) return VoicePick(VoiceProviderOption.Place.Phone, ServerVoiceProvider.geminiLive, isAutomatic = true)
             val others = saved.filter { it.persistenceID != connected?.persistenceID }
-            others.firstOrNull { readiness.state(it) == VoiceProviderState.ready }?.let {
-                return VoicePick(VoiceProviderOption.Place.Server(it), ServerVoiceProvider.openAI, isAutomatic = true)
+            others.firstOrNull { readiness.state(it, ServerVoiceProvider.geminiLive) == VoiceProviderState.ready }?.let {
+                return VoicePick(VoiceProviderOption.Place.Server(it), ServerVoiceProvider.geminiLive, isAutomatic = true)
             }
-            if (connected != null) return VoicePick(VoiceProviderOption.Place.Server(connected), ServerVoiceProvider.openAI, isAutomatic = true)
-            return VoicePick(VoiceProviderOption.Place.Phone, ServerVoiceProvider.openAI, isAutomatic = true)
+            if (connected != null && readiness.state(connected, ServerVoiceProvider.geminiLive) == VoiceProviderState.unknown) {
+                return VoicePick(VoiceProviderOption.Place.Server(connected), ServerVoiceProvider.geminiLive, isAutomatic = true)
+            }
+            return VoicePick(VoiceProviderOption.Place.Phone, ServerVoiceProvider.geminiLive, isAutomatic = true)
         }
     }
 }
@@ -441,12 +418,9 @@ fun voiceFailureDisplayText(message: String): String {
         ServerVoiceError.unsupportedServerNotice -> return localized(R.string.voice_error_server_unsupported)
         ServerVoiceError.InvalidServerURL.errorDescription -> return localized(R.string.voice_error_invalid_server_url)
         ServerVoiceError.InvalidResponse.errorDescription -> return localized(R.string.voice_error_invalid_response)
-        RealtimePreflightError.RejectedAPIKey.message -> return localized(R.string.voice_error_openai_rejected_key)
+        RealtimePreflightError.RejectedAPIKey.message -> return localized(R.string.voice_error_gemini_rejected_key)
         RealtimePreflightError.NoConnection.message -> return localized(R.string.voice_error_no_connection)
         "The voice model address is invalid." -> return localized(R.string.voice_error_model_address_invalid)
-        "xAI rejected the API key." -> return localized(R.string.voice_error_xai_rejected_key)
-        "This xAI API key is disabled." -> return localized(R.string.voice_error_xai_key_disabled)
-        "This xAI API key is blocked." -> return localized(R.string.voice_error_xai_key_blocked)
         RealtimeClientError.InvalidURL.message -> return localized(R.string.voice_error_service_address_invalid)
         RealtimeClientError.Dropped.message -> return localized(R.string.voice_notification_call_ended)
         "The voice connection was lost." -> return localized(R.string.voice_error_connection_lost)
@@ -466,10 +440,8 @@ fun voiceFailureDisplayText(message: String): String {
     }
     val statusCode = httpStatusCode(message, "Couldn’t start voice (HTTP ", ").")
     if (statusCode != null) return localized(R.string.voice_error_start_voice_http, statusCode)
-    val openAIStatus = httpStatusCode(message, "OpenAI couldn’t verify this key (HTTP ", ").")
-    if (openAIStatus != null) return localized(R.string.voice_error_openai_verify_http, openAIStatus)
-    val xAIStatus = httpStatusCode(message, "xAI couldn’t verify this key (HTTP ", ").")
-    if (xAIStatus != null) return localized(R.string.voice_error_xai_verify_http, xAIStatus)
+    val geminiStatus = httpStatusCode(message, "Google Gemini couldn’t verify this key (HTTP ", ").")
+    if (geminiStatus != null) return localized(R.string.voice_error_gemini_verify_http, geminiStatus)
     return message
 }
 

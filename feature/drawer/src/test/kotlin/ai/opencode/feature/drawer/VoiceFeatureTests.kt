@@ -71,7 +71,7 @@ class VoiceFeatureTests {
      */
     @Test fun delegatorMovesTheScreenSendsAVoiceMessageAndReportsTheReply() = voiceHomeTest { h ->
         val other = OpenCodeSession(id = "ses_math", serverTitle = "Math bug", projectID = "p", directory = "/Users/kit/math", updatedAt = distantPast)
-        h.setShared(SharedKeys.openAIAPIKey, "sk-test")
+        h.setShared(SharedKeys.geminiAPIKey, "AIza-test")
         val home = h.state {
             var home = HomeFeature.State(server, OpenCodeHomeSnapshot(projects = emptyList(), sessions = listOf(session, other), activeSessionIDs = emptySet()))
             home = home.copy(transcriptCache = home.transcriptCache + (session.id to emptyList()) + (other.id to emptyList()))
@@ -169,7 +169,7 @@ class VoiceFeatureTests {
         val math = OpenCodeSession(id = "ses_math", serverTitle = "Math bug", projectID = "p", directory = "/Users/kit/math", updatedAt = distantPast)
         val ios = OpenCodeProject(id = "ios", name = "opencode-ios", directory = "/Users/kit/opencode-ios")
         val other = OpenCodeProject(id = "p", name = "project", directory = "/Users/kit/project")
-        h.setShared(SharedKeys.openAIAPIKey, "sk-test")
+        h.setShared(SharedKeys.geminiAPIKey, "AIza-test")
         h.setShared(SharedKeys.pinnedSessionKeys, listOf("${server.persistenceID}|${math.id}"))
         val home = h.state {
             var home = HomeFeature.State(server, OpenCodeHomeSnapshot(projects = listOf(other, ios), sessions = listOf(session), activeSessionIDs = emptySet()))
@@ -234,7 +234,7 @@ class VoiceFeatureTests {
         val home = h.state {
             var home = HomeFeature.State(server, OpenCodeHomeSnapshot(projects = listOf(project), sessions = listOf(a, b), activeSessionIDs = emptySet()))
             home = home.openingDetail(a)
-            home.withCall(VoiceFeature.State(server, a).live().copy(activeRoute = VoiceRoute.PhoneKey(VoiceEngine.realtime)))
+            home.withCall(VoiceFeature.State(server, a).live().copy(activeRoute = VoiceRoute.PhoneKey(VoiceEngine.geminiLive)))
         }
         val submitted = LockIsolated(listOf<String?>())
         val waited = LockIsolated(listOf<String>())

@@ -78,8 +78,8 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
          */
         data class VoiceModelsLoaded(val serverID: String, val asked: Int, val answer: ServerVoiceModelsAnswer) : Action
         data class CallVoiceChanged(val voice: CallVoice) : Action
-        data class OpenAIAPIKeyChanged(val key: String?) : Action
-        data class XaiAPIKeyChanged(val key: String?) : Action
+        data class GeminiAPIKeyChanged(val key: String?) : Action
+        data class ThinkingLevelChanged(val level: String) : Action
         data class VerifiedVoiceKeyFingerprintChanged(val fingerprint: String?) : Action
         data class AppThemeChanged(val theme: AppTheme) : Action
         data class AppearanceColorSchemeChanged(val scheme: AppearanceColorScheme) : Action
@@ -163,7 +163,7 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
                 val readiness = VoiceReadiness(
                     answers = shared(VoiceSharedKeys.voiceModelsByServer).value,
                     support = shared(VoiceSharedKeys.serverVoiceSupportByServer).value,
-                    hasPhoneKey = !shared(SharedKeys.openAIAPIKey).value.orEmpty().isBlank(),
+                    hasPhoneKey = !shared(SharedKeys.geminiAPIKey).value.orEmpty().isBlank(),
                     engine = shared(VoiceSharedKeys.voiceEngine).value,
                 )
                 val pick = VoiceBroker(
@@ -175,7 +175,7 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
                 )
                 // The state can be empty before a server connects.
                 val home = state.server
-                val asksModels = home != null && pick.isAutomatic && provider == ServerVoiceProvider.openAI
+                val asksModels = home != null && pick.isAutomatic
                 val broker = pick.server
                 if (!asksModels && broker == null) return Reduced(state)
                 val epoch = home?.let { VoiceModelsCache.epoch(it.persistenceID) } ?: 0
@@ -208,8 +208,8 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
                 }
             }
             is Action.CallVoiceChanged -> setShared(VoiceSharedKeys.callVoice, action.voice)
-            is Action.OpenAIAPIKeyChanged -> setShared(SharedKeys.openAIAPIKey, action.key)
-            is Action.XaiAPIKeyChanged -> setShared(SharedKeys.xaiAPIKey, action.key)
+            is Action.GeminiAPIKeyChanged -> setShared(SharedKeys.geminiAPIKey, action.key)
+            is Action.ThinkingLevelChanged -> setShared(SharedKeys.geminiThinkingLevel, action.level)
             is Action.VerifiedVoiceKeyFingerprintChanged ->
                 setShared(SharedKeys.verifiedVoiceKeyFingerprint, action.fingerprint)
             is Action.AppThemeChanged ->

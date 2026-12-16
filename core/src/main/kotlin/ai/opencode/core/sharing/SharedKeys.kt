@@ -50,8 +50,8 @@ object SharedKeys {
     /** The file viewer's Wrap Lines choice, kept across files and launches. Off by default. */
     val fileViewerWrapsLines = SharedKey.appStorage("file-viewer-wraps-lines", false)
 
-    /** Gates experimental Voice Mode inside Settings → Experimental. Off by default. */
-    val voiceModeEnabled = SharedKey.appStorage("voice-mode-enabled", false)
+    /** Voice Mode switch in Settings › Voice. On by default for Gemini Live. */
+    val voiceModeEnabled = SharedKey.appStorage("voice-mode-enabled", true)
 
     /** Developer Mode: upload voice calls and traces to the log server. Off by default. Keeps the voice-only switch's key. */
     val developerMode = SharedKey.appStorage("voice-call-uploads", false)
@@ -59,8 +59,8 @@ object SharedKeys {
     /** Demo Mode: voice calls play as media so a recording captures them. Off by default. */
     val voiceDemoMode = SharedKey.appStorage("voice-demo-mode", false)
 
-    /** Raise to Talk: raising the phone to your ear on a session starts an earpiece call. Off by default. */
-    val raiseToTalk = SharedKey.appStorage("raise-to-talk", false)
+    /** Raise to Talk: raising the phone to your ear on a session starts an earpiece call. On by default. */
+    val raiseToTalk = SharedKey.appStorage("raise-to-talk", true)
 
     /** Settings › Sessions › Agent Selection: the composer shows the agent and sends with the one picked. On by default. */
     val agentSelection = SharedKey.appStorage("agent-selection", true)
@@ -68,16 +68,23 @@ object SharedKeys {
     /** Agent Selection: the agent new sessions start with (an agent ID); empty is the server's default. */
     val defaultAgentID = SharedKey.appStorage("default-agent", "")
 
-    /** Whether the one-time migration moving saved voice engines to GPT-Live has run on this install. */
+    /** Whether the one-time migration moving saved voice engines to Gemini Live has run on this install. */
     val voiceEngineMigratedToGPTLive = SharedKey.appStorage("voice-engine-migrated-to-gpt-live", false)
+    val voiceEngineMigratedToGeminiLive = SharedKey.appStorage("voice-engine-migrated-to-gemini-live", false)
+
+    /** Thinking effort level used when Gemini 3.8 Live Extended Thinking is active (`low`, `medium`, `high`). */
+    val geminiThinkingLevel = SharedKey.appStorage("gemini-thinking-level", "low")
 
     /** Whether the OpenCode Console sign-in earlier builds kept has been deleted (no-op on Android; kept for parity). */
     val consoleSignInRemoved = SharedKey.appStorage("console-sign-in-removed", false)
 
-    /** Your own OpenAI project key for voice calls; never sent to the OpenCode server. Empty/null disables Voice. */
+    /** Google Gemini API key for direct Gemini Live voice calls; never sent to the Redcode server. */
+    val geminiAPIKey = SharedKey.keychain<String?>("gemini-api-key", null)
+
+    /** Legacy keys retained only for one-time migration compatibility. */
     val openAIAPIKey = SharedKey.keychain<String?>("openai-api-key", null)
 
-    /** Your own xAI key for Grok Voice calls; never sent to the OpenCode server. */
+    /** Legacy key retained only for one-time migration compatibility. */
     val xaiAPIKey = SharedKey.keychain<String?>("xai-api-key", null)
 
     /** The random key that owns this phone's uploaded voice calls; whoever has it can view them. Made on first upload. */

@@ -156,7 +156,7 @@ class VoiceFeatureTestsScreenSession {
         val earlier = listOf<OpenCodeTranscriptItem>(OpenCodeTranscriptItem.UserText(id = "msg_before", text = "Earlier"))
         val state = h.state {
             State.session(server = server, session = session, cachedItems = earlier).copy(
-                voice = live(VoiceFeature.State(server, session)).copy(activeRoute = VoiceRoute.PhoneKey(VoiceEngine.realtime), usesDelegator = false),
+                voice = live(VoiceFeature.State(server, session)).copy(activeRoute = VoiceRoute.PhoneKey(VoiceEngine.geminiLive), usesDelegator = false),
                 isVisible = true,
             )
         }
@@ -335,7 +335,7 @@ class VoiceFeatureTestsScreenSession {
             this[VoiceCallClient] = callClient(start = { _, config -> instructions.setValue(config.instructions); events.receiveAsFlow() })
             this[VoiceWorkClient] = workClient(recentMessages = { _, _, _ -> emptyList() })
         }
-        store.withDependencies { shared(SharedKeys.openAIAPIKey) }.set("sk-test")
+        store.withDependencies { shared(SharedKeys.geminiAPIKey) }.set("AIza-test")
         store.send(Action.voicePresented(VoiceFeature.Action.Start))
         repeat(200) { if (instructions.value == null) settle(1) }
         assertEquals(true, instructions.value?.contains("has not started yet"))

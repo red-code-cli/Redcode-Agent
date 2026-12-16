@@ -14,6 +14,10 @@ import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
 import ai.opencode.feature.settings.whatsnew.all
 import ai.opencode.feature.transcript.SessionSeenWatermarks
 import ai.opencode.feature.transcript.sessionSeenWatermarks
+import ai.opencode.feature.voice.CallVoice
+import ai.opencode.feature.voice.ServerVoiceProvider
+import ai.opencode.feature.voice.VoiceEngine
+import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.server.OpenCodeServer
 
 // Preferences saved by earlier builds, moved once at launch.
@@ -25,6 +29,18 @@ internal fun migrateSettingsIfNeeded(savedServers: List<OpenCodeServer>) {
     ExperimentalFeature.removeRetiredSwitches(store)
     ExperimentalFeature.adoptNewExperimentsIntoAll()
     removeRetiredOrbStyles(store)
+    migrateVoiceToGeminiLive(store)
+}
+
+private fun migrateVoiceToGeminiLive(store: SharedStore) {
+    val migrated = store.reference(SharedKeys.voiceEngineMigratedToGeminiLive)
+    if (migrated.value) return
+    store.reference(SharedKeys.voiceModeEnabled).set(true)
+    store.reference(SharedKeys.raiseToTalk).set(true)
+    store.reference(VoiceSharedKeys.voiceEngine).set(VoiceEngine.geminiLive)
+    store.reference(VoiceSharedKeys.serverVoiceProvider).set(ServerVoiceProvider.geminiLive)
+    store.reference(VoiceSharedKeys.callVoice).set(CallVoice.default)
+    migrated.set(true)
 }
 
 internal const val RETIRED_ORB_STYLE_KEY = "living-orb-style"

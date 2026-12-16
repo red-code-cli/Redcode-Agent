@@ -22,42 +22,40 @@ class VoiceRouteTests {
 
     private val server = OpenCodeServer(url = "http://localhost:4096", username = "", password = "")
 
-    /** Each test's in-memory shared store starts from these values. */
     private fun preserveSettings(): SettingsTestShared {
         val shared = SettingsTestShared()
         shared.set(SharedKeys.voiceModeEnabled, true)
-        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.gptLive)
-        shared.set(SharedKeys.openAIAPIKey, null)
-        shared.set(SharedKeys.xaiAPIKey, null)
-        shared.set(VoiceSharedKeys.serverVoiceProvider, ServerVoiceProvider.openAI)
+        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.geminiLive)
+        shared.set(SharedKeys.geminiAPIKey, null)
+        shared.set(VoiceSharedKeys.serverVoiceProvider, ServerVoiceProvider.geminiLive)
         shared.set(VoiceSharedKeys.voiceServerChoice, VoiceServerChoice.Automatic)
         shared.set(VoiceSharedKeys.serverVoiceSupportByServer, emptyMap())
         return shared
     }
 
-    @Test fun inactiveGeminiNeverDisablesThePhoneKeyAcrossEntryPoints() {
+    @Test fun phoneGeminiKeyEnablesVoiceAcrossEntryPoints() {
         val shared = preserveSettings()
         shared.set(VoiceSharedKeys.voiceServerChoice, VoiceServerChoice.Phone)
-        shared.set(VoiceSharedKeys.serverVoiceProvider, ServerVoiceProvider.geminiLive)
         shared.read { assertFalse(VoiceRoutePreferences().isAvailable(server)) }
 
-        shared.set(SharedKeys.openAIAPIKey, "sk-phone")
+        shared.set(SharedKeys.geminiAPIKey, "AIza-phone")
         shared.read {
             val settings = VoiceSettingsFeature.State(server = server)
-            assertEquals(VoiceKeySource.Phone(VoiceProvider.openAI), settings.keySource)
-            assertEquals("OpenAI Key", settings.keyRowTitle)
+            assertEquals(VoiceKeySource.Phone(VoiceProvider.gemini), settings.keySource)
+            assertEquals("Gemini Key", settings.keyRowTitle)
             assertTrue(VoiceRoutePreferences().isAvailable(server))
         }
     }
 
-    @Test fun grokSuppressesUnrelatedServerErrors() {
+    @Test fun automaticFallsBackFromUnsupportedServerToGeminiPhoneKey() {
         val shared = preserveSettings()
         shared.set(VoiceSharedKeys.serverVoiceSupportByServer, mapOf(server.persistenceID to ServerVoiceSupport.unsupported))
+        shared.set(SharedKeys.geminiAPIKey, "AIza-test")
         val settings = VoiceSettingsFeature.State(server = server)
-        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.grok)
         shared.read {
-            assertEquals(VoiceKeySource.Phone(VoiceProvider.xAI), settings.keySource)
-            assertEquals("xAI Key", settings.keyRowTitle)
+            assertEquals(VoiceKeySource.Phone(VoiceProvider.gemini), settings.keySource)
+            assertEquals("Gemini Key", settings.keyRowTitle)
+            assertTrue(VoiceRoutePreferences().isAvailable(server))
         }
     }
 }

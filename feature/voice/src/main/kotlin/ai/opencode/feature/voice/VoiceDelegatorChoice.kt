@@ -119,10 +119,8 @@ sealed interface VoiceDelegatorRouteAvailability {
         }
 
     companion object {
-        fun resolve(route: VoiceRoute, selectedEngine: VoiceEngine, isGeminiProvider: Boolean = false): VoiceDelegatorRouteAvailability {
-            if (selectedEngine != VoiceEngine.grok && (route == VoiceRoute.serverGeminiLive || isGeminiProvider)) return GeminiLive
-            if (selectedEngine != VoiceEngine.gptLive) return UnsupportedEngine(selectedEngine)
-            return Available
+        fun resolve(@Suppress("UNUSED_PARAMETER") route: VoiceRoute, @Suppress("UNUSED_PARAMETER") selectedEngine: VoiceEngine, @Suppress("UNUSED_PARAMETER") isGeminiProvider: Boolean = true): VoiceDelegatorRouteAvailability {
+            return GeminiLive
         }
     }
 }

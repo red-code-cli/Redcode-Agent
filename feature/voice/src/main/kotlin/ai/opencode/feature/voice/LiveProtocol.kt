@@ -11,106 +11,102 @@ import kotlinx.serialization.json.JsonPrimitive
 import java.security.MessageDigest
 import java.time.Instant
 
-/** Which voice engine new calls use. */
-@Serializable
+/** Which voice engine new calls use (Google Gemini Live family). */
+@Serializable(with = VoiceEngine.Serializer::class)
 enum class VoiceEngine(val rawValue: String) {
-    @SerialName("gpt-live") gptLive("gpt-live"),
-    @SerialName("realtime") realtime("realtime"),
-
-    /**
-     * xAI's Grok Voice. It speaks the Realtime protocol, so it runs on the
-     * Realtime coordinator and delegates straight into the session on screen.
-     */
-    @SerialName("grok") grok("grok");
+    @SerialName("gemini-live") geminiLive("gemini-live"),
+    @SerialName("gemini-live-thinking") geminiLiveThinking("gemini-live-thinking");
 
     val id: VoiceEngine get() = this
 
     val title: String
         get() = when (this) {
-            gptLive -> "GPT-Live"
-            realtime -> "Realtime"
-            grok -> "Grok Voice"
+            geminiLive -> "Gemini 3.8 Live"
+            geminiLiveThinking -> "Gemini 3.8 Live Thinking"
         }
 
     val modelID: String
         get() = when (this) {
-            gptLive -> LiveSessionConfig.defaultModel
-            realtime -> RealtimeSessionConfig.defaultModel
-            grok -> RealtimeSessionConfig.grokModel
+            geminiLive -> GeminiLiveSessionConfig.defaultModel
+            geminiLiveThinking -> GeminiLiveSessionConfig.extendedThinkingModel
         }
 
-    val provider: VoiceProvider
-        get() = when (this) {
-            gptLive, realtime -> VoiceProvider.openAI
-            grok -> VoiceProvider.xAI
-        }
+    val provider: VoiceProvider get() = VoiceProvider.gemini
 
-    /**
-     * How the voice model names itself when asked.
-     */
+    val supportsExtendedThinking: Boolean get() = this == geminiLiveThinking
+
+    /** How the voice model names itself when asked. */
     val selfDescription: String
         get() = when (this) {
-            gptLive -> "GPT-Live ($modelID)"
-            realtime -> "the Realtime model ($modelID)"
-            grok -> "Grok Voice ($modelID) from xAI"
+            geminiLive -> "Gemini 3.8 Live ($modelID) from Google"
+            geminiLiveThinking -> "Gemini 3.8 Live Extended Thinking ($modelID) from Google"
         }
 
     /** The saved key this engine's calls use. */
-    fun apiKey(openAI: String?, xAI: String?): String? = when (provider) {
-        VoiceProvider.openAI -> openAI
-        VoiceProvider.xAI -> xAI
-    }
+    fun apiKey(gemini: String?): String? = gemini
 
-    /**
-     * Whether this engine's saved key is non-empty and matches the stored
-     * preflight fingerprint for this engine's model.
-     */
-    fun hasVerifiedAPIKey(openAI: String?, xAI: String?, verifiedFingerprint: String?): Boolean {
-        val key = (apiKey(openAI, xAI) ?: "").trim()
+    fun hasVerifiedAPIKey(gemini: String?, verifiedFingerprint: String?): Boolean {
+        val key = (gemini ?: "").trim()
         if (key.isEmpty() || verifiedFingerprint == null) return false
         return verifiedFingerprint == VoiceKeyFingerprint.make(key = key, model = modelID)
-    }
-
-    /**
-     * The engine to move to during the one-time GPT-Live default migration:
-     * Realtime always moves (same OpenAI provider); Grok Voice moves only when
-     * the saved OpenAI key is already verified for GPT-Live, so a Grok-only or
-     * unverified OpenAI setup keeps working.
-     */
-    fun migratedToGPTLive(openAI: String?, verifiedFingerprint: String?): VoiceEngine = when (this) {
-        gptLive, realtime -> gptLive
-        grok -> if (gptLive.hasVerifiedAPIKey(openAI = openAI, xAI = null, verifiedFingerprint = verifiedFingerprint)) gptLive else grok
     }
 
     /** Provider and model shown on the Settings › Voice Model row. */
     val providerModelTitle: String get() = "${provider.displayName} · $title"
 
+    object Serializer : kotlinx.serialization.KSerializer<VoiceEngine> {
+        override val descriptor = kotlinx.serialization.descriptors.PrimitiveSerialDescriptor(
+            "VoiceEngine",
+            kotlinx.serialization.descriptors.PrimitiveKind.STRING,
+        )
+        override fun serialize(encoder: kotlinx.serialization.encoding.Encoder, value: VoiceEngine) =
+            encoder.encodeString(value.rawValue)
+
+        override fun deserialize(decoder: kotlinx.serialization.encoding.Decoder): VoiceEngine {
+            val raw = runCatching { decoder.decodeString() }.getOrDefault("")
+            return ofRawValue(raw) ?: geminiLive
+        }
+    }
+
     companion object {
         val allCases: List<VoiceEngine> get() = entries
-        fun ofRawValue(rawValue: String): VoiceEngine? = entries.firstOrNull { it.rawValue == rawValue }
+        fun ofRawValue(rawValue: String): VoiceEngine? = when (rawValue) {
+            "gemini-live-thinking", GeminiLiveSessionConfig.extendedThinkingModel -> geminiLiveThinking
+            "gemini-live", GeminiLiveSessionConfig.defaultModel -> geminiLive
+            else -> entries.firstOrNull { it.rawValue == rawValue }
+        }
     }
 }
 
 /** Whose API a voice engine calls, and so whose key it needs. */
-@Serializable
+@Serializable(with = VoiceProvider.Serializer::class)
 enum class VoiceProvider(val rawValue: String) {
-    @SerialName("openAI") openAI("openAI"),
-    @SerialName("xAI") xAI("xAI");
+    @SerialName("gemini") gemini("gemini");
 
     /** Kotlin enums reserve `name`, so it is `displayName` here. */
-    val displayName: String
-        get() = when (this) {
-            openAI -> "OpenAI"
-            xAI -> "xAI"
-        }
+    val displayName: String get() = "Gemini"
 
     val id: VoiceProvider get() = this
     val keyRowTitle: String get() = localized(R.string.voice_provider_key_row_title, displayName)
     val keyPlaceholder: String get() = localized(R.string.voice_provider_key_placeholder, displayName)
     val engines: List<VoiceEngine> get() = VoiceEngine.entries.filter { it.provider == this }
 
+    object Serializer : kotlinx.serialization.KSerializer<VoiceProvider> {
+        override val descriptor = kotlinx.serialization.descriptors.PrimitiveSerialDescriptor(
+            "VoiceProvider",
+            kotlinx.serialization.descriptors.PrimitiveKind.STRING,
+        )
+        override fun serialize(encoder: kotlinx.serialization.encoding.Encoder, value: VoiceProvider) =
+            encoder.encodeString(value.rawValue)
+
+        override fun deserialize(decoder: kotlinx.serialization.encoding.Decoder): VoiceProvider {
+            runCatching { decoder.decodeString() }
+            return gemini
+        }
+    }
+
     companion object {
-        val allCases: List<VoiceProvider> get() = listOf(openAI, xAI)
+        val allCases: List<VoiceProvider> get() = listOf(gemini)
     }
 }
 

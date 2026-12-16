@@ -25,6 +25,8 @@ class GeminiCallCoordinator(
     private var currentAssistantItemID: String? = null
     private var currentAssistantText = ""
     private var assistantSpeaking = false
+    private var interactionStatus = "IDLE"
+    private var resumptionHandle: String? = null
     private var nextItemSequence = 0
     private var attachingSocketID: Int? = null
 
@@ -34,8 +36,9 @@ class GeminiCallCoordinator(
     }
     override suspend fun open(seeded: Boolean): VoiceCallSocket<GeminiLiveServerEvent, GeminiLiveCommand, GeminiLiveContentTurn> {
         val client = gemini ?: throw RealtimeClientError.Closed("The voice connection is closed.")
-        val config = config ?: throw RealtimeClientError.Closed("The voice connection is closed.")
-        return openSocket(seeded, { client.connect(apiKey, config) })
+        val baseConfig = config ?: throw RealtimeClientError.Closed("The voice connection is closed.")
+        val effectiveConfig = if (seeded && !resumptionHandle.isNullOrEmpty()) baseConfig.copy(resumptionHandle = resumptionHandle) else baseConfig
+        return openSocket(seeded, { client.connect(apiKey, effectiveConfig) })
     }
     override suspend fun activate(socket: VoiceCallSocket<GeminiLiveServerEvent, GeminiLiveCommand, GeminiLiveContentTurn>) {
         val previous = active
@@ -101,7 +104,18 @@ class GeminiCallCoordinator(
                 emit(VoiceCallEvent.FunctionCall(event.call.id, event.call.name, event.call.args))
             }
             is GeminiLiveServerEvent.ToolCallCancellation -> event.ids.forEach { openCalls.remove(it); orphanCalls.remove(it) }
-            GeminiLiveServerEvent.TurnComplete -> { flushUserTurnIfNeeded(); flushAssistantTextIfNeeded(); swapToStandby() }
+            is GeminiLiveServerEvent.InteractionStatusChanged -> {
+                interactionStatus = event.status
+                if (event.status == "IDLE") swapToStandby()
+            }
+            is GeminiLiveServerEvent.SessionResumptionUpdated -> {
+                if (event.resumable && !event.handle.isNullOrEmpty()) resumptionHandle = event.handle
+            }
+            GeminiLiveServerEvent.TurnComplete -> {
+                flushUserTurnIfNeeded(); flushAssistantTextIfNeeded()
+                val supportsThinking = config?.supportsExtendedThinking == true
+                if (!supportsThinking || interactionStatus == "IDLE") swapToStandby()
+            }
             is GeminiLiveServerEvent.GoAway -> { prepareStandby(); swapToStandby(force = true) }
             is GeminiLiveServerEvent.Error -> { emit(VoiceCallEvent.ServiceError(event.message)); finish(RealtimeClientError.Closed(event.message)) }
             GeminiLiveServerEvent.Unknown -> Unit
@@ -124,12 +138,13 @@ class GeminiCallCoordinator(
         val wasOrphan = orphanCalls.remove(callID) != null
         val socket = active
         if (activeName != null && socket != null && socket.ready) {
+            val supportsThinking = config?.supportsExtendedThinking == true
             socket.connection.sendControlIfPossible(
                 GeminiLiveCommand.ToolResponse(listOf(GeminiLiveFunctionResponse(
                     id = callID,
                     name = activeName,
                     response = RealtimeJSONs.obj("status" to RealtimeJSONs.string(reason.rawValue)),
-                    scheduling = "SILENT",
+                    scheduling = if (supportsThinking) null else "SILENT",
                 ))),
                 "gemini.tool_response",
             )
@@ -137,7 +152,28 @@ class GeminiCallCoordinator(
         if (activeName != null || wasOrphan) discardStandbyAndRescheduleRotation()
     }
     suspend fun announce(text: String) = serialized { if (!finished) deliverContext(text, true) }
-    override suspend fun setMutedImpl(muted: Boolean) { audio?.setMuted?.invoke(muted); if (muted) flushUserTurnIfNeeded() }
+    suspend fun sendVideoFrame(jpegBytes: ByteArray) = serialized {
+        if (finished || jpegBytes.isEmpty()) return@serialized
+        val socket = active?.takeIf { it.ready && it.attached } ?: return@serialized
+        try { socket.connection.send(GeminiLiveCommand.RealtimeInputVideo(jpegBytes)) }
+        catch (error: CancellationException) { throw error }
+        catch (_: Exception) {}
+    }
+    suspend fun sendRealtimeText(text: String) = serialized {
+        if (finished || text.isBlank()) return@serialized
+        val socket = active?.takeIf { it.ready && it.attached } ?: return@serialized
+        try { socket.connection.sendControl(GeminiLiveCommand.RealtimeInputText(text), "gemini.realtime_text") }
+        catch (error: CancellationException) { throw error }
+        catch (_: Exception) {}
+    }
+    override suspend fun setMutedImpl(muted: Boolean) {
+        audio?.setMuted?.invoke(muted)
+        if (muted) {
+            flushUserTurnIfNeeded()
+            val socket = active?.takeIf { it.ready && it.attached }
+            socket?.connection?.sendControlIfPossible(GeminiLiveCommand.AudioStreamEnd, "gemini.audio_stream_end")
+        }
+    }
     override suspend fun updateInstructions(full: String, delta: String?) = serialized {
         if (finished) return@serialized
         config = config?.copy(instructions = full) ?: return@serialized

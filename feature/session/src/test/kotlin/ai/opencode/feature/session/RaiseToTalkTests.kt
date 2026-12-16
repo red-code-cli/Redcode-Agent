@@ -55,9 +55,9 @@ class RaiseToTalkTests {
     private val server = OpenCodeServer(url = "http://localhost:4096", username = "", password = "")
     private val session = OpenCodeSession(id = "ses_ear", serverTitle = "Ear", projectID = "p", directory = "/Users/kit/project", updatedAt = SessionTestSupport.distantPast)
 
-    private fun Harness.earState(voice: Boolean = true, apiKey: String? = "sk-test"): SessionFeature.State {
+    private fun Harness.earState(voice: Boolean = true, apiKey: String? = "AIza-test"): SessionFeature.State {
         sharedStore.reference(SharedKeys.voiceModeEnabled).set(voice)
-        sharedStore.reference(SharedKeys.openAIAPIKey).set(apiKey)
+        sharedStore.reference(SharedKeys.geminiAPIKey).set(apiKey)
         return state { SessionFeature.State.session(server = server, session = session, cachedItems = emptyList()) }
     }
 

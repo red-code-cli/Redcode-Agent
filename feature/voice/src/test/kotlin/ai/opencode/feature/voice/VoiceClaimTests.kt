@@ -221,7 +221,7 @@ class VoiceClaimTests {
         val server = OpenCodeServer(url = "http://localhost:4096", username = "", password = "")
         val session = OpenCodeSession(id = "ses_ios", serverTitle = "OPENCODE IOS", projectID = "p", directory = "/tmp/ios", updatedAt = VoiceFeatureTestSupport.distantPast)
         shared.set(VoiceSharedKeys.voiceDelegatorChoice, VoiceDelegatorChoice.BuiltIn)
-        shared.set(SharedKeys.openAIAPIKey, "sk-test")
+        shared.set(SharedKeys.geminiAPIKey, "AIza-test")
         val voice = shared.read { VoiceFeature.State(server, session) }
             .withPhase(VoiceFeature.State.Phase.Live)
             .copy(usesDelegator = true)
@@ -378,7 +378,7 @@ class VoiceClaimTests {
         )
         val freshCall = shared.read { VoiceFeature.State(server, hex) }
         assertEquals(listOf("user: Did you check notifications?"), freshCall.previousCallTail)
-        val built = VoiceInstructions.build(freshCall.instructionsContext, engine = VoiceEngine.gptLive)
+        val built = VoiceInstructions.build(freshCall.instructionsContext, engine = VoiceEngine.geminiLive)
         assertFalse(built.contains("Olive"))
         assertFalse(built.contains("went through"))
 
@@ -389,7 +389,7 @@ class VoiceClaimTests {
                 .retarget(hex, reason = "you opened it", endedAt = Instant.ofEpochSecond(310))
         }
         assertTrue(activeCall.previousCallTail.isEmpty())
-        assertFalse(VoiceInstructions.buildRetarget(activeCall.instructionsContext, engine = VoiceEngine.gptLive).contains("Olive"))
+        assertFalse(VoiceInstructions.buildRetarget(activeCall.instructionsContext, engine = VoiceEngine.geminiLive).contains("Olive"))
     }
 
     /** Ordinary capitalised prepositional answers must not trigger a verify. */

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_phone_control_accessibility_label" translatable="false">Redcode Phone Control</string>
+    <string name="voice_phone_control_accessibility_description" translatable="false">Lets Redcode Gemini Live Voice read screens, tap buttons, scroll, type text, dismiss popups, control YouTube, and assist across apps when you ask.</string>
+    <string name="voice_phone_control_notifications_label" translatable="false">Redcode Notifications</string>
+
+    <!-- Gemini Live Voice Styles -->
+    <string name="voice_gemini_style_bright" translatable="false">Bright · Default</string>
+    <string name="voice_gemini_style_light" translatable="false">Light &amp; Warm</string>
+    <string name="voice_gemini_style_cheerful" translatable="false">Cheerful</string>
+    <string name="voice_gemini_style_informative" translatable="false">Informative</string>
+    <string name="voice_gemini_style_firm" translatable="false">Firm</string>
+    <string name="voice_gemini_style_excited" translatable="false">Excited</string>
+    <string name="voice_gemini_style_youthful" translatable="false">Youthful</string>
+    <string name="voice_gemini_style_steady" translatable="false">Steady</string>
+    <string name="voice_error_gemini_rejected_key" translatable="false">Google Gemini rejected the API key.</string>
+    <string name="voice_error_gemini_verify_http" translatable="false">Google Gemini couldn’t verify this key (HTTP %1$d).</string>
+</resources>

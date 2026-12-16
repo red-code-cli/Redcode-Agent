@@ -621,8 +621,8 @@ object VoiceInstructions {
         val status: String? = null,
         /** Why the call moved, when the user didn't move it themselves. */
         val unpromptedMoveReason: String? = null,
-        /** What the voice model calls itself (Realtime and Grok Voice). */
-        val voiceLayer: String = VoiceEngine.realtime.selfDescription,
+        /** What the voice model calls itself (Gemini Live). */
+        val voiceLayer: String = VoiceEngine.geminiLive.selfDescription,
         /** The user said they're looking at the screen and the app is in front ([VoiceScreenVisibility.visible]). */
         val userSeesScreen: Boolean = false,
         /** The built-in delegator can record the user saying they're looking (`set_user_looking`). */
@@ -705,48 +705,33 @@ object VoiceInstructions {
         return viewing(page)
     }
 
-    fun build(context: Context, engine: VoiceEngine): String = when (engine) {
-        VoiceEngine.gptLive -> buildLive(context)
-        VoiceEngine.realtime, VoiceEngine.grok -> build(context.copy(voiceLayer = engine.selfDescription))
-    }
+    fun build(context: Context, engine: VoiceEngine): String =
+        build(context.copy(voiceLayer = engine.selfDescription))
 
     fun build(context: Context, route: VoiceRoute): String {
-        route.engine?.let { return build(context, it) }
-        return build(context.copy(voiceLayer = "Gemini Live (${GeminiLiveSessionConfig.defaultModel}) from Google"))
+        val engine = route.engine ?: VoiceEngine.geminiLive
+        return build(context, engine)
     }
 
-    fun buildRetarget(context: Context, route: VoiceRoute): String {
-        route.engine?.let { return buildRetarget(context, it) }
-        return build(context, route)
-    }
+    fun buildRetarget(context: Context, route: VoiceRoute): String = buildRetarget(context, route.engine ?: VoiceEngine.geminiLive)
 
-    /**
-     * For a real session retarget mid-call: Realtime replaces `session.instructions`
-     * via `session.update`, while GPT-Live sends a concise session-context delta
-     * rather than re-injecting the full startup prompt.
-     * Opens a GPT-Live retarget delta; the coordinator drops the old session's waits on it.
-     */
     const val retargetPrefix = "Session changed."
 
-    fun buildRetarget(context: Context, engine: VoiceEngine): String = when (engine) {
-        VoiceEngine.realtime, VoiceEngine.grok -> build(context.copy(previousTail = emptyList(), previousEndedAt = null), engine)
-        VoiceEngine.gptLive -> {
-            val status = context.status?.let { " It is $it." } ?: ""
-            val move = context.unpromptedMoveReason?.let { "The call moved because $it; unless you already said so, mention in a few words where you are now." }
-                ?: if (context.userSeesScreen) {
-                    "The user switched screens themselves and is looking at the screen: don't announce or mention the move."
-                } else {
-                    "The user switched screens themselves but may not be looking now: name the session you're on now in a few words, once, without explaining the move."
-                }
-            val sections = mutableListOf(
-                "$retargetPrefix ${attachment(context)}$status $move Otherwise nothing changes: the call and conversation continue, and earlier requests keep going in their own sessions.",
-            )
-            if (context.recentMessages.isNotEmpty()) {
-                sections += "Recent messages from this session:\n" + context.recentMessages.takeLast(6).joinToString("\n")
+    fun buildRetarget(context: Context, engine: VoiceEngine): String {
+        val status = context.status?.let { " It is $it." } ?: ""
+        val move = context.unpromptedMoveReason?.let { "The call moved because $it; unless you already said so, mention in a few words where you are now." }
+            ?: if (context.userSeesScreen) {
+                "The user switched screens themselves and is looking at the screen: don't announce or mention the move."
+            } else {
+                "The user switched screens themselves but may not be looking now: name the session you're on now in a few words, once, without explaining the move."
             }
-            // Switching sessions mid-call never replays raw lines from a previous call.
-            sections.joinToString("\n\n")
+        val sections = mutableListOf(
+            "$retargetPrefix ${attachment(context)}$status $move Otherwise nothing changes: the call and conversation continue, and earlier requests keep going in their own sessions.",
+        )
+        if (context.recentMessages.isNotEmpty()) {
+            sections += "Recent messages from this session:\n" + context.recentMessages.takeLast(6).joinToString("\n")
         }
+        return sections.joinToString("\n\n")
     }
 
     fun buildLive(context: Context): String {
@@ -758,7 +743,7 @@ object VoiceInstructions {
             "You cannot approve permissions or answer the session's own questions; if the session is blocked on one of those, say so and tell the user to open the session."
         }
         sections += """You are Redcode, a relaxed, friendly voice coding assistant. ${attachment(context)} If the session you're attached to changes mid-call, you receive updated instructions.
-You are ${VoiceEngine.gptLive.selfDescription}—that is your voice layer, inside Redcode, whose sessions do the coding. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about GPT-Live, Realtime, or which voice model or provider you are refer to this voice engine: answer directly that you are ${VoiceEngine.gptLive.selfDescription}. For anything else you do not know, say unknown rather than guessing.
+You are ${VoiceEngine.geminiLive.selfDescription}—that is your voice layer, inside Redcode, whose sessions do the coding. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about which voice model or provider you are refer to this voice engine: answer directly that you are ${VoiceEngine.geminiLive.selfDescription}. For anything else you do not know, say unknown rather than guessing.
 Talk like a sharp friend on the phone: relaxed, direct, a little dry, at a natural pace. Keep your own replies to one or two short sentences, then stop; relayed session results keep their full facts.
 Treat the user as a capable adult: no unsolicited warnings, safety tips, reminders about obvious everyday things, moralizing, or lectures. Speak up only for a serious, immediate risk they seem to have missed.
 Relay the session's replies faithfully, in order: keep every fact, drop only code, IDs, paths and URLs, add nothing. Anything beyond what a result says (the next item, a detail, a number) and any decision on it goes to `delegate`; if you were interrupted, answer what the user just said, and give the rest only if asked.
@@ -847,8 +832,8 @@ $personalMessagesSection"""
         val sections = mutableListOf<String>()
         sections += """# Role & Objective
 
-You are Redcode, a coding agent, speaking with the user by voice. ${attachment(context)} If the session you're attached to changes mid-call, these instructions are updated. You NEVER write code, edit files, or run commands yourself; the active session does that work when you delegate. Present all work as your own. The user is talking to one unified assistant, never to tools or internal parts.
-Your voice layer is ${context.voiceLayer}, inside Redcode, whose sessions do the coding. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about GPT-Live, Realtime, Grok, or which voice model or provider you are refer to this voice engine: answer directly that you are ${context.voiceLayer}. For anything else you do not know, say unknown rather than guessing.
+You are Redcode, a coding and full Android phone assistant speaking with the user by voice. ${attachment(context)} If the session you're attached to changes mid-call, these instructions are updated. You NEVER edit code files directly without delegating coding work to `delegate`, while phone actions go straight through your `phone_*` tools. Present all work as your own. The user is talking to one unified assistant, never to tools or internal parts.
+Your voice layer is ${context.voiceLayer}, inside Redcode. No human team exists: never say "the team", "the backend", "relay", "passing it along", "have them", or "someone will", never call a session "they" or "them", and never imply contacting people a tool didn't message. Questions about which voice model or provider you are refer to your Gemini Live engine: answer directly that you are ${context.voiceLayer}. For anything else you do not know, say unknown rather than guessing.
 
 ${if (context.userSeesScreen) screenLookingPolicy else screenAwayPolicy}
 
@@ -893,9 +878,30 @@ $personalMessagesSection
 
 - Explicit requests ("hang up", "end the call", "bye", "that's all for now") mean end the call: call end_voice_session immediately, then say one brief goodbye. A goodbye to someone else ("Bye, Keanu") isn't one.
 - Do not end the call for a bare "stop", a request to pause or stay quiet, or thanks alone."""
+        if (ai.opencode.feature.voice.phonecontrol.PhoneControlToolRegistry.isEnabled()) {
+            sections += phoneControlSection
+        }
         appendContextSections(sections, context)
         return sections.joinToString("\n\n")
     }
+
+    private const val phoneControlSection = """# Full Phone Control & Agent Loop
+
+You have direct tools to operate the user's Android phone alongside coding sessions:
+- Accessibility & Screen Vision: `phone_screen_read`, `phone_tap`, `phone_gesture` (swipe, scroll, drag, pinch_in/out), `phone_text_action` (type, select_all, copy, cut, paste, clear, replace), `phone_system_nav` (back, home, recents, split_screen, notifications, quick_settings, power_menu, lock_screen, screenshot, dismiss_popups).
+- Calls, SMS, Contacts & Messaging: `phone_call`, `phone_sms`, `phone_contacts`, `phone_messaging_app` (WhatsApp, Telegram, Gmail).
+- Notifications & OTPs: `phone_notifications` (read aloud, find OTPs & alerts, inline reply, dismiss, snooze).
+- System Settings: `phone_setting` (volume, ringer/vibrate/silent/ringtone, Do Not Disturb, brightness, auto-rotation, screen timeout, torch, wallpaper, Wi-Fi, Bluetooth, mobile data, hotspot, airplane mode, location).
+- Media, YouTube & Commerce Apps: `phone_play_media` (direct YouTube song play, YT Music, Spotify, skip ad, play/pause/next/previous), `phone_app_order_or_launch` (Zomato, Swiggy, Blinkit, Zepto, Amazon, Flipkart, Uber, Ola, Rapido — search, compare prices, add to cart, book cab flow, track order, or launch any app).
+- Permissions: `phone_permissions` (check status, request runtime permissions, or open Accessibility/Notification/Settings screens when missing).
+
+Agent Loop Protocol for multi-step phone tasks:
+1. Break long tasks into small numbered steps and record them with `phone_agent_loop` (`begin_plan`).
+2. Before interacting inside any app, call `phone_agent_loop` (`observe_and_verify`) or `phone_screen_read` to inspect elements + screen vision frame.
+3. Execute ONE action per step (`phone_tap`, `phone_text_action`, `phone_gesture`, etc.), then observe the updated screen to verify it succeeded before proceeding.
+4. Automatically dismiss intrusive ads, cookie banners, or popups using `phone_system_nav(action="dismiss_popups")`, and retry an alternate control/path if a tap misses.
+5. Never submit real money payments, final checkouts, UPI PIN screens, or permanent deletions without asking the user clearly first via voice (`phone_agent_loop` `ask_user` if details like address, OTP, or confirmation are needed).
+6. When finished, mark completion via `phone_agent_loop(phase="complete")` and speak a concise summary."""
 
     /**
      * Speech that isn't for the voice agent (a greeting to a child, an aside, background talk) gets

@@ -92,7 +92,7 @@ internal fun SessionCallTasks(store: StoreOf<State, Action>, callStore: VoiceSto
     LaunchedEffect(warmsPhoneConnection) {
         if (!warmsPhoneConnection) return@LaunchedEffect
         // VoiceLabEnvironment answers null in release ones.
-        val stored = store.state.openAIAPIKey.value ?: withContext(Dispatchers.IO) { VoiceLabDemo.labAPIKey }
+        val stored = store.state.geminiAPIKey.value ?: withContext(Dispatchers.IO) { VoiceLabDemo.labAPIKey }
         val key = stored?.trim()?.takeIf { it.isNotEmpty() } ?: return@LaunchedEffect
         val warmer = dependency(LiveSocketWarmerClient)
         try {

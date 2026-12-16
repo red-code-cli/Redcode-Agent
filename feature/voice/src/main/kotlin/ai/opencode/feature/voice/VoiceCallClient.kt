@@ -87,6 +87,8 @@ class VoiceCallClient(
      * only once cancelled.
      */
     val nextUserWords: suspend () -> Unit = { untilCancelled() },
+    val sendVideoFrame: suspend (ByteArray) -> Unit = {},
+    val sendRealtimeText: suspend (String) -> Unit = {},
 ) {
     suspend fun announce(text: String) = announce.invoke(null, emptyList(), text)
 
@@ -123,6 +125,8 @@ class VoiceCallClient(
                     submitDelegatorInput = host::submitDelegatorInput,
                     updateDelegatorInstructions = host::updateDelegatorInstructions,
                     nextUserWords = host::nextUserWords,
+                    sendVideoFrame = host::sendVideoFrame,
+                    sendRealtimeText = host::sendRealtimeText,
                 )
             }
         }

@@ -33,8 +33,8 @@ class LiveDelegationFeatureTests {
     ): TestStore<VoiceFeature.State, VoiceFeature.Action> {
         val store = voiceTestStore(shared, { VoiceFeature.State(server, session) }, dependencies = dependencies)
         store.exhaustive = false
-        shared.set(SharedKeys.openAIAPIKey, "sk-test")
-        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.gptLive)
+        shared.set(SharedKeys.geminiAPIKey, "AIza-test")
+        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.geminiLive)
         return store
     }
 
@@ -407,7 +407,7 @@ class LiveDelegationFeatureTests {
             )
         }
         store.exhaustive = false
-        shared.set(SharedKeys.openAIAPIKey, "sk-test")
+        shared.set(SharedKeys.geminiAPIKey, "AIza-test")
         store.send(VoiceFeature.Action.Start)
         events.yieldEvent(VoiceCallEvent.Connected)
         store.receive(::isCallEvent)

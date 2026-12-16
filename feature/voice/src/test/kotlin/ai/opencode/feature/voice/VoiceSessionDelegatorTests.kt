@@ -87,42 +87,21 @@ class VoiceSessionDelegatorTests {
         assertFalse(picked.belongs(otherServer))
 
         val serverAvail = VoiceDelegatorRouteAvailability.resolve(
-            route = VoiceRoute.serverOpenAI(VoiceRoute.OpenAI.gptLive),
-            selectedEngine = VoiceEngine.gptLive,
-        )
-        assertTrue(serverAvail.isAvailable)
-        assertNull(serverAvail.explanation)
-
-        val geminiAvail = VoiceDelegatorRouteAvailability.resolve(
             route = VoiceRoute.serverGeminiLive,
-            selectedEngine = VoiceEngine.gptLive,
+            selectedEngine = VoiceEngine.geminiLive,
         )
-        assertFalse(geminiAvail.isAvailable)
-        assertEquals(true, geminiAvail.explanation?.contains("Gemini Live"))
+        assertFalse(serverAvail.isAvailable)
+        assertEquals(true, serverAvail.explanation?.contains("Gemini Live"))
 
-        val realtimeAvail = VoiceDelegatorRouteAvailability.resolve(
-            route = VoiceRoute.PhoneKey(VoiceEngine.realtime),
-            selectedEngine = VoiceEngine.realtime,
+        val thinkingAvail = VoiceDelegatorRouteAvailability.resolve(
+            route = VoiceRoute.PhoneKey(VoiceEngine.geminiLiveThinking),
+            selectedEngine = VoiceEngine.geminiLiveThinking,
         )
-        assertFalse(realtimeAvail.isAvailable)
-        assertEquals(true, realtimeAvail.explanation?.contains("GPT-Live"))
-
-        val serverRealtimeAvail = VoiceDelegatorRouteAvailability.resolve(
-            route = VoiceRoute.serverOpenAI(VoiceRoute.OpenAI.realtime),
-            selectedEngine = VoiceEngine.realtime,
-        )
-        assertFalse(serverRealtimeAvail.isAvailable)
-        assertEquals(true, serverRealtimeAvail.explanation?.contains("GPT-Live"))
-
-        val phoneLiveAvail = VoiceDelegatorRouteAvailability.resolve(
-            route = VoiceRoute.PhoneKey(VoiceEngine.gptLive),
-            selectedEngine = VoiceEngine.gptLive,
-        )
-        assertTrue(phoneLiveAvail.isAvailable)
-        assertNull(phoneLiveAvail.explanation)
+        assertFalse(thinkingAvail.isAvailable)
+        assertEquals(true, thinkingAvail.explanation?.contains("Gemini Live"))
     }
 
-    @Test fun startSupportsSessionDelegatorOnServerVoiceAndPhoneKeyGPTLive() = runTest {
+    @Test fun startUsesDirectClientDelegationOnGeminiLive() = runTest {
         val shared = preserveSettings()
         val logDir = Files.createTempDirectory("voice-sdel-").toFile()
         val recorder = DependencyValues.withValues(DependencyValues.testing().update { this[DateClient] = DateClient.constant(Instant.ofEpochSecond(100)) }) {
@@ -130,9 +109,7 @@ class VoiceSessionDelegatorTests {
         }
         try {
             shared.set(VoiceSharedKeys.voiceDelegatorChoice, VoiceDelegatorChoice.AutomaticSession)
-
-            // 1. Server Voice brokered GPT-Live -> uses OpenCode Session Delegator with client delegation (no phone key needed).
-            shared.set(VoiceSharedKeys.serverVoiceProvider, ServerVoiceProvider.openAI)
+            shared.set(VoiceSharedKeys.serverVoiceProvider, ServerVoiceProvider.geminiLive)
             shared.set(VoiceSharedKeys.serverVoiceSupportByServer, mapOf(server.persistenceID to ServerVoiceSupport.supported))
 
             val serverState = shared.read { VoiceFeature.State(server, session) }.copy(serverVoiceSupport = ServerVoiceSupport.supported)
@@ -159,17 +136,15 @@ class VoiceSessionDelegatorTests {
             serverStore.send(VoiceFeature.Action.Start)
             serverStore.receive({ it == VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.Ended) }, "ended", 5.seconds)
             serverStore.finish()
-            assertEquals(VoiceRoute.serverOpenAI(VoiceRoute.OpenAI.gptLive), serverStore.state.activeRoute)
+            assertEquals(VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive, VoiceEngine.geminiLive), serverStore.state.activeRoute)
             assertFalse(serverStore.state.usesDelegator)
-            assertTrue(serverStore.state.usesSessionDelegator)
+            assertFalse(serverStore.state.usesSessionDelegator)
             assertEquals(LiveDelegation.client, startedConfigs.firstOrNull()?.liveDelegation)
-            assertEquals(true, startedConfigs.firstOrNull()?.unboundSpeechUsesInstructions)
 
-            // 2. Phone-key GPT-Live -> locks in OpenCode Session Delegator & unboundSpeechUsesInstructions.
             startedConfigs.clear()
             shared.set(VoiceSharedKeys.voiceServerChoice, VoiceServerChoice.Phone)
-            shared.set(SharedKeys.openAIAPIKey, "sk-test")
-            shared.set(SharedKeys.verifiedVoiceKeyFingerprint, VoiceKeyFingerprint.make(key = "sk-test", model = VoiceEngine.gptLive.modelID))
+            shared.set(SharedKeys.geminiAPIKey, "AIza-test")
+            shared.set(SharedKeys.verifiedVoiceKeyFingerprint, VoiceKeyFingerprint.make(key = "AIza-test", model = VoiceEngine.geminiLive.modelID))
 
             val phoneState = shared.read { VoiceFeature.State(server, session) }
             val phoneStore = voiceTestStore(shared, { phoneState }) {
@@ -187,10 +162,9 @@ class VoiceSessionDelegatorTests {
             phoneStore.send(VoiceFeature.Action.Start)
             phoneStore.receive({ it == VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.Ended) }, "ended", 5.seconds)
             phoneStore.finish()
-            assertEquals(VoiceRoute.PhoneKey(VoiceEngine.gptLive), phoneStore.state.activeRoute)
+            assertEquals(VoiceRoute.PhoneKey(VoiceEngine.geminiLive), phoneStore.state.activeRoute)
             assertFalse(phoneStore.state.usesDelegator)
-            assertTrue(phoneStore.state.usesSessionDelegator)
-            assertEquals(true, startedConfigs.firstOrNull()?.unboundSpeechUsesInstructions)
+            assertFalse(phoneStore.state.usesSessionDelegator)
         } finally {
             logDir.deleteRecursively()
         }

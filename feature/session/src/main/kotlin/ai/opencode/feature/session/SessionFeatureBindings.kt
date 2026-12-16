@@ -336,7 +336,7 @@ private fun SessionFeature.startCall(state: State): Reduced<State, Action> {
 
 private fun SessionFeature.warmPhoneConnection(state: State): Effect<Action> {
     if (!state.voiceRoute.warmsPhoneConnection) return Effect.none()
-    val key = state.openAIAPIKey.value?.trim()?.takeIf { it.isNotEmpty() } ?: return Effect.none()
+    val key = state.geminiAPIKey.value?.trim()?.takeIf { it.isNotEmpty() } ?: return Effect.none()
     val warmer = liveSocketWarmer
     return Effect.run { warmer.warm(key) }
 }

@@ -257,17 +257,14 @@ class VoiceSteeringInstructionsTests {
                 assertTrue("$engine", !text.contains("two to four words") && !text.contains("never a bare"))
             }
         }
-        val live = VoiceInstructions.build(context, engine = VoiceEngine.gptLive)
+        val live = VoiceInstructions.buildLive(context)
         assertTrue(live.contains("When the user is mid-thought or it's a quick follow-up, a simple yeah or nothing at all is fine."))
-        // A long ask ending "Are you listening or no" got "Listening. I've got that." and nothing
-        // about the ask.
         assertTrue(live.contains("After a long turn, even one that ends by asking whether you're there, name what they asked for; a stock line that names nothing doesn't cover it."))
         assertTrue(live.contains("- Say it once, without saying how the request will be framed or passed on"))
-        // One place for what's said around a delegation.
         assertEquals(2, live.split("What you say around a delegation:").size)
         assertFalse(live.contains("Never say the same thing twice"))
-        val realtime = VoiceInstructions.build(context, engine = VoiceEngine.realtime)
-        assertTrue(realtime.contains("for a quick follow-up a simple yeah is enough. Never start work in silence."))
+        val gemini = VoiceInstructions.build(context, engine = VoiceEngine.geminiLive)
+        assertTrue(gemini.contains("for a quick follow-up a simple yeah is enough. Never start work in silence."))
     }
 
     @Test fun requestsKeepTheirAudienceAndResultsNameTheConcreteAction() {
@@ -312,7 +309,7 @@ class VoiceSteeringInstructionsTests {
      * Waymo answer and got defensive when teased.
      */
     @Test fun theVoiceIsARelaxedPeerWithoutLectures() {
-        val live = VoiceInstructions.build(context, engine = VoiceEngine.gptLive)
+        val live = VoiceInstructions.buildLive(context)
         assertTrue(live.contains("You are Redcode, a relaxed, friendly voice coding assistant."))
         assertTrue(live.contains("Talk like a sharp friend on the phone: relaxed, direct, a little dry, at a natural pace. Keep your own replies to one or two short sentences, then stop; relayed session results keep their full facts."))
         assertTrue(live.contains("Relay the session's replies faithfully, in order: keep every fact, drop only code, IDs, paths and URLs, add nothing. Anything beyond what a result says (the next item, a detail, a number) and any decision on it goes to `delegate`; if you were interrupted, answer what the user just said, and give the rest only if asked."))
@@ -321,9 +318,9 @@ class VoiceSteeringInstructionsTests {
         assertTrue(live.contains("If the user is frustrated, acknowledge it briefly and get to the fix. If they tease you, take it in stride and riff back; never get defensive or passive-aggressive. Don't fawn or agree just to please; disagree plainly when they're wrong."))
         assertTrue(!live.contains("calm, friendly") && !live.contains("Speak warmly"))
 
-        val realtime = VoiceInstructions.build(context, engine = VoiceEngine.realtime)
+        val gemini = VoiceInstructions.build(context, engine = VoiceEngine.geminiLive)
         assertTrue(
-            realtime.contains(
+            gemini.contains(
                 """
                 # Personality & Tone
 
@@ -335,15 +332,15 @@ class VoiceSteeringInstructionsTests {
                 """.trimIndent(),
             ),
         )
-        assertTrue(realtime.contains("any status or outcome question goes to `delegate` unless a completed result on this call directly answers it"))
+        assertTrue(gemini.contains("any status or outcome question goes to `delegate` unless a completed result on this call directly answers it"))
         assertTrue(VoiceSessionDelegator.activeCallBlock.contains("Next is X; keep, drop, or note?"))
         // Short by default, long when asked.
         assertTrue(VoiceSessionDelegator.activeCallBlock.contains("Keep it short by default"))
         assertTrue(VoiceSessionDelegator.activeCallBlock.contains("When they ask for detail, an explanation, a walkthrough, or to be taught something, answer at whatever length it needs"))
         assertFalse(VoiceSessionDelegator.activeCallBlock.contains("1–3"))
-        assertFalse(realtime.contains("Warm, witty, concise."))
+        assertFalse(gemini.contains("Warm, witty, concise."))
         // The acknowledgements stay as brief and natural as the rest of the voice.
-        for (text in listOf(live, realtime)) {
+        for (text in listOf(live, gemini)) {
             assertTrue(text.contains("the way a friend on the phone would: quickly and naturally, to what the user just said"))
         }
         assertTrue(VoiceHandoff.header.contains("answer only what was asked, with no unrequested tips"))
@@ -356,24 +353,16 @@ class VoiceSteeringInstructionsTests {
     }
 
     @Test fun modelIdentityNamesTheActiveVoiceEngineAndAvoidsGuessing() {
-        val live = VoiceInstructions.build(context, engine = VoiceEngine.gptLive)
-        assertTrue(live.contains("You are GPT-Live (gpt-live-1.1)"))
-        assertTrue(live.contains("that is your voice layer, inside Redcode, whose sessions do the coding"))
-        assertTrue(live.contains("Questions about GPT-Live, Realtime, or which voice model or provider you are refer to this voice engine: answer directly that you are GPT-Live (gpt-live-1.1)"))
-        assertTrue(live.contains("say unknown rather than guessing"))
+        val gemini = VoiceInstructions.build(context, engine = VoiceEngine.geminiLive)
+        assertTrue(gemini.contains("Your voice layer is Gemini Live (gemini-3.8-live) from Google"))
+        assertTrue(gemini.contains("inside Redcode"))
+        assertTrue(gemini.contains("answer directly that you are Gemini Live (gemini-3.8-live) from Google."))
+        assertTrue(gemini.contains("say unknown rather than guessing"))
 
-        val realtime = VoiceInstructions.build(context, engine = VoiceEngine.realtime)
-        assertTrue(realtime.contains("the Realtime model (gpt-realtime-2.1)"))
-        assertTrue(realtime.contains("(gpt-realtime-2.1), inside Redcode, whose sessions do the coding"))
-        assertTrue(realtime.contains("Questions about GPT-Live, Realtime, Grok, or which voice model or provider you are refer to this voice engine: answer directly that you are the Realtime model (gpt-realtime-2.1)"))
-        assertTrue(realtime.contains("say unknown rather than guessing"))
-
-        // Grok Voice shares Realtime's instructions but names itself.
-        val grok = VoiceInstructions.build(context, engine = VoiceEngine.grok)
-        assertTrue(grok.contains("Your voice layer is Grok Voice (grok-voice-3.0) from xAI, inside Redcode, whose sessions do the coding."))
-        assertTrue(grok.contains("answer directly that you are Grok Voice (grok-voice-3.0) from xAI."))
-        assertFalse(grok.contains("gpt-realtime"))
-        assertEquals("A move replaces the whole instructions, as on Realtime", grok, VoiceInstructions.buildRetarget(context, engine = VoiceEngine.grok))
+        val thinking = VoiceInstructions.build(context, engine = VoiceEngine.geminiLiveThinking)
+        assertTrue(thinking.contains("Gemini Live Thinking (gemini-3.8-live-extended-thinking) from Google"))
+        assertTrue(thinking.contains("answer directly that you are Gemini Live Thinking (gemini-3.8-live-extended-thinking) from Google."))
+        assertTrue(VoiceInstructions.buildRetarget(context, engine = VoiceEngine.geminiLiveThinking).startsWith(VoiceInstructions.retargetPrefix))
     }
 
     @Test fun capabilityDiscoveryDelegatesUnknownCapabilitiesWithoutAskingUserToPaste() {

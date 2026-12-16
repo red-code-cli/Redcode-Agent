@@ -23,8 +23,7 @@ class RealtimeConnection(
 class RealtimeClient(val connect: suspend (String, RealtimeSessionConfig) -> RealtimeConnection) {
     companion object Key : DependencyKey<RealtimeClient> {
         override val liveValue = RealtimeClient { apiKey, config ->
-            if (config.engine == VoiceEngine.grok) RealtimeSocket(apiKey, config).open()
-            else dependency(LiveTransportChoice).connect(
+            dependency(LiveTransportChoice).connect(
                 webRTC = { RealtimeRTC.connect(apiKey, config) },
                 webSocket = { RealtimeSocket(apiKey, config).open() },
             )

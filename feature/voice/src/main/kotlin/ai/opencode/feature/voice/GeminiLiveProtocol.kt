@@ -48,16 +48,15 @@ data class GeminiLiveSessionConfig(
     val tools: List<RealtimeFunctionTool>,
     val isAtEar: Boolean = false,
     val serverVoice: OpenCodeServer? = null,
+    val thinkingLevel: String = "low",
+    val enableContextCompression: Boolean = true,
+    val resumptionHandle: String? = null,
 ) {
     val modelResourceName: String get() = if (model.startsWith("models/")) model else "models/$model"
+    val supportsExtendedThinking: Boolean get() = model.contains("extended-thinking")
 
     val geminiVoiceName: String
-        get() = when (voice) {
-            CallVoice.marin, CallVoice.coral, CallVoice.shimmer, CallVoice.ballad, CallVoice.sage -> "Aoede"
-            CallVoice.cedar, CallVoice.ash, CallVoice.echo, CallVoice.verse -> "Puck"
-            CallVoice.alloy -> "Kore"
-            else -> "Aoede"
-        }
+        get() = voice.geminiVoiceName
 
     /**
      * The `BidiGenerateContentSetup` object without the outer `"setup"` wrapper,
@@ -79,26 +78,49 @@ data class GeminiLiveSessionConfig(
 
     private val setupFields: LinkedHashMap<String, RealtimeJSON>
         get() {
-            val fields = linkedMapOf(
-                "generationConfig" to RealtimeJSONs.obj(
-                    "responseModalities" to RealtimeJSONs.array(listOf(RealtimeJSONs.string("AUDIO"))),
-                    "speechConfig" to RealtimeJSONs.obj(
-                        "voiceConfig" to RealtimeJSONs.obj(
-                            "prebuiltVoiceConfig" to RealtimeJSONs.obj(
-                                "voiceName" to RealtimeJSONs.string(geminiVoiceName),
-                            ),
+            val generation = linkedMapOf<String, RealtimeJSON>(
+                "responseModalities" to RealtimeJSONs.array(listOf(RealtimeJSONs.string("AUDIO"))),
+                "speechConfig" to RealtimeJSONs.obj(
+                    "voiceConfig" to RealtimeJSONs.obj(
+                        "prebuiltVoiceConfig" to RealtimeJSONs.obj(
+                            "voiceName" to RealtimeJSONs.string(geminiVoiceName),
                         ),
                     ),
                 ),
+            )
+            // Only extended thinking models accept thinkingConfig; base gemini-3.8-live rejects it.
+            if (supportsExtendedThinking) {
+                generation["thinkingConfig"] = RealtimeJSONs.obj(
+                    "thinkingLevel" to RealtimeJSONs.string(thinkingLevel),
+                )
+            }
+            val fields = linkedMapOf(
+                "generationConfig" to RealtimeJSONs.obj(generation),
                 "systemInstruction" to RealtimeJSONs.obj(
                     "parts" to RealtimeJSONs.array(listOf(RealtimeJSONs.obj("text" to RealtimeJSONs.string(instructions)))),
                 ),
                 "inputAudioTranscription" to RealtimeJSONs.obj(),
                 "outputAudioTranscription" to RealtimeJSONs.obj(),
             )
+            if (enableContextCompression) {
+                fields["contextWindowCompression"] = RealtimeJSONs.obj(
+                    "slidingWindow" to RealtimeJSONs.obj(),
+                )
+            }
+            fields["sessionResumption"] = if (resumptionHandle.isNullOrEmpty()) {
+                RealtimeJSONs.obj()
+            } else {
+                RealtimeJSONs.obj("handle" to RealtimeJSONs.string(resumptionHandle))
+            }
             if (tools.isNotEmpty()) {
                 fields["tools"] = RealtimeJSONs.array(
-                    listOf(RealtimeJSONs.obj("functionDeclarations" to RealtimeJSONs.array(tools.map(::toolDeclarationJSON)))),
+                    listOf(
+                        RealtimeJSONs.obj(
+                            "functionDeclarations" to RealtimeJSONs.array(
+                                tools.map { toolDeclarationJSON(it, nonBlocking = supportsExtendedThinking) },
+                            ),
+                        ),
+                    ),
                 )
             }
             return fields
@@ -108,17 +130,17 @@ data class GeminiLiveSessionConfig(
 
     companion object {
         const val defaultModel = "gemini-3.8-live"
+        const val extendedThinkingModel = "gemini-3.8-live-extended-thinking"
+        const val directWebSocketURL =
+            "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent"
         const val defaultWebSocketURL =
             "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained"
 
         fun from(config: RealtimeSessionConfig): GeminiLiveSessionConfig {
-            val resolvedModel = if (config.model == RealtimeSessionConfig.defaultModel ||
-                config.model == LiveSessionConfig.defaultModel ||
-                config.model == RealtimeSessionConfig.grokModel
-            ) {
-                defaultModel
-            } else {
-                config.model
+            val resolvedModel = when (config.model) {
+                extendedThinkingModel, VoiceEngine.geminiLiveThinking.rawValue -> extendedThinkingModel
+                defaultModel, VoiceEngine.geminiLive.rawValue -> defaultModel
+                else -> if (config.engine == VoiceEngine.geminiLiveThinking) extendedThinkingModel else defaultModel
             }
             return GeminiLiveSessionConfig(
                 model = resolvedModel,
@@ -127,14 +149,21 @@ data class GeminiLiveSessionConfig(
                 tools = config.tools,
                 isAtEar = config.isAtEar,
                 serverVoice = config.serverVoice,
+                thinkingLevel = config.geminiThinkingLevel,
             )
         }
 
-        fun toolDeclarationJSON(tool: RealtimeFunctionTool): RealtimeJSON = RealtimeJSONs.obj(
-            "name" to RealtimeJSONs.string(tool.name),
-            "description" to RealtimeJSONs.string(tool.description),
-            "parametersJsonSchema" to tool.parameters,
-        )
+        fun toolDeclarationJSON(tool: RealtimeFunctionTool, nonBlocking: Boolean = false): RealtimeJSON {
+            val pairs = mutableListOf(
+                "name" to RealtimeJSONs.string(tool.name),
+                "description" to RealtimeJSONs.string(tool.description),
+                "parametersJsonSchema" to tool.parameters,
+            )
+            if (nonBlocking) {
+                pairs += "behavior" to RealtimeJSONs.string("NON_BLOCKING")
+            }
+            return RealtimeJSONs.obj(*pairs.toTypedArray())
+        }
 
         fun webSocketURL(baseURL: String, token: String): String? {
             val isSecureSocket = baseURL.startsWith("wss://")
@@ -174,6 +203,16 @@ sealed interface GeminiLiveCommand {
         override fun toString(): String = "RealtimeInputAudio(${pcm16k.size} bytes)"
     }
 
+    /** JPEG screen or camera frame streamed to Gemini Live (`realtimeInput.video`). */
+    class RealtimeInputVideo(val jpegBytes: ByteArray) : GeminiLiveCommand {
+        override fun equals(other: Any?): Boolean = other is RealtimeInputVideo && other.jpegBytes.contentEquals(jpegBytes)
+        override fun hashCode(): Int = jpegBytes.contentHashCode()
+        override fun toString(): String = "RealtimeInputVideo(${jpegBytes.size} bytes)"
+    }
+
+    data class RealtimeInputText(val text: String) : GeminiLiveCommand
+    data object AudioStreamEnd : GeminiLiveCommand
+
     data class ClientContent(val turns: List<GeminiLiveContentTurn>, val turnComplete: Boolean) : GeminiLiveCommand
     data class ToolResponse(val responses: List<GeminiLiveFunctionResponse>) : GeminiLiveCommand
 
@@ -186,6 +225,24 @@ sealed interface GeminiLiveCommand {
                         "mimeType" to RealtimeJSONs.string("audio/pcm;rate=16000"),
                         "data" to RealtimeJSONs.string(pcm16k.base64Encoded()),
                     ),
+                ),
+            )
+            is RealtimeInputVideo -> RealtimeJSONs.obj(
+                "realtimeInput" to RealtimeJSONs.obj(
+                    "video" to RealtimeJSONs.obj(
+                        "mimeType" to RealtimeJSONs.string("image/jpeg"),
+                        "data" to RealtimeJSONs.string(jpegBytes.base64Encoded()),
+                    ),
+                ),
+            )
+            is RealtimeInputText -> RealtimeJSONs.obj(
+                "realtimeInput" to RealtimeJSONs.obj(
+                    "text" to RealtimeJSONs.string(text),
+                ),
+            )
+            AudioStreamEnd -> RealtimeJSONs.obj(
+                "realtimeInput" to RealtimeJSONs.obj(
+                    "audioStreamEnd" to RealtimeJSONs.bool(true),
                 ),
             )
             is ClientContent -> RealtimeJSONs.obj(
@@ -221,6 +278,8 @@ sealed interface GeminiLiveServerEvent {
     data class ModelText(val text: String) : GeminiLiveServerEvent
     data class FunctionCall(val call: GeminiLiveFunctionCall) : GeminiLiveServerEvent
     data class ToolCallCancellation(val ids: List<String>) : GeminiLiveServerEvent
+    data class InteractionStatusChanged(val status: String) : GeminiLiveServerEvent
+    data class SessionResumptionUpdated(val handle: String?, val resumable: Boolean) : GeminiLiveServerEvent
     data object TurnComplete : GeminiLiveServerEvent
     data class GoAway(val timeLeft: String?) : GeminiLiveServerEvent
     data class Error(val message: String) : GeminiLiveServerEvent
@@ -233,6 +292,8 @@ sealed interface GeminiLiveServerEvent {
         val toolCall: ToolCall? = null,
         val toolCallCancellation: ToolCallCancellationPayload? = null,
         val goAway: GoAwayPayload? = null,
+        val sessionResumptionUpdate: SessionResumptionUpdatePayload? = null,
+        val interactionStatus: String? = null,
         val error: WireError? = null,
     ) {
         @Serializable data class Transcription(val text: String? = null, val finished: Boolean? = null)
@@ -267,6 +328,7 @@ sealed interface GeminiLiveServerEvent {
             val turnComplete: Boolean? = null,
             val generationComplete: Boolean? = null,
             val interrupted: Boolean? = null,
+            val interactionStatus: String? = null,
             val inputTranscription: Transcription? = null,
             val outputTranscription: Transcription? = null,
         )
@@ -274,6 +336,7 @@ sealed interface GeminiLiveServerEvent {
         @Serializable data class ToolCall(val functionCalls: List<WireFunctionCall>? = null)
         @Serializable data class ToolCallCancellationPayload(val ids: List<String>? = null)
         @Serializable data class GoAwayPayload(val timeLeft: String? = null)
+        @Serializable data class SessionResumptionUpdatePayload(val newHandle: String? = null, val resumable: Boolean? = null)
         @Serializable data class WireError(val code: Int? = null, val message: String? = null, val status: String? = null)
     }
 
@@ -325,6 +388,17 @@ sealed interface GeminiLiveServerEvent {
             if (!ids.isNullOrEmpty()) events += ToolCallCancellation(ids)
 
             envelope.goAway?.let { events += GoAway(it.timeLeft) }
+
+            envelope.sessionResumptionUpdate?.let { update ->
+                events += SessionResumptionUpdated(update.newHandle, update.resumable ?: false)
+            }
+
+            val topStatus = envelope.interactionStatus
+            val contentStatus = envelope.serverContent?.interactionStatus
+            val resolvedStatus = contentStatus ?: topStatus
+            if (!resolvedStatus.isNullOrEmpty()) {
+                events += InteractionStatusChanged(resolvedStatus)
+            }
 
             if (events.isEmpty()) events += Unknown
             return events

@@ -48,7 +48,7 @@ class VoiceCallLogLiveTests {
             watchesNetwork = false, isDeveloperMode = { false },
         )
         val callLogID = UUID.randomUUID()
-        recorder.begin(callLogID, title = "Live call", engine = "gptLive")
+        recorder.begin(callLogID, title = "Live call", engine = "geminiLive")
         recorder.note(callLogID, VoiceCallLog.Note.Kind.marker, "connected")
 
         val app = shared.run {

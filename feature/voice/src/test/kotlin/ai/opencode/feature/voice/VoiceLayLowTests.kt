@@ -22,8 +22,8 @@ class VoiceLayLowTests {
     private val prompts: List<String>
         get() = listOf(
             VoiceInstructions.buildLive(context),
-            VoiceInstructions.build(context, engine = VoiceEngine.realtime),
-            VoiceInstructions.build(context, engine = VoiceEngine.grok),
+            VoiceInstructions.build(context, engine = VoiceEngine.geminiLive),
+            VoiceInstructions.build(context, engine = VoiceEngine.geminiLiveThinking),
             VoiceInstructions.build(context, route = VoiceRoute.serverGeminiLive),
         )
 
@@ -81,10 +81,10 @@ class VoiceLayLowTests {
      * Realtime answers every turn its VAD ends, so a goodbye to a child
      * mustn't end the call either.
      */
-    @Test fun realtimeAnswersOnlyRequestsMadeToIt() {
-        val realtime = VoiceInstructions.build(context, engine = VoiceEngine.realtime)
-        assertTrue(realtime.contains("Delegate only actual requests made to you. Commentary to you gets a conversational reply; speech not meant for you gets none (What You Hear)."))
-        assertTrue(realtime.contains("Answer greetings meant for you, small talk"))
-        assertTrue(realtime.contains("A goodbye to someone else (\"Bye, Keanu\") isn't one."))
+    @Test fun geminiThinkingAnswersOnlyRequestsMadeToIt() {
+        val thinking = VoiceInstructions.build(context, engine = VoiceEngine.geminiLiveThinking)
+        assertTrue(thinking.contains("Delegate only actual requests made to you. Commentary to you gets a conversational reply; speech not meant for you gets none (What You Hear)."))
+        assertTrue(thinking.contains("Answer greetings meant for you, small talk"))
+        assertTrue(thinking.contains("A goodbye to someone else (\"Bye, Keanu\") isn't one."))
     }
 }

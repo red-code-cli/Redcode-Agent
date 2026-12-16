@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.dp
  */
 @Composable
 internal fun VoiceKeyEditor(state: VoiceSettingsFeature.State, voice: VoiceStore, settings: (HomeSettingsFeature.Action) -> Unit) {
-    val key = state.voiceEngine.apiKey(state.openAIAPIKey, state.xaiAPIKey).orEmpty()
+    val key = state.voiceEngine.apiKey(state.geminiAPIKey).orEmpty()
     val provider = state.activeProvider
     val stacked = isAccessibilitySize()
     val revealDescription = if (state.revealsKey) stringResource(R.string.settings_voice_key_hide_description) else stringResource(R.string.settings_voice_key_show_description)
@@ -53,10 +53,7 @@ internal fun VoiceKeyEditor(state: VoiceSettingsFeature.State, voice: VoiceStore
                 onValueChange = { value ->
                     voice.send(VoiceSettingsFeature.Action.ApiKeyEdited(value))
                     val saved = value.trim().ifEmpty { null }
-                    when (provider) {
-                        VoiceProvider.openAI -> settings(HomeSettingsFeature.Action.OpenAIAPIKeyChanged(saved))
-                        VoiceProvider.xAI -> settings(HomeSettingsFeature.Action.XaiAPIKeyChanged(saved))
-                    }
+                    settings(HomeSettingsFeature.Action.GeminiAPIKeyChanged(saved))
                 },
                 placeholder = provider.keyPlaceholder,
                 singleLine = true,

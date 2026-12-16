@@ -23,17 +23,17 @@ class VoiceFeatureTestsSession {
         val state = h.state { State.session(server = server, session = session, cachedItems = emptyList()) }
         state.voiceServer.set(VoiceServerChoice.Phone)
         state.voiceModeEnabled.set(false)
-        state.openAIAPIKey.set("sk-test")
+        state.geminiAPIKey.set("AIza-test")
         assertFalse(h.state { state.isVoiceAvailable })
 
         state.voiceModeEnabled.set(true)
-        state.openAIAPIKey.set(null)
+        state.geminiAPIKey.set(null)
         assertFalse(h.state { state.isVoiceAvailable })
 
-        state.openAIAPIKey.set("sk-test")
+        state.geminiAPIKey.set("AIza-test")
         assertTrue(h.state { state.isVoiceAvailable })
 
-        state.openAIAPIKey.set(null)
+        state.geminiAPIKey.set(null)
         state.voiceServer.set(VoiceServerChoice.Automatic)
         assertTrue("The connected server, not known to be unable, takes the call", h.state { state.isVoiceAvailable })
     }

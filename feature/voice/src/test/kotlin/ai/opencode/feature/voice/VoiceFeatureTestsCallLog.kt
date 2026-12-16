@@ -195,7 +195,7 @@ class VoiceFeatureTestsCallLog {
             try {
                 val recorder = recorder(directory)
                 val logID = UUID.randomUUID()
-                recorder.begin(logID, title = "Voice lab", engine = "gptLive")
+                recorder.begin(logID, title = "Voice lab", engine = "geminiLive")
 
                 val voice = h.state { State(server, session) }.live().copy(usesDelegator = true, callLogID = logID)
                 val initialFailures = if (label == "unreachable") ReplyWatch.maxRetryAttempts - 1 else 0
@@ -316,7 +316,7 @@ class VoiceFeatureTestsCallLog {
         try {
             val recorder = recorder(directory)
             val logID = UUID.randomUUID()
-            recorder.begin(logID, title = "Voice lab", engine = "gptLive")
+            recorder.begin(logID, title = "Voice lab", engine = "geminiLive")
 
             var voice = h.state { State(server, session) }.live().copy(usesDelegator = true, callLogID = logID)
             voice = record(voice, VoiceTranscriptTail.Role.user, "Did it finish?", id = "u1")
@@ -366,7 +366,7 @@ class VoiceFeatureTestsCallLog {
             val startTime = date(1_000)
             val recorder = recorder(directory, now = startTime.plusSeconds(900))
             val logID = UUID.randomUUID()
-            recorder.begin(logID, title = "Voice lab (https://opencode:secretpw@host.example:4096)", engine = "gptLive", at = startTime)
+            recorder.begin(logID, title = "Voice lab (https://opencode:secretpw@host.example:4096)", engine = "geminiLive", at = startTime)
             recorder.span(logID, VoiceCallLog.Track.user, spanID = "old-span", label = "Too old", end = true, at = startTime.plusSeconds(10))
             recorder.note(logID, VoiceCallLog.Note.Kind.marker, "Old marker", at = startTime.plusSeconds(10))
             recorder.span(
@@ -549,7 +549,7 @@ class VoiceFeatureTestsCallLog {
         assertTrue(redacted.contains("wss://<redacted>@host.example:4096"))
         assertTrue(redacted.contains("/auth/connect/<redacted>?key=<redacted>"))
 
-        var log = VoiceCallLog(id = UUID.randomUUID(), startedAt = date(1_000), title = "Voice lab", engine = "gptLive")
+        var log = VoiceCallLog(id = UUID.randomUUID(), startedAt = date(1_000), title = "Voice lab", engine = "geminiLive")
         for (index in 0 until 40) {
             log = log.copy(
                 spans = log.spans + VoiceCallLog.Span(

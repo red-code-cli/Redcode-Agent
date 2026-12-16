@@ -13,6 +13,10 @@ dependencies {
     implementation(libs.androidx.lifecycle.process)
     // Audio in Calls: plays an agent's track on the call's route.
     implementation(libs.media3.exoplayer)
+    // Full phone control: media session controls, direct YouTube lookup, scheduled automation.
+    implementation(libs.media3.session)
+    implementation(libs.jsoup)
+    implementation(libs.androidx.work.runtime)
     // System back (and predictive back) steps the floating call's card and sheet down.
     implementation(libs.androidx.activity.compose)
     // The real VoiceHapticEngine (Vibrator, ProcessLifecycleOwner) in the ported teardown test.

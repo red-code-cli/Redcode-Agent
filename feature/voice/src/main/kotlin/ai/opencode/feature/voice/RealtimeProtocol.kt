@@ -74,38 +74,23 @@ internal fun ByteArray.base64Encoded(): String = Base64.getEncoder().encodeToStr
 internal fun instantOfEpochSeconds(seconds: Double): Instant = Instant.ofEpochMilli(Math.round(seconds * 1000))
 
 data class RealtimeSessionConfig(
-    val engine: VoiceEngine? = VoiceEngine.realtime,
+    val engine: VoiceEngine? = VoiceEngine.geminiLive,
     val model: String = defaultModel,
     val voice: CallVoice = CallVoice.default,
     val instructions: String,
     val tools: List<RealtimeFunctionTool>,
     val transcriptionModel: String = "gpt-live-transcribe",
-    /** Without a language, short sounds transcribe as other scripts ("嗯"). */
     val transcriptionLanguages: List<String> = listOf("en"),
-    /**
-     * Semantic turn detection waits for a finished thought instead of a fixed
-     * silence, so a pause mid-sentence doesn't end the user's turn.
-     */
     val turnEagerness: String = "low",
-    /** Raise to Talk: whether the call starts at the ear (receiver) rather than on the speaker. */
     val isAtEar: Boolean = false,
-    /** The server brokering the session through `POST /api/experimental/voice/session`. */
     val serverVoice: OpenCodeServer? = null,
-    /** The provider the broker runs, while a server brokers the session. */
-    val provider: ServerVoiceProvider = ServerVoiceProvider.openAI,
-    /**
-     * GPT-Live: who runs its delegations (Server Voice runs the delegator on
-     * the server's key through Responses delegation).
-     */
+    val provider: ServerVoiceProvider = ServerVoiceProvider.geminiLive,
     val liveDelegation: LiveDelegation = LiveDelegation.client,
-    /**
-     * OpenCode Session Delegator: sends unbound spoken updates (`delegationID == null`)
-     * via `session.instructions.append` and runs the 900 ms action-claim backstop.
-     */
     val unboundSpeechUsesInstructions: Boolean = false,
+    val geminiThinkingLevel: String = "low",
 ) {
     fun liveSessionConfig(input: List<LiveInputMessage> = emptyList()): LiveSessionConfig = LiveSessionConfig(
-        model = if (model == defaultModel) LiveSessionConfig.defaultModel else model,
+        model = model,
         voice = voice,
         instructions = instructions,
         input = input,
@@ -115,22 +100,15 @@ data class RealtimeSessionConfig(
         unboundSpeechUsesInstructions = unboundSpeechUsesInstructions,
     )
 
-    /** The socket address: the model rides in the query on both services. */
+    /** The socket address: the model rides in the query. */
     val webSocketURL: String?
         get() {
-            val base = if (engine == VoiceEngine.grok) "wss://api.x.ai/v1/realtime" else "wss://api.openai.com/v1/realtime"
-            // OkHttp's HttpUrl only parses http(s); build on https and swap the scheme back.
+            val base = "wss://api.openai.com/v1/realtime"
             val url = base.replaceFirst("wss://", "https://").toHttpUrlOrNull()
                 ?.newBuilder()?.setQueryParameter("model", model)?.build() ?: return null
             return url.toString().replaceFirst("https://", "wss://")
         }
 
-    /**
-     * The `session.update` payload. Server-driven turns: the model responds
-     * when the turn ends and cancels itself on barge-in. No server noise
-     * reduction: the device's voice processing already cleans the input, and
-     * stacking both clipped soft syllables.
-     */
     val sessionUpdate: RealtimeJSON get() = sessionUpdate(includeAudioFormat = true)
 
     /** WebRTC negotiates the audio format in SDP, so its updates leave it out. */
@@ -140,7 +118,6 @@ data class RealtimeSessionConfig(
     )
 
     fun sessionPayload(includeAudioFormat: Boolean): RealtimeJSON {
-        if (engine == VoiceEngine.grok) return grokSessionPayload
         val input = linkedMapOf(
             "transcription" to RealtimeJSONs.obj(
                 "model" to RealtimeJSONs.string(transcriptionModel),
@@ -169,31 +146,8 @@ data class RealtimeSessionConfig(
         )
     }
 
-    /**
-     * Grok Voice's documented shape: voice and turn detection at the top and no
-     * session type; it transcribes the user's turns without being asked. Its
-     * turn detection is `server_vad` only; the model is in the socket's query.
-     */
-    val grokSessionPayload: RealtimeJSON
-        get() {
-            val format = RealtimeJSONs.obj("type" to RealtimeJSONs.string("audio/pcm"), "rate" to RealtimeJSONs.number(24_000))
-            return RealtimeJSONs.obj(
-                "voice" to RealtimeJSONs.string(voice.rawValue),
-                "instructions" to RealtimeJSONs.string(instructions),
-                "turn_detection" to RealtimeJSONs.obj("type" to RealtimeJSONs.string("server_vad")),
-                "tools" to RealtimeJSONs.array(tools.map(::toolJSON)),
-                "audio" to RealtimeJSONs.obj(
-                    "input" to RealtimeJSONs.obj("format" to format),
-                    "output" to RealtimeJSONs.obj("format" to format),
-                ),
-            )
-        }
-
     companion object {
-        const val defaultModel = "gpt-realtime-2.1"
-
-        /** Pinned rather than `grok-voice-latest`, as xAI recommends for production. */
-        const val grokModel = "grok-voice-3.0"
+        const val defaultModel = GeminiLiveSessionConfig.defaultModel
 
         private fun toolJSON(tool: RealtimeFunctionTool): RealtimeJSON = RealtimeJSONs.obj(
             "type" to RealtimeJSONs.string("function"),

@@ -57,12 +57,12 @@ object VoiceLabDemo {
     val liveURL get() = VoiceLabEnvironment.string("OPENCODE_LAB_LIVE_URL")
     val liveRTCURL get() = VoiceLabEnvironment.string("OPENCODE_LAB_LIVE_RTC_URL")
     val hasStandInServer get() = realtimeURL != null || liveURL != null
-    val labAPIKey get() = VoiceLabEnvironment.string("OPENCODE_LAB_OPENAI_KEY")
+    val labAPIKey get() = VoiceLabEnvironment.string("OPENCODE_LAB_GEMINI_KEY")
+        ?: VoiceLabEnvironment.string("OPENCODE_LAB_OPENAI_KEY")
     val playbackPreroll get() = VoiceLabEnvironment.string("OPENCODE_LAB_VOICE_PREROLL_MS")?.toLongOrNull()?.times(24)
     val overrideEngine: VoiceEngine? get() {
         VoiceLabEnvironment.string("OPENCODE_LAB_VOICE_ENGINE")?.let { VoiceEngine.ofRawValue(it)?.let { engine -> return engine } }
-        if (liveURL != null && realtimeURL == null) return VoiceEngine.gptLive
-        if (realtimeURL != null && liveURL == null) return VoiceEngine.realtime
+        if (liveURL != null || realtimeURL != null) return VoiceEngine.geminiLive
         return null
     }
     val preflight = RealtimePreflightClient(verify = { _, _ -> })

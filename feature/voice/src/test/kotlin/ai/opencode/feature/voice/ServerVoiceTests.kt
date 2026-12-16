@@ -209,53 +209,8 @@ class ServerVoiceTests {
         this[VoiceCallClient] = speechVoiceCall(start = start, end = end)
     }
 
-    @Test fun serverVoiceStartsOpenAIAndGeminiCallsWithoutPhoneKey() = runBlocking {
+    @Test fun serverVoiceStartsGeminiCallsWithoutPhoneKey() = runBlocking {
         val capturedConfigs = Locked(listOf<RealtimeSessionConfig>())
-
-        val shared = resetSharedVoiceState()
-        val openAIStream = Channel<VoiceCallEvent>(Channel.UNLIMITED)
-        val openAIState = shared.run {
-            shared(VoiceSharedKeys.serverVoiceProvider).set(ServerVoiceProvider.openAI)
-            VoiceFeature.State(server, session).copy(serverVoiceSupport = ServerVoiceSupport.supported)
-        }
-        val openAIEffects = detachedScope(coroutineContext)
-        val openAIStore = TestStore(
-            openAIState, VoiceFeature(), openAIEffects,
-            serverVoiceDependencies(shared, at = 1_000, start = { key, config ->
-                assertTrue(key.isEmpty())
-                capturedConfigs.update { it + config }
-                openAIStream.trySend(VoiceCallEvent.Connected)
-                openAIStream.consumeAsFlow()
-            }, end = { openAIStream.close() }),
-        )
-
-        openAIStore.send(VoiceFeature.Action.Start) {
-            it.copy(
-                diagnosesFailure = true,
-                callPlace = VoiceCallPlace("Server 1", VoiceProviderOption.Brand.openAI),
-                activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)),
-                startedTarget = startedTarget(),
-                activeVoice = CallVoice.marin,
-                usesDelegator = false,
-                callPresenceID = presenceID,
-            )
-        }
-        openAIStore.receive(VoiceFeature.Action.CallEvent(VoiceCallEvent.Connected)) {
-            it.withPhase(VoiceFeature.State.Phase.Live).copy(connectedAt = Instant.ofEpochSecond(1_000))
-        }
-        openAIStream.close()
-        openAIStore.receive(VoiceFeature.Action.CallEnded(errorMessage = null)) {
-            it.withPhase(VoiceFeature.State.Phase.Ended)
-        }
-        assertEquals(VoiceTranscriptRecord(endedAt = Instant.ofEpochSecond(1_000), tail = emptyList(), log = emptyList()), transcriptRecord(shared))
-        openAIStore.receive(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.Ended))
-        openAIStore.finish()
-        openAIEffects.cancel()
-
-        assertEquals(1, capturedConfigs.value.size)
-        assertEquals(server, capturedConfigs.value[0].serverVoice)
-        assertEquals(ServerVoiceProvider.openAI, capturedConfigs.value[0].provider)
-        assertEquals("gpt-live-1.1", capturedConfigs.value[0].model)
 
         val geminiShared = resetSharedVoiceState()
         val geminiStream = Channel<VoiceCallEvent>(Channel.UNLIMITED)
@@ -278,9 +233,9 @@ class ServerVoiceTests {
             it.copy(
                 diagnosesFailure = true,
                 callPlace = VoiceCallPlace("Server 1", VoiceProviderOption.Brand.gemini),
-                activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive),
+                activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive, VoiceEngine.geminiLive),
                 startedTarget = startedTarget(),
-                activeVoice = CallVoice.marin,
+                activeVoice = CallVoice.zephyr,
                 usesDelegator = false,
                 callPresenceID = presenceID,
             )
@@ -312,9 +267,9 @@ class ServerVoiceTests {
         val connectGate = CompletableDeferred<Unit>()
 
         val state = shared.run {
-            shared(SharedKeys.openAIAPIKey).set("sk-phone-fallback")
-            shared(SharedKeys.verifiedVoiceKeyFingerprint).set(VoiceKeyFingerprint.make(key = "sk-phone-fallback", model = VoiceEngine.gptLive.modelID))
-            shared(VoiceSharedKeys.serverVoiceProvider).set(ServerVoiceProvider.openAI)
+            shared(SharedKeys.geminiAPIKey).set("AIza-phone-fallback")
+            shared(SharedKeys.verifiedVoiceKeyFingerprint).set(VoiceKeyFingerprint.make(key = "AIza-phone-fallback", model = VoiceEngine.geminiLive.modelID))
+            shared(VoiceSharedKeys.serverVoiceProvider).set(ServerVoiceProvider.geminiLive)
             VoiceFeature.State(server, session)
         }
         val effects = detachedScope(coroutineContext)
@@ -336,10 +291,10 @@ class ServerVoiceTests {
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("Server 1", VoiceProviderOption.Brand.openAI),
-                activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)),
+                callPlace = VoiceCallPlace("Server 1", VoiceProviderOption.Brand.gemini),
+                activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive, VoiceEngine.geminiLive),
                 startedTarget = startedTarget(),
-                activeVoice = CallVoice.marin,
+                activeVoice = CallVoice.zephyr,
                 usesDelegator = false,
                 callPresenceID = presenceID,
             )
@@ -350,8 +305,8 @@ class ServerVoiceTests {
         assertEquals(ServerVoiceSupport.unsupported, shared.run { shared(VoiceSharedKeys.serverVoiceSupportByServer).value[server.persistenceID] })
         store.receive(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.ServerVoiceSupportChanged(ServerVoiceSupport.unsupported)))
         store.receive(VoiceFeature.Action.CallPlaceChanged(null)) { it.copy(callPlace = null) }
-        store.receive(VoiceFeature.Action.CallRouteResolved(VoiceRoute.PhoneKey(VoiceEngine.gptLive), usesDelegator = false)) {
-            it.copy(activeRoute = VoiceRoute.PhoneKey(VoiceEngine.gptLive))
+        store.receive(VoiceFeature.Action.CallRouteResolved(VoiceRoute.PhoneKey(VoiceEngine.geminiLive), usesDelegator = false)) {
+            it.copy(activeRoute = VoiceRoute.PhoneKey(VoiceEngine.geminiLive))
         }
         connectGate.complete(Unit)
         store.receive(VoiceFeature.Action.CallEvent(VoiceCallEvent.Connected)) {
@@ -367,7 +322,7 @@ class ServerVoiceTests {
         effects.cancel()
 
         assertEquals(1, capturedStarts.value.size)
-        assertEquals("sk-phone-fallback", capturedStarts.value[0].first)
+        assertEquals("AIza-phone-fallback", capturedStarts.value[0].first)
         assertNull(capturedStarts.value[0].second)
     }
 
@@ -408,9 +363,9 @@ class ServerVoiceTests {
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 diagnosesFailure = true,
-                activeRoute = VoiceRoute.Unavailable(VoiceRoute.Reason.ServerUnsupported),
+                activeRoute = VoiceRoute.Unavailable(VoiceRoute.Reason.MissingPhoneKey(VoiceEngine.geminiLive)),
                 startedTarget = startedTarget(),
-                activeVoice = CallVoice.marin,
+                activeVoice = CallVoice.zephyr,
                 usesDelegator = false,
                 callPresenceID = presenceID,
             )
@@ -420,8 +375,8 @@ class ServerVoiceTests {
         }
         assertEquals(ServerVoiceSupport.supported, shared.run { shared(VoiceSharedKeys.serverVoiceSupportByServer).value[server.persistenceID] })
         store.receive(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.ServerVoiceSupportChanged(ServerVoiceSupport.supported)))
-        store.receive(VoiceFeature.Action.CallRouteResolved(VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive), usesDelegator = false)) {
-            it.copy(activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive))
+        store.receive(VoiceFeature.Action.CallRouteResolved(VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive, VoiceEngine.geminiLive), usesDelegator = false)) {
+            it.copy(activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive, VoiceEngine.geminiLive))
         }
         connectGate.complete(Unit)
         store.receive(VoiceFeature.Action.CallEvent(VoiceCallEvent.Connected)) {
@@ -441,17 +396,17 @@ class ServerVoiceTests {
     @Test fun serverVoiceSurfacesReadableMissingServerKeyError() = runBlocking {
         val shared = resetSharedVoiceState()
         val state = shared.run {
-            shared(VoiceSharedKeys.serverVoiceProvider).set(ServerVoiceProvider.openAI)
+            shared(VoiceSharedKeys.serverVoiceProvider).set(ServerVoiceProvider.geminiLive)
             VoiceFeature.State(server, session).copy(serverVoiceSupport = ServerVoiceSupport.supported)
         }
-        val message = "Couldn’t start voice: Voice needs an OpenAI API key on the server (a stored key or OPENAI_API_KEY). ChatGPT sign-in can’t start voice sessions."
+        val message = "Couldn’t start voice: Voice needs a Gemini API key on the server."
         val effects = detachedScope(coroutineContext)
         val store = TestStore(
             state, VoiceFeature(), effects,
             serverVoiceDependencies(shared, at = 4_000, start = { _, _ ->
                 throw ServerVoiceError.fromHTTPResponse(
                     statusCode = 503,
-                    data = """{"message":"Voice needs an OpenAI API key on the server (a stored key or OPENAI_API_KEY). ChatGPT sign-in can't start voice sessions."}""".toByteArray(),
+                    data = """{"message":"Voice needs a Gemini API key on the server."}""".toByteArray(),
                 )
             }),
         )
@@ -459,10 +414,10 @@ class ServerVoiceTests {
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("Server 1", VoiceProviderOption.Brand.openAI),
-                activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)),
+                callPlace = VoiceCallPlace("Server 1", VoiceProviderOption.Brand.gemini),
+                activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive, VoiceEngine.geminiLive),
                 startedTarget = startedTarget(),
-                activeVoice = CallVoice.marin,
+                activeVoice = CallVoice.zephyr,
                 usesDelegator = false,
                 callPresenceID = presenceID,
             )
@@ -478,7 +433,7 @@ class ServerVoiceTests {
     @Test fun geminiLiveProtocolEncodesSetupAudioAndToolResponsesAndDecodesFixtures() {
         val config = GeminiLiveSessionConfig(
             model = "gemini-3.8-live",
-            voice = CallVoice.marin,
+            voice = CallVoice.zephyr,
             instructions = "You are a voice coding assistant.",
             tools = VoiceInstructions.tools,
         )
@@ -789,94 +744,36 @@ class ServerVoiceTests {
      * (Responses delegation on the server's key), the phone's delegator never
      * runs, and each round's tool calls run here and go back over the call.
      */
-    @Test fun serverVoiceRunsTheDelegatorOnTheServerAndItsToolsOnThePhone() = runBlocking {
+    @Test fun serverVoiceUsesGeminiLiveClientToolsWithoutResponsesDelegator() = runBlocking {
         val shared = resetSharedVoiceState()
-        val project = OpenCodeProject(id = "ios", name = "opencode-ios", directory = "/Users/kit/code/open-source/opencode-ios")
         val configs = Locked(listOf<RealtimeSessionConfig>())
-        val submitted = Locked(listOf<List<VoiceDelegator.InputItem>>())
-        val completed = Locked(listOf<List<String>>())
-        val rounds = Locked(
-            listOf(
-                Result.success(VoiceDelegator.Response(id = "resp_1", calls = listOf(VoiceDelegator.ToolCall(callID = "call_1", name = "list_projects", arguments = "{}")), text = "")),
-                Result.success(VoiceDelegator.Response(id = "resp_2", calls = emptyList(), text = "You have one project, opencode-ios.")),
-            ),
-        )
         val stream = Channel<VoiceCallEvent>(Channel.UNLIMITED)
         val state = shared.run { VoiceFeature.State(server, session).copy(serverVoiceSupport = ServerVoiceSupport.supported) }
-        val phoneDelegatorRan = Locked(false)
 
         val effects = detachedScope(coroutineContext)
         val store = TestStore(state, VoiceFeature(), effects) {
-            serverVoiceDependencies(shared, at = 4_000, start = { _, _ -> stream.consumeAsFlow() }).invoke(this)
-            this[VoiceDelegatorClient] = VoiceDelegatorClient(isEnabled = true) { _, _, _ ->
-                phoneDelegatorRan.set(true)
-                throw OpenCodeClientError("unused")
-            }
-            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
-                homeSnapshot = { OpenCodeHomeSnapshot(projects = listOf(project), sessions = emptyList(), activeSessionIDs = emptySet()) },
-            )
-            this[VoiceCallClient] = speechVoiceCall(
-                start = { key, config ->
-                    assertTrue(key.isEmpty())
-                    configs.update { it + config }
-                    stream.trySend(VoiceCallEvent.Connected)
-                    stream.consumeAsFlow()
-                },
-                delegatorRound = { delegationID ->
-                    assertEquals("del_1", delegationID)
-                    rounds.withValue { it.drop(1) to it.first() }
-                },
-                submitDelegatorInput = { delegationID, input ->
-                    assertEquals("del_1", delegationID)
-                    submitted.update { it + listOf(input) }
-                    true
-                },
-                completeFunction = { callID, output -> completed.update { it + listOf(listOf(callID, output)) } },
-                end = { stream.close() },
-            )
+            serverVoiceDependencies(shared, at = 4_000, start = { key, config ->
+                assertTrue(key.isEmpty())
+                configs.update { it + config }
+                stream.trySend(VoiceCallEvent.Connected)
+                stream.consumeAsFlow()
+            }, end = { stream.close() }).invoke(this)
         }
 
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 diagnosesFailure = true,
-                callPlace = VoiceCallPlace("Server 1", VoiceProviderOption.Brand.openAI),
-                activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.OpenAI(VoiceRoute.OpenAI.gptLive)),
+                callPlace = VoiceCallPlace("Server 1", VoiceProviderOption.Brand.gemini),
+                activeRoute = VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive, VoiceEngine.geminiLive),
                 startedTarget = startedTarget(),
-                activeVoice = CallVoice.marin,
-                usesDelegator = true,
+                activeVoice = CallVoice.zephyr,
+                usesDelegator = false,
                 callPresenceID = presenceID,
             )
         }
         store.receive(VoiceFeature.Action.CallEvent(VoiceCallEvent.Connected)) {
             it.withPhase(VoiceFeature.State.Phase.Live).copy(connectedAt = Instant.ofEpochSecond(4_000))
         }
-
-        stream.trySend(VoiceCallEvent.ServerDelegation(callID = "del_1"))
-        store.receive(VoiceFeature.Action.CallEvent(VoiceCallEvent.ServerDelegation(callID = "del_1"))) {
-            val captured = it.tail.capture()
-            it.copy(
-                replyWatch = it.replyWatch.noteUserActed().transition(ReplyWatch.Event.DelegatorStarted(requestID = "del_1")).first,
-                tail = captured.tail.accept(captured.capture),
-                delegatorWork = listOf("del_1"),
-            )
-        }
-        val reply = "You have one project, opencode-ios."
-        store.receive(
-            VoiceFeature.Action.DelegatorFinished(
-                callID = "del_1",
-                result = Result.success(VoiceDelegator.Outcome(reply = reply, responseID = "resp_2", unanswered = emptyList(), spoken = true)),
-            ),
-            timeout = 5.seconds,
-        ) {
-            it.copy(
-                delegatorWork = emptyList(),
-                delegatorResponseID = "resp_2",
-                replyWatch = it.replyWatch
-                    .transition(ReplyWatch.Event.Sent(emptyList())).first
-                    .transition(ReplyWatch.Event.DelegatorFinished(requestID = "del_1", spoken = reply)).first,
-            )
-        }
-
         stream.close()
         store.receive(VoiceFeature.Action.CallEnded(errorMessage = null)) {
             it.withPhase(VoiceFeature.State.Phase.Ended)
@@ -886,35 +783,19 @@ class ServerVoiceTests {
         store.finish()
         effects.cancel()
 
-        assertTrue("The phone's delegator must not run on a Server Voice call", !phoneDelegatorRan.value)
-        // The session JSON the server passes through asks for Responses delegation.
         assertEquals(1, configs.value.size)
         assertEquals(server, configs.value[0].serverVoice)
-        val delegation = configs.value[0].liveDelegation as? LiveDelegation.Responses ?: return@runBlocking fail("Server Voice must delegate to Responses")
-        assertEquals(VoiceDelegator.model, delegation.backend.model)
-        assertTrue(delegation.backend.instructions.contains("\"Server Voice\""))
-        assertEquals(str("responses"), configs.value[0].liveSessionConfig().sessionPayload(includeAudioFormat = false)["delegation"]?.get("type"))
-        // The tool ran on the phone and its result went back over the call.
-        assertEquals(1, submitted.value.size)
-        val output = submitted.value.firstOrNull()?.firstOrNull() as? VoiceDelegator.InputItem.ToolOutput ?: return@runBlocking fail("No tool result went back")
-        assertEquals("call_1", output.callID)
-        assertTrue(output.output.contains(""""name":"opencode-ios""""))
-        // The backend's answer reached GPT-Live without the phone: nothing to append.
-        assertEquals(listOf(listOf("del_1", "")), completed.value)
+        assertEquals(LiveDelegation.client, configs.value[0].liveDelegation)
     }
 
-    /**
-     * On the phone's own key (This Phone) GPT-Live keeps client delegation
-     * and the phone's delegator.
-     */
-    @Test fun phoneKeyCallsKeepClientDelegationAndThePhoneDelegator() = runBlocking {
+    @Test fun phoneKeyCallsKeepClientDelegation() = runBlocking {
         val shared = resetSharedVoiceState()
         val configs = Locked(listOf<RealtimeSessionConfig>())
         val stream = Channel<VoiceCallEvent>(Channel.UNLIMITED)
         val state = shared.run {
             shared(VoiceSharedKeys.voiceServerChoice).set(VoiceServerChoice.Phone)
-            shared(SharedKeys.openAIAPIKey).set("sk-phone")
-            shared(SharedKeys.verifiedVoiceKeyFingerprint).set(VoiceKeyFingerprint.make(key = "sk-phone", model = VoiceEngine.gptLive.modelID))
+            shared(SharedKeys.geminiAPIKey).set("AIza-phone")
+            shared(SharedKeys.verifiedVoiceKeyFingerprint).set(VoiceKeyFingerprint.make(key = "AIza-phone", model = VoiceEngine.geminiLive.modelID))
             VoiceFeature.State(server, session)
         }
 
@@ -923,7 +804,7 @@ class ServerVoiceTests {
             serverVoiceDependencies(
                 shared, at = 5_000,
                 start = { key, config ->
-                    assertEquals("sk-phone", key)
+                    assertEquals("AIza-phone", key)
                     configs.update { it + config }
                     stream.trySend(VoiceCallEvent.Connected)
                     stream.consumeAsFlow()
@@ -936,8 +817,8 @@ class ServerVoiceTests {
         store.send(VoiceFeature.Action.Start) {
             it.copy(
                 startedTarget = startedTarget(),
-                activeVoice = CallVoice.marin,
-                usesDelegator = true,
+                activeVoice = CallVoice.zephyr,
+                usesDelegator = false,
                 diagnosesFailure = true,
                 callPresenceID = presenceID,
             )
@@ -957,13 +838,8 @@ class ServerVoiceTests {
         assertEquals(1, configs.value.size)
         assertNull(configs.value[0].serverVoice)
         assertEquals(LiveDelegation.client, configs.value[0].liveDelegation)
-        assertEquals(obj("type" to str("client")), configs.value[0].liveSessionConfig().sessionPayload(includeAudioFormat = false)["delegation"])
     }
 
-    /**
-     * A phone-key delegation still runs the phone's delegator against
-     * `/v1/responses` with the phone's key, and never asks the call for rounds.
-     */
     @Test fun phoneKeyDelegationRunsThePhoneDelegator() = runBlocking {
         val shared = resetSharedVoiceState()
         val project = OpenCodeProject(id = "ios", name = "opencode-ios", directory = "/Users/kit/code/open-source/opencode-ios")
@@ -971,7 +847,7 @@ class ServerVoiceTests {
         val completed = Locked(listOf<List<String>>())
         val callRoundAsked = Locked(false)
         val state = shared.run {
-            shared(SharedKeys.openAIAPIKey).set("sk-phone")
+            shared(SharedKeys.geminiAPIKey).set("AIza-phone")
             VoiceFeature.State(server, session)
                 .withPhase(VoiceFeature.State.Phase.Live)
                 .copy(usesDelegator = true)
@@ -983,7 +859,7 @@ class ServerVoiceTests {
             this[SharedStore] = shared.store
             this[DateClient] = DateClient.constant(Instant.ofEpochSecond(6_000))
             this[VoiceDelegatorClient] = VoiceDelegatorClient(isEnabled = true) { key, input, previous ->
-                assertEquals("sk-phone", key)
+                assertEquals("AIza-phone", key)
                 val round = requests.withValue { (it + listOf(input)).let { all -> all to all.size } }
                 if (round == 1) {
                     assertNull(previous)

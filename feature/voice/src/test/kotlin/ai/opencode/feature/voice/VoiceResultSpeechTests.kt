@@ -327,7 +327,7 @@ class VoiceSuppressionTests {
         val shared = SpeechTestShared()
         val session = OpenCodeSession(id = home, serverTitle = "HOME", projectID = "p", directory = "/Users/kit/home", updatedAt = distantPast)
         val voice = shared.run {
-            shared(SharedKeys.openAIAPIKey).set("sk-test")
+            shared(SharedKeys.geminiAPIKey).set("AIza-test")
             VoiceFeature.State(server, session)
                 .withPhase(VoiceFeature.State.Phase.Live)
                 .copy(usesDelegator = true)
@@ -382,7 +382,7 @@ class VoiceSuppressionTests {
         get() = OpenCodeSession(id = home, serverTitle = "HOME", projectID = "p", directory = "/Users/kit/home", updatedAt = distantPast)
 
     private fun delegatorCall(shared: SpeechTestShared): VoiceFeature.State = shared.run {
-        shared(SharedKeys.openAIAPIKey).set("sk-test")
+        shared(SharedKeys.geminiAPIKey).set("AIza-test")
         VoiceFeature.State(server, homeSession)
             .withPhase(VoiceFeature.State.Phase.Live)
             .copy(usesDelegator = true)

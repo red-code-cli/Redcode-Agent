@@ -162,7 +162,7 @@ class LiveProtocolTests {
             previousTail = listOf("user: hello", "assistant: hi there"),
             previousEndedAt = Instant.ofEpochSecond(0),
         )
-        val prompt = VoiceInstructions.build(context, engine = VoiceEngine.gptLive)
+        val prompt = VoiceInstructions.buildLive(context)
         assertTrue(prompt.contains("Backchannel policy:"))
         assertTrue(prompt.contains("Interruption policy:"))
         assertTrue(prompt.contains("Delegation policy:"))
@@ -176,7 +176,7 @@ class LiveProtocolTests {
         assertTrue(prompt.contains("Always delegate any check on whether a session has responded, finished, or is still working"))
 
         val managed = context.copy(managesSessions = true)
-        val managedPrompt = VoiceInstructions.build(managed, engine = VoiceEngine.gptLive)
+        val managedPrompt = VoiceInstructions.buildLive(managed)
         assertTrue(managedPrompt.contains("You can message, read, or check any session in place without moving the user's screen; only open a session or draft when the user asks to view or switch to it."))
         assertTrue(VoiceDelegator.instructions.contains("Do NOT call open_session just to message, read, or check another session"))
         assertTrue(VoiceDelegator.instructions.contains("always call read_session (or list_sessions) in this turn"))
@@ -474,7 +474,7 @@ class RealtimeRTCTests {
         val body = okio.Buffer().also { request.body!!.writeTo(it) }.readUtf8()
         assertTrue(body.contains("name=\"sdp\"\r\n\r\nv=0\r\n"))
         assertTrue(body.contains("name=\"session\""))
-        assertTrue(body.contains("\"model\":\"gpt-realtime-2.1\""))
+        assertTrue(body.contains("\"model\":\"gemini-3.8-live\""))
         assertFalse("WebRTC negotiates the format in SDP", body.contains("audio/pcm"))
     }
 
@@ -482,7 +482,7 @@ class RealtimeRTCTests {
         val rtc = config.sessionUpdate(includeAudioFormat = false)
         assertNull(rtc["session"]?.get("audio")?.get("input")?.get("format"))
         assertNull(rtc["session"]?.get("audio")?.get("output")?.get("format"))
-        assertEquals(RealtimeJSONs.string("marin"), rtc["session"]?.get("audio")?.get("output")?.get("voice"))
+        assertEquals(RealtimeJSONs.string("zephyr"), rtc["session"]?.get("audio")?.get("output")?.get("voice"))
         assertEquals(RealtimeJSONs.string("semantic_vad"), rtc["session"]?.get("audio")?.get("input")?.get("turn_detection")?.get("type"))
         assertEquals(RealtimeJSONs.string("audio/pcm"), config.sessionUpdate["session"]?.get("audio")?.get("input")?.get("format")?.get("type"))
     }
@@ -564,14 +564,14 @@ class VoiceEnginePersistenceTests {
     private val server = OpenCodeServer(url = "http://localhost:4096", username = "", password = "")
     private val session = OpenCodeSession(id = "ses_voice", serverTitle = "Voice lab", projectID = "p", directory = "/Users/kit/project", updatedAt = Instant.EPOCH)
 
-    @Test fun defaultsToGPTLiveAndPersistsSelectionAcrossCalls() = runTest {
+    @Test fun defaultsToGeminiLiveAndPersistsSelectionAcrossCalls() = runTest {
         val shared = VoiceTestShared()
         shared.set(VoiceSharedKeys.voiceServerChoice, VoiceServerChoice.Phone)
-        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.gptLive)
+        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.geminiLive)
         var voiceEngine = shared.get(VoiceSharedKeys.voiceEngine)
-        assertEquals(VoiceEngine.gptLive, voiceEngine)
-        assertEquals("GPT-Live", voiceEngine.title)
-        assertEquals("gpt-live-1.1", voiceEngine.modelID)
+        assertEquals(VoiceEngine.geminiLive, voiceEngine)
+        assertEquals("Gemini 3.8 Live", voiceEngine.title)
+        assertEquals("gemini-3.8-live", voiceEngine.modelID)
 
         val startedConfigs = mutableListOf<RealtimeSessionConfig>()
         val verifiedModels = mutableListOf<String>()
@@ -586,52 +586,31 @@ class VoiceEnginePersistenceTests {
             this[VoiceWorkClient] = testVoiceWork()
         }
         store.exhaustive = false
-        shared.set(SharedKeys.openAIAPIKey, "sk-test")
+        shared.set(SharedKeys.geminiAPIKey, "AIza-test")
 
         store.send(VoiceFeature.Action.Start)
         store.receive(::isCallEnded)
-        assertEquals(listOf("gpt-live-1.1"), verifiedModels)
-        assertEquals(VoiceEngine.gptLive, startedConfigs.first().engine)
-        assertEquals("gpt-live-1.1", startedConfigs.first().model)
-        assertTrue(startedConfigs.first().tools.isEmpty())
+        assertEquals(listOf("gemini-3.8-live"), verifiedModels)
+        assertEquals(VoiceEngine.geminiLive, startedConfigs.first().engine)
+        assertEquals("gemini-3.8-live", startedConfigs.first().model)
+        assertTrue(startedConfigs.first().tools.any { it.name == "delegate" })
+        assertTrue(startedConfigs.first().tools.any { it.name == "end_voice_session" })
 
-        // Switching to Realtime persists and starts the next call with Realtime's model and tools.
-        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.realtime)
+        // Switching to Extended Thinking persists and starts the next call with its model and tools.
+        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.geminiLiveThinking)
         voiceEngine = shared.get(VoiceSharedKeys.voiceEngine)
-        assertEquals(VoiceEngine.realtime, voiceEngine)
-        assertEquals("Realtime", voiceEngine.title)
-        assertEquals("gpt-realtime-2.1", voiceEngine.modelID)
+        assertEquals(VoiceEngine.geminiLiveThinking, voiceEngine)
+        assertEquals("Gemini 3.8 Thinking", voiceEngine.title)
+        assertEquals("gemini-3.8-live-extended-thinking", voiceEngine.modelID)
 
         store.send(VoiceFeature.Action.Start)
         store.receive(::isCallEnded)
-        assertEquals(listOf("gpt-live-1.1", "gpt-realtime-2.1"), verifiedModels)
-        assertEquals(VoiceEngine.realtime, startedConfigs.last().engine)
-        assertEquals("gpt-realtime-2.1", startedConfigs.last().model)
-        assertEquals(listOf("delegate", "end_voice_session"), startedConfigs.last().tools.map { it.name })
-
-        // Grok Voice needs its own xAI key: the OpenAI one doesn't start it.
-        assertEquals(listOf("sk-test", "sk-test"), startedKeys)
-        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.grok)
-        voiceEngine = shared.get(VoiceSharedKeys.voiceEngine)
-        assertEquals("Grok Voice", voiceEngine.title)
-        assertEquals(VoiceProvider.xAI, voiceEngine.provider)
-        store.send(VoiceFeature.Action.Start)
-        assertEquals(VoiceFeature.State.Phase.Failed("Add your xAI API key in Settings to use Voice."), store.state.phase)
-        assertEquals(2, startedKeys.size)
-        // The voice module's part is that Grok has no key from the OpenAI one.
-        assertNull(voiceEngine.apiKey(openAI = "sk-test", xAI = null))
-
-        shared.set(SharedKeys.xaiAPIKey, "xai-test")
-        store.send(VoiceFeature.Action.Start)
-        store.receive(::isCallEnded)
-        assertEquals("grok-voice-3.0", verifiedModels.last())
-        assertEquals(listOf("sk-test", "sk-test", "xai-test"), startedKeys)
-        assertEquals(VoiceEngine.grok, startedConfigs.last().engine)
-        assertEquals("grok-voice-3.0", startedConfigs.last().model)
-        assertEquals("Grok delegates through tools, like Realtime", listOf("delegate", "end_voice_session"), startedConfigs.last().tools.map { it.name })
+        assertEquals(listOf("gemini-3.8-live", "gemini-3.8-live-extended-thinking"), verifiedModels)
+        assertEquals(VoiceEngine.geminiLiveThinking, startedConfigs.last().engine)
+        assertEquals("gemini-3.8-live-extended-thinking", startedConfigs.last().model)
+        assertEquals(listOf("AIza-test", "AIza-test"), startedKeys)
         assertEquals(false, store.state.usesDelegator)
-        shared.set(SharedKeys.xaiAPIKey, null)
 
-        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.gptLive)
+        shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.geminiLive)
     }
 }

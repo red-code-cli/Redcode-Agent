@@ -162,7 +162,7 @@ class HomeFeatureTestsMovedSessions {
                 val (made, detail) = home.makeDetail(session, cachedItems = emptyList())
                 val voice = VoiceFeature.State(testServer, session)
                     .withPhase(VoiceFeature.State.Phase.Live)
-                    .copy(activeRoute = VoiceRoute.PhoneKey(VoiceEngine.realtime), callLogID = logID)
+                    .copy(activeRoute = VoiceRoute.PhoneKey(VoiceEngine.geminiLive), callLogID = logID)
                 made.copy(sessionDetail = detail.copy(voice = voice))
             }
             var retargets = 0

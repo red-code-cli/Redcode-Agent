@@ -157,7 +157,7 @@ class VoiceScreenshotToolTests {
             serverID = server.persistenceID, sessions = listOf(session), busyIDs = emptySet(), attentionIDs = emptySet(), unreadIDs = emptySet(),
             pinnedIDs = emptyList(), attentionDirectories = emptySet(), isLive = true,
         ).copy(home = home)
-        val log = VoiceCallLog(id = UUID.randomUUID(), startedAt = Instant.ofEpochSecond(1_000), title = "Voice lab", engine = "gptLive")
+        val log = VoiceCallLog(id = UUID.randomUUID(), startedAt = Instant.ofEpochSecond(1_000), title = "Voice lab", engine = "geminiLive")
             .let { it.copy(notes = it.notes + VoiceCallLog.Note(id = 1, t = 1.0, kind = VoiceCallLog.Note.Kind.marker, text = "Marker one")) }
         val capture = VoiceScreenshotClient.Capture(jpeg = jpeg, screen = "Settings › Voice", appearance = VoiceAppState.Appearance(style = "dark", dynamicType = "L"))
         val tools = workspace(
@@ -297,7 +297,7 @@ class VoiceScreenshotToolTests {
         val shared = SpeechTestShared()
         val voice = shared.run {
             shared(SharedKeys.developerMode).set(true)
-            shared(SharedKeys.openAIAPIKey).set("sk-test")
+            shared(SharedKeys.geminiAPIKey).set("AIza-test")
             VoiceFeature.State(server, session).withPhase(VoiceFeature.State.Phase.Live).copy(usesDelegator = true)
                 .recording(VoiceTranscriptTail.Role.user, "Look at this, the orb overlaps the composer", id = "u1")
         }

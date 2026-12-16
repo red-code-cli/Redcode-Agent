@@ -222,10 +222,10 @@
     </plurals>
 
     <!-- Voice › API Key -->
-    <string name="settings_voice_account_title">Your OpenAI Account</string>
+    <string name="settings_voice_account_title">Your Gemini API Key</string>
     <string name="settings_voice_account_place">On This Phone</string>
     <string name="settings_voice_account_place_tablet">On This Tablet</string>
-    <string name="settings_voice_account_key_footer">Calls use your OpenAI account instead of a server.</string>
+    <string name="settings_voice_account_key_footer">Calls use your Google Gemini API key directly from this phone.</string>
     <string name="settings_voice_account_use_for_calls">Use for Calls</string>
 
 

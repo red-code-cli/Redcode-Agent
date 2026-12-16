@@ -22,7 +22,7 @@ class GeminiLiveSocket(private val apiKey: String, private val config: GeminiLiv
         val targetURL = if (server != null) {
             val transport = VoiceBrokerTransport(server).webSocket(config.model, config.serverSessionPayload)
             GeminiLiveSessionConfig.webSocketURL(transport.url, transport.token)
-        } else GeminiLiveSessionConfig.webSocketURL(GeminiLiveSessionConfig.defaultWebSocketURL, apiKey)
+        } else GeminiLiveSessionConfig.webSocketURL(GeminiLiveSessionConfig.directWebSocketURL, apiKey)
         val socket = VoiceWebSocket(targetURL ?: throw RealtimeClientError.InvalidURL)
         socket.sendVoiceHandshake("gemini.setup") { socket.sendUTF8(GeminiLiveCommand.Setup(config).encoded()) }
         return GeminiLiveConnection(

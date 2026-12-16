@@ -332,7 +332,7 @@ fun State.Companion.peekText(markdown: String): String {
  */
 val State.voiceRoute: VoiceRoute
     get() {
-        val hasOpenAIKey = !openAIAPIKey.value.isNullOrBlank()
+        val hasGeminiKey = !geminiAPIKey.value.isNullOrBlank()
         val broker = VoiceBroker(
             choice = voiceServer.value,
             provider = serverVoiceProvider.value,
@@ -341,15 +341,14 @@ val State.voiceRoute: VoiceRoute
             readiness = VoiceReadiness(
                 answers = voiceModelsByServer.value,
                 support = serverVoiceSupportByServer.value,
-                hasPhoneKey = hasOpenAIKey,
+                hasPhoneKey = hasGeminiKey,
                 engine = voiceEngine.value,
             ),
         )
         return broker.route(
             engine = voiceEngine.value,
             support = broker.support(serverVoiceSupportByServer.value),
-            hasOpenAIKey = hasOpenAIKey,
-            hasXAIKey = !xaiAPIKey.value.isNullOrBlank(),
+            hasGeminiKey = hasGeminiKey,
         )
     }
 

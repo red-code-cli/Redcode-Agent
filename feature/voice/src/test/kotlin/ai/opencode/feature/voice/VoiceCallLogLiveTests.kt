@@ -66,7 +66,7 @@ class VoiceCallLogLiveTests {
     /** A previous launch's call, left in progress: its recorder is gone. */
     private fun leaveInterruptedCall(directory: File, id: UUID = UUID.randomUUID()): UUID {
         val old = makeRecorder(directory)
-        old.begin(id, title = "Voice lab", engine = "gptLive", at = Instant.ofEpochSecond(100))
+        old.begin(id, title = "Voice lab", engine = "geminiLive", at = Instant.ofEpochSecond(100))
         old.span(id, VoiceCallLog.Track.voice, "a1", label = "Working", at = Instant.ofEpochSecond(105))
         old.waitForLiveWrites()
         return id
@@ -76,7 +76,7 @@ class VoiceCallLogLiveTests {
         val directory = temporaryDirectory()
         val recorder = makeRecorder(directory)
         val id = UUID.randomUUID()
-        recorder.begin(id, title = "Voice lab", engine = "gptLive", at = Instant.ofEpochSecond(0))
+        recorder.begin(id, title = "Voice lab", engine = "geminiLive", at = Instant.ofEpochSecond(0))
         recorder.span(id, VoiceCallLog.Track.user, "u1", label = "Check it", at = Instant.ofEpochSecond(1))
         recorder.waitForLiveWrites()
 
@@ -94,7 +94,7 @@ class VoiceCallLogLiveTests {
         val directory = temporaryDirectory()
         val recorder = makeRecorder(directory, interval = 60.0)
         val id = UUID.randomUUID()
-        recorder.begin(id, title = "Voice lab", engine = "gptLive")
+        recorder.begin(id, title = "Voice lab", engine = "geminiLive")
         recorder.waitForLiveWrites()
         recorder.note(id, VoiceCallLog.Note.Kind.marker, "later")
         recorder.waitForLiveWrites()
@@ -135,7 +135,7 @@ class VoiceCallLogLiveTests {
         val uploads = Uploads()
         val recorder = makeRecorder(directory, uploads = uploads)
         val id = UUID.randomUUID()
-        recorder.begin(id, title = "Voice lab", engine = "gptLive")
+        recorder.begin(id, title = "Voice lab", engine = "geminiLive")
         recorder.note(id, VoiceCallLog.Note.Kind.marker, "hello")
         recorder.finish(id)
         recorder.note(id, VoiceCallLog.Note.Kind.marker, "after hang-up")
@@ -168,7 +168,7 @@ class VoiceCallLogLiveTests {
         val uploads = Uploads()
         val recorder = makeRecorder(directory, uploads = uploads)
         val hungUp = UUID.randomUUID()
-        recorder.begin(hungUp, title = "Voice lab", engine = "gptLive")
+        recorder.begin(hungUp, title = "Voice lab", engine = "geminiLive")
         recorder.note(hungUp, VoiceCallLog.Note.Kind.marker, "done")
         recorder.waitForLiveWrites()
         val hungUpFile = liveFiles(directory).first()
@@ -178,7 +178,7 @@ class VoiceCallLogLiveTests {
         uploads.waitFor(1)
 
         val running = UUID.randomUUID()
-        recorder.begin(running, title = "Voice lab", engine = "gptLive")
+        recorder.begin(running, title = "Voice lab", engine = "geminiLive")
         recorder.note(running, VoiceCallLog.Note.Kind.marker, "live")
         recorder.waitForLiveWrites()
         // As if recovery scanned between hang-up's removal from `open` and its delete.
@@ -250,10 +250,10 @@ class VoiceCallLogLiveTests {
         val uploads = Uploads()
         val recorder = makeRecorder(directory, uploads = uploads)
         val stranded = UUID.randomUUID()
-        recorder.begin(stranded, title = "Voice lab", engine = "gptLive")
+        recorder.begin(stranded, title = "Voice lab", engine = "geminiLive")
         recorder.note(stranded, VoiceCallLog.Note.Kind.marker, "torn down")
         val next = UUID.randomUUID()
-        recorder.begin(next, title = "Voice lab", engine = "gptLive")
+        recorder.begin(next, title = "Voice lab", engine = "geminiLive")
         recorder.waitForLiveWrites()
         uploads.waitFor(1)
 

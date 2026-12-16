@@ -156,7 +156,7 @@ internal object VoiceFeatureTestSupport {
         withContext(DependencyValues.testing().update(update).asContextElement()) { block() }
 
     fun TestStore<VoiceFeature.State, VoiceFeature.Action>.setAPIKey(key: String?) =
-        withDependencies { shared(SharedKeys.openAIAPIKey).set(key) }
+        withDependencies { shared(SharedKeys.geminiAPIKey).set(key) }
 
     fun TestStore<VoiceFeature.State, VoiceFeature.Action>.transcripts(): Map<String, VoiceTranscriptRecord> =
         withDependencies { shared(VoiceSharedKeys.voiceTranscripts).value }
