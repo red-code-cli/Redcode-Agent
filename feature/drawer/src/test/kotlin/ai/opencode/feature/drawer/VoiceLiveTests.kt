@@ -144,7 +144,7 @@ class VoiceLiveTests {
         }
         assertEquals(3, updatedInstructions.value.size)
         val (full, delta) = updatedInstructions.value.last()
-        assertTrue("Full prompt is preserved for future session.start", full.contains("Delegation policy:"))
+        assertTrue("Full prompt is preserved for future session.start", full.contains("# Delegation Rules"))
         assertTrue(full.contains("\"Other session\""))
         assertEquals(true, delta?.startsWith("Session changed."))
         assertEquals(true, delta?.contains("\"Other session\""))

@@ -133,7 +133,7 @@ class VoiceFeatureTests {
         store.receiveVoice(VoiceFeature.Action.DelegatorFinished::class)
         store.drain { announced.value.isNotEmpty() }
 
-        assertTrue(keys.value.all { it == "sk-test" })
+        assertTrue(keys.value.all { it == "AIza-test" })
         assertNull(previousIDs.value.firstOrNull())
         assertEquals(listOf(OpenCodeDelivery.Steer), deliveries.value)
         assertTrue(backgrounded.value.all { it == other.id })

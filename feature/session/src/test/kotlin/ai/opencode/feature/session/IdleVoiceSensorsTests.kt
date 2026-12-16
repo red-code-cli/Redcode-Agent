@@ -43,6 +43,6 @@ class IdleVoiceSensorsTests {
         store.send(Action.CallButtonTapped)
         store.receive(Action.VoiceTapped)
         store.finish()
-        assertEquals(listOf("sk-test"), warms.toList())
+        assertEquals(listOf("AIza-test"), warms.toList())
     }
 }
