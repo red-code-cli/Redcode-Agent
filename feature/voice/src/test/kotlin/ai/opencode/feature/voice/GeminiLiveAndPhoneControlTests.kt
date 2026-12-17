@@ -255,10 +255,11 @@ class GeminiLiveAndPhoneControlTests {
         assertEquals("com.instagram.android", PhoneControlAppsAndMediaEngine.POPULAR_APP_PACKAGES["instagram"])
         assertEquals("com.phonepe.app", PhoneControlAppsAndMediaEngine.POPULAR_APP_PACKAGES["phonepe"])
 
-        shared(PhoneControlSharedKeys.fullPhoneControlEnabled).value = true
-        val messagingTool = PhoneControlToolRegistry.activeTools().first { it.name == "phone_messaging_app" }
-        val actionJson = VoiceWireJson.encodeToString(JsonObject.serializer(), messagingTool.parameters as JsonObject)
-        assertTrue(actionJson.contains("whatsapp_voice_call"))
-        assertTrue(actionJson.contains("whatsapp_video_call"))
+        SpeechTestShared().run {
+            val messagingTool = PhoneControlToolRegistry.activeTools().first { it.name == "phone_messaging_app" }
+            val actionJson = VoiceWireJson.encodeToString(JsonObject.serializer(), messagingTool.parameters as JsonObject)
+            assertTrue(actionJson.contains("whatsapp_voice_call"))
+            assertTrue(actionJson.contains("whatsapp_video_call"))
+        }
     }
 }
