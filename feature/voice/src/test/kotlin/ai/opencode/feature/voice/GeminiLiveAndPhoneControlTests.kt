@@ -160,4 +160,23 @@ class GeminiLiveAndPhoneControlTests {
         assertEquals("9911", RedcodeNotificationListenerService.extractOtp("9911 is your OTP to confirm login."))
         assertNull(RedcodeNotificationListenerService.extractOtp("Hey, call me when you reach home!"))
     }
+
+    @Test fun systemPromptIncludesAutonomousExecutionAndSelfVerificationRules() {
+        SpeechTestShared().run {
+            val ctx = VoiceInstructions.Context(
+                sessionTitle = "Auto",
+                directoryName = "app",
+                recentMessages = emptyList(),
+                previousTail = emptyList(),
+                previousEndedAt = null,
+            )
+            val prompt = VoiceInstructions.build(ctx, engine = VoiceEngine.geminiLive)
+            assertTrue(prompt.contains("# Autonomous Execution & Self-Verification"))
+            assertTrue(prompt.contains("End-to-End Ownership"))
+            assertTrue(prompt.contains("Mandatory Self-Verification"))
+            assertTrue(prompt.contains("Autonomous Agent Loop Protocol"))
+            assertTrue(VoiceHandoff.header.contains("autonomously end-to-end"))
+            assertTrue(VoiceHandoff.header.contains("verify the final result"))
+        }
+    }
 }

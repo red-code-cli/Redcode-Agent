@@ -280,7 +280,7 @@ object PhoneControlToolRegistry {
 
     private val appOrderTool = RealtimeFunctionTool(
         name = "phone_app_order_or_launch",
-        description = "Launch any app OR assist inside Zomato, Swiggy, Blinkit, Zepto, Amazon, Flipkart, Uber, Ola, or Rapido via Accessibility (search item, compare prices across apps, add to cart, book cab flow, track live order). Never place/pay an order without explicit user confirmation.",
+        description = "Launch any app OR autonomously complete flows inside Zomato, Swiggy, Blinkit, Zepto, Amazon, Flipkart, Uber, Ola, or Rapido via Accessibility (search item, compare prices across apps, add to cart, book cab flow, track live order), verifying each screen transition automatically. Pause only if a payment/checkout confirmation gate requires user approval.",
         parameters = objSchema(
             mapOf(
                 "app" to str("App name (e.g. Zomato, Swiggy, Blinkit, Zepto, Amazon, Flipkart, Uber, Ola, Rapido, or any installed app name/package)."),
@@ -295,7 +295,7 @@ object PhoneControlToolRegistry {
 
     private val agentLoopTool = RealtimeFunctionTool(
         name = "phone_agent_loop",
-        description = "Coordinate multi-step autonomous phone tasks using Goal -> Plan -> Screen Observe -> Action -> Result Check -> Next Step / Ask User -> Complete.",
+        description = "Drive multi-step autonomous phone tasks end-to-end without stopping between steps using Goal -> Plan -> Screen Observe -> Action -> Self-Verify Outcome -> Recover/Retry or Next Step -> Complete.",
         parameters = objSchema(
             mapOf(
                 "phase" to str("Loop phase.", listOf("begin_plan", "observe_and_verify", "ask_user", "complete")),
