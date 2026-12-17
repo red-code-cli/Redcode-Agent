@@ -34,7 +34,7 @@ class IdleVoiceSensorsTests {
         h.sharedStore.reference(SharedKeys.voiceModeEnabled).set(true)
         h.sharedStore.reference(SharedKeys.geminiAPIKey).set(" AIza-test ")
         val state = h.state { SessionFeature.State.draft(server, null, emptyList()) }
-        assertTrue(h.state { state.voiceRoute.warmsPhoneConnection })
+        assertTrue(h.state { !state.voiceRoute.warmsPhoneConnection })
         val warms = Collections.synchronizedList(mutableListOf<String>())
         val store = h.store(state) {
             this[LiveSocketWarmerClient] = LiveSocketWarmerClient(warm = { warms += it }, cool = {})
@@ -43,6 +43,6 @@ class IdleVoiceSensorsTests {
         store.send(Action.CallButtonTapped)
         store.receive(Action.VoiceTapped)
         store.finish()
-        assertEquals(listOf("AIza-test"), warms.toList())
+        assertEquals(emptyList<String>(), warms.toList())
     }
 }
