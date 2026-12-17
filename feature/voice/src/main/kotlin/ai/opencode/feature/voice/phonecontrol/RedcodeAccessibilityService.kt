@@ -23,13 +23,22 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 import java.io.ByteArrayOutputStream
 import java.lang.ref.WeakReference
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.max
 import kotlin.math.min
+
+data class UiChange(
+    val revision: Long,
+    val packageName: String,
+    val eventType: Int,
+    val timestamp: Long,
+)
 
 @Serializable
 data class ScreenNodeInfo(
@@ -76,8 +85,33 @@ class RedcodeAccessibilityService : AccessibilityService() {
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        val pkg = event?.packageName?.toString()
-        if (!pkg.isNullOrEmpty()) lastObservedPackage = pkg
+        if (event == null) return
+        val pkg = event.packageName?.toString().orEmpty()
+        if (pkg.isNotEmpty()) lastObservedPackage = pkg
+
+        // Auto-extract OTP codes from incoming notification banners for instant fill
+        if (event.eventType == AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED) {
+            val raw = event.text.joinToString(" ").trim()
+            if (raw.contains("otp", ignoreCase = true) ||
+                raw.contains("code", ignoreCase = true) ||
+                raw.contains("verification", ignoreCase = true) ||
+                raw.contains("pin", ignoreCase = true)
+            ) {
+                val otpMatch = Regex("\\b(\\d{4,8})\\b").find(raw)
+                if (otpMatch != null) {
+                    latestExtractedOtp = otpMatch.groupValues[1]
+                    latestOtpTimestamp = System.currentTimeMillis()
+                }
+            }
+        }
+
+        val rev = uiRevisionCounter.incrementAndGet()
+        _uiChanges.value = UiChange(
+            revision = rev,
+            packageName = pkg.ifEmpty { lastObservedPackage },
+            eventType = event.eventType,
+            timestamp = System.currentTimeMillis(),
+        )
     }
 
     override fun onInterrupt() {
@@ -143,12 +177,49 @@ class RedcodeAccessibilityService : AccessibilityService() {
     }
 
     suspend fun waitForElement(query: String, timeoutMs: Long = 3_000L): Boolean {
-        val deadline = System.currentTimeMillis() + timeoutMs.coerceIn(300L, 10_000L)
-        while (System.currentTimeMillis() < deadline) {
+        val deadline = System.currentTimeMillis() + timeoutMs.coerceIn(250L, 10_000L)
+        while (true) {
             if (locateNode(query = query) != null) return true
-            delay(220)
+            val remaining = deadline - System.currentTimeMillis()
+            if (remaining <= 0L) return false
+            val currentRev = uiRevisionCounter.get()
+            withTimeoutOrNull(min(remaining, 280L)) {
+                _uiChanges.first { it.revision > currentRev }
+            }
         }
-        return false
+    }
+
+    /**
+     * Event-driven transition wait: returns immediately as soon as an Accessibility event
+     * advances [uiRevisionCounter] beyond [afterRevision] (with a short settle margin),
+     * instead of blindly sleeping 400-1800ms.
+     */
+    suspend fun awaitUiTransition(afterRevision: Long, maxWaitMs: Long = 260L): Boolean {
+        val clamped = maxWaitMs.coerceIn(40L, 3_000L)
+        if (uiRevisionCounter.get() > afterRevision) {
+            delay(45L)
+            return true
+        }
+        val changed = withTimeoutOrNull(clamped) {
+            _uiChanges.first { it.revision > afterRevision }
+        } != null
+        if (changed) delay(45L)
+        return changed
+    }
+
+    suspend fun awaitPackageForeground(
+        expectedPackages: Collection<String>,
+        timeoutMs: Long = 1_800L,
+    ): Boolean {
+        val targets = expectedPackages.map { it.lowercase() }.toSet()
+        if (targets.isEmpty()) return false
+        val currentPkg = (currentRootNode()?.packageName?.toString() ?: lastObservedPackage).lowercase()
+        if (currentPkg in targets) return true
+        val matched = withTimeoutOrNull(timeoutMs.coerceIn(200L, 6_000L)) {
+            _uiChanges.first { it.packageName.lowercase() in targets }
+        } != null
+        if (matched) delay(80L)
+        return matched
     }
 
     suspend fun recognizeOcrOnScreen(): List<OcrTextBox> {
@@ -158,6 +229,136 @@ class RedcodeAccessibilityService : AccessibilityService() {
         } finally {
             runCatching { bitmap.recycle() }
         }
+    }
+
+    /**
+     * Single-capture helper so vision JPEG + ML Kit OCR never pay two takeScreenshot round-trips.
+     */
+    suspend fun captureScreenVisionAndOcr(
+        needVision: Boolean,
+        needOcr: Boolean,
+        maxWidth: Int = 720,
+        quality: Int = 62,
+    ): Pair<ByteArray?, List<OcrTextBox>> {
+        if (!needVision && !needOcr) return null to emptyList()
+        val bitmap = captureRawScreenBitmap() ?: return null to emptyList()
+        return try {
+            val ocr = if (needOcr) JarvisScreenOcr.recognize(bitmap) else emptyList()
+            val jpeg = if (needVision) encodeScaledJpeg(bitmap, maxWidth, quality, recycleSource = false) else null
+            jpeg to ocr
+        } finally {
+            runCatching { bitmap.recycle() }
+        }
+    }
+
+    fun verifyTyping(targetQuery: String?, expectedText: String): Boolean {
+        val target = findEditableNode(targetQuery) ?: findFocusedNode() ?: return false
+        val current = target.text?.toString().orEmpty()
+        val cleanExpected = expectedText.trim()
+        if (cleanExpected.isEmpty()) return current.isEmpty()
+        return current.contains(cleanExpected, ignoreCase = true) ||
+            (cleanExpected.length > 6 && current.contains(cleanExpected.take(6), ignoreCase = true))
+    }
+
+    private fun isVoiceOrMicNode(node: AccessibilityNodeInfo): Boolean {
+        val id = node.viewIdResourceName?.lowercase().orEmpty()
+        val desc = node.contentDescription?.toString()?.lowercase().orEmpty()
+        val text = node.text?.toString()?.lowercase().orEmpty()
+        if (id.contains("voice_note") || id.contains("mic") || id.contains("record_btn")) return true
+        if ((desc.contains("voice message") || desc.contains("mic") || desc.contains("audio") || desc.contains("record")) &&
+            !desc.contains("send")
+        ) {
+            return true
+        }
+        if ((text.contains("voice") || text.contains("mic") || text.contains("record")) && !text.contains("send")) {
+            return true
+        }
+        return false
+    }
+
+    suspend fun clickWhatsAppSendFast(expectedText: String? = null): Boolean {
+        val root = currentRootNode() ?: return false
+        if (!expectedText.isNullOrBlank()) {
+            val entryNodes = root.findAccessibilityNodeInfosByViewId("com.whatsapp:id/entry")
+                .ifEmpty { root.findAccessibilityNodeInfosByViewId("com.whatsapp.w4b:id/entry") }
+            val entry = entryNodes.firstOrNull()
+            if (entry != null && entry.text?.toString()?.contains(expectedText.take(12), ignoreCase = true) != true) {
+                val args = Bundle().apply {
+                    putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, expectedText)
+                }
+                entry.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
+                delay(70L)
+            }
+        }
+        val refreshed = currentRootNode() ?: root
+        val sendIds = listOf("com.whatsapp:id/send", "com.whatsapp.w4b:id/send")
+        for (id in sendIds) {
+            val candidates = refreshed.findAccessibilityNodeInfosByViewId(id)
+            for (node in candidates) {
+                if (isVoiceOrMicNode(node)) continue
+                val clickable = findClickableAncestor(node) ?: node
+                if (clickable.isClickable && !isVoiceOrMicNode(clickable)) {
+                    if (clickable.performAction(AccessibilityNodeInfo.ACTION_CLICK)) return true
+                }
+                val rect = Rect()
+                node.getBoundsInScreen(rect)
+                if (rect.width() > 0 && rect.height() > 0 && dispatchTap(rect.exactCenterX(), rect.exactCenterY())) {
+                    return true
+                }
+            }
+        }
+        val collected = collectAllWindowNodes(120)
+        val descSend = collected.firstOrNull { (info, node) ->
+            val desc = info.contentDescription.lowercase()
+            (desc == "send" || desc == "bhejo") && !isVoiceOrMicNode(node)
+        }?.second
+        if (descSend != null) {
+            val clickable = findClickableAncestor(descSend) ?: descSend
+            if (clickable.performAction(AccessibilityNodeInfo.ACTION_CLICK)) return true
+        }
+        // Fallback: IME enter/send action on entry field (never hits Mic button)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val entry = refreshed.findAccessibilityNodeInfosByViewId("com.whatsapp:id/entry").firstOrNull()
+                ?: findEditableNode(null)
+            if (entry != null && entry.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)) {
+                return true
+            }
+        }
+        return false
+    }
+
+    suspend fun tapWhatsAppCallFast(isVideo: Boolean): Boolean {
+        val root = currentRootNode() ?: return false
+        val primaryIds = if (isVideo) {
+            listOf("com.whatsapp:id/video_call", "com.whatsapp.w4b:id/video_call")
+        } else {
+            listOf("com.whatsapp:id/voice_call", "com.whatsapp.w4b:id/voice_call")
+        }
+        var tapped = false
+        for (id in primaryIds) {
+            val nodes = root.findAccessibilityNodeInfosByViewId(id)
+            val node = nodes.firstOrNull() ?: continue
+            val clickable = findClickableAncestor(node) ?: node
+            if (clickable.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
+                tapped = true
+                break
+            }
+        }
+        if (!tapped) {
+            val query = if (isVideo) "Video call" else "Voice call"
+            tapped = tap(query = query, autoScroll = false, ocrFallback = false)
+        }
+        if (!tapped) return false
+        delay(220L)
+        // Confirm WhatsApp "Start call?" dialog if shown
+        val confirmRoot = currentRootNode()
+        val confirmBtn = confirmRoot?.findAccessibilityNodeInfosByViewId("android:id/button1")?.firstOrNull()
+            ?: locateNode(query = "Call", exactFirst = true)
+        if (confirmBtn != null) {
+            val clickable = findClickableAncestor(confirmBtn) ?: confirmBtn
+            if (clickable.isClickable) clickable.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+        }
+        return true
     }
 
     suspend fun tap(
@@ -297,37 +498,45 @@ class RedcodeAccessibilityService : AccessibilityService() {
     ): Boolean {
         val target = findEditableNode(targetQuery)
         if (target != null) {
+            val prevRev = currentUiRevision()
             target.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
-            val rect = Rect()
-            target.getBoundsInScreen(rect)
-            if (rect.width() > 0 && rect.height() > 0) dispatchTap(rect.exactCenterX(), rect.exactCenterY())
-            delay(160)
-            val updated = findEditableNode(targetQuery) ?: target
-            val textToSet = if (clearFirst || updated.text.isNullOrEmpty()) text else "${updated.text}$text"
+            val updatedInitial = findEditableNode(targetQuery) ?: target
+            val textToSet = if (clearFirst || updatedInitial.text.isNullOrEmpty()) text else "${updatedInitial.text}$text"
             val args = Bundle().apply {
                 putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, textToSet)
             }
-            var ok = updated.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
+            var ok = updatedInitial.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
+            var activeNode = updatedInitial
+            if (!ok) {
+                val rect = Rect()
+                target.getBoundsInScreen(rect)
+                if (rect.width() > 0 && rect.height() > 0) {
+                    dispatchTap(rect.exactCenterX(), rect.exactCenterY())
+                    awaitUiTransition(prevRev, maxWaitMs = 130L)
+                }
+                activeNode = findEditableNode(targetQuery) ?: target
+                ok = activeNode.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
+            }
             if (!ok) {
                 val cm = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                 if (cm != null) {
-                    if (clearFirst && !updated.text.isNullOrEmpty()) {
+                    if (clearFirst && !activeNode.text.isNullOrEmpty()) {
                         val sel = Bundle().apply {
                             putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, 0)
-                            putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, updated.text.length)
+                            putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, activeNode.text.length)
                         }
-                        updated.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, sel)
+                        activeNode.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, sel)
                     }
                     withContext(Dispatchers.Main) {
                         cm.setPrimaryClip(ClipData.newPlainText("redcode-input", text))
                     }
-                    ok = updated.performAction(AccessibilityNodeInfo.ACTION_PASTE)
+                    ok = activeNode.performAction(AccessibilityNodeInfo.ACTION_PASTE)
                 }
             }
             if (ok && submit) {
-                delay(180)
+                awaitUiTransition(prevRev, maxWaitMs = 120L)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    updated.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)
+                    activeNode.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)
                 }
             }
             return ok
@@ -442,25 +651,36 @@ class RedcodeAccessibilityService : AccessibilityService() {
 
     suspend fun captureScreenJpeg(maxWidth: Int = 720, quality: Int = 62): ByteArray? {
         val bitmap = captureRawScreenBitmap() ?: return null
-        return withContext(Dispatchers.Default) {
-            try {
-                val scaled = if (bitmap.width > maxWidth) {
-                    val ratio = maxWidth.toFloat() / bitmap.width.toFloat()
-                    val h = max(1, (bitmap.height * ratio).toInt())
-                    Bitmap.createScaledBitmap(bitmap, maxWidth, h, true).also {
-                        if (it !== bitmap) bitmap.recycle()
-                    }
-                } else {
-                    bitmap
-                }
-                ByteArrayOutputStream().use { out ->
-                    scaled.compress(Bitmap.CompressFormat.JPEG, quality.coerceIn(30, 90), out)
-                    scaled.recycle()
-                    out.toByteArray()
-                }
-            } catch (_: Exception) {
+        return encodeScaledJpeg(bitmap, maxWidth, quality, recycleSource = true)
+    }
+
+    private suspend fun encodeScaledJpeg(
+        bitmap: Bitmap,
+        maxWidth: Int,
+        quality: Int,
+        recycleSource: Boolean,
+    ): ByteArray? = withContext(Dispatchers.Default) {
+        var scaled: Bitmap? = null
+        try {
+            scaled = if (bitmap.width > maxWidth) {
+                val ratio = maxWidth.toFloat() / bitmap.width.toFloat()
+                val h = max(1, (bitmap.height * ratio).toInt())
+                Bitmap.createScaledBitmap(bitmap, maxWidth, h, true)
+            } else {
+                bitmap
+            }
+            ByteArrayOutputStream().use { out ->
+                scaled.compress(Bitmap.CompressFormat.JPEG, quality.coerceIn(30, 90), out)
+                out.toByteArray()
+            }
+        } catch (_: Exception) {
+            null
+        } finally {
+            if (scaled != null && scaled !== bitmap) {
+                runCatching { scaled.recycle() }
+            }
+            if (recycleSource) {
                 runCatching { bitmap.recycle() }
-                null
             }
         }
     }
@@ -664,9 +884,25 @@ class RedcodeAccessibilityService : AccessibilityService() {
         private var activeInstance: WeakReference<RedcodeAccessibilityService>? = null
         @Volatile
         private var lastObservedPackage: String = ""
+        @Volatile
+        private var latestExtractedOtp: String? = null
+        @Volatile
+        private var latestOtpTimestamp: Long = 0L
+
+        private val uiRevisionCounter = AtomicLong(0L)
+        private val _uiChanges = MutableStateFlow(UiChange(0L, "", 0, 0L))
+        val uiChanges: StateFlow<UiChange> = _uiChanges.asStateFlow()
 
         private val _isConnected = MutableStateFlow(false)
         val isConnected: StateFlow<Boolean> = _isConnected.asStateFlow()
+
+        fun currentUiRevision(): Long = uiRevisionCounter.get()
+
+        fun getRecentOtp(maxAgeMs: Long = 120_000L): String? {
+            val otp = latestExtractedOtp ?: return null
+            if (System.currentTimeMillis() - latestOtpTimestamp > maxAgeMs) return null
+            return otp
+        }
 
         fun instance(): RedcodeAccessibilityService? = synchronized(instanceLock) { activeInstance?.get() }
 

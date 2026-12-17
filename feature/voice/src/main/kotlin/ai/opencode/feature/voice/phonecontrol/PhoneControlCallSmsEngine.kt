@@ -19,7 +19,6 @@ import android.telecom.TelecomManager
 import android.telephony.SmsManager
 import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import java.net.URLEncoder
@@ -420,11 +419,17 @@ class PhoneControlCallSmsEngine(
         val a11y = RedcodeAccessibilityService.instance()
         when (normalizedApp) {
             "whatsapp" -> {
-                val number = recipient?.let { resolveNumber(it, lookup = true) }?.filter { it.isDigit() || it == '+' }
+                val resolvedRaw = recipient?.let { resolveNumber(it, lookup = true) }
+                val number = resolvedRaw?.let { normalizeWhatsAppPhone(it) }
+                if (action == "whatsapp_voice_call" || action == "whatsapp_video_call") {
+                    val isVideo = action == "whatsapp_video_call"
+                    return makeWhatsAppCall(recipient = recipient.orEmpty(), resolvedDigits = number, isVideo = isVideo, a11y = a11y)
+                }
                 val uri = if (!number.isNullOrBlank()) {
                     val encodedText = if (!message.isNullOrBlank()) "&text=${URLEncoder.encode(message, "UTF-8")}" else ""
                     "https://api.whatsapp.com/send?phone=$number$encodedText".toUri()
                 } else null
+                val launchRev = RedcodeAccessibilityService.currentUiRevision()
                 val launched = if (uri != null) {
                     launchIntent(Intent(Intent.ACTION_VIEW, uri).setPackage("com.whatsapp")) ||
                         launchIntent(Intent(Intent.ACTION_VIEW, uri))
@@ -433,28 +438,25 @@ class PhoneControlCallSmsEngine(
                 }
                 if (!launched) return mapOf("status" to "not_installed", "app" to "WhatsApp")
                 if (action == "send" && !message.isNullOrBlank() && a11y != null) {
-                    delay(1_200)
+                    a11y.awaitPackageForeground(listOf("com.whatsapp", "com.whatsapp.w4b"), timeoutMs = 1_600L)
+                    a11y.awaitUiTransition(launchRev, maxWaitMs = 450L)
                     a11y.dismissPopupsAndAds()
                     if (number.isNullOrBlank() && !recipient.isNullOrBlank()) {
+                        val searchRev = RedcodeAccessibilityService.currentUiRevision()
                         a11y.tap(query = "Search", autoScroll = false, ocrFallback = false)
-                        delay(350)
+                        a11y.awaitUiTransition(searchRev, maxWaitMs = 300L)
+                        val typeRev = RedcodeAccessibilityService.currentUiRevision()
                         a11y.typeText(recipient)
-                        delay(700)
+                        a11y.awaitUiTransition(typeRev, maxWaitMs = 600L)
+                        val pickRev = RedcodeAccessibilityService.currentUiRevision()
                         a11y.tap(query = recipient, autoScroll = false)
-                        delay(500)
+                        a11y.awaitUiTransition(pickRev, maxWaitMs = 500L)
                     }
-                    // Avoid duplicating text if WhatsApp ?text= deep link already pre-filled the message box.
-                    val preScreen = a11y.observeScreen(maxNodes = 40)
-                    val alreadyFilled = preScreen.nodes.any {
-                        it.editable && it.text.trim().contains(message.trim(), ignoreCase = true)
-                    }
-                    if (!alreadyFilled) {
-                        a11y.typeText(message, targetQuery = "Message")
-                        delay(350)
-                    }
+                    // Safe fast send: explicitly blocks Voice Note/Mic button, uses viewId + IME fallback.
                     val beforeSig = a11y.screenSignature()
-                    val tappedSend = a11y.tap(query = "Send", autoScroll = false)
-                    delay(450)
+                    val sendRev = RedcodeAccessibilityService.currentUiRevision()
+                    val tappedSend = a11y.clickWhatsAppSendFast(expectedText = message)
+                    if (tappedSend) a11y.awaitUiTransition(sendRev, maxWaitMs = 320L)
                     val afterSig = a11y.screenSignature()
                     return mapOf(
                         "status" to if (tappedSend) "sent_verified" else "opened_needs_send_tap",
@@ -467,6 +469,7 @@ class PhoneControlCallSmsEngine(
             }
             "telegram" -> {
                 val hasHandle = !recipient.isNullOrBlank() && !recipient.contains(" ") && recipient.startsWith("@")
+                val launchRev = RedcodeAccessibilityService.currentUiRevision()
                 val launched = if (hasHandle) {
                     val handle = recipient.orEmpty().removePrefix("@")
                     launchIntent(Intent(Intent.ACTION_VIEW, "https://t.me/$handle".toUri()).setPackage("org.telegram.messenger")) ||
@@ -476,21 +479,27 @@ class PhoneControlCallSmsEngine(
                 }
                 if (!launched) return mapOf("status" to "not_installed", "app" to "Telegram")
                 if (action == "send" && !message.isNullOrBlank() && a11y != null) {
-                    delay(1_200)
+                    a11y.awaitPackageForeground(listOf("org.telegram.messenger"), timeoutMs = 1_600L)
+                    a11y.awaitUiTransition(launchRev, maxWaitMs = 450L)
                     a11y.dismissPopupsAndAds()
                     if (!hasHandle && !recipient.isNullOrBlank()) {
+                        val searchRev = RedcodeAccessibilityService.currentUiRevision()
                         a11y.tap(query = "Search", autoScroll = false, ocrFallback = false)
-                        delay(350)
+                        a11y.awaitUiTransition(searchRev, maxWaitMs = 300L)
+                        val typeRev = RedcodeAccessibilityService.currentUiRevision()
                         a11y.typeText(recipient)
-                        delay(700)
+                        a11y.awaitUiTransition(typeRev, maxWaitMs = 600L)
+                        val pickRev = RedcodeAccessibilityService.currentUiRevision()
                         a11y.tap(query = recipient, autoScroll = false)
-                        delay(550)
+                        a11y.awaitUiTransition(pickRev, maxWaitMs = 500L)
                     }
+                    val msgRev = RedcodeAccessibilityService.currentUiRevision()
                     a11y.typeText(message, targetQuery = "Message")
-                    delay(350)
+                    a11y.awaitUiTransition(msgRev, maxWaitMs = 260L)
                     val beforeSig = a11y.screenSignature()
+                    val sendRev = RedcodeAccessibilityService.currentUiRevision()
                     val tappedSend = a11y.tap(query = "Send", autoScroll = false)
-                    delay(450)
+                    if (tappedSend) a11y.awaitUiTransition(sendRev, maxWaitMs = 320L)
                     val afterSig = a11y.screenSignature()
                     return mapOf(
                         "status" to if (tappedSend) "sent_verified" else "opened_needs_send_tap",
@@ -511,6 +520,7 @@ class PhoneControlCallSmsEngine(
                     val body = URLEncoder.encode(message.orEmpty(), "UTF-8")
                     "mailto:$target?subject=$sub&body=$body".toUri()
                 } else null
+                val launchRev = RedcodeAccessibilityService.currentUiRevision()
                 val launched = if (emailUri != null) {
                     launchIntent(Intent(Intent.ACTION_SENDTO, emailUri).setPackage("com.google.android.gm")) ||
                         launchIntent(Intent(Intent.ACTION_SENDTO, emailUri))
@@ -519,10 +529,12 @@ class PhoneControlCallSmsEngine(
                 }
                 if (!launched) return mapOf("status" to "not_installed", "app" to "Gmail")
                 if (action == "send" && !resolvedEmail.isNullOrBlank() && a11y != null) {
-                    delay(1_200)
+                    a11y.awaitPackageForeground(listOf("com.google.android.gm"), timeoutMs = 1_600L)
+                    a11y.awaitUiTransition(launchRev, maxWaitMs = 450L)
                     a11y.dismissPopupsAndAds()
+                    val sendRev = RedcodeAccessibilityService.currentUiRevision()
                     val tappedSend = a11y.tap(query = "Send", autoScroll = false)
-                    delay(450)
+                    if (tappedSend) a11y.awaitUiTransition(sendRev, maxWaitMs = 320L)
                     return mapOf(
                         "status" to if (tappedSend) "sent_verified" else "composed_needs_send_tap",
                         "app" to "Gmail",
@@ -539,6 +551,81 @@ class PhoneControlCallSmsEngine(
         }
     }
 
+    private suspend fun makeWhatsAppCall(
+        recipient: String,
+        resolvedDigits: String?,
+        isVideo: Boolean,
+        a11y: RedcodeAccessibilityService?,
+    ): Map<String, String> = withContext(Dispatchers.IO) {
+        val hasContactsPerm = permissionsProvider().ensureRequirement(PhonePermissionRequirement.Contacts)
+        if (hasContactsPerm && recipient.isNotBlank()) {
+            val mimeType = if (isVideo) {
+                "vnd.android.cursor.item/vnd.com.whatsapp.video.call"
+            } else {
+                "vnd.android.cursor.item/vnd.com.whatsapp.voip.call"
+            }
+            val dataId = runCatching {
+                context.contentResolver.query(
+                    ContactsContract.Data.CONTENT_URI,
+                    arrayOf(ContactsContract.Data._ID),
+                    "${ContactsContract.Data.MIMETYPE} = ? AND (${ContactsContract.Data.DISPLAY_NAME_PRIMARY} LIKE ? OR ${ContactsContract.Data.DATA1} LIKE ?)",
+                    arrayOf(mimeType, "%$recipient%", "%${resolvedDigits?.takeLast(10) ?: recipient}%"),
+                    null,
+                )?.use { cursor ->
+                    if (cursor.moveToFirst()) cursor.getLong(0) else null
+                }
+            }.getOrNull()
+
+            if (dataId != null) {
+                val callIntent = Intent(Intent.ACTION_VIEW).apply {
+                    setDataAndType(Uri.withAppendedPath(ContactsContract.Data.CONTENT_URI, dataId.toString()), mimeType)
+                    setPackage("com.whatsapp")
+                }
+                if (launchIntent(callIntent)) {
+                    return@withContext mapOf(
+                        "status" to "whatsapp_call_initiated",
+                        "call_type" to if (isVideo) "video" else "voice",
+                        "recipient" to recipient,
+                    )
+                }
+            }
+        }
+
+        // Fallback: open WhatsApp chat via phone link or search, then tap voice/video call icon
+        val launchRev = RedcodeAccessibilityService.currentUiRevision()
+        val opened = if (!resolvedDigits.isNullOrBlank()) {
+            val uri = "https://api.whatsapp.com/send?phone=$resolvedDigits".toUri()
+            launchIntent(Intent(Intent.ACTION_VIEW, uri).setPackage("com.whatsapp")) || launchIntent(Intent(Intent.ACTION_VIEW, uri))
+        } else {
+            launchPackage("com.whatsapp") || launchPackage("com.whatsapp.w4b")
+        }
+        if (!opened) return@withContext mapOf("status" to "not_installed", "app" to "WhatsApp")
+        if (a11y != null) {
+            a11y.awaitPackageForeground(listOf("com.whatsapp", "com.whatsapp.w4b"), timeoutMs = 1_600L)
+            a11y.awaitUiTransition(launchRev, maxWaitMs = 450L)
+            if (resolvedDigits.isNullOrBlank() && recipient.isNotBlank()) {
+                val sRev = RedcodeAccessibilityService.currentUiRevision()
+                a11y.tap(query = "Search", autoScroll = false, ocrFallback = false)
+                a11y.awaitUiTransition(sRev, maxWaitMs = 300L)
+                val tRev = RedcodeAccessibilityService.currentUiRevision()
+                a11y.typeText(recipient)
+                a11y.awaitUiTransition(tRev, maxWaitMs = 550L)
+                val pRev = RedcodeAccessibilityService.currentUiRevision()
+                a11y.tap(query = recipient, autoScroll = false)
+                a11y.awaitUiTransition(pRev, maxWaitMs = 500L)
+            }
+            val tapped = a11y.tapWhatsAppCallFast(isVideo = isVideo)
+            if (tapped) {
+                return@withContext mapOf(
+                    "status" to "whatsapp_call_initiated",
+                    "call_type" to if (isVideo) "video" else "voice",
+                    "recipient" to recipient,
+                )
+            }
+        }
+        mapOf("status" to "opened_chat_needs_call_tap", "app" to "WhatsApp", "recipient" to recipient)
+    }
+
     private suspend fun resolveNumber(target: String, lookup: Boolean): String? {
         val cleaned = target.trim()
         if (cleaned.isEmpty()) return null
@@ -546,6 +633,22 @@ class PhoneControlCallSmsEngine(
         if (digitsOnly.length >= 3 && cleaned.none { it.isLetter() }) return digitsOnly
         if (!lookup) return null
         return searchContacts(cleaned).firstOrNull()?.phones?.firstOrNull()
+    }
+
+    companion object {
+        /**
+         * Normalizes Indian and international phone strings to pure country-prefixed digits
+         * suitable for WhatsApp deep links (`api.whatsapp.com/send?phone=...`).
+         */
+        fun normalizeWhatsAppPhone(raw: String): String? {
+            val digits = raw.filter { it.isDigit() }
+            if (digits.length < 7) return null
+            return when {
+                digits.length == 10 -> "91$digits"
+                digits.length == 11 && digits.startsWith("0") -> "91${digits.drop(1)}"
+                else -> digits
+            }
+        }
     }
 
     private fun launchPackage(packageName: String): Boolean {

@@ -637,7 +637,7 @@ class LocalRuntimeTests {
             executed += RuntimeInstallStep.InstallOpenCode
             beforeStep(RuntimeInstallStep.InstallOpenCode)
             File(rootfs, "usr/local/bin").mkdirs()
-            File(rootfs, "usr/local/bin/redcode").writeText("#!/bin/sh\necho 2.4.18\n")
+            File(rootfs, "usr/local/bin/redcode").writeText("#!/bin/sh\necho 2.4.20\n")
             return BundledRuntimeSource.PINNED_REDCODE_VERSION
         }
 

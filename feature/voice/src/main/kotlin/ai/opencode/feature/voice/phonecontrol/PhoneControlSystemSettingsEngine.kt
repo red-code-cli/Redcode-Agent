@@ -15,7 +15,6 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.provider.Settings
 import androidx.core.net.toUri
-import kotlinx.coroutines.delay
 
 /**
  * Full Phone Control device settings engine: volume, ringer/vibrate, Do Not Disturb,
@@ -150,6 +149,8 @@ class PhoneControlSystemSettingsEngine(
                 else -> current
             }
             Settings.System.putInt(cr, Settings.System.SCREEN_BRIGHTNESS_MODE, Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL)
+            // Android 13+ OEMs (Vivo, OnePlus, Xiaomi) honor screen_brightness_float before int SCREEN_BRIGHTNESS.
+            runCatching { Settings.System.putFloat(cr, "screen_brightness_float", target / 255f) }
             Settings.System.putInt(cr, Settings.System.SCREEN_BRIGHTNESS, target)
             val actual = Settings.System.getInt(cr, Settings.System.SCREEN_BRIGHTNESS, target)
             mapOf("status" to "updated", "brightness_percent" to "${(actual * 100) / 255}", "verified" to "true")
@@ -252,12 +253,14 @@ class PhoneControlSystemSettingsEngine(
             "hotspot" -> Intent("android.settings.TETHER_SETTINGS")
             else -> Intent(Settings.ACTION_SETTINGS)
         }
+        val launchRev = RedcodeAccessibilityService.currentUiRevision()
         val opened = launchIntent(intent) || launchIntent(Intent(Settings.ACTION_WIRELESS_SETTINGS))
         if (!opened) return mapOf("status" to "error", "message" to "Could not open $kind settings.")
 
         val a11y = RedcodeAccessibilityService.instance()
         if (a11y != null && desiredOn != null) {
-            delay(900)
+            a11y.awaitPackageForeground(listOf("com.android.settings"), timeoutMs = 1_200L)
+            a11y.awaitUiTransition(launchRev, maxWaitMs = 350L)
             val obs = a11y.observeScreen()
             val switchLabels = when (kind) {
                 "wifi" -> listOf("Wi-Fi", "Use Wi-Fi")
@@ -271,8 +274,9 @@ class PhoneControlSystemSettingsEngine(
                 node.checked != null && (switchLabels.any { node.text.contains(it, ignoreCase = true) } || obs.nodes.size <= 25)
             }
             if (switchNode != null && switchNode.checked != desiredOn) {
+                val toggleRev = RedcodeAccessibilityService.currentUiRevision()
                 a11y.tap(index = switchNode.index)
-                delay(350)
+                a11y.awaitUiTransition(toggleRev, maxWaitMs = 280L)
                 val verifiedNode = a11y.observeScreen(maxNodes = 40).nodes.firstOrNull {
                     it.checked != null && switchLabels.any { label -> it.text.contains(label, ignoreCase = true) }
                 }

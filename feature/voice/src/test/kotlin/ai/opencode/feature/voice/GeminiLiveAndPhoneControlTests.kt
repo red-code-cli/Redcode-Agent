@@ -5,11 +5,16 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.voice.phonecontrol.JarvisScreenOcr
 import ai.opencode.feature.voice.phonecontrol.OcrTextBox
+import ai.opencode.feature.voice.phonecontrol.PhoneActionSerializer
 import ai.opencode.feature.voice.phonecontrol.PhoneAgentLoopStateStore
 import ai.opencode.feature.voice.phonecontrol.PhoneControlAgentLoop
+import ai.opencode.feature.voice.phonecontrol.PhoneControlAppsAndMediaEngine
+import ai.opencode.feature.voice.phonecontrol.PhoneControlCallSmsEngine
 import ai.opencode.feature.voice.phonecontrol.PhoneControlSharedKeys
 import ai.opencode.feature.voice.phonecontrol.PhoneControlToolRegistry
 import ai.opencode.feature.voice.phonecontrol.RedcodeNotificationListenerService
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -195,5 +200,65 @@ class GeminiLiveAndPhoneControlTests {
         assertEquals(400, JarvisScreenOcr.findBestTarget(boxes, "Add to Cart")?.centerX)
         assertEquals(400, JarvisScreenOcr.findBestTarget(boxes, "cart 249")?.centerX)
         assertNull(JarvisScreenOcr.findBestTarget(boxes, "Checkout"))
+    }
+
+    @Test fun geminiLive38SetupConfiguresFastVadAndInterrupts() {
+        val cfg = GeminiLiveSessionConfig.from(
+            RealtimeSessionConfig(
+                engine = VoiceEngine.geminiLive,
+                model = GeminiLiveSessionConfig.defaultModel,
+                voice = CallVoice.zephyr,
+                instructions = "Fast Jarvis mode.",
+                tools = listOf(VoiceInstructions.endCallTool),
+            ),
+        )
+        val setup = cfg.setupBody as JsonObject
+        val realtimeInput = setup["realtimeInputConfig"] as JsonObject
+        assertEquals(JsonPrimitive("START_OF_ACTIVITY_INTERRUPTS"), realtimeInput["activityHandling"])
+        val vad = realtimeInput["automaticActivityDetection"] as JsonObject
+        assertEquals(JsonPrimitive(false), vad["disabled"])
+        assertEquals(JsonPrimitive("START_SENSITIVITY_HIGH"), vad["startOfSpeechSensitivity"])
+        assertEquals(JsonPrimitive("END_SENSITIVITY_HIGH"), vad["endOfSpeechSensitivity"])
+        assertEquals(JsonPrimitive(450), vad["silenceDurationMs"])
+    }
+
+    @Test fun phoneActionSerializerExecutesActionsSequentiallyWithoutOverlap() = runBlocking {
+        val events = mutableListOf<String>()
+        val first = async {
+            PhoneActionSerializer.execute("first") {
+                events += "first_start"
+                delay(40)
+                events += "first_end"
+                "done_1"
+            }
+        }
+        val second = async {
+            delay(10)
+            PhoneActionSerializer.execute("second") {
+                events += "second_start"
+                events += "second_end"
+                "done_2"
+            }
+        }
+        assertEquals("done_1", first.await())
+        assertEquals("done_2", second.await())
+        assertEquals(listOf("first_start", "first_end", "second_start", "second_end"), events)
+    }
+
+    @Test fun phoneControlFastHelpersNormalizeWhatsAppAndYouTubeQueries() {
+        assertEquals("919876543210", PhoneControlCallSmsEngine.normalizeWhatsAppPhone("9876543210"))
+        assertEquals("919876543210", PhoneControlCallSmsEngine.normalizeWhatsAppPhone("09876543210"))
+        assertEquals("919876543210", PhoneControlCallSmsEngine.normalizeWhatsAppPhone("+91 98765-43210"))
+        assertNull(PhoneControlCallSmsEngine.normalizeWhatsAppPhone("123"))
+
+        assertEquals("Kesariya", PhoneControlAppsAndMediaEngine.cleanYouTubeQuery("Play Kesariya song on YouTube"))
+        assertEquals("com.instagram.android", PhoneControlAppsAndMediaEngine.POPULAR_APP_PACKAGES["instagram"])
+        assertEquals("com.phonepe.app", PhoneControlAppsAndMediaEngine.POPULAR_APP_PACKAGES["phonepe"])
+
+        shared(PhoneControlSharedKeys.fullPhoneControlEnabled).value = true
+        val messagingTool = PhoneControlToolRegistry.activeTools().first { it.name == "phone_messaging_app" }
+        val actionJson = VoiceWireJson.encodeToString(JsonObject.serializer(), messagingTool.parameters as JsonObject)
+        assertTrue(actionJson.contains("whatsapp_voice_call"))
+        assertTrue(actionJson.contains("whatsapp_video_call"))
     }
 }

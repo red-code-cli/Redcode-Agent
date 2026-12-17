@@ -245,7 +245,7 @@ class LiveUnifiedUpdateManager(
     }
 
     companion object {
-        private const val CLI_LATEST_RELEASE_URL = "https://api.github.com/repos/redcodecli/redcodecli/releases/latest"
+        private const val CLI_LATEST_RELEASE_URL = "https://api.github.com/repos/red-code-cli/redcodecli/releases/latest"
 
         internal fun isRemoteCliNewer(remoteVersion: String, installedVersion: String): Boolean {
             val r = parseParts(remoteVersion)

@@ -112,12 +112,14 @@ class PhoneControlAppsAndMediaEngine(
             }
             val webIntent = Intent(Intent.ACTION_VIEW, "https://www.youtube.com/watch?v=$videoId&autoplay=1".toUri())
             if (launchIntent(directIntent) || launchIntent(webIntent)) {
+                val prevRev = RedcodeAccessibilityService.currentUiRevision()
                 val a11y = RedcodeAccessibilityService.instance()
                 if (a11y != null) {
-                    delay(1_800)
+                    a11y.awaitPackageForeground(listOf("com.google.android.youtube"), timeoutMs = 1_500L)
+                    a11y.awaitUiTransition(prevRev, maxWaitMs = 450L)
                     a11y.dismissPopupsAndAds()
                 } else {
-                    delay(1_000)
+                    delay(650)
                 }
                 val musicActive = runCatching {
                     context.getSystemService(AudioManager::class.java)?.isMusicActive
@@ -135,6 +137,7 @@ class PhoneControlAppsAndMediaEngine(
 
         val encoded = URLEncoder.encode(query, "UTF-8")
         val searchUrl = "https://www.youtube.com/results?search_query=$encoded"
+        val prevSearchRev = RedcodeAccessibilityService.currentUiRevision()
         val launched = launchIntent(Intent(Intent.ACTION_VIEW, searchUrl.toUri()).setPackage("com.google.android.youtube")) ||
             launchIntent(Intent(Intent.ACTION_VIEW, searchUrl.toUri()))
         if (!launched) {
@@ -142,10 +145,13 @@ class PhoneControlAppsAndMediaEngine(
         }
         val a11y = RedcodeAccessibilityService.instance()
         if (a11y != null) {
-            delay(1_600)
+            a11y.awaitPackageForeground(listOf("com.google.android.youtube"), timeoutMs = 1_500L)
+            a11y.awaitUiTransition(prevSearchRev, maxWaitMs = 500L)
             a11y.dismissPopupsAndAds()
-            a11y.tap(query = query)
-            delay(1_000)
+            val clean = cleanYouTubeQuery(query)
+            val beforeTapRev = RedcodeAccessibilityService.currentUiRevision()
+            a11y.tap(query = clean)
+            a11y.awaitUiTransition(beforeTapRev, maxWaitMs = 450L)
             a11y.dismissPopupsAndAds()
         }
         return jsonObj("status" to "opened_youtube_search", "query" to query)
@@ -184,14 +190,16 @@ class PhoneControlAppsAndMediaEngine(
                 "note" to "App opened. Enable Redcode Phone Control Accessibility to automate inside it.",
             )
 
-        delay(900)
+        val expectedPackages = spec?.packages ?: listOf(launchedPackage)
+        a11y.awaitPackageForeground(expectedPackages, timeoutMs = 1_500L)
         a11y.dismissPopupsAndAds()
 
         when (op) {
             "track_order", "track" -> {
                 for (hint in listOf("Orders", "Your Orders", "My Orders", "Track", "Live Order", "Active", "My Rides")) {
+                    val rev = RedcodeAccessibilityService.currentUiRevision()
                     if (a11y.tap(query = hint, autoScroll = false)) {
-                        delay(900)
+                        a11y.awaitUiTransition(rev, maxWaitMs = 600L)
                         break
                     }
                 }
@@ -207,30 +215,34 @@ class PhoneControlAppsAndMediaEngine(
                 val targetQuery = (destination ?: query)?.trim().orEmpty()
                 if (targetQuery.isNotEmpty()) {
                     val hints = spec?.searchBoxHints ?: listOf("Search", "Where to", "Search products")
-                    a11y.waitForElement(hints.first(), timeoutMs = 2_400L)
+                    a11y.waitForElement(hints.first(), timeoutMs = 1_400L)
                     var tappedSearch = false
                     for (hint in hints) {
+                        val rev = RedcodeAccessibilityService.currentUiRevision()
                         if (a11y.tap(query = hint, autoScroll = false)) {
                             tappedSearch = true
-                            delay(550)
+                            a11y.awaitUiTransition(rev, maxWaitMs = 400L)
                             break
                         }
                     }
                     if (tappedSearch || a11y.observeScreen().nodes.any { it.editable }) {
+                        val typeRev = RedcodeAccessibilityService.currentUiRevision()
                         a11y.typeText(targetQuery, clearFirst = true, submit = true)
-                        delay(1_600)
+                        a11y.awaitUiTransition(typeRev, maxWaitMs = 1_100L)
                         a11y.dismissPopupsAndAds()
                     }
                 }
                 if (op == "add_to_cart") {
                     val pick = itemHint?.trim()?.takeIf { it.isNotEmpty() } ?: query?.trim().orEmpty()
                     if (pick.isNotEmpty()) {
+                        val pickRev = RedcodeAccessibilityService.currentUiRevision()
                         a11y.tap(query = pick)
-                        delay(800)
+                        a11y.awaitUiTransition(pickRev, maxWaitMs = 650L)
                     }
                     for (addLabel in listOf("Add to Cart", "ADD", "Add item", "Add +", "Add")) {
+                        val addRev = RedcodeAccessibilityService.currentUiRevision()
                         if (a11y.tap(query = addLabel)) {
-                            delay(700)
+                            a11y.awaitUiTransition(addRev, maxWaitMs = 500L)
                             break
                         }
                     }
@@ -257,34 +269,68 @@ class PhoneControlAppsAndMediaEngine(
 
     private suspend fun resolveTopYouTubeVideo(query: String): Pair<String, String>? = withContext(Dispatchers.IO) {
         try {
-            val encoded = URLEncoder.encode(query, "UTF-8")
+            val cleaned = cleanYouTubeQuery(query)
+            val encoded = URLEncoder.encode(cleaned, "UTF-8")
             val req = Request.Builder()
                 .url("https://www.youtube.com/results?search_query=$encoded")
-                .header("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0 Mobile Safari/537.36")
+                .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36")
                 .get()
                 .build()
-            val resp = dependency(OpenCodeTransport).request.withVoiceTimeout(10).voiceSend(req)
+            val resp = dependency(OpenCodeTransport).request.withVoiceTimeout(8).voiceSend(req)
             if (resp.statusCode !in 200..<300) return@withContext null
             val html = resp.body.decodeToString()
             if (html.isEmpty()) return@withContext null
-            val doc = Jsoup.parse(html)
+
+            // Score top videoRenderer items by query word overlap while demoting long compilations/jukeboxes.
+            val scored = scoreYouTubeVideoRenderers(html, cleaned)
+            if (scored != null) return@withContext scored
+
             val match = YOUTUBE_WATCH_REGEX.find(html)
             val videoId = match?.groupValues?.getOrNull(1)
             if (!videoId.isNullOrBlank()) {
-                val title = YOUTUBE_TITLE_REGEX.find(html)?.groupValues?.getOrNull(1)?.take(100) ?: query
+                val title = YOUTUBE_TITLE_REGEX.find(html)?.groupValues?.getOrNull(1)?.take(100) ?: cleaned
                 return@withContext videoId to title
             }
+            val doc = Jsoup.parse(html)
             val href = doc.select("a[href*=/watch?v=]").firstOrNull()?.attr("href").orEmpty()
             val hrefId = href.substringAfter("v=").substringBefore("&").take(11)
             if (hrefId.length == 11) {
                 val linkTitle = doc.select("a[href*=/watch?v=]").firstOrNull()?.text()?.take(100).orEmpty()
-                return@withContext hrefId to linkTitle.ifEmpty { query }
+                return@withContext hrefId to linkTitle.ifEmpty { cleaned }
             }
             null
         } catch (error: Exception) {
             AppLog.voice.info { "YouTube HTML lookup fell back (${error.javaClass.simpleName})" }
             null
         }
+    }
+
+    private fun scoreYouTubeVideoRenderers(html: String, query: String): Pair<String, String>? {
+        val parts = html.split("\"videoRenderer\":{").drop(1).take(12)
+        if (parts.isEmpty()) return null
+        val words = query.lowercase().split(Regex("\\s+")).filter { it.length > 1 }
+        var bestId: String? = null
+        var bestTitle = query
+        var bestScore = Int.MIN_VALUE
+
+        parts.forEachIndexed { idx, chunk ->
+            val window = chunk.take(2_400)
+            val id = YOUTUBE_WATCH_REGEX.find(window)?.groupValues?.getOrNull(1) ?: return@forEachIndexed
+            val title = YOUTUBE_TITLE_REGEX.find(window)?.groupValues?.getOrNull(1)?.take(100) ?: ""
+            val lower = title.lowercase()
+            var score = (12 - idx) * 2
+            for (w in words) {
+                if (lower.contains(w)) score += 10
+            }
+            if (lower.contains("official") || lower.contains("audio") || lower.contains("lyrical")) score += 4
+            if (lower.contains("1 hour") || lower.contains("jukebox") || lower.contains("playlist") || lower.contains("#shorts")) score -= 8
+            if (score > bestScore) {
+                bestScore = score
+                bestId = id
+                if (title.isNotBlank()) bestTitle = title
+            }
+        }
+        return bestId?.let { it to bestTitle }
     }
 
     private fun playPauseResume(resume: Boolean): JsonObject {
@@ -363,6 +409,12 @@ class PhoneControlAppsAndMediaEngine(
         context.packageManager.getLaunchIntentForPackage(trimmed)?.let {
             if (launchIntent(it)) return trimmed
         }
+        val lower = trimmed.lowercase()
+        POPULAR_APP_PACKAGES[lower]?.let { candidatePkg ->
+            context.packageManager.getLaunchIntentForPackage(candidatePkg)?.let {
+                if (launchIntent(it)) return candidatePkg
+            }
+        }
         val queryIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         val activities = runCatching { context.packageManager.queryIntentActivities(queryIntent, 0) }.getOrDefault(emptyList())
         val match = activities.firstOrNull { resolve ->
@@ -395,6 +447,79 @@ class PhoneControlAppsAndMediaEngine(
     companion object {
         private val YOUTUBE_WATCH_REGEX = Regex("\"videoId\"\\s*:\\s*\"([a-zA-Z0-9_-]{11})\"")
         private val YOUTUBE_TITLE_REGEX = Regex("\"title\"\\s*:\\s*\\{\"runs\"\\s*:\\s*\\[\\{\"text\"\\s*:\\s*\"([^\"]{2,120})\"")
+        private val YOUTUBE_FILLER_REGEX = Regex(
+            "\\b(play|on youtube|youtube|song|music|video|gana|gaana|chalao|sunao|bajao|lagao)\\b",
+            RegexOption.IGNORE_CASE,
+        )
+
+        fun cleanYouTubeQuery(raw: String): String {
+            val cleaned = YOUTUBE_FILLER_REGEX.replace(raw, " ")
+                .replace(Regex("\\s+"), " ")
+                .trim()
+            return if (cleaned.length >= 2) cleaned else raw.trim()
+        }
+
+        val POPULAR_APP_PACKAGES: Map<String, String> = mapOf(
+            "whatsapp" to "com.whatsapp",
+            "whatsapp business" to "com.whatsapp.w4b",
+            "telegram" to "org.telegram.messenger",
+            "signal" to "org.thoughtcrime.securesms",
+            "instagram" to "com.instagram.android",
+            "snapchat" to "com.snapchat.android",
+            "facebook" to "com.facebook.katana",
+            "messenger" to "com.facebook.orca",
+            "twitter" to "com.twitter.android",
+            "x" to "com.twitter.android",
+            "linkedin" to "com.linkedin.android",
+            "reddit" to "com.reddit.frontpage",
+            "discord" to "com.discord",
+            "truecaller" to "com.truecaller",
+            "gmail" to "com.google.android.gm",
+            "chrome" to "com.android.chrome",
+            "maps" to "com.google.android.apps.maps",
+            "google maps" to "com.google.android.apps.maps",
+            "play store" to "com.android.vending",
+            "gemini" to "com.google.android.apps.bard",
+            "chatgpt" to "com.openai.chatgpt",
+            "gpay" to "com.google.android.apps.nbu.paisa.user",
+            "google pay" to "com.google.android.apps.nbu.paisa.user",
+            "phonepe" to "com.phonepe.app",
+            "paytm" to "net.one97.paytm",
+            "bhim" to "in.org.npci.upiapp",
+            "cred" to "com.dreamplug.androidapp",
+            "netflix" to "com.netflix.mediaclient",
+            "prime video" to "com.amazon.avod.thirdpartyclient",
+            "hotstar" to "in.startv.hotstar",
+            "jiohotstar" to "in.startv.hotstar",
+            "jiosaavn" to "com.jio.media.jiobeats",
+            "wynk" to "com.bsbportal.music",
+            "gaana" to "com.gaana",
+            "mx player" to "com.mxtech.videoplayer.ad",
+            "vlc" to "org.videolan.vlc",
+            "files" to "com.google.android.apps.nbu.files",
+            "photos" to "com.google.android.apps.photos",
+            "drive" to "com.google.android.apps.docs",
+            "docs" to "com.google.android.apps.docs.editors.docs",
+            "sheets" to "com.google.android.apps.docs.editors.sheets",
+            "calendar" to "com.google.android.calendar",
+            "clock" to "com.google.android.deskclock",
+            "calculator" to "com.google.android.calculator",
+            "camera" to "com.android.camera2",
+            "settings" to "com.android.settings",
+            "meet" to "com.google.android.apps.meetings",
+            "zoom" to "us.zoom.videomeetings",
+            "meesho" to "com.meesho.supply",
+            "myntra" to "com.myntra.android",
+            "ajio" to "com.ril.ajio",
+            "nykaa" to "com.fsn.nds",
+            "jiomart" to "com.jpl.jiomart",
+            "bigbasket" to "com.bigbasket.mobileapp",
+            "instamart" to "in.swiggy.android",
+            "makemytrip" to "com.makemytrip",
+            "irctc" to "cris.org.in.prs.ima",
+            "paytm insider" to "net.one97.paytm",
+            "bookmyshow" to "com.bt.bms",
+        )
 
         val KNOWN_APPS = listOf(
             KnownAppSpec("zomato", "Zomato", "food", listOf("com.application.zomato"), listOf("Search", "Restaurant name or a dish")),

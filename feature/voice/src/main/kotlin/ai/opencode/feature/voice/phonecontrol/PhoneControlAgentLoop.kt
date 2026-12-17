@@ -42,7 +42,7 @@ class PhoneControlAgentLoop(
         stepDescription: String? = null,
         dismissPopups: Boolean = true,
         includeVisionScreenshot: Boolean = true,
-        settleDelayMs: Long = 350L,
+        settleDelayMs: Long = 60L,
     ): JsonObject {
         val a11y = RedcodeAccessibilityService.instance()
             ?: return RealtimeJSONs.obj(
@@ -50,8 +50,9 @@ class PhoneControlAgentLoop(
                 "message" to RealtimeJSONs.string("Redcode Accessibility Service is off. Ask user or open Accessibility Settings."),
             ) as JsonObject
         if (settleDelayMs > 0) delay(settleDelayMs.coerceAtMost(2_500L))
+        val prevRev = RedcodeAccessibilityService.currentUiRevision()
         val dismissed = if (dismissPopups) a11y.dismissPopupsAndAds() else emptyList()
-        if (dismissed.isNotEmpty()) delay(350L)
+        if (dismissed.isNotEmpty()) a11y.awaitUiTransition(prevRev, maxWaitMs = 240L)
 
         val observation = a11y.observeScreen(maxNodes = 120)
         var visionSent = false

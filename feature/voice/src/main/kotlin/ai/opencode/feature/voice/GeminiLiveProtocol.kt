@@ -99,6 +99,15 @@ data class GeminiLiveSessionConfig(
                 "systemInstruction" to RealtimeJSONs.obj(
                     "parts" to RealtimeJSONs.array(listOf(RealtimeJSONs.obj("text" to RealtimeJSONs.string(instructions)))),
                 ),
+                "realtimeInputConfig" to RealtimeJSONs.obj(
+                    "automaticActivityDetection" to RealtimeJSONs.obj(
+                        "disabled" to RealtimeJSONs.bool(false),
+                        "startOfSpeechSensitivity" to RealtimeJSONs.string("START_SENSITIVITY_HIGH"),
+                        "endOfSpeechSensitivity" to RealtimeJSONs.string("END_SENSITIVITY_HIGH"),
+                        "silenceDurationMs" to RealtimeJSONs.number(450),
+                    ),
+                    "activityHandling" to RealtimeJSONs.string("START_OF_ACTIVITY_INTERRUPTS"),
+                ),
                 "inputAudioTranscription" to RealtimeJSONs.obj(),
                 "outputAudioTranscription" to RealtimeJSONs.obj(),
             )

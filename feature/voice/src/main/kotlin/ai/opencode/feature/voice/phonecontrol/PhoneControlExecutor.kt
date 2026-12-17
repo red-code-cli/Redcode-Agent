@@ -13,7 +13,6 @@ import ai.opencode.feature.voice.get
 import ai.opencode.feature.voice.stringValue
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -44,18 +43,18 @@ class PhoneControlExecutor(
         return try {
             val result: JsonObject = when (name) {
                 "phone_screen_read" -> handleScreenRead(args)
-                "phone_tap" -> handleTap(args)
-                "phone_gesture" -> handleGesture(args)
-                "phone_text_action" -> handleTextAction(args)
-                "phone_system_nav" -> handleSystemNav(args)
+                "phone_tap" -> PhoneActionSerializer.execute(name) { handleTap(args) }
+                "phone_gesture" -> PhoneActionSerializer.execute(name) { handleGesture(args) }
+                "phone_text_action" -> PhoneActionSerializer.execute(name) { handleTextAction(args) }
+                "phone_system_nav" -> PhoneActionSerializer.execute(name) { handleSystemNav(args) }
                 "phone_call" -> handleCall(args)
                 "phone_sms" -> handleSms(args)
                 "phone_contacts" -> handleContacts(args)
-                "phone_messaging_app" -> handleMessagingApp(args)
+                "phone_messaging_app" -> PhoneActionSerializer.execute(name) { handleMessagingApp(args) }
                 "phone_notifications" -> handleNotifications(args)
                 "phone_setting" -> handleSetting(args)
                 "phone_play_media" -> handlePlayMedia(args)
-                "phone_app_order_or_launch" -> handleAppOrder(args)
+                "phone_app_order_or_launch" -> PhoneActionSerializer.execute(name) { handleAppOrder(args) }
                 "phone_agent_loop" -> handleAgentLoop(args)
                 "phone_device_status" -> jarvisEngine.readDeviceStatus()
                 "phone_utilities" -> handleUtilities(args)
@@ -90,15 +89,18 @@ class PhoneControlExecutor(
             ?: runCatching { shared(PhoneControlSharedKeys.liveScreenVisionEnabled).value }.getOrDefault(true)
         val includeOcr = args.boolArg("ocr") ?: false
         val obs = withContext(Dispatchers.Main) { a11y.observeScreen(maxNodes) }
+        val needOcr = includeOcr || obs.nodes.size <= 10
+        val (jpeg, ocrBoxes) = a11y.captureScreenVisionAndOcr(
+            needVision = captureVision,
+            needOcr = needOcr,
+            maxWidth = 640,
+            quality = 60,
+        )
         var visionSent = false
-        if (captureVision) {
-            val jpeg = a11y.captureScreenJpeg(maxWidth = 640, quality = 60)
-            if (jpeg != null && jpeg.isNotEmpty()) {
-                runCatching { dependency(VoiceCallClient).sendVideoFrame(jpeg) }
-                visionSent = true
-            }
+        if (jpeg != null && jpeg.isNotEmpty()) {
+            runCatching { dependency(VoiceCallClient).sendVideoFrame(jpeg) }
+            visionSent = true
         }
-        val ocrBoxes = if (includeOcr || obs.nodes.size <= 10) a11y.recognizeOcrOnScreen() else emptyList()
         return RealtimeJSONs.obj(
             "status" to RealtimeJSONs.string("ok"),
             "vision_frame_sent" to RealtimeJSONs.bool(visionSent),
@@ -123,6 +125,7 @@ class PhoneControlExecutor(
             ) as JsonObject
         }
 
+        val beforeRev = RedcodeAccessibilityService.currentUiRevision()
         val beforeSig = withContext(Dispatchers.Main) { a11y.screenSignature() }
         val ok = when (pressType) {
             "double_tap" -> a11y.doubleTap(query = query, x = x, y = y)
@@ -138,7 +141,7 @@ class PhoneControlExecutor(
             )
         }
         return if (ok) {
-            delay(280)
+            a11y.awaitUiTransition(beforeRev, maxWaitMs = 220L)
             val updated = withContext(Dispatchers.Main) { a11y.observeScreen(maxNodes = 90) }
             val afterSig = a11y.screenSignature(updated)
             RealtimeJSONs.obj(
@@ -160,6 +163,7 @@ class PhoneControlExecutor(
         val kind = args.strArg("kind")?.lowercase() ?: "swipe"
         val direction = args.strArg("direction")?.lowercase() ?: "down"
         val toText = args.strArg("toText")
+        val beforeRev = RedcodeAccessibilityService.currentUiRevision()
         val ok = when (kind) {
             "swipe" -> a11y.swipe(direction)
             "scroll" -> a11y.scroll(direction = direction, toText = toText)
@@ -178,7 +182,7 @@ class PhoneControlExecutor(
             "pinch_out" -> a11y.pinchZoom(zoomIn = true)
             else -> false
         }
-        delay(280)
+        if (ok) a11y.awaitUiTransition(beforeRev, maxWaitMs = 220L)
         val screen = withContext(Dispatchers.Main) { a11y.observeScreen(maxNodes = 80) }
         return RealtimeJSONs.obj(
             "status" to RealtimeJSONs.string(if (ok) "ok" else "failed"),

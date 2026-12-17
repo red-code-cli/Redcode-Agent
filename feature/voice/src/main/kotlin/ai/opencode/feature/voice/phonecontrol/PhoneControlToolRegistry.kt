@@ -226,11 +226,11 @@ object PhoneControlToolRegistry {
 
     private val messagingAppTool = RealtimeFunctionTool(
         name = "phone_messaging_app",
-        description = "Open, read, or compose/send messages via WhatsApp, Telegram, or Gmail using deep links + Accessibility screen control.",
+        description = "Open, read, send messages, or place WhatsApp voice/video calls via WhatsApp, Telegram, or Gmail using deep links + Accessibility screen control.",
         parameters = objSchema(
             mapOf(
                 "app" to str("Messaging app.", listOf("whatsapp", "telegram", "gmail")),
-                "action" to str("Operation.", listOf("open", "read", "send")),
+                "action" to str("Operation.", listOf("open", "read", "send", "whatsapp_voice_call", "whatsapp_video_call")),
                 "recipient" to str("Contact name, phone number, @username, or email address."),
                 "subject" to str("Email subject for Gmail."),
                 "message" to str("Message body text."),
