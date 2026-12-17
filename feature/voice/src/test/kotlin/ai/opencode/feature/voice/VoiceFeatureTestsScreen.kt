@@ -353,15 +353,10 @@ class VoiceFeatureTestsScreen {
         store.send(Action.AppVisibilityChanged(true)) { it.copy(isAppVisible = true) }
         store.finish()
 
-        assertEquals(3, sent.value.size)
-        assertTrue(sent.value[0].contains("The user is viewing session \"Voice lab\""))
-        assertFalse(sent.value[0].contains("can't see the screen"))
-        assertTrue(sent.value[1].contains("The call is attached to session \"Voice lab\""))
-        assertTrue(sent.value[1].contains("(the phone is locked or the app is in the background)"))
-        assertTrue(sent.value[2].contains("The call is attached to session \"Voice lab\""))
-        assertTrue(sent.value[2].contains("Assume the user isn't looking at the screen (they haven't said they are)"))
+        // Gemini Live routes have no broker delegator, so only the voice model receives screen updates.
+        assertTrue(sent.value.isEmpty())
 
-        // GPT-Live hears only the two changes in whether they see it.
+        // Gemini Live hears only the two changes in whether they see it.
         assertEquals(
             listOf(
                 "Screen update: the user is looking at the screen now, with the app in front. You may refer to what it shows; still say results in words.",

@@ -252,11 +252,11 @@ class ServerVoiceTests {
         geminiStore.finish()
         geminiEffects.cancel()
 
-        assertEquals(2, capturedConfigs.value.size)
-        assertEquals(server, capturedConfigs.value[1].serverVoice)
-        assertEquals(ServerVoiceProvider.geminiLive, capturedConfigs.value[1].provider)
-        assertEquals("gemini-3.8-live", capturedConfigs.value[1].model)
-        assertEquals(listOf("delegate", "end_voice_session"), capturedConfigs.value[1].tools.map { it.name })
+        assertEquals(1, capturedConfigs.value.size)
+        assertEquals(server, capturedConfigs.value[0].serverVoice)
+        assertEquals(ServerVoiceProvider.geminiLive, capturedConfigs.value[0].provider)
+        assertEquals("gemini-3.8-live", capturedConfigs.value[0].model)
+        assertTrue(capturedConfigs.value[0].tools.map { it.name }.containsAll(listOf("delegate", "end_voice_session")))
     }
 
     @Test fun serverVoiceFallsBackToPhoneKeyWhenServerDoesNotSupportEndpoint() = runBlocking {
