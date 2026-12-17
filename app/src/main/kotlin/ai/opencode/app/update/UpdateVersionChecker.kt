@@ -367,7 +367,7 @@ class UpdateVersionChecker(
     }
 
     companion object {
-        const val DEFAULT_GITHUB_RELEASES_URL = "https://api.github.com/repos/redcodecli/Redcode-Agent/releases?per_page=15"
+        const val DEFAULT_GITHUB_RELEASES_URL = "https://api.github.com/repos/red-code-cli/Redcode-Agent/releases?per_page=15"
         private const val USER_AGENT = "Redcode-Android-Updater"
 
         private val BODY_VERSION_REGEX = Regex("""(?i)\bversion\s+([0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[A-Za-z0-9._-]+)?)""")

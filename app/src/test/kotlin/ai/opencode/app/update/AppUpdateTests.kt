@@ -629,7 +629,7 @@ class AppUpdateTests {
         // Production checker / downloader rejects plain HTTP URLs.
         val strictChecker = UpdateVersionChecker(httpClient = fastHttpClient(), allowInsecureHttpForTests = false)
         assertFalse(strictChecker.isSafeDownloadUrl("http://example.com/app.apk"))
-        assertTrue(strictChecker.isSafeDownloadUrl("https://github.com/redcodecli/Redcode-Agent/releases/download/dev-latest/redcode-android.apk"))
+        assertTrue(strictChecker.isSafeDownloadUrl("https://github.com/red-code-cli/Redcode-Agent/releases/download/dev-latest/redcode-android.apk"))
 
         val strictDownloader = UpdateDownloader(updatesDirProvider = { File(dir, "redcode-updates") }, httpClient = fastHttpClient())
         val downloadOutcome = strictDownloader.download(
