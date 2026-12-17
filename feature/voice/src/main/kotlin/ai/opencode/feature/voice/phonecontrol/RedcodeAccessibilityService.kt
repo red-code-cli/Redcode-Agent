@@ -102,13 +102,15 @@ class RedcodeAccessibilityService : AccessibilityService() {
     }
 
     fun observeScreen(maxNodes: Int = 140): ScreenObservation {
-        val root = currentRootNode() ?: return ScreenObservation(
-            connected = true,
-            packageName = lastObservedPackage,
-            error = "No active window content available yet.",
-        )
         val collected = collectAllWindowNodes(maxNodes)
         val root = currentRootNode()
+        if (root == null && collected.isEmpty()) {
+            return ScreenObservation(
+                connected = true,
+                packageName = lastObservedPackage,
+                error = "No active window content available yet.",
+            )
+        }
         val packageName = root?.packageName?.toString()?.ifEmpty { lastObservedPackage } ?: lastObservedPackage
         val windowTitle = runCatching {
             windows.firstOrNull { it.isActive }?.title?.toString()
