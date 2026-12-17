@@ -99,7 +99,8 @@ class VoiceProviderTestsSettings {
 
         shared.know(models = mapOf(server.persistenceID to ServerVoiceModelsAnswer.NoAnswer))
         shared.read {
-            assertEquals("Your Gemini API Key on This Phone", settings.providerCatalog.active.name)
+            assertEquals("My Mac", settings.providerCatalog.active.name)
+            assertEquals(VoiceProviderState.offline, settings.providerCatalog.active.state)
             assertEquals(VoiceProviderState.noKey, settings.providerCatalog.account.state)
         }
 
