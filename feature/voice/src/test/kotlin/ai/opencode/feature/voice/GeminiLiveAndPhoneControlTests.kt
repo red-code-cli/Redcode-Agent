@@ -34,10 +34,11 @@ class GeminiLiveAndPhoneControlTests {
                 tools = listOf(VoiceInstructions.delegateTool, VoiceInstructions.endCallTool),
             ),
         )
-        val baseGeneration = baseConfig.setupBody["generationConfig"] as JsonObject
+        val baseSetup = baseConfig.setupBody as JsonObject
+        val baseGeneration = baseSetup["generationConfig"] as JsonObject
         assertFalse("Standard Gemini Live 3.8 omits thinkingConfig unless extended thinking model", baseGeneration.containsKey("thinkingConfig"))
-        assertTrue(baseConfig.setupBody.containsKey("contextWindowCompression"))
-        assertTrue(baseConfig.setupBody.containsKey("sessionResumption"))
+        assertTrue(baseSetup.containsKey("contextWindowCompression"))
+        assertTrue(baseSetup.containsKey("sessionResumption"))
 
         val thinkingConfig = GeminiLiveSessionConfig.from(
             RealtimeSessionConfig(
@@ -46,20 +47,20 @@ class GeminiLiveAndPhoneControlTests {
                 voice = CallVoice.aoede,
                 instructions = "Plan steps carefully.",
                 tools = PhoneControlToolRegistry.activeTools(),
-                thinkingLevel = "high",
-                resumptionHandle = "resume_abc",
+                geminiThinkingLevel = "high",
             ),
-        )
+        ).copy(resumptionHandle = "resume_abc")
         assertEquals("models/gemini-3.8-live-extended-thinking", thinkingConfig.modelResourceName)
         assertTrue(thinkingConfig.supportsExtendedThinking)
-        val thinkingGen = thinkingConfig.setupBody["generationConfig"] as JsonObject
+        val thinkingSetup = thinkingConfig.setupBody as JsonObject
+        val thinkingGen = thinkingSetup["generationConfig"] as JsonObject
         val tc = thinkingGen["thinkingConfig"] as? JsonObject
         assertNotNull(tc)
-        assertEquals(JsonPrimitive("HIGH"), tc?.get("thinkingLevel"))
-        val resumption = thinkingConfig.setupBody["sessionResumption"] as? JsonObject
+        assertEquals(JsonPrimitive("high"), tc?.get("thinkingLevel"))
+        val resumption = thinkingSetup["sessionResumption"] as? JsonObject
         assertEquals(JsonPrimitive("resume_abc"), resumption?.get("handle"))
 
-        val decl = GeminiLiveSessionConfig.toolDeclarationJSON(VoiceInstructions.delegateTool, nonBlocking = true)
+        val decl = GeminiLiveSessionConfig.toolDeclarationJSON(VoiceInstructions.delegateTool, nonBlocking = true) as JsonObject
         assertEquals(JsonPrimitive("NON_BLOCKING"), decl["behavior"])
     }
 
