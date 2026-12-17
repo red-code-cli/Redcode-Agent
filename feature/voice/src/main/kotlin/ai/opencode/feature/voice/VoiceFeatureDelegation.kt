@@ -38,7 +38,7 @@ internal fun Throwable.asClientError(): OpenCodeClientError =
 internal fun VoiceFeature.delegateWork(state: State, callID: String, rawFraming: String?): Reduced<State, Action> {
     if (state.usesSessionDelegator) return delegateToSessionDelegator(state, callID, rawFraming)
     if (state.usesDelegator) return delegateToDelegator(state, callID, rawFraming = rawFraming)
-    val isClientDelegation = false
+    val isClientDelegation = state.activeRoute.sendsContextDelta
     // One request creates a draft's session; a second one spoken while it is
     // being created would make another.
     if (state.isOnDraft && state.pendingWork.any(state::isHere)) {

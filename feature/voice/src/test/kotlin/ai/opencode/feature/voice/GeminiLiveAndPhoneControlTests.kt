@@ -148,8 +148,8 @@ class GeminiLiveAndPhoneControlTests {
         assertEquals(3, PhoneAgentLoopStateStore.snapshot.value.totalSteps)
 
         val ask = loop.askUserForMissingInfo("Which address should I deliver to?")
-        assertEquals(JsonPrimitive("awaiting_user_info"), ask["status"])
-        assertEquals("awaiting_user", PhoneAgentLoopStateStore.snapshot.value.status)
+        assertEquals(JsonPrimitive("awaiting_user_input"), ask["status"])
+        assertEquals("waiting_for_user", PhoneAgentLoopStateStore.snapshot.value.status)
 
         val done = loop.completeGoal("Added coffee to Blinkit cart and paused before payment.", success = true)
         assertEquals(JsonPrimitive("completed"), done["status"])

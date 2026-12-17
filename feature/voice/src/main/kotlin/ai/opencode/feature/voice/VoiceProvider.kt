@@ -287,12 +287,15 @@ data class VoicePick(
             if (connected != null && readiness.state(connected, ServerVoiceProvider.geminiLive) == VoiceProviderState.ready) {
                 return VoicePick(VoiceProviderOption.Place.Server(connected), ServerVoiceProvider.geminiLive, isAutomatic = true)
             }
+            if (connected != null && readiness.state(connected, ServerVoiceProvider.geminiLive) == VoiceProviderState.unknown) {
+                return VoicePick(VoiceProviderOption.Place.Server(connected), ServerVoiceProvider.geminiLive, isAutomatic = true)
+            }
             if (readiness.hasPhoneKey) return VoicePick(VoiceProviderOption.Place.Phone, ServerVoiceProvider.geminiLive, isAutomatic = true)
             val others = saved.filter { it.persistenceID != connected?.persistenceID }
             others.firstOrNull { readiness.state(it, ServerVoiceProvider.geminiLive) == VoiceProviderState.ready }?.let {
                 return VoicePick(VoiceProviderOption.Place.Server(it), ServerVoiceProvider.geminiLive, isAutomatic = true)
             }
-            if (connected != null && readiness.state(connected, ServerVoiceProvider.geminiLive) == VoiceProviderState.unknown) {
+            if (connected != null) {
                 return VoicePick(VoiceProviderOption.Place.Server(connected), ServerVoiceProvider.geminiLive, isAutomatic = true)
             }
             return VoicePick(VoiceProviderOption.Place.Phone, ServerVoiceProvider.geminiLive, isAutomatic = true)

@@ -238,12 +238,13 @@ class RaiseToTalkRoutingTests {
     @Test fun deadPreviousCoordinatorDoesNotReceiveSetAtEar() = routingTest {
         val host = VoiceCallHost()
         val firstAudioRoutes = mutableListOf<Boolean>()
-        val firstSocket = Channel<LiveServerEvent>(Channel.UNLIMITED)
+        val firstSocket = Channel<GeminiLiveServerEvent>(Channel.UNLIMITED)
         val events = host.start(
             apiKey = "sk-test",
             config = liveConfig(isAtEar = true),
             realtime = RealtimeClient.testValue,
-            live = LiveClient { _, _ -> LiveConnection(events = firstSocket.receiveAsFlow(), send = {}, close = {}) },
+            live = LiveClient.testValue,
+            gemini = GeminiLiveClient { _, _ -> GeminiLiveConnection(events = firstSocket.receiveAsFlow(), send = {}, close = {}) },
             audio = VoiceAudioClient(start = {
                 VoiceAudioSession(
                     capture = emptyFlow(), events = emptyFlow(), enqueue = { _, _ -> }, flush = { 0 }, setMuted = {}, stop = {},
@@ -278,12 +279,13 @@ class RaiseToTalkRoutingTests {
         // one serial dispatcher, so the start queues behind the suspended `setAtEar` and runs
         // once it suspends (`finishGate1` is a suspension, not a block).
         val c2Routes = mutableListOf<Boolean>()
-        val socket = Channel<LiveServerEvent>(Channel.UNLIMITED)
+        val socket = Channel<GeminiLiveServerEvent>(Channel.UNLIMITED)
         val c2Events: Flow<VoiceCallEvent> = host.start(
             apiKey = "sk-test",
             config = liveConfig(isAtEar = false),
             realtime = RealtimeClient.testValue,
-            live = LiveClient { _, _ -> LiveConnection(events = socket.receiveAsFlow(), send = {}, close = {}) },
+            live = LiveClient.testValue,
+            gemini = GeminiLiveClient { _, _ -> GeminiLiveConnection(events = socket.receiveAsFlow(), send = {}, close = {}) },
             audio = VoiceAudioClient(start = {
                 VoiceAudioSession(
                     capture = emptyFlow(), events = emptyFlow(), enqueue = { _, _ -> }, flush = { 0 }, setMuted = {}, stop = {},
@@ -315,13 +317,14 @@ class RaiseToTalkRoutingTests {
         c3.waitForIsFinishedCall(1)
 
         val startedAtEar = mutableListOf<Boolean>()
-        val socket2 = Channel<LiveServerEvent>(Channel.UNLIMITED)
+        val socket2 = Channel<GeminiLiveServerEvent>(Channel.UNLIMITED)
         val startTask = async {
             host.start(
                 apiKey = "sk-test",
                 config = liveConfig(isAtEar = false),
                 realtime = RealtimeClient.testValue,
-                live = LiveClient { _, _ -> LiveConnection(events = socket2.receiveAsFlow(), send = {}, close = {}) },
+                live = LiveClient.testValue,
+                gemini = GeminiLiveClient { _, _ -> GeminiLiveConnection(events = socket2.receiveAsFlow(), send = {}, close = {}) },
                 audio = VoiceAudioClient(
                     start = { VoiceAudioClient.testValue.start() },
                     startAtEar = { atEar ->
@@ -359,13 +362,14 @@ class RaiseToTalkRoutingTests {
         host.installForTesting(c1)
 
         val startedAtEar = mutableListOf<Boolean>()
-        val socket = Channel<LiveServerEvent>(Channel.UNLIMITED)
+        val socket = Channel<GeminiLiveServerEvent>(Channel.UNLIMITED)
         val startTask = async {
             host.start(
                 apiKey = "sk-test",
                 config = liveConfig(isAtEar = true),
                 realtime = RealtimeClient.testValue,
-                live = LiveClient { _, _ -> LiveConnection(events = socket.receiveAsFlow(), send = {}, close = {}) },
+                live = LiveClient.testValue,
+                gemini = GeminiLiveClient { _, _ -> GeminiLiveConnection(events = socket.receiveAsFlow(), send = {}, close = {}) },
                 audio = VoiceAudioClient(
                     start = { VoiceAudioClient.testValue.start() },
                     startAtEar = { atEar ->

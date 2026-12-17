@@ -354,14 +354,14 @@ class VoiceSteeringInstructionsTests {
 
     @Test fun modelIdentityNamesTheActiveVoiceEngineAndAvoidsGuessing() {
         val gemini = VoiceInstructions.build(context, engine = VoiceEngine.geminiLive)
-        assertTrue(gemini.contains("Your voice layer is Gemini Live (gemini-3.8-live) from Google"))
+        assertTrue(gemini.contains("Your voice layer is Gemini 3.8 Live (gemini-3.8-live) from Google"))
         assertTrue(gemini.contains("inside Redcode"))
-        assertTrue(gemini.contains("answer directly that you are Gemini Live (gemini-3.8-live) from Google."))
+        assertTrue(gemini.contains("answer directly that you are Gemini 3.8 Live (gemini-3.8-live) from Google."))
         assertTrue(gemini.contains("say unknown rather than guessing"))
 
         val thinking = VoiceInstructions.build(context, engine = VoiceEngine.geminiLiveThinking)
-        assertTrue(thinking.contains("Gemini Live Thinking (gemini-3.8-live-extended-thinking) from Google"))
-        assertTrue(thinking.contains("answer directly that you are Gemini Live Thinking (gemini-3.8-live-extended-thinking) from Google."))
+        assertTrue(thinking.contains("Gemini 3.8 Live Extended Thinking (gemini-3.8-live-extended-thinking) from Google"))
+        assertTrue(thinking.contains("answer directly that you are Gemini 3.8 Live Extended Thinking (gemini-3.8-live-extended-thinking) from Google."))
         assertTrue(VoiceInstructions.buildRetarget(context, engine = VoiceEngine.geminiLiveThinking).startsWith(VoiceInstructions.retargetPrefix))
     }
 

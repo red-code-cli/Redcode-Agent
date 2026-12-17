@@ -100,9 +100,10 @@ data class RealtimeSessionConfig(
         unboundSpeechUsesInstructions = unboundSpeechUsesInstructions,
     )
 
-    /** The socket address: the model rides in the query. */
+    /** The socket address: Gemini Live direct socket or OpenAI model query URL. */
     val webSocketURL: String?
         get() {
+            if (engine?.provider == VoiceProvider.gemini) return GeminiLiveSessionConfig.directWebSocketURL
             val base = "wss://api.openai.com/v1/realtime"
             val url = base.replaceFirst("wss://", "https://").toHttpUrlOrNull()
                 ?.newBuilder()?.setQueryParameter("model", model)?.build() ?: return null
