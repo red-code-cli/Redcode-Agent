@@ -107,15 +107,15 @@ class RedcodeAccessibilityService : AccessibilityService() {
             packageName = lastObservedPackage,
             error = "No active window content available yet.",
         )
-        val collected = mutableListOf<Pair<ScreenNodeInfo, AccessibilityNodeInfo>>()
-        collectNodes(root, collected, maxNodes)
-        val packageName = root.packageName?.toString()?.ifEmpty { lastObservedPackage } ?: lastObservedPackage
+        val collected = collectAllWindowNodes(maxNodes)
+        val root = currentRootNode()
+        val packageName = root?.packageName?.toString()?.ifEmpty { lastObservedPackage } ?: lastObservedPackage
         val windowTitle = runCatching {
             windows.firstOrNull { it.isActive }?.title?.toString()
         }.getOrNull().orEmpty()
         val popupTerms = listOf(
-            "skip ad", "skip ads", "skip", "no thanks", "not now", "maybe later",
-            "dismiss", "close", "got it", "later", "cancel",
+            "skip ad", "skip ads", "skip", "no thanks", "no, thanks", "not now", "maybe later",
+            "dismiss", "close ad", "close", "got it", "later", "remind me later",
         )
         val popupHints = collected.mapNotNull { (info, _) ->
             val label = listOf(info.text, info.contentDescription).firstOrNull { it.isNotBlank() }?.trim() ?: return@mapNotNull null
@@ -124,7 +124,7 @@ class RedcodeAccessibilityService : AccessibilityService() {
         }.distinct()
 
         return ScreenObservation(
-            connected = true,
+            connected = collected.isNotEmpty() || root != null,
             packageName = packageName,
             windowTitle = windowTitle,
             nodes = collected.map { it.first },
@@ -133,17 +133,69 @@ class RedcodeAccessibilityService : AccessibilityService() {
         )
     }
 
-    suspend fun tap(query: String? = null, viewId: String? = null, index: Int? = null, x: Float? = null, y: Float? = null): Boolean {
-        if (x != null && y != null) return dispatchTap(x, y)
-        val node = locateNode(query = query, viewId = viewId, index = index) ?: return false
-        val clickableTarget = findClickableAncestor(node)
-        if (clickableTarget != null && clickableTarget.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
-            return true
+    fun screenSignature(obs: ScreenObservation = observeScreen(maxNodes = 60)): String {
+        val sample = obs.nodes.take(25).joinToString("|") {
+            "${it.text}:${it.contentDescription}:${it.checked}:${it.centerX},${it.centerY}"
         }
-        val rect = Rect()
-        node.getBoundsInScreen(rect)
-        if (rect.width() > 0 && rect.height() > 0) {
-            return dispatchTap(rect.exactCenterX(), rect.exactCenterY())
+        return "${obs.packageName}#${obs.windowTitle}#${obs.nodes.size}#${sample.hashCode()}"
+    }
+
+    suspend fun waitForElement(query: String, timeoutMs: Long = 3_000L): Boolean {
+        val deadline = System.currentTimeMillis() + timeoutMs.coerceIn(300L, 10_000L)
+        while (System.currentTimeMillis() < deadline) {
+            if (locateNode(query = query) != null) return true
+            delay(220)
+        }
+        return false
+    }
+
+    suspend fun recognizeOcrOnScreen(): List<OcrTextBox> {
+        val bitmap = captureRawScreenBitmap() ?: return emptyList()
+        return try {
+            JarvisScreenOcr.recognize(bitmap)
+        } finally {
+            runCatching { bitmap.recycle() }
+        }
+    }
+
+    suspend fun tap(
+        query: String? = null,
+        viewId: String? = null,
+        index: Int? = null,
+        x: Float? = null,
+        y: Float? = null,
+        autoScroll: Boolean = true,
+        ocrFallback: Boolean = true,
+    ): Boolean {
+        if (x != null && y != null) return dispatchTap(x, y)
+        var node = locateNode(query = query, viewId = viewId, index = index)
+        if (node == null && !query.isNullOrBlank() && autoScroll) {
+            repeat(2) {
+                if (scroll(direction = "down", maxScrolls = 1)) {
+                    delay(280)
+                    node = locateNode(query = query, viewId = viewId)
+                    if (node != null) return@repeat
+                }
+            }
+        }
+        val target = node
+        if (target != null) {
+            val clickableTarget = findClickableAncestor(target)
+            if (clickableTarget != null && clickableTarget.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
+                return true
+            }
+            val rect = Rect()
+            target.getBoundsInScreen(rect)
+            if (rect.width() > 0 && rect.height() > 0) {
+                return dispatchTap(rect.exactCenterX(), rect.exactCenterY())
+            }
+        }
+        if (!query.isNullOrBlank() && ocrFallback) {
+            val ocrBoxes = recognizeOcrOnScreen()
+            val match = JarvisScreenOcr.findBestTarget(ocrBoxes, query)
+            if (match != null && match.centerX > 0 && match.centerY > 0) {
+                return dispatchTap(match.centerX.toFloat(), match.centerY.toFloat())
+            }
         }
         return false
     }
@@ -330,7 +382,7 @@ class RedcodeAccessibilityService : AccessibilityService() {
     suspend fun dismissPopupsAndAds(): List<String> {
         val dismissed = mutableListOf<String>()
         val candidates = listOf(
-            "Skip Ad", "Skip Ads", "Skip", "No thanks", "Not now", "Maybe later",
+            "Skip Ad", "Skip Ads", "Skip", "No thanks", "No, thanks", "Not now", "Maybe later",
             "Close ad", "Close", "Dismiss", "Got it", "Remind me later", "Continue",
         )
         for (term in candidates) {
@@ -344,10 +396,21 @@ class RedcodeAccessibilityService : AccessibilityService() {
                 break
             }
         }
+        if (dismissed.isEmpty()) {
+            val ocrBoxes = recognizeOcrOnScreen()
+            for (term in listOf("Skip Ad", "Skip Ads", "No thanks", "Not now", "Dismiss")) {
+                val match = JarvisScreenOcr.findBestTarget(ocrBoxes, term) ?: continue
+                if (dispatchTap(match.centerX.toFloat(), match.centerY.toFloat())) {
+                    dismissed += match.text
+                    delay(300)
+                    break
+                }
+            }
+        }
         return dismissed
     }
 
-    suspend fun captureScreenJpeg(maxWidth: Int = 720, quality: Int = 62): ByteArray? {
+    private suspend fun captureRawScreenBitmap(): Bitmap? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
         val deferred = CompletableDeferred<Bitmap?>()
         try {
@@ -372,7 +435,11 @@ class RedcodeAccessibilityService : AccessibilityService() {
         } catch (_: Exception) {
             deferred.complete(null)
         }
-        val bitmap = withTimeoutOrNull(2_500L) { deferred.await() } ?: return null
+        return withTimeoutOrNull(2_500L) { deferred.await() }
+    }
+
+    suspend fun captureScreenJpeg(maxWidth: Int = 720, quality: Int = 62): ByteArray? {
+        val bitmap = captureRawScreenBitmap() ?: return null
         return withContext(Dispatchers.Default) {
             try {
                 val scaled = if (bitmap.width > maxWidth) {
@@ -407,6 +474,24 @@ class RedcodeAccessibilityService : AccessibilityService() {
         rootInActiveWindow ?: runCatching {
             windows.firstOrNull { it.isActive }?.root ?: windows.firstOrNull()?.root
         }.getOrNull()
+
+    private fun collectAllWindowNodes(limit: Int): List<Pair<ScreenNodeInfo, AccessibilityNodeInfo>> {
+        val collected = mutableListOf<Pair<ScreenNodeInfo, AccessibilityNodeInfo>>()
+        val visitedRoots = linkedSetOf<AccessibilityNodeInfo>()
+        val activeRoot = currentRootNode()
+        if (activeRoot != null && visitedRoots.add(activeRoot)) {
+            collectNodes(activeRoot, collected, limit)
+        }
+        val allWindows = runCatching { windows.orEmpty() }.getOrDefault(emptyList())
+        for (window in allWindows.sortedByDescending { it.isActive }) {
+            if (collected.size >= limit) break
+            val winRoot = runCatching { window.root }.getOrNull() ?: continue
+            if (visitedRoots.add(winRoot)) {
+                collectNodes(winRoot, collected, limit)
+            }
+        }
+        return collected
+    }
 
     private fun collectNodes(
         node: AccessibilityNodeInfo?,
@@ -452,9 +537,8 @@ class RedcodeAccessibilityService : AccessibilityService() {
         index: Int? = null,
         exactFirst: Boolean = false,
     ): AccessibilityNodeInfo? {
-        val root = currentRootNode() ?: return null
-        val collected = mutableListOf<Pair<ScreenNodeInfo, AccessibilityNodeInfo>>()
-        collectNodes(root, collected, 180)
+        val collected = collectAllWindowNodes(200)
+        if (collected.isEmpty()) return null
         if (index != null) return collected.firstOrNull { it.first.index == index }?.second
         if (!viewId.isNullOrBlank()) {
             collected.firstOrNull {
@@ -485,9 +569,8 @@ class RedcodeAccessibilityService : AccessibilityService() {
     }
 
     private fun findEditableNode(query: String?): AccessibilityNodeInfo? {
-        val root = currentRootNode() ?: return null
-        val collected = mutableListOf<Pair<ScreenNodeInfo, AccessibilityNodeInfo>>()
-        collectNodes(root, collected, 180)
+        val collected = collectAllWindowNodes(180)
+        if (collected.isEmpty()) return null
         val editables = collected.filter { it.first.editable }
         if (!query.isNullOrBlank()) {
             val needle = query.trim().lowercase()
@@ -505,9 +588,7 @@ class RedcodeAccessibilityService : AccessibilityService() {
         currentRootNode()?.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
 
     private fun findScrollableNode(): AccessibilityNodeInfo? {
-        val root = currentRootNode() ?: return null
-        val collected = mutableListOf<Pair<ScreenNodeInfo, AccessibilityNodeInfo>>()
-        collectNodes(root, collected, 140)
+        val collected = collectAllWindowNodes(140)
         return collected.firstOrNull { it.first.scrollable }?.second
     }
 

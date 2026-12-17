@@ -14,6 +14,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
 
     <!-- Full Phone Control permissions (all requested only as allowed by user) -->
     <uses-permission android:name="android.permission.CALL_PHONE" />
@@ -58,11 +59,14 @@
         <package android:name="com.ubercab" />
         <package android:name="com.olacabs.customer" />
         <package android:name="com.rapido.passenger" />
-        <!-- System / Browsers -->
+        <!-- System / Browsers / Maps / Clock -->
         <package android:name="com.android.chrome" />
         <package android:name="com.google.android.dialer" />
         <package android:name="com.google.android.apps.messaging" />
         <package android:name="com.google.android.contacts" />
+        <package android:name="com.google.android.apps.maps" />
+        <package android:name="com.google.android.deskclock" />
+        <package android:name="com.google.android.calendar" />
         <package android:name="com.android.settings" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -78,6 +82,20 @@
         <intent>
             <action android:name="android.intent.action.SENDTO" />
             <data android:scheme="mailto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="google.navigation" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SET_ALARM" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SET_TIMER" />
         </intent>
     </queries>
 

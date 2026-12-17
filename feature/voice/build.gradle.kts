@@ -17,6 +17,8 @@ dependencies {
     implementation(libs.media3.session)
     implementation(libs.jsoup)
     implementation(libs.androidx.work.runtime)
+    implementation(libs.kotlinx.coroutines.play.services)
+    implementation(libs.mlkit.text.recognition)
     // System back (and predictive back) steps the floating call's card and sheet down.
     implementation(libs.androidx.activity.compose)
     // The real VoiceHapticEngine (Vibrator, ProcessLifecycleOwner) in the ported teardown test.

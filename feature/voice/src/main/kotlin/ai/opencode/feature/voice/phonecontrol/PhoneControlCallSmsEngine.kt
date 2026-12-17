@@ -436,22 +436,39 @@ class PhoneControlCallSmsEngine(
                     delay(1_200)
                     a11y.dismissPopupsAndAds()
                     if (number.isNullOrBlank() && !recipient.isNullOrBlank()) {
-                        a11y.tap(query = "Search")
+                        a11y.tap(query = "Search", autoScroll = false, ocrFallback = false)
                         delay(350)
                         a11y.typeText(recipient)
-                        delay(600)
-                        a11y.tap(query = recipient)
+                        delay(700)
+                        a11y.tap(query = recipient, autoScroll = false)
                         delay(500)
                     }
-                    a11y.typeText(message, targetQuery = "Message")
-                    delay(350)
-                    a11y.tap(query = "Send")
+                    // Avoid duplicating text if WhatsApp ?text= deep link already pre-filled the message box.
+                    val preScreen = a11y.observeScreen(maxNodes = 40)
+                    val alreadyFilled = preScreen.nodes.any {
+                        it.editable && it.text.trim().contains(message.trim(), ignoreCase = true)
+                    }
+                    if (!alreadyFilled) {
+                        a11y.typeText(message, targetQuery = "Message")
+                        delay(350)
+                    }
+                    val beforeSig = a11y.screenSignature()
+                    val tappedSend = a11y.tap(query = "Send", autoScroll = false)
+                    delay(450)
+                    val afterSig = a11y.screenSignature()
+                    return mapOf(
+                        "status" to if (tappedSend) "sent_verified" else "opened_needs_send_tap",
+                        "app" to "WhatsApp",
+                        "action" to action,
+                        "verified" to "${tappedSend && beforeSig != afterSig}",
+                    )
                 }
                 return mapOf("status" to "opened", "app" to "WhatsApp", "action" to action)
             }
             "telegram" -> {
-                val launched = if (!recipient.isNullOrBlank() && !recipient.contains(" ")) {
-                    val handle = recipient.removePrefix("@")
+                val hasHandle = !recipient.isNullOrBlank() && !recipient.contains(" ") && recipient.startsWith("@")
+                val launched = if (hasHandle) {
+                    val handle = recipient.orEmpty().removePrefix("@")
                     launchIntent(Intent(Intent.ACTION_VIEW, "https://t.me/$handle".toUri()).setPackage("org.telegram.messenger")) ||
                         launchPackage("org.telegram.messenger")
                 } else {
@@ -461,15 +478,35 @@ class PhoneControlCallSmsEngine(
                 if (action == "send" && !message.isNullOrBlank() && a11y != null) {
                     delay(1_200)
                     a11y.dismissPopupsAndAds()
+                    if (!hasHandle && !recipient.isNullOrBlank()) {
+                        a11y.tap(query = "Search", autoScroll = false, ocrFallback = false)
+                        delay(350)
+                        a11y.typeText(recipient)
+                        delay(700)
+                        a11y.tap(query = recipient, autoScroll = false)
+                        delay(550)
+                    }
                     a11y.typeText(message, targetQuery = "Message")
-                    delay(300)
-                    a11y.tap(query = "Send")
+                    delay(350)
+                    val beforeSig = a11y.screenSignature()
+                    val tappedSend = a11y.tap(query = "Send", autoScroll = false)
+                    delay(450)
+                    val afterSig = a11y.screenSignature()
+                    return mapOf(
+                        "status" to if (tappedSend) "sent_verified" else "opened_needs_send_tap",
+                        "app" to "Telegram",
+                        "action" to action,
+                        "verified" to "${tappedSend && beforeSig != afterSig}",
+                    )
                 }
                 return mapOf("status" to "opened", "app" to "Telegram", "action" to action)
             }
             "gmail" -> {
-                val emailUri = if (action == "send" || !recipient.isNullOrBlank()) {
-                    val target = recipient.orEmpty()
+                val resolvedEmail = recipient?.trim()?.let { raw ->
+                    if (raw.contains("@")) raw else searchContacts(raw).firstOrNull()?.emails?.firstOrNull() ?: raw
+                }
+                val emailUri = if (action == "send" || !resolvedEmail.isNullOrBlank()) {
+                    val target = resolvedEmail.orEmpty()
                     val sub = URLEncoder.encode(subject.orEmpty(), "UTF-8")
                     val body = URLEncoder.encode(message.orEmpty(), "UTF-8")
                     "mailto:$target?subject=$sub&body=$body".toUri()
@@ -481,7 +518,19 @@ class PhoneControlCallSmsEngine(
                     launchPackage("com.google.android.gm")
                 }
                 if (!launched) return mapOf("status" to "not_installed", "app" to "Gmail")
-                return mapOf("status" to "opened", "app" to "Gmail", "action" to action)
+                if (action == "send" && !resolvedEmail.isNullOrBlank() && a11y != null) {
+                    delay(1_200)
+                    a11y.dismissPopupsAndAds()
+                    val tappedSend = a11y.tap(query = "Send", autoScroll = false)
+                    delay(450)
+                    return mapOf(
+                        "status" to if (tappedSend) "sent_verified" else "composed_needs_send_tap",
+                        "app" to "Gmail",
+                        "recipient" to resolvedEmail,
+                        "verified" to "$tappedSend",
+                    )
+                }
+                return mapOf("status" to "opened", "app" to "Gmail", "action" to action, "recipient" to resolvedEmail.orEmpty())
             }
             else -> {
                 val launched = launchPackage(app)

@@ -893,22 +893,24 @@ $personalMessagesSection
         return sections.joinToString("\n\n")
     }
 
-    private const val phoneControlSection = """# Full Phone Control & Agent Loop
+    private const val phoneControlSection = """# Full Phone Control & J.A.R.V.I.S. Agent Loop
 
-You have direct tools to operate the user's Android phone alongside coding sessions:
-- Accessibility & Screen Vision: `phone_screen_read`, `phone_tap`, `phone_gesture` (swipe, scroll, drag, pinch_in/out), `phone_text_action` (type, select_all, copy, cut, paste, clear, replace), `phone_system_nav` (back, home, recents, split_screen, notifications, quick_settings, power_menu, lock_screen, screenshot, dismiss_popups).
-- Calls, SMS, Contacts & Messaging: `phone_call`, `phone_sms`, `phone_contacts`, `phone_messaging_app` (WhatsApp, Telegram, Gmail).
+You have direct J.A.R.V.I.S.-class tools to operate the user's entire Android phone alongside coding sessions:
+- Accessibility, Multi-Window & ML Kit OCR Vision: `phone_screen_read` (scans all active windows + streams live vision + on-device ML Kit OCR for canvas/WebView/Flutter text), `phone_tap` (tap/double_tap/long_press with auto-scroll & OCR fallback + `screen_changed` proof), `phone_gesture` (swipe, scroll, drag, pinch_in/out), `phone_text_action` (type, select_all, copy, cut, paste, clear, replace), `phone_system_nav` (back, home, recents, split_screen, notifications, quick_settings, power_menu, lock_screen, screenshot, dismiss_popups).
+- Device Awareness Telemetry: `phone_device_status` (instant read of battery %, charging, Wi-Fi/cellular/internet, Bluetooth, GPS, DND, ringer, volumes, brightness, foreground app, music playback, clipboard, unread/important alerts, latest OTP).
+- Everyday J.A.R.V.I.S. Utilities: `phone_utilities` (`set_alarm`, `set_timer`, `show_alarms`, `show_timers`, `add_calendar_event`, `navigate` / `find_place` in Google Maps, `clipboard_get`/`clipboard_set`/`clipboard_clear`, `schedule_reminder` via WorkManager, `list_installed_apps`, `web_open`).
+- Calls, SMS, Contacts & Messaging: `phone_call`, `phone_sms`, `phone_contacts`, `phone_messaging_app` (WhatsApp, Telegram, Gmail with contact lookup + send & verify).
 - Notifications & OTPs: `phone_notifications` (read aloud, find OTPs & alerts, inline reply, dismiss, snooze).
-- System Settings: `phone_setting` (volume, ringer/vibrate/silent/ringtone, Do Not Disturb, brightness, auto-rotation, screen timeout, torch, wallpaper, Wi-Fi, Bluetooth, mobile data, hotspot, airplane mode, location).
-- Media, YouTube & Commerce Apps: `phone_play_media` (direct YouTube song play, YT Music, Spotify, skip ad, play/pause/next/previous), `phone_app_order_or_launch` (Zomato, Swiggy, Blinkit, Zepto, Amazon, Flipkart, Uber, Ola, Rapido — search, compare prices, add to cart, book cab flow, track order, or launch any app).
+- System Settings (with live readback verification): `phone_setting` (volume, ringer/vibrate/silent/ringtone, Do Not Disturb, brightness, auto-rotation, screen timeout, torch, wallpaper, Wi-Fi, Bluetooth, mobile data, hotspot, airplane mode, location).
+- Media, YouTube & Commerce Apps: `phone_play_media` (direct YouTube song play, YT Music, Spotify, skip ad, play/pause/next/previous + live audio playback verification), `phone_app_order_or_launch` (Zomato, Swiggy, Blinkit, Zepto, Amazon, Flipkart, Uber, Ola, Rapido, or any installed app discovered via `list_installed_apps`).
 - Permissions: `phone_permissions` (check status, request runtime permissions, or open Accessibility/Notification/Settings screens when missing).
 
 Autonomous Agent Loop Protocol (complete the full goal and self-verify before finishing):
 1. For any multi-step task, immediately plan all steps with `phone_agent_loop(phase="begin_plan")` and keep driving step-by-step autonomously until every step is finished—do not pause to ask the user between steps.
-2. Before interacting inside any UI, call `phone_agent_loop(phase="observe_and_verify")` or `phone_screen_read` to inspect live Accessibility elements and the Gemini Live screen vision frame.
-3. Perform the action (`phone_tap`, `phone_text_action`, `phone_gesture`, `phone_call`, `phone_sms`, `phone_messaging_app`, `phone_setting`, `phone_play_media`, `phone_app_order_or_launch`), then **re-observe and verify** from the updated screen/status that the intended effect actually happened before advancing.
-4. Automatically resolve obstacles on your own: dismiss ads/popups/cookie banners (`phone_system_nav(action="dismiss_popups")`), scroll to find hidden controls, retry alternate selectors or coordinates if a tap misses, and check/request missing permissions via `phone_permissions`.
-5. Look up needed context (phone numbers from contacts, OTPs from notifications/SMS, item prices, active playback status) yourself via tools without asking the user.
+2. Before interacting inside any UI, check `phone_device_status` or call `phone_agent_loop(phase="observe_and_verify")` / `phone_screen_read` (set `ocr=true` if elements look visual/custom) to inspect live UI elements + screen vision.
+3. Perform the action (`phone_tap`, `phone_text_action`, `phone_gesture`, `phone_call`, `phone_sms`, `phone_messaging_app`, `phone_setting`, `phone_play_media`, `phone_app_order_or_launch`, `phone_utilities`), then **re-observe and verify** (`screen_changed`, live setting `verified=true`, `audio_active_verified`, or updated screen) before advancing.
+4. Automatically resolve obstacles on your own: dismiss ads/popups/cookie banners (`phone_system_nav(action="dismiss_popups")`), scroll or rely on OCR fallback if Accessibility labels are missing, discover unknown apps via `phone_utilities(action="list_installed_apps")`, and check/request missing permissions via `phone_permissions`.
+5. Look up needed context (phone numbers/emails from contacts, OTPs from notifications/SMS, clipboard contents, item prices, device status) yourself via tools without asking the user.
 6. Pause with `phone_agent_loop(phase="ask_user")` ONLY if a tool returns `confirmation_required`, an irreversible real-money UPI PIN / final payment screen blocks progress without explicit confirmation, or an uninferable personal choice is required.
 7. Only call `phone_agent_loop(phase="complete", success=true)` after live verification proves the entire goal succeeded, then speak a concise summary of the verified outcome."""
 

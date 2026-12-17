@@ -31,6 +31,7 @@ class PhoneControlExecutor(
     private val callSmsEngine: PhoneControlCallSmsEngine = PhoneControlCallSmsEngine(),
     private val settingsEngine: PhoneControlSystemSettingsEngine = PhoneControlSystemSettingsEngine(),
     private val appsMediaEngine: PhoneControlAppsAndMediaEngine = PhoneControlAppsAndMediaEngine(),
+    private val jarvisEngine: JarvisCapabilitiesEngine = JarvisCapabilitiesEngine(),
     private val agentLoop: PhoneControlAgentLoop = PhoneControlAgentLoop(
         visionPush = { jpeg -> dependency(VoiceCallClient).sendVideoFrame(jpeg) },
     ),
@@ -56,6 +57,8 @@ class PhoneControlExecutor(
                 "phone_play_media" -> handlePlayMedia(args)
                 "phone_app_order_or_launch" -> handleAppOrder(args)
                 "phone_agent_loop" -> handleAgentLoop(args)
+                "phone_device_status" -> jarvisEngine.readDeviceStatus()
+                "phone_utilities" -> handleUtilities(args)
                 "phone_permissions" -> handlePermissions(args)
                 else -> errorObj("Unknown phone control tool: $name")
             }
@@ -85,6 +88,7 @@ class PhoneControlExecutor(
         val maxNodes = args.intArg("maxNodes") ?: 120
         val captureVision = args.boolArg("captureVision")
             ?: runCatching { shared(PhoneControlSharedKeys.liveScreenVisionEnabled).value }.getOrDefault(true)
+        val includeOcr = args.boolArg("ocr") ?: false
         val obs = withContext(Dispatchers.Main) { a11y.observeScreen(maxNodes) }
         var visionSent = false
         if (captureVision) {
@@ -94,9 +98,11 @@ class PhoneControlExecutor(
                 visionSent = true
             }
         }
+        val ocrBoxes = if (includeOcr || obs.nodes.size <= 10) a11y.recognizeOcrOnScreen() else emptyList()
         return RealtimeJSONs.obj(
             "status" to RealtimeJSONs.string("ok"),
             "vision_frame_sent" to RealtimeJSONs.bool(visionSent),
+            "ocr_boxes" to VoiceWireJson.encodeToJsonElement(ocrBoxes),
             "observation" to VoiceWireJson.encodeToJsonElement(obs),
         ) as JsonObject
     }
@@ -117,23 +123,34 @@ class PhoneControlExecutor(
             ) as JsonObject
         }
 
+        val beforeSig = withContext(Dispatchers.Main) { a11y.screenSignature() }
         val ok = when (pressType) {
             "double_tap" -> a11y.doubleTap(query = query, x = x, y = y)
             "long_press" -> a11y.longPress(query = query, viewId = viewId, x = x, y = y)
-            else -> a11y.tap(query = query, viewId = viewId, index = index, x = x, y = y)
+            else -> a11y.tap(
+                query = query,
+                viewId = viewId,
+                index = index,
+                x = x,
+                y = y,
+                autoScroll = args.boolArg("autoScroll") ?: true,
+                ocrFallback = args.boolArg("ocrFallback") ?: true,
+            )
         }
         return if (ok) {
             delay(280)
             val updated = withContext(Dispatchers.Main) { a11y.observeScreen(maxNodes = 90) }
+            val afterSig = a11y.screenSignature(updated)
             RealtimeJSONs.obj(
                 "status" to RealtimeJSONs.string("tapped"),
                 "pressType" to RealtimeJSONs.string(pressType),
+                "screen_changed" to RealtimeJSONs.bool(beforeSig != afterSig),
                 "screen" to VoiceWireJson.encodeToJsonElement(updated),
             ) as JsonObject
         } else {
             RealtimeJSONs.obj(
                 "status" to RealtimeJSONs.string("not_found"),
-                "message" to RealtimeJSONs.string("Could not find element to $pressType. Read screen or scroll first."),
+                "message" to RealtimeJSONs.string("Could not find element to $pressType. Read screen with ocr=true or scroll first."),
             ) as JsonObject
         }
     }
@@ -357,6 +374,54 @@ class PhoneControlExecutor(
                 success = args.boolArg("success") ?: true,
             )
             else -> errorObj("Unknown agent loop phase: $phase")
+        }
+    }
+
+    private suspend fun handleUtilities(args: RealtimeJSON): JsonObject {
+        val action = args.strArg("action")?.lowercase() ?: return errorObj("Missing action")
+        return when (action) {
+            "set_alarm" -> jarvisEngine.setAlarm(
+                hour = args.intArg("hour") ?: 7,
+                minutes = args.intArg("minutes") ?: 0,
+                message = args.strArg("title") ?: args.strArg("text"),
+            )
+            "set_timer" -> jarvisEngine.setTimer(
+                seconds = args.intArg("seconds") ?: ((args.intArg("delayMinutes") ?: 5) * 60),
+                message = args.strArg("title") ?: args.strArg("text"),
+            )
+            "show_alarms" -> jarvisEngine.showAlarmsOrTimers(timers = false)
+            "show_timers" -> jarvisEngine.showAlarmsOrTimers(timers = true)
+            "add_calendar_event" -> jarvisEngine.addCalendarEvent(
+                title = args.strArg("title") ?: args.strArg("query") ?: "Reminder",
+                durationMinutes = args.intArg("durationMinutes") ?: 30,
+                location = args.strArg("destination"),
+                description = args.strArg("text"),
+            )
+            "navigate", "find_place" -> jarvisEngine.navigateTo(
+                destination = args.strArg("destination") ?: args.strArg("query").orEmpty(),
+                startTurnByTurn = action == "navigate",
+            )
+            "clipboard_get", "clipboard_set", "clipboard_clear" -> jarvisEngine.clipboard(
+                action = action.removePrefix("clipboard_"),
+                text = args.strArg("text"),
+            )
+            "schedule_reminder" -> {
+                val secs = (args.intArg("seconds")?.toLong())
+                    ?: ((args.intArg("delayMinutes") ?: 5).toLong() * 60L)
+                jarvisEngine.scheduleReminder(
+                    title = args.strArg("title") ?: "J.A.R.V.I.S. Reminder",
+                    message = args.strArg("text") ?: args.strArg("title").orEmpty(),
+                    delaySeconds = secs,
+                )
+            }
+            "list_installed_apps" -> jarvisEngine.listInstalledApps(
+                query = args.strArg("query"),
+                limit = args.intArg("limit") ?: 35,
+            )
+            "web_open" -> jarvisEngine.openWebOrSearch(
+                urlOrQuery = args.strArg("query") ?: args.strArg("text").orEmpty(),
+            )
+            else -> errorObj("Unknown utility action: $action")
         }
     }
 

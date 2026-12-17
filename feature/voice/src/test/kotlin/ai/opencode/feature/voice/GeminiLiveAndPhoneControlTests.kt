@@ -3,6 +3,8 @@ package ai.opencode.feature.voice
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.feature.voice.phonecontrol.JarvisScreenOcr
+import ai.opencode.feature.voice.phonecontrol.OcrTextBox
 import ai.opencode.feature.voice.phonecontrol.PhoneAgentLoopStateStore
 import ai.opencode.feature.voice.phonecontrol.PhoneControlAgentLoop
 import ai.opencode.feature.voice.phonecontrol.PhoneControlSharedKeys
@@ -124,6 +126,8 @@ class GeminiLiveAndPhoneControlTests {
             assertTrue(allNames.contains("phone_play_media"))
             assertTrue(allNames.contains("phone_app_order_or_launch"))
             assertTrue(allNames.contains("phone_agent_loop"))
+            assertTrue(allNames.contains("phone_device_status"))
+            assertTrue(allNames.contains("phone_utilities"))
             assertTrue(allNames.contains("phone_permissions"))
 
             shared(PhoneControlSharedKeys.appAutomationEnabled).set(false)
@@ -175,8 +179,21 @@ class GeminiLiveAndPhoneControlTests {
             assertTrue(prompt.contains("End-to-End Ownership"))
             assertTrue(prompt.contains("Mandatory Self-Verification"))
             assertTrue(prompt.contains("Autonomous Agent Loop Protocol"))
+            assertTrue(prompt.contains("phone_device_status"))
+            assertTrue(prompt.contains("phone_utilities"))
             assertTrue(VoiceHandoff.header.contains("autonomously end-to-end"))
             assertTrue(VoiceHandoff.header.contains("verify the final result"))
         }
+    }
+
+    @Test fun jarvisScreenOcrTargetMatchingHandlesExactPartialAndMultiWordQueries() {
+        val boxes = listOf(
+            OcrTextBox(text = "Skip Ad", left = 800, top = 1200, right = 1000, bottom = 1280, centerX = 900, centerY = 1240),
+            OcrTextBox(text = "Add to Cart ₹249", left = 200, top = 1800, right = 600, bottom = 1900, centerX = 400, centerY = 1850),
+        )
+        assertEquals(900, JarvisScreenOcr.findBestTarget(boxes, "Skip Ad")?.centerX)
+        assertEquals(400, JarvisScreenOcr.findBestTarget(boxes, "Add to Cart")?.centerX)
+        assertEquals(400, JarvisScreenOcr.findBestTarget(boxes, "cart 249")?.centerX)
+        assertNull(JarvisScreenOcr.findBestTarget(boxes, "Checkout"))
     }
 }

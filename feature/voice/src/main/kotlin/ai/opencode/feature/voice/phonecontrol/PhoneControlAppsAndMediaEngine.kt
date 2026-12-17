@@ -116,12 +116,19 @@ class PhoneControlAppsAndMediaEngine(
                 if (a11y != null) {
                     delay(1_800)
                     a11y.dismissPopupsAndAds()
+                } else {
+                    delay(1_000)
                 }
+                val musicActive = runCatching {
+                    context.getSystemService(AudioManager::class.java)?.isMusicActive
+                }.getOrNull() ?: false
                 return jsonObj(
                     "status" to "playing_youtube",
                     "video_id" to videoId,
                     "title" to resolvedTitle,
                     "query" to query,
+                    "audio_active_verified" to musicActive,
+                    "now_playing" to activeNowPlayingJson(),
                 )
             }
         }
@@ -177,13 +184,13 @@ class PhoneControlAppsAndMediaEngine(
                 "note" to "App opened. Enable Redcode Phone Control Accessibility to automate inside it.",
             )
 
-        delay(1_400)
+        delay(900)
         a11y.dismissPopupsAndAds()
 
         when (op) {
             "track_order", "track" -> {
                 for (hint in listOf("Orders", "Your Orders", "My Orders", "Track", "Live Order", "Active", "My Rides")) {
-                    if (a11y.tap(query = hint)) {
+                    if (a11y.tap(query = hint, autoScroll = false)) {
                         delay(900)
                         break
                     }
@@ -200,9 +207,10 @@ class PhoneControlAppsAndMediaEngine(
                 val targetQuery = (destination ?: query)?.trim().orEmpty()
                 if (targetQuery.isNotEmpty()) {
                     val hints = spec?.searchBoxHints ?: listOf("Search", "Where to", "Search products")
+                    a11y.waitForElement(hints.first(), timeoutMs = 2_400L)
                     var tappedSearch = false
                     for (hint in hints) {
-                        if (a11y.tap(query = hint)) {
+                        if (a11y.tap(query = hint, autoScroll = false)) {
                             tappedSearch = true
                             delay(550)
                             break

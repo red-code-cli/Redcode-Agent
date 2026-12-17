@@ -46,6 +46,8 @@ object PhoneControlToolRegistry {
                 add(playMediaTool)
                 add(appOrderTool)
             }
+            add(deviceStatusTool)
+            add(utilitiesTool)
             add(permissionsTool)
         }
     }
@@ -66,6 +68,8 @@ object PhoneControlToolRegistry {
             "phone_play_media",
             "phone_app_order_or_launch",
             "phone_agent_loop",
+            "phone_device_status",
+            "phone_utilities",
             "phone_permissions",
         )
     }
@@ -102,18 +106,19 @@ object PhoneControlToolRegistry {
 
     private val screenReadTool = RealtimeFunctionTool(
         name = "phone_screen_read",
-        description = "Read the active Android screen's UI hierarchy (visible text, buttons, inputs, coordinates, popup hints) and optionally capture a live screen frame for visual inspection.",
+        description = "Read the active Android screen's UI hierarchy across active windows (visible text, buttons, inputs, coordinates, popup hints), stream a compressed screen frame to Gemini vision, and extract on-device ML Kit OCR text boxes when needed.",
         parameters = objSchema(
             mapOf(
                 "maxNodes" to int("Maximum UI elements to inspect (default 120)."),
                 "captureVision" to bool("Also capture and stream a compressed screen frame to Gemini vision."),
+                "ocr" to bool("Force ML Kit OCR scan across screen bitmap (auto-enabled when Accessibility nodes are sparse)."),
             ),
         ),
     )
 
     private val tapTool = RealtimeFunctionTool(
         name = "phone_tap",
-        description = "Tap, double-tap, or long-press any UI element by label/text, viewId, index from phone_screen_read, or exact x/y screen coordinates.",
+        description = "Tap, double-tap, or long-press any UI element by label/text, viewId, index from phone_screen_read, or exact x/y coordinates, with automatic scroll-to-find and ML Kit OCR coordinate fallback.",
         parameters = objSchema(
             mapOf(
                 "query" to str("Button text, label, or contentDescription to find and tap."),
@@ -122,6 +127,8 @@ object PhoneControlToolRegistry {
                 "x" to num("Optional X coordinate in pixels."),
                 "y" to num("Optional Y coordinate in pixels."),
                 "pressType" to str("Press gesture kind.", listOf("tap", "double_tap", "long_press")),
+                "autoScroll" to bool("Automatically scroll down if element is below the visible viewport (default true)."),
+                "ocrFallback" to bool("Fallback to on-device ML Kit OCR text coordinates if Accessibility node omits label (default true)."),
             ),
         ),
     )
@@ -314,6 +321,41 @@ object PhoneControlToolRegistry {
                 "captureVision" to bool("Send compressed screen image into Gemini Live vision."),
             ),
             required = listOf("phase"),
+        ),
+    )
+
+    private val deviceStatusTool = RealtimeFunctionTool(
+        name = "phone_device_status",
+        description = "Read live phone telemetry in one call: battery %, charging state, Wi-Fi/Cellular/internet status, Bluetooth, GPS location, DND, ringer, music volume, brightness, auto-rotation, foreground app, media playback state, latest notification OTP, and clipboard preview.",
+        parameters = objSchema(emptyMap()),
+    )
+
+    private val utilitiesTool = RealtimeFunctionTool(
+        name = "phone_utilities",
+        description = "Run built-in J.A.R.V.I.S. Android utilities: silent alarms, countdown timers, calendar events, Google Maps navigation/place lookup, clipboard read/write, WorkManager background reminders, installed app search, and web/URL open.",
+        parameters = objSchema(
+            mapOf(
+                "action" to str(
+                    "Utility action.",
+                    listOf(
+                        "set_alarm", "set_timer", "show_alarms", "show_timers",
+                        "add_calendar_event", "navigate", "find_place",
+                        "clipboard_get", "clipboard_set", "clipboard_clear",
+                        "schedule_reminder", "list_installed_apps", "web_open",
+                    ),
+                ),
+                "hour" to int("24-hour value (0-23) for set_alarm."),
+                "minutes" to int("Minute value (0-59) for set_alarm."),
+                "seconds" to int("Duration in seconds for set_timer or schedule_reminder."),
+                "delayMinutes" to int("Delay in minutes for schedule_reminder."),
+                "durationMinutes" to int("Event duration in minutes for add_calendar_event."),
+                "title" to str("Alarm/timer/reminder/event title."),
+                "text" to str("Text body, clipboard content, or reminder message."),
+                "query" to str("App name filter, search query, or URL."),
+                "destination" to str("Destination address/place or calendar location."),
+                "limit" to int("Max apps returned by list_installed_apps."),
+            ),
+            required = listOf("action"),
         ),
     )
 

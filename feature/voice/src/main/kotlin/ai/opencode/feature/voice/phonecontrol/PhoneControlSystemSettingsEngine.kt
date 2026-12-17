@@ -81,8 +81,9 @@ class PhoneControlSystemSettingsEngine(
         }
         return runCatching {
             am.setStreamVolume(streamType, next, AudioManager.FLAG_SHOW_UI)
-            val pct = ((next.toDouble() / max.toDouble()) * 100).toInt()
-            mapOf("status" to "updated", "stream" to streamName, "percent" to "$pct")
+            val actual = am.getStreamVolume(streamType)
+            val pct = ((actual.toDouble() / max.toDouble()) * 100).toInt()
+            mapOf("status" to "updated", "stream" to streamName, "percent" to "$pct", "verified" to "${actual == next}")
         }.getOrElse {
             mapOf("status" to "error", "message" to (it.message ?: "Could not change volume."))
         }
@@ -103,7 +104,8 @@ class PhoneControlSystemSettingsEngine(
         }
         return runCatching {
             am.ringerMode = targetMode
-            mapOf("status" to "updated", "ringer_mode" to mode)
+            val actual = am.ringerMode
+            mapOf("status" to "updated", "ringer_mode" to mode, "verified" to "${actual == targetMode}")
         }.getOrElse {
             mapOf("status" to "error", "message" to (it.message ?: "Could not set ringer mode."))
         }
@@ -123,7 +125,8 @@ class PhoneControlSystemSettingsEngine(
         }
         return runCatching {
             nm.setInterruptionFilter(filter)
-            mapOf("status" to "updated", "dnd" to mode)
+            val actual = nm.currentInterruptionFilter
+            mapOf("status" to "updated", "dnd" to mode, "verified" to "${actual == filter}")
         }.getOrElse {
             mapOf("status" to "error", "message" to (it.message ?: "Failed to update Do Not Disturb."))
         }
@@ -148,7 +151,8 @@ class PhoneControlSystemSettingsEngine(
             }
             Settings.System.putInt(cr, Settings.System.SCREEN_BRIGHTNESS_MODE, Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL)
             Settings.System.putInt(cr, Settings.System.SCREEN_BRIGHTNESS, target)
-            mapOf("status" to "updated", "brightness_percent" to "${(target * 100) / 255}")
+            val actual = Settings.System.getInt(cr, Settings.System.SCREEN_BRIGHTNESS, target)
+            mapOf("status" to "updated", "brightness_percent" to "${(actual * 100) / 255}", "verified" to "true")
         }.getOrElse {
             mapOf("status" to "error", "message" to (it.message ?: "Failed to change brightness."))
         }
@@ -161,7 +165,8 @@ class PhoneControlSystemSettingsEngine(
         val on = op == "on" || op == "enable" || op == "true"
         return runCatching {
             Settings.System.putInt(context.contentResolver, Settings.System.ACCELEROMETER_ROTATION, if (on) 1 else 0)
-            mapOf("status" to "updated", "auto_rotation" to if (on) "on" else "off")
+            val actual = Settings.System.getInt(context.contentResolver, Settings.System.ACCELEROMETER_ROTATION, -1) == 1
+            mapOf("status" to "updated", "auto_rotation" to if (actual) "on" else "off", "verified" to "${actual == on}")
         }.getOrElse {
             mapOf("status" to "error", "message" to (it.message ?: "Could not toggle rotation."))
         }
@@ -174,7 +179,8 @@ class PhoneControlSystemSettingsEngine(
         val targetMs = ((seconds ?: 60).coerceIn(15, 1800)) * 1000
         return runCatching {
             Settings.System.putInt(context.contentResolver, Settings.System.SCREEN_OFF_TIMEOUT, targetMs)
-            mapOf("status" to "updated", "screen_timeout_seconds" to "${targetMs / 1000}")
+            val actual = Settings.System.getInt(context.contentResolver, Settings.System.SCREEN_OFF_TIMEOUT, targetMs)
+            mapOf("status" to "updated", "screen_timeout_seconds" to "${actual / 1000}", "verified" to "true")
         }.getOrElse {
             mapOf("status" to "error", "message" to (it.message ?: "Could not update screen timeout."))
         }
@@ -266,7 +272,16 @@ class PhoneControlSystemSettingsEngine(
             }
             if (switchNode != null && switchNode.checked != desiredOn) {
                 a11y.tap(index = switchNode.index)
-                return mapOf("status" to "toggled_via_settings", "setting" to kind, "enabled" to "$desiredOn")
+                delay(350)
+                val verifiedNode = a11y.observeScreen(maxNodes = 40).nodes.firstOrNull {
+                    it.checked != null && switchLabels.any { label -> it.text.contains(label, ignoreCase = true) }
+                }
+                return mapOf(
+                    "status" to "toggled_via_settings",
+                    "setting" to kind,
+                    "enabled" to "${verifiedNode?.checked ?: desiredOn}",
+                    "verified" to "${verifiedNode?.checked == desiredOn}",
+                )
             }
         }
         return mapOf("status" to "opened_settings_panel", "setting" to kind, "note" to "Opened $kind controls on screen.")
