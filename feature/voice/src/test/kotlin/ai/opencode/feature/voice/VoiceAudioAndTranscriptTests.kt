@@ -754,6 +754,34 @@ class VoiceAudioRecoveryTests {
             Thread.setDefaultUncaughtExceptionHandler(previousHandler)
         }
     }
+
+    @Test fun externalTaskAudioFocusLossNeverPausesVoiceWhileTelephonyCallDoesAndRecovers() = engineTest {
+        val owner = AudioSessionOwner(schedule = { _, _ -> })
+        val delegate = FakeVoiceAudioSession(emptyList())
+        var simulatedMode = android.media.AudioManager.MODE_IN_COMMUNICATION
+        val session = object : VoiceAudioSessionControlling by delegate {
+            override val mode: Int get() = simulatedMode
+        }
+        val engine = VoiceAudioEngine(
+            atEar = false, demo = false, clock = SettleClock, session = session, owner = owner,
+            note = { _, _ -> }, externalOwner = true, externalControl = FakeExternalAudioControl(delegate), lab = null,
+        )
+        val call = engine.start()
+
+        // App/media tasks (YouTube, social reels, notifications) never pause the call or mic.
+        engine.handleAudioFocusChange(android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK)
+        engine.handleAudioFocusChange(android.media.AudioManager.AUDIOFOCUS_LOSS)
+        assertTrue(engine.running)
+
+        // Genuine telephony call pauses Voice and cleanly resumes on AUDIOFOCUS_GAIN.
+        simulatedMode = android.media.AudioManager.MODE_IN_CALL
+        engine.handleAudioFocusChange(android.media.AudioManager.AUDIOFOCUS_LOSS)
+        simulatedMode = android.media.AudioManager.MODE_IN_COMMUNICATION
+        engine.handleAudioFocusChange(android.media.AudioManager.AUDIOFOCUS_GAIN)
+
+        call.stop()
+        assertEquals(listOf(VoiceAudioEvent.interrupted, VoiceAudioEvent.resumed), call.events.toList())
+    }
 }
 
 /**

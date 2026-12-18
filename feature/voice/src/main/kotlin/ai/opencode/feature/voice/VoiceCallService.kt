@@ -5,7 +5,10 @@ import ai.opencode.core.log.AppLog
 import android.app.*
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.net.wifi.WifiManager
+import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -117,6 +120,8 @@ class VoiceCallServiceClient(
 
 open class VoiceCallService : Service() {
     private var state: VoiceCallServiceState? = null
+    private var wakeLock: PowerManager.WakeLock? = null
+    private var wifiLock: WifiManager.WifiLock? = null
     private val commands get() = dependency(VoiceCallCommands)
     override fun onCreate() {
         super.onCreate()
@@ -140,16 +145,16 @@ open class VoiceCallService : Service() {
         when (intent.action) {
             STOP -> if (state == null || state?.callID == id) {
                 state = null
-                if (remainingStarts == 0) { stopForeground(STOP_FOREGROUND_REMOVE); stopSelf(startId) }
+                if (remainingStarts == 0) { releaseWakeLocks(); stopForeground(STOP_FOREGROUND_REMOVE); stopSelf(startId) }
             }
             MUTE, END -> {
                 if (state?.callID != id || state?.phase == VoiceCallServiceState.Phase.ended) {
-                    if (state == null && remainingStarts == 0) stopSelf(startId)
+                    if (state == null && remainingStarts == 0) { releaseWakeLocks(); stopSelf(startId) }
                     return START_NOT_STICKY
                 }
                 if (!commands.send(id, if (intent.action == MUTE) VoiceCallCommands.Action.mute else VoiceCallCommands.Action.end)) {
                     commands.deactivate(id); state = null
-                    if (remainingStarts == 0) { stopForeground(STOP_FOREGROUND_REMOVE); stopSelf(startId) }
+                    if (remainingStarts == 0) { releaseWakeLocks(); stopForeground(STOP_FOREGROUND_REMOVE); stopSelf(startId) }
                 }
             }
             else -> {
@@ -186,21 +191,59 @@ open class VoiceCallService : Service() {
         }
         return try {
             startMicrophoneForeground(notification(target))
+            if (target.phase != VoiceCallServiceState.Phase.ended) acquireWakeLocks() else releaseWakeLocks()
             true
         } catch (error: Exception) {
+            releaseWakeLocks()
             AppLog.voice.error("Call notification failed to start: ${error.javaClass.simpleName}")
             false
         }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun acquireWakeLocks() {
+        runCatching {
+            val pm = getSystemService(PowerManager::class.java)
+            if (pm != null && wakeLock?.isHeld != true) {
+                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "opencode:voice-call").apply {
+                    setReferenceCounted(false)
+                    acquire(4 * 60 * 60 * 1000L)
+                }
+            }
+        }
+        runCatching {
+            val wm = applicationContext.getSystemService(WifiManager::class.java)
+            if (wm != null && wifiLock?.isHeld != true) {
+                val lockType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    WifiManager.WIFI_MODE_FULL_LOW_LATENCY
+                } else {
+                    WifiManager.WIFI_MODE_FULL_HIGH_PERF
+                }
+                wifiLock = wm.createWifiLock(lockType, "opencode:voice-wifi").apply {
+                    setReferenceCounted(false)
+                    acquire()
+                }
+            }
+        }
+    }
+
+    private fun releaseWakeLocks() {
+        runCatching { wakeLock?.let { if (it.isHeld) it.release() } }
+        wakeLock = null
+        runCatching { wifiLock?.let { if (it.isHeld) it.release() } }
+        wifiLock = null
     }
     private fun satisfyAndStopIfIdle(fallback: VoiceCallServiceState?, remainingStarts: Int, startId: Int) {
         val current = state
         val promoted = promoteForeground(current ?: fallback ?: VoiceCallServiceState(UUID(0L, 0L), VoiceCallServiceState.Phase.ended))
         if (current == null && remainingStarts == 0) {
+            releaseWakeLocks()
             if (promoted) stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf(startId)
         }
     }
     override fun onTimeout(startId: Int, fgsType: Int) {
+        releaseWakeLocks()
         state?.let { commands.send(it.callID, VoiceCallCommands.Action.end); commands.deactivate(it.callID) }
         state = null; stopForeground(STOP_FOREGROUND_REMOVE); stopSelf(startId)
     }
@@ -229,10 +272,12 @@ open class VoiceCallService : Service() {
         Intent(this, VoiceCallService::class.java).setAction(action).setData("opencode-call:$id".toUri())
             .putExtra("callID", id.toString()), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     override fun onTaskRemoved(rootIntent: Intent?) {
+        releaseWakeLocks()
         state?.let { commands.send(it.callID, VoiceCallCommands.Action.end); commands.deactivate(it.callID) }
         state = null; stopForeground(STOP_FOREGROUND_REMOVE); stopSelf()
     }
     override fun onDestroy() {
+        releaseWakeLocks()
         state?.let { commands.send(it.callID, VoiceCallCommands.Action.end); commands.deactivate(it.callID) }
         super.onDestroy()
     }

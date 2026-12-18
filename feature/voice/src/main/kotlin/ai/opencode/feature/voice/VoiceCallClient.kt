@@ -293,6 +293,8 @@ data class VoiceCallTiming(
                     timing = VoiceCallTiming(rotateAfter = seconds, forceRotateAfter = seconds * 1.5, retryDelays = listOf(0.5, 1.5, 3.0))
                 }
                 return timing.copy(
+                    retryDelays = if (VoiceLabEnvironment.string("OPENCODE_LAB_VOICE_ROTATE_AFTER") != null) timing.retryDelays
+                    else listOf(0.4, 1.0, 2.0, 4.0, 8.0, 15.0, 25.0),
                     liveAppendQuiet = 900.milliseconds,
                     liveAppendReplyWait = 1_500.milliseconds,
                     liveContextReplyHold = 8.seconds,

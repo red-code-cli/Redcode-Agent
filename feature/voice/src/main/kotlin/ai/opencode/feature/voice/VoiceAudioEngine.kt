@@ -104,7 +104,7 @@ class LiveVoiceAudioSession(private val context: Context) : VoiceAudioSessionCon
         val old = request
         if (old != null) runCatching { manager.abandonAudioFocusRequest(old) }
         val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-            .setAudioAttributes(attributes(demo)).setWillPauseWhenDucked(true)
+            .setAudioAttributes(attributes(demo)).setWillPauseWhenDucked(false)
             .setOnAudioFocusChangeListener({ change -> synchronized(this) { listeners.values.map { it.first } }.forEach { it(change) } }, handler).build()
         request = focus // Retain teardown responsibility on a refused request too.
         if (manager.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED)
@@ -263,6 +263,7 @@ class VoiceAudioEngine(
     private var qualityTask: Job? = null
     private var labTask: Job? = null
     private var rampTask: Job? = null
+    private var focusRecoveryTask: Job? = null
     private val cueJobs = mutableSetOf<Job>()
     /** Cues alternate between two players (as Wisp's do), so one never waits for or cuts off another. */
     private val lastCues = arrayOfNulls<Job>(2)
@@ -305,7 +306,7 @@ class VoiceAudioEngine(
             sounds.pendingStart {
                 if (!session.requestRecordPermission()) throw VoiceAudioError.microphoneDenied
                 currentCoroutineContext().ensureActive()
-                session.observe(id, { change -> scope.launch { handleInterruption(change != AudioManager.AUDIOFOCUS_GAIN) } },
+                session.observe(id, { change -> scope.launch { handleAudioFocusChange(change) } },
                     { scope.launch { handleConfigurationChange() } })
                 holder.activate { session.activate(demo); session.route(atEar, demo) }
                 if (!session.isInputAvailable) {
@@ -693,6 +694,45 @@ class VoiceAudioEngine(
         }
         events.trySend(VoiceAudioEvent.routeChanged)
     }
+    suspend fun handleAudioFocusChange(change: Int) {
+        if (!running || activationCancelled) return
+        when (change) {
+            AudioManager.AUDIOFOCUS_GAIN -> {
+                focusRecoveryTask?.cancel()
+                focusRecoveryTask = null
+                if (interrupted) handleInterruption(began = false)
+            }
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
+                // Keep Voice permanently active when other apps/notifications only duck audio.
+                return
+            }
+            AudioManager.AUDIOFOCUS_LOSS, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
+                val osMode = session.mode
+                val telephonyCallActive = osMode == AudioManager.MODE_IN_CALL || osMode == AudioManager.MODE_RINGTONE
+                if (telephonyCallActive) {
+                    handleInterruption(began = true)
+                    scheduleFocusRecovery()
+                } else {
+                    // External app/media tasks (YouTube, social, music, ads) must not pause the call.
+                    note(VoiceCallLog.Note.Kind.audio, "Audio focus requested by another task; keeping call live")
+                }
+            }
+        }
+    }
+
+    private fun scheduleFocusRecovery() {
+        focusRecoveryTask?.cancel()
+        focusRecoveryTask = scope.launch {
+            while (isActive && running && !activationCancelled && interrupted) {
+                clock.sleep(1_500.milliseconds)
+                val osMode = session.mode
+                if (osMode != AudioManager.MODE_IN_CALL && osMode != AudioManager.MODE_RINGTONE) {
+                    handleInterruption(began = false)
+                }
+            }
+        }
+    }
+
     suspend fun handleInterruption(began: Boolean) = control.withLock {
         if (!running || activationCancelled) return@withLock
         if (began) {
@@ -708,6 +748,7 @@ class VoiceAudioEngine(
             levels.reset(); events.trySend(VoiceAudioEvent.interrupted)
         } else {
             interruptionInProgress = false
+            focusRecoveryTask?.cancel(); focusRecoveryTask = null
             if (!interrupted) return@withLock
             recoverFromInterruption()
         }
@@ -730,7 +771,7 @@ class VoiceAudioEngine(
         control.lock()
         try {
             if (stopped) return@withContext
-            stopped = true; running = false; alive = false; gate.close(); cancelSpeakerRamp(); qualityTask?.cancel(); labTask?.cancel()
+            stopped = true; running = false; alive = false; gate.close(); cancelSpeakerRamp(); focusRecoveryTask?.cancel(); qualityTask?.cancel(); labTask?.cancel()
             val playingCues = synchronized(lock) { cueJobs.toList().also { cueJobs.clear(); lastCues.fill(null) } }
             playingCues.forEach { it.cancelAndJoin() }
             stopCues()

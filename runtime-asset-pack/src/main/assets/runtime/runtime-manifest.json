@@ -1,11 +1,11 @@
 {
-  "runtimeVersion": "2026.12.16-ubuntu24.04.5-redcode-v2.4.20",
-  "opencodeVersion": "v2.4.20",
+  "runtimeVersion": "2026.12.17-ubuntu24.04.5-redcode-v2.4.23",
+  "opencodeVersion": "v2.4.23",
   "baseRootfsTag": "runtime-bundle-2026.12.03-ubuntu24.04.5-redcode-v2.4.13",
   "rootfsSha256": "5738b8dea150fbad2645cc1717029ab562d1664ef24d911e78492f72d41d97f3",
   "rootfsSizeBytes": 282136990,
   "archiveFormat": "gnu",
-  "redcodeVersion": "v2.4.20",
-  "cliArchiveUrl": "https://github.com/red-code-cli/redcodecli/releases/download/v2.4.20/redcode-linux-arm64.tar.gz",
-  "cliShaUrl": "https://github.com/red-code-cli/redcodecli/releases/download/v2.4.20/SHA256SUMS"
+  "redcodeVersion": "v2.4.23",
+  "cliArchiveUrl": "https://github.com/red-code-cli/redcodecli/releases/download/v2.4.23/redcode-linux-arm64.tar.gz",
+  "cliShaUrl": "https://github.com/red-code-cli/redcodecli/releases/download/v2.4.23/SHA256SUMS"
 }

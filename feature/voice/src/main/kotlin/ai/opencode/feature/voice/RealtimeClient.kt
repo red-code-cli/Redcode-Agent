@@ -101,7 +101,11 @@ class VoiceWebSocket internal constructor(url: String, apiKey: String? = null) {
     private val sendLock = Mutex()
     private val clock = dependency(Clock)
     private val opened = CompletableDeferred<Unit>()
-    private val client = OkHttpClient.Builder().retryOnConnectionFailure(false).readTimeout(0, TimeUnit.MILLISECONDS).build()
+    private val client = OkHttpClient.Builder()
+        .retryOnConnectionFailure(false)
+        .pingInterval(20, TimeUnit.SECONDS)
+        .readTimeout(0, TimeUnit.MILLISECONDS)
+        .build()
     @Volatile private var finished = false
     @Volatile private var open = false
     private var localClosing = false

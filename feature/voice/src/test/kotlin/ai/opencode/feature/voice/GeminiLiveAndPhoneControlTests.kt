@@ -261,5 +261,6 @@ class GeminiLiveAndPhoneControlTests {
             assertTrue(actionJson.contains("whatsapp_voice_call"))
             assertTrue(actionJson.contains("whatsapp_video_call"))
         }
+        assertTrue(VoiceCallTiming.live.retryDelays.size >= 5)
     }
 }
