@@ -37,6 +37,7 @@ import ai.opencode.server.model.model
 import java.time.Instant
 import java.util.UUID
 import ai.opencode.core.experiments.key
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 
 // Computed properties as extension `val`s, `mutating func`s as `fun State.x(): State`. Get/set
