@@ -483,8 +483,6 @@ class PhoneControlExecutor(
     private fun failure(message: String): String =
         VoiceWireJson.encodeToString(JsonObject.serializer(), errorObj(message))
 
-    private fun RealtimeJSON.strArg(key: String): String? = this[key]?.stringValue
-    private fun RealtimeJSON.intArg(key: String): Int? = (this[key] as? JsonPrimitive)?.intOrNull
     private fun RealtimeJSON.floatArg(key: String): Float? = (this[key] as? JsonPrimitive)?.doubleOrNull?.toFloat()
     private fun RealtimeJSON.boolArg(key: String): Boolean? = (this[key] as? JsonPrimitive)?.booleanOrNull
     private fun RealtimeJSON.strListArg(key: String): List<String> =

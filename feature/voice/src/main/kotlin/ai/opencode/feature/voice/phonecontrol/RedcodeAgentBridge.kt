@@ -7,8 +7,8 @@ import ai.opencode.feature.voice.RealtimeJSON
 import ai.opencode.feature.voice.RealtimeJSONs
 import ai.opencode.feature.voice.VoiceWorkClient
 import ai.opencode.feature.voice.VoiceWorkTarget
-import ai.opencode.feature.voice.intArg
-import ai.opencode.feature.voice.strArg
+import ai.opencode.feature.voice.get
+import ai.opencode.feature.voice.stringValue
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeDelivery
@@ -19,6 +19,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.intOrNull
 
 /**
  * Allows the Voice feature to ensure the local Ubuntu Redcode server (e.g. 127.0.0.1:4440)
@@ -371,3 +373,6 @@ internal fun latestAgentReplyFromTranscript(
     if (combined.isEmpty()) return null
     return if (combined.length > 6_000) combined.take(5_950) + "…" else combined
 }
+
+internal fun RealtimeJSON.strArg(key: String): String? = this[key]?.stringValue
+internal fun RealtimeJSON.intArg(key: String): Int? = (this[key] as? JsonPrimitive)?.intOrNull

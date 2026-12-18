@@ -447,7 +447,7 @@ class VoiceWorkClient(
                     coordinator.waitForIdleOrSettlement(server, sessionID, client)
                     coordinator.fetchReply(server, sessionID, promptID, client, clock)
                         ?: runCatching {
-                            val transcript = client.transcript(server, sessionID)
+                            val transcript = client.transcript(server, sessionID, 30)
                             ai.opencode.feature.voice.phonecontrol.latestAgentReplyFromTranscript(transcript, promptID)
                         }.getOrNull()
                 },
@@ -459,7 +459,7 @@ class VoiceWorkClient(
                     val clock = dependency(Clock)
                     coordinator.fetchReply(server, sessionID, promptID, client, clock)
                         ?: runCatching {
-                            val transcript = client.transcript(server, sessionID)
+                            val transcript = client.transcript(server, sessionID, 30)
                             ai.opencode.feature.voice.phonecontrol.latestAgentReplyFromTranscript(transcript, promptID)
                         }.getOrNull()
                 },
