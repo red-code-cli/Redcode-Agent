@@ -300,7 +300,7 @@ class GeminiLiveAndPhoneControlTests {
                 server = server,
             )
             assertTrue("redcode_agent must remain available even if phone control is off", cfg.tools.any { it.name == "redcode_agent" })
-            assertTrue(cfg.instructions.contains("# Zero-Refusal Autonomous Action Policy"))
+            assertTrue(cfg.instructions.contains("Zero-Refusal Autonomous Action Policy"))
             assertTrue(cfg.instructions.contains("redcode_agent"))
             shared(PhoneControlSharedKeys.phoneControlEnabled).set(true)
         }

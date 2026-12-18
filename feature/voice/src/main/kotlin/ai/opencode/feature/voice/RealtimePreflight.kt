@@ -49,6 +49,9 @@ class RealtimePreflightClient(
                 throw RealtimePreflightError.transport(error)
             }
             if (response.statusCode !in 200..<300) {
+                if (response.statusCode == 429 || response.statusCode >= 500) {
+                    return
+                }
                 throw RealtimePreflightError.geminiResponse(response.statusCode, response.body)
             }
         }

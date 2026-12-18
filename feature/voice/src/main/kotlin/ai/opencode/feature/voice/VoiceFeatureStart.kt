@@ -211,22 +211,9 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                 resolvedAgain()
             }
 
-            suspend fun verifyPhoneKeyBeforeConnect(rawKey: String) {
-                if (verified) return
-                try {
-                    realtimePreflight.verify(rawKey, selectedEngine.modelID)
-                } catch (rejected: RealtimePreflightError.RejectedAPIKey) {
-                    throw rejected
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (_: Exception) {
-                    // Transient REST/network preflight errors must not block a valid key from opening Gemini Live WS.
-                }
-            }
-
             suspend fun startWithPhoneKey(context: VoiceInstructions.Context): Flow<VoiceCallEvent> {
                 if (key.isEmpty()) throw RealtimePreflightError.Service(VoiceRoute.Reason.MissingPhoneKey(selectedEngine).message)
-                verifyPhoneKeyBeforeConnect(key)
+                if (!verified) realtimePreflight.verify(key, selectedEngine.modelID)
                 currentCoroutineContext().ensureActive()
                 val phoneRoute = VoiceRoute.PhoneKey(selectedEngine)
                 val config = phoneRoute.sessionConfig(
@@ -291,12 +278,10 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                         try {
                             realtimePreflight.verify(key, selectedEngine.modelID)
                             null
-                        } catch (rejected: RealtimePreflightError.RejectedAPIKey) {
-                            rejected
-                        } catch (cancelled: CancellationException) {
-                            throw cancelled
-                        } catch (_: Exception) {
-                            null
+                        } catch (error: CancellationException) {
+                            throw error
+                        } catch (error: Exception) {
+                            error
                         }
                     }
                 } else {
