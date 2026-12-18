@@ -13,6 +13,13 @@ import ai.opencode.feature.voice.phonecontrol.PhoneControlCallSmsEngine
 import ai.opencode.feature.voice.phonecontrol.PhoneControlSharedKeys
 import ai.opencode.feature.voice.phonecontrol.PhoneControlToolRegistry
 import ai.opencode.feature.voice.phonecontrol.RedcodeNotificationListenerService
+import ai.opencode.feature.voice.phonecontrol.latestAgentReplyFromTranscript
+import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.model.OpenCodeJSONValue
+import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.OpenCodeToolCall
+import ai.opencode.server.model.OpenCodeTranscriptItem
+import java.time.Instant
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
@@ -262,5 +269,65 @@ class GeminiLiveAndPhoneControlTests {
             assertTrue(actionJson.contains("whatsapp_video_call"))
         }
         assertTrue(VoiceCallTiming.live.retryDelays.size >= 5)
+    }
+
+    @Test fun backupGeminiKeyFallbackAndZeroRefusalRedcodeAgentConfigWork() {
+        SpeechTestShared().run {
+            shared(SharedKeys.geminiAPIKey).set(null)
+            shared(SharedKeys.geminiAPIKeyBackup).set("AIzaBackupKey1234567890")
+            val server = OpenCodeServer(url = "http://127.0.0.1:4440", username = "", password = "")
+            val session = OpenCodeSession(
+                id = "sess-1",
+                serverTitle = "Redcode",
+                projectID = "p",
+                directory = "/root",
+                updatedAt = Instant.EPOCH,
+            )
+            val state = VoiceFeature.State(server, session)
+            assertEquals("AIzaBackupKey1234567890", state.apiKey)
+
+            shared(PhoneControlSharedKeys.phoneControlEnabled).set(false)
+            val cfg = VoiceRoute.PhoneKey(VoiceEngine.geminiLive).sessionConfig(
+                voice = CallVoice.zephyr,
+                context = VoiceInstructions.Context(
+                    sessionTitle = "Redcode",
+                    directoryName = "app",
+                    recentMessages = emptyList(),
+                    previousTail = emptyList(),
+                    previousEndedAt = null,
+                ),
+                isAtEar = false,
+                server = server,
+            )
+            assertTrue("redcode_agent must remain available even if phone control is off", cfg.tools.any { it.name == "redcode_agent" })
+            assertTrue(cfg.instructions.contains("# Zero-Refusal Autonomous Action Policy"))
+            assertTrue(cfg.instructions.contains("redcode_agent"))
+            shared(PhoneControlSharedKeys.phoneControlEnabled).set(true)
+        }
+    }
+
+    @Test fun latestAgentReplyFromTranscriptExtractsToolAndAssistantOutput() {
+        val transcript = listOf(
+            OpenCodeTranscriptItem.UserText(id = "u1", text = "old prompt"),
+            OpenCodeTranscriptItem.AssistantMarkdown(id = "a1", text = "old reply"),
+            OpenCodeTranscriptItem.UserText(id = "u2", text = "run build and report"),
+            OpenCodeTranscriptItem.Tool(
+                id = "t1",
+                call = OpenCodeToolCall(
+                    callID = "c1",
+                    name = "bash",
+                    status = OpenCodeToolCall.Status.Completed,
+                    input = OpenCodeJSONValue.Object(emptyMap()),
+                    output = listOf("BUILD SUCCESSFUL in 4s"),
+                    metadata = emptyMap(),
+                ),
+            ),
+            OpenCodeTranscriptItem.AssistantMarkdown(id = "a2", text = "All tests passed."),
+        )
+        val extracted = latestAgentReplyFromTranscript(transcript, afterPromptID = "u2")
+        assertNotNull(extracted)
+        assertTrue(extracted!!.contains("BUILD SUCCESSFUL in 4s"))
+        assertTrue(extracted.contains("All tests passed."))
+        assertFalse(extracted.contains("old reply"))
     }
 }

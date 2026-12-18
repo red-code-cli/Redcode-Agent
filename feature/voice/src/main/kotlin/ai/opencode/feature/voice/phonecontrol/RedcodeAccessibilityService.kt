@@ -135,6 +135,17 @@ class RedcodeAccessibilityService : AccessibilityService() {
         _isConnected.value = false
     }
 
+    suspend fun observeScreenSettled(
+        maxNodes: Int = 140,
+        emptyWindowWaitMs: Long = 650L,
+    ): ScreenObservation {
+        val first = observeScreen(maxNodes)
+        if (first.connected && first.nodes.isNotEmpty()) return first
+        val prevRev = uiRevisionCounter.get()
+        awaitUiTransition(prevRev, maxWaitMs = emptyWindowWaitMs.coerceIn(150L, 2_000L))
+        return observeScreen(maxNodes)
+    }
+
     fun observeScreen(maxNodes: Int = 140): ScreenObservation {
         val collected = collectAllWindowNodes(maxNodes)
         val root = currentRootNode()

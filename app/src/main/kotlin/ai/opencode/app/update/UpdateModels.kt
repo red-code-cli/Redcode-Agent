@@ -25,6 +25,10 @@ data class UpdateReleaseMetadata(
     val publishedAt: String = "",
     val isPrerelease: Boolean = false,
     val source: String = "github",
+    val deltaUrl: String = "",
+    val deltaBaseSha256: String = "",
+    val deltaSizeBytes: Long = 0L,
+    val deltaSha256: String = "",
 ) {
     val cacheKey: String
         get() {
@@ -32,6 +36,16 @@ data class UpdateReleaseMetadata(
             val codePart = if (versionCode > 0L) versionCode.toString() else "tag"
             return "${safeVersion}_$codePart"
         }
+
+    fun supportsDeltaFor(baseApkSha256: String?): Boolean =
+        deltaUrl.isNotBlank() &&
+            deltaSizeBytes > 0L &&
+            deltaBaseSha256.isNotBlank() &&
+            baseApkSha256 != null &&
+            baseApkSha256.trim().equals(deltaBaseSha256.trim(), ignoreCase = true)
+
+    fun effectiveDownloadSizeBytes(baseApkSha256: String?): Long =
+        if (supportsDeltaFor(baseApkSha256)) deltaSizeBytes else assetSizeBytes
 
     fun isMandatoryFor(currentVersionCode: Long): Boolean =
         mandatory || (minSupportedVersionCode != null && currentVersionCode > 0L && currentVersionCode < minSupportedVersionCode)

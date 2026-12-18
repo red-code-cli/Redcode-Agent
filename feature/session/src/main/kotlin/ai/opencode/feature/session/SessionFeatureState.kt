@@ -332,7 +332,8 @@ fun State.Companion.peekText(markdown: String): String {
  */
 val State.voiceRoute: VoiceRoute
     get() {
-        val hasGeminiKey = !geminiAPIKey.value.isNullOrBlank()
+        val hasGeminiKey = !geminiAPIKey.value.isNullOrBlank() ||
+            !runCatching { shared(SharedKeys.geminiAPIKeyBackup).value }.getOrNull().isNullOrBlank()
         val broker = VoiceBroker(
             choice = voiceServer.value,
             provider = serverVoiceProvider.value,

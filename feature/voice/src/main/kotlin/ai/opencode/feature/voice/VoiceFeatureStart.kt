@@ -37,8 +37,9 @@ fun VoiceFeature.State.setActiveRoute(
 internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFeature.State, VoiceFeature.Action> {
     var next = state
     val target = next.target
+    ai.opencode.feature.voice.phonecontrol.VoiceWorkTargetStore.update(target)
     val selectedEngine = next.resolvedEngine
-    val geminiKey = next.callAPIKey(selectedEngine)?.trim() ?: ""
+    val geminiKey = next.callAPIKey(selectedEngine)?.trim()?.trim('"', '\'') ?: ""
     if (next.voiceServer == VoiceServerChoice.Connected) {
         shared(VoiceSharedKeys.voiceServerChoice).update { it.pinningConnected(target.server) }
     }
@@ -210,9 +211,22 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                 resolvedAgain()
             }
 
+            suspend fun verifyPhoneKeyBeforeConnect(rawKey: String) {
+                if (verified) return
+                try {
+                    realtimePreflight.verify(rawKey, selectedEngine.modelID)
+                } catch (rejected: RealtimePreflightError.RejectedAPIKey) {
+                    throw rejected
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    // Transient REST/network preflight errors must not block a valid key from opening Gemini Live WS.
+                }
+            }
+
             suspend fun startWithPhoneKey(context: VoiceInstructions.Context): Flow<VoiceCallEvent> {
                 if (key.isEmpty()) throw RealtimePreflightError.Service(VoiceRoute.Reason.MissingPhoneKey(selectedEngine).message)
-                if (!verified) realtimePreflight.verify(key, selectedEngine.modelID)
+                verifyPhoneKeyBeforeConnect(key)
                 currentCoroutineContext().ensureActive()
                 val phoneRoute = VoiceRoute.PhoneKey(selectedEngine)
                 val config = phoneRoute.sessionConfig(
@@ -277,10 +291,12 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                         try {
                             realtimePreflight.verify(key, selectedEngine.modelID)
                             null
-                        } catch (error: CancellationException) {
-                            throw error
-                        } catch (error: Exception) {
-                            error
+                        } catch (rejected: RealtimePreflightError.RejectedAPIKey) {
+                            rejected
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            null
                         }
                     }
                 } else {
@@ -296,18 +312,35 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                             } catch (error: CancellationException) {
                                 throw error
                             } catch (error: Exception) {
-                                if (!broker.isAutomatic ||
-                                    (error.localizedMessage ?: error.message) != ServerVoiceError.unsupportedServerNotice
-                                ) {
+                                val errorMessage = error.localizedMessage ?: error.message
+                                val serverUnsupported = errorMessage == ServerVoiceError.unsupportedServerNotice
+                                val canFallbackToPhoneKey = broker.isAutomatic && (serverUnsupported || key.isNotEmpty())
+                                if (!canFallbackToPhoneKey) {
                                     throw error
                                 }
-                                send(VoiceFeature.Action.ServerVoiceSupportUpdated(ServerVoiceSupport.unsupported))
+                                if (serverUnsupported) {
+                                    send(VoiceFeature.Action.ServerVoiceSupportUpdated(ServerVoiceSupport.unsupported))
+                                }
                                 moveOn(callBroker)
                                 resolvedAgain()
                                 when (val moved = resolvedRoute) {
-                                    is VoiceRoute.Server -> startOnServer(moved, callBroker)
+                                    is VoiceRoute.Server -> if (key.isNotEmpty()) {
+                                        resolvedRoute = VoiceRoute.PhoneKey(selectedEngine)
+                                        send(VoiceFeature.Action.CallPlaceChanged(null))
+                                        resolvedAgain()
+                                        startWithPhoneKey(context)
+                                    } else {
+                                        startOnServer(moved, callBroker)
+                                    }
                                     is VoiceRoute.PhoneKey -> startWithPhoneKey(context)
-                                    is VoiceRoute.Unavailable -> throw RealtimePreflightError.Service(moved.reason.message)
+                                    is VoiceRoute.Unavailable -> if (key.isNotEmpty()) {
+                                        resolvedRoute = VoiceRoute.PhoneKey(selectedEngine)
+                                        send(VoiceFeature.Action.CallPlaceChanged(null))
+                                        resolvedAgain()
+                                        startWithPhoneKey(context)
+                                    } else {
+                                        throw RealtimePreflightError.Service(moved.reason.message)
+                                    }
                                 }
                             }
                         }

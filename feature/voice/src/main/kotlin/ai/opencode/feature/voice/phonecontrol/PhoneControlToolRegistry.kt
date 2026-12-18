@@ -48,6 +48,7 @@ object PhoneControlToolRegistry {
             }
             add(deviceStatusTool)
             add(utilitiesTool)
+            add(redcodeAgentTool)
             add(permissionsTool)
         }
     }
@@ -70,6 +71,7 @@ object PhoneControlToolRegistry {
             "phone_agent_loop",
             "phone_device_status",
             "phone_utilities",
+            "redcode_agent",
             "phone_permissions",
         )
     }
@@ -354,6 +356,26 @@ object PhoneControlToolRegistry {
                 "query" to str("App name filter, search query, or URL."),
                 "destination" to str("Destination address/place or calendar location."),
                 "limit" to int("Max apps returned by list_installed_apps."),
+            ),
+            required = listOf("action"),
+        ),
+    )
+
+    val redcodeAgentTool = RealtimeFunctionTool(
+        name = "redcode_agent",
+        description = "Directly connect to the Redcode Coding Agent server: auto-wake the local server, inspect status, list sessions, send coding/command prompts, read complete assistant outputs & command results (`read_output`), reply to permissions, or abort active runs.",
+        parameters = objSchema(
+            mapOf(
+                "action" to str(
+                    "Redcode Agent operation.",
+                    listOf("status", "read_output", "read_session", "list_sessions", "send_prompt", "reply_permission", "abort"),
+                ),
+                "sessionId" to str("Optional Redcode session ID (defaults to active voice target or latest session)."),
+                "prompt" to str("Coding, shell command, or workspace task prompt when action is send_prompt."),
+                "waitSeconds" to int("Max seconds to wait for output on send_prompt before returning live status (default 15)."),
+                "limit" to int("Max transcript items to inspect on read_output (default 30)."),
+                "reply" to str("Permission reply when action is reply_permission.", listOf("once", "always", "reject")),
+                "message" to str("Optional note when replying to a permission."),
             ),
             required = listOf("action"),
         ),

@@ -27,6 +27,7 @@ import ai.opencode.feature.voice.VoiceCallLogUploadClient
 import ai.opencode.feature.voice.VoiceDiagnostics
 import ai.opencode.feature.voice.VoiceLogUploader
 import ai.opencode.feature.voice.VoiceScreenActivityRegistry
+import ai.opencode.feature.voice.phonecontrol.LocalServerWakeClient
 import ai.opencode.server.DeveloperModeUploads
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.config.OpenCodeConfigHostBridge
@@ -133,6 +134,14 @@ internal object AppDependencies {
                     } else {
                         super.restartServer(server)
                     }
+            }
+            this[LocalServerWakeClient] = LocalServerWakeClient { server ->
+                val isLocal = server.url.startsWith(LOCAL_SERVER_URL) || server.url.contains("127.0.0.1:$LOCAL_SERVER_PORT")
+                if (!isLocal) return@LocalServerWakeClient server
+                val runtime = dependency(LocalRuntimeClient)
+                if (runtime.isServerHealthy()) return@LocalServerWakeClient runtime.buildLocalServer()
+                val started = if (runtime.isSetupComplete()) runtime.startServerIfReady() else runtime.ensureSetupAndStart()
+                started.getOrNull() ?: server
             }
         }
         // The call's screen hold goes to whichever activity is in front.

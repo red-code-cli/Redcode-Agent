@@ -8,7 +8,7 @@ class GeminiCallCoordinator(
     timing: VoiceCallTiming = VoiceCallTiming.live,
     diagnostics: VoiceCallDiagnostics = dependency(VoiceCallDiagnostics),
 ) : VoiceSessionCoordinator<GeminiLiveServerEvent, GeminiLiveCommand, GeminiLiveContentTurn>(timing, diagnostics) {
-    override val defaultSessionLimit = 15.0 * 60
+    override val defaultSessionLimit = 10.0 * 60
     override val defaultDiagnosticDomain = "GeminiLiveClient"
     override val expiredDiagnosticDomain = "GeminiLive"
     override val canSwapToStandby get() = !assistantSpeaking && openCalls.isEmpty()
@@ -38,7 +38,14 @@ class GeminiCallCoordinator(
         val client = gemini ?: throw RealtimeClientError.Closed("The voice connection is closed.")
         val baseConfig = config ?: throw RealtimeClientError.Closed("The voice connection is closed.")
         val effectiveConfig = if (seeded && !resumptionHandle.isNullOrEmpty()) baseConfig.copy(resumptionHandle = resumptionHandle) else baseConfig
-        return openSocket(seeded, { client.connect(apiKey, effectiveConfig) })
+        return try {
+            openSocket(seeded, { client.connect(apiKey, effectiveConfig) })
+        } catch (error: Throwable) {
+            if (seeded && !resumptionHandle.isNullOrEmpty()) {
+                resumptionHandle = null
+            }
+            throw error
+        }
     }
     override suspend fun activate(socket: VoiceCallSocket<GeminiLiveServerEvent, GeminiLiveCommand, GeminiLiveContentTurn>) {
         val previous = active

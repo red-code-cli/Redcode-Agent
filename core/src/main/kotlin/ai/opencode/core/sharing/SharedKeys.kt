@@ -81,6 +81,9 @@ object SharedKeys {
     /** Google Gemini API key for direct Gemini Live voice calls; never sent to the Redcode server. */
     val geminiAPIKey = SharedKey.keychain<String?>("gemini-api-key", null)
 
+    /** Durable DataStore fallback mirror for Gemini API key if Android Keystore resets across updates/OEMs. */
+    val geminiAPIKeyBackup = SharedKey.appStorage<String?>("gemini-api-key-backup", null)
+
     /** Legacy keys retained only for one-time migration compatibility. */
     val openAIAPIKey = SharedKey.keychain<String?>("openai-api-key", null)
 

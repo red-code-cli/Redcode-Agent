@@ -31,12 +31,13 @@ class PhoneControlExecutor(
     private val settingsEngine: PhoneControlSystemSettingsEngine = PhoneControlSystemSettingsEngine(),
     private val appsMediaEngine: PhoneControlAppsAndMediaEngine = PhoneControlAppsAndMediaEngine(),
     private val jarvisEngine: JarvisCapabilitiesEngine = JarvisCapabilitiesEngine(),
+    private val agentBridge: RedcodeAgentBridge = RedcodeAgentBridge(),
     private val agentLoop: PhoneControlAgentLoop = PhoneControlAgentLoop(
         visionPush = { jpeg -> dependency(VoiceCallClient).sendVideoFrame(jpeg) },
     ),
 ) {
     suspend fun execute(name: String, args: RealtimeJSON): String {
-        if (!PhoneControlToolRegistry.isEnabled()) {
+        if (name != "redcode_agent" && !PhoneControlToolRegistry.isEnabled()) {
             return failure("Full Phone Control is disabled in Voice Settings.")
         }
         AppLog.voice.info { "PhoneControl tool executing: $name" }
@@ -58,6 +59,7 @@ class PhoneControlExecutor(
                 "phone_agent_loop" -> handleAgentLoop(args)
                 "phone_device_status" -> jarvisEngine.readDeviceStatus()
                 "phone_utilities" -> handleUtilities(args)
+                "redcode_agent" -> agentBridge.execute(args)
                 "phone_permissions" -> handlePermissions(args)
                 else -> errorObj("Unknown phone control tool: $name")
             }

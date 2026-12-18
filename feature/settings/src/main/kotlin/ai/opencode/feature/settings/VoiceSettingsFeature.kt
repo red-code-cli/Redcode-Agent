@@ -70,7 +70,9 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         val voiceEngine: VoiceEngine get() = shared(VoiceSharedKeys.voiceEngine).value
         val callVoice: CallVoice get() = shared(VoiceSharedKeys.callVoice).value
         val raiseToTalk: Boolean get() = shared(SharedKeys.raiseToTalk).value
-        val geminiAPIKey: String? get() = shared(SharedKeys.geminiAPIKey).value
+        val geminiAPIKey: String?
+            get() = shared(SharedKeys.geminiAPIKey).value?.takeIf { it.isNotBlank() }
+                ?: shared(SharedKeys.geminiAPIKeyBackup).value?.takeIf { it.isNotBlank() }
         val geminiThinkingLevel: String get() = shared(SharedKeys.geminiThinkingLevel).value
         val verifiedKeyFingerprint: String? get() = shared(SharedKeys.verifiedVoiceKeyFingerprint).value
 
@@ -287,7 +289,10 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
     private fun apiKeyEdited(state: State, rawValue: String): Reduced<State, Action> {
         val trimmed = rawValue.trim()
         val saved = trimmed.ifEmpty { null }
-        if (state.geminiAPIKey != saved) shared(SharedKeys.geminiAPIKey).set(saved)
+        if (state.geminiAPIKey != saved) {
+            shared(SharedKeys.geminiAPIKey).set(saved)
+            shared(SharedKeys.geminiAPIKeyBackup).set(saved)
+        }
         val next = state.copy(isCheckingKey = false, keyVerificationError = null, previewError = null)
         if (saved == null) {
             val stopped = stopPreview(next)

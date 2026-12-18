@@ -35,6 +35,12 @@ class UpdateDownloader(
     fun partialApkFile(release: UpdateReleaseMetadata): File =
         File(updatesDir(), "redcode-${release.cacheKey}.apk.part")
 
+    fun deltaPatchFile(release: UpdateReleaseMetadata): File =
+        File(updatesDir(), "redcode-${release.cacheKey}.rcpatch")
+
+    fun partialDeltaPatchFile(release: UpdateReleaseMetadata): File =
+        File(updatesDir(), "redcode-${release.cacheKey}.rcpatch.part")
+
     fun cleanupObsoleteFiles(keepCacheKey: String? = null) {
         val dir = updatesDirProvider()
         if (!dir.exists()) return
@@ -47,6 +53,7 @@ class UpdateDownloader(
 
     suspend fun download(
         release: UpdateReleaseMetadata,
+        baseApkFile: File? = null,
         onProgress: (DownloadProgress) -> Unit,
     ): Result<File> = withContext(Dispatchers.IO) {
         runCatching {
@@ -70,32 +77,114 @@ class UpdateDownloader(
                 finalFile.delete()
             }
 
-            var lastError: Throwable? = null
-            val retryDelaysMs = longArrayOf(0L, 1_000L, 2_500L)
-            for (attempt in retryDelaysMs.indices) {
-                coroutineContext.ensureActive()
-                if (retryDelaysMs[attempt] > 0L) delay(retryDelaysMs[attempt])
+            if (tryDeltaDownloadAndPatch(release, baseApkFile, dir, finalFile, onProgress)) {
+                return@runCatching finalFile
+            }
 
-                try {
-                    downloadOnce(
-                        url = url,
-                        expectedSize = expectedSize,
-                        partFile = partFile,
-                        finalFile = finalFile,
-                        dir = dir,
-                        onProgress = onProgress,
-                    )
-                    return@runCatching finalFile
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (error: IOException) {
-                    lastError = error
-                    AppLog.network.info { "update download retry ${attempt + 1}: ${error.javaClass.simpleName}" }
-                    if (attempt == retryDelaysMs.lastIndex) break
+            downloadWithRetries(
+                url = url,
+                expectedSize = expectedSize,
+                partFile = partFile,
+                finalFile = finalFile,
+                dir = dir,
+                onProgress = onProgress,
+            )
+            finalFile
+        }
+    }
+
+    private suspend fun tryDeltaDownloadAndPatch(
+        release: UpdateReleaseMetadata,
+        baseApkFile: File?,
+        dir: File,
+        finalApkFile: File,
+        onProgress: (DownloadProgress) -> Unit,
+    ): Boolean {
+        val deltaUrl = release.deltaUrl.trim()
+        if (baseApkFile == null || !baseApkFile.isFile || !baseApkFile.canRead()) return false
+        if (deltaUrl.isEmpty() || !isSafeUrl(deltaUrl) || release.deltaBaseSha256.isBlank()) return false
+
+        val installedBaseSha = runCatching { UpdateVerifier.computeSha256(baseApkFile) }.getOrNull()
+        if (!release.supportsDeltaFor(installedBaseSha)) {
+            return false
+        }
+
+        val patchFile = deltaPatchFile(release)
+        val patchPartFile = partialDeltaPatchFile(release)
+        return try {
+            val expectedPatchSize = release.deltaSizeBytes
+            if (!patchFile.exists() || (expectedPatchSize > 0L && patchFile.length() != expectedPatchSize)) {
+                downloadWithRetries(
+                    url = deltaUrl,
+                    expectedSize = expectedPatchSize,
+                    partFile = patchPartFile,
+                    finalFile = patchFile,
+                    dir = dir,
+                    onProgress = onProgress,
+                )
+            }
+            val expectedDeltaSha = release.deltaSha256.trim().lowercase()
+            if (expectedDeltaSha.isNotEmpty()) {
+                val actualDeltaSha = UpdateVerifier.computeSha256(patchFile).lowercase()
+                if (actualDeltaSha != expectedDeltaSha) {
+                    throw SecurityException("Delta patch checksum mismatch")
                 }
             }
-            throw lastError ?: IOException("Failed to download update package")
+            DeltaPatchApplier.apply(
+                baseApk = baseApkFile,
+                patchFile = patchFile,
+                outputApk = finalApkFile,
+            )
+            val completedDeltaBytes = if (expectedPatchSize > 0L) expectedPatchSize else patchFile.length()
+            onProgress(DownloadProgress(completedDeltaBytes, completedDeltaBytes))
+            true
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Throwable) {
+            AppLog.network.info { "Delta update fallback to full APK: ${error.javaClass.simpleName}: ${error.message}" }
+            runCatching { patchFile.delete() }
+            runCatching { patchPartFile.delete() }
+            runCatching { finalApkFile.delete() }
+            false
+        } finally {
+            runCatching { patchFile.delete() }
+            runCatching { patchPartFile.delete() }
         }
+    }
+
+    private suspend fun downloadWithRetries(
+        url: String,
+        expectedSize: Long,
+        partFile: File,
+        finalFile: File,
+        dir: File,
+        onProgress: (DownloadProgress) -> Unit,
+    ) {
+        var lastError: Throwable? = null
+        val retryDelaysMs = longArrayOf(0L, 1_000L, 2_500L)
+        for (attempt in retryDelaysMs.indices) {
+            coroutineContext.ensureActive()
+            if (retryDelaysMs[attempt] > 0L) delay(retryDelaysMs[attempt])
+
+            try {
+                downloadOnce(
+                    url = url,
+                    expectedSize = expectedSize,
+                    partFile = partFile,
+                    finalFile = finalFile,
+                    dir = dir,
+                    onProgress = onProgress,
+                )
+                return
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: IOException) {
+                lastError = error
+                AppLog.network.info { "update download retry ${attempt + 1}: ${error.javaClass.simpleName}" }
+                if (attempt == retryDelaysMs.lastIndex) break
+            }
+        }
+        throw lastError ?: IOException("Failed to download update package")
     }
 
     private suspend fun downloadOnce(

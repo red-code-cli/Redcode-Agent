@@ -54,7 +54,7 @@ class PhoneControlAgentLoop(
         val dismissed = if (dismissPopups) a11y.dismissPopupsAndAds() else emptyList()
         if (dismissed.isNotEmpty()) a11y.awaitUiTransition(prevRev, maxWaitMs = 240L)
 
-        val observation = a11y.observeScreen(maxNodes = 120)
+        val observation = a11y.observeScreenSettled(maxNodes = 120)
         var visionSent = false
         if (includeVisionScreenshot) {
             val jpeg = a11y.captureScreenJpeg(maxWidth = 640, quality = 58)

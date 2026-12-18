@@ -441,10 +441,50 @@ class VoiceAudioEngine(
             }
         }
     }
+    @Volatile private var hardwareRecovering = false
+
     private fun hardwareFailed(code: Int) {
         AppLog.voice.error("Call audio hardware failed ($code)")
-        if (code == AudioRecord.ERROR_DEAD_OBJECT) scope.launch { handleMediaReset() }
-        else scope.launch { handleInterruption(true) }
+        if (code == AudioRecord.ERROR_DEAD_OBJECT) {
+            scope.launch { recoverHardwareAfterFailure() }
+        } else {
+            scope.launch { handleInterruption(true) }
+        }
+    }
+
+    internal suspend fun recoverHardwareAfterFailure() {
+        var exhaustReset = false
+        control.withLock {
+            if (!running || stopped || externalOwner || hardwareRecovering) return@withLock
+            hardwareRecovering = true
+            try {
+                var recovered = false
+                for ((attempt, delayWindow) in listOf(350.milliseconds, 800.milliseconds, 1400.milliseconds).withIndex()) {
+                    releaseHardware()
+                    clock.sleep(delayWindow)
+                    if (!running || stopped || externalOwner) return@withLock
+                    runCatching {
+                        buildHardware()
+                        holder.withActive {
+                            if (!externalOwner && running && !stopped) startHardwareThreads()
+                        }
+                    }
+                    if (record != null && track != null) {
+                        AppLog.voice.notice("Call audio hardware recovered after attempt ${attempt + 1}")
+                        recovered = true
+                        break
+                    }
+                }
+                if (!recovered && running && !stopped) {
+                    exhaustReset = true
+                }
+            } finally {
+                hardwareRecovering = false
+            }
+        }
+        if (exhaustReset) {
+            handleMediaReset()
+        }
     }
     private fun startQualityReports() {
         note(VoiceCallLog.Note.Kind.audio, (if (atEar && !demo && !VoiceAudioRoute.hasExternalOutput(session.outputPorts)) "At the ear: earpiece · " else "") + session.routeDescription)

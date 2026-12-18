@@ -66,7 +66,7 @@ sealed interface VoiceRoute {
         model = modelID,
         voice = voice,
         instructions = VoiceInstructions.build(context, route = this),
-        tools = VoiceInstructions.tools + PhoneControlToolRegistry.activeTools(),
+        tools = (VoiceInstructions.tools + PhoneControlToolRegistry.redcodeAgentTool + PhoneControlToolRegistry.activeTools()).distinctBy { it.name },
         isAtEar = isAtEar,
         serverVoice = if (isServer) server else null,
         provider = provider,

@@ -27,6 +27,7 @@ internal fun retargetCall(state: VoiceFeature.State): Reduced<VoiceFeature.State
     }
     val abandoned = state.abandonedCallIDs
     val next = state.copy(adoptedDraftSessionID = null, abandonedCallIDs = emptyList())
+    ai.opencode.feature.voice.phonecontrol.VoiceWorkTargetStore.update(next.target)
     val voiceCall = dependency(VoiceCallClient)
     val engine = next.activeEngine
     val abandonedMessage = "The call moved to another session; that request keeps running in its own session."

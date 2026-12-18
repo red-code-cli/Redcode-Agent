@@ -259,6 +259,9 @@ class LiveUpdateManager(
             val dismissedSameVersion = dismissedVersionKeyThisSession == remote.cacheKey && !mandatory
             val existingApk = cachedVerifiedPathIfPresent(remote)
 
+            val baseApk = resolveInstalledBaseApk()
+            val effectiveTotalBytes = resolveEffectiveDownloadBytes(remote, baseApk)
+
             if (!hadOngoingTransfer) {
                 _state.update { currentState ->
                     val sameReleaseInProgress = currentState.availableRelease?.cacheKey == remote.cacheKey
@@ -272,7 +275,7 @@ class LiveUpdateManager(
                             else -> UpdatePhase.Available
                         },
                         downloadedApkPath = existingApk,
-                        totalBytes = if (remote.assetSizeBytes > 0L) remote.assetSizeBytes else currentState.totalBytes,
+                        totalBytes = if (effectiveTotalBytes > 0L) effectiveTotalBytes else currentState.totalBytes,
                         isDialogVisible = force || !dismissedSameVersion || currentState.isDialogVisible,
                         errorMessage = null,
                         lastCheckedAtMillis = lastProcessCheckAtMs,
@@ -313,6 +316,8 @@ class LiveUpdateManager(
             }
 
         val existingPath = cachedVerifiedPathIfPresent(release)
+        val baseApk = resolveInstalledBaseApk()
+        val initialExpectedBytes = resolveEffectiveDownloadBytes(release, baseApk)
         val apkFile = if (existingPath != null) {
             File(existingPath)
         } else {
@@ -322,18 +327,18 @@ class LiveUpdateManager(
                     isDialogVisible = true,
                     errorMessage = null,
                     downloadedBytes = 0L,
-                    totalBytes = release.assetSizeBytes,
+                    totalBytes = initialExpectedBytes,
                     progress = 0f,
                 )
             }
 
             val downloadResult = try {
-                downloader.download(release) { prog ->
+                downloader.download(release, baseApkFile = baseApk) { prog ->
                     _state.update { st ->
                         st.copy(
                             phase = UpdatePhase.Downloading,
                             downloadedBytes = prog.bytesDownloaded,
-                            totalBytes = if (prog.totalBytes > 0L) prog.totalBytes else release.assetSizeBytes,
+                            totalBytes = if (prog.totalBytes > 0L) prog.totalBytes else initialExpectedBytes,
                             progress = prog.fraction,
                         )
                     }
@@ -617,6 +622,33 @@ class LiveUpdateManager(
                 },
             )
         }
+    }
+
+    @Volatile
+    private var cachedBaseApkKey: String? = null
+    @Volatile
+    private var cachedBaseApkSha256: String? = null
+
+    private fun resolveInstalledBaseApk(): File? = runCatching {
+        contextProvider().applicationInfo?.sourceDir
+            ?.let(::File)
+            ?.takeIf { it.isFile && it.canRead() }
+    }.getOrNull()
+
+    private fun resolveEffectiveDownloadBytes(release: UpdateReleaseMetadata, baseApk: File?): Long {
+        if (baseApk == null || release.deltaUrl.isBlank() || release.deltaBaseSha256.isBlank() || release.deltaSizeBytes <= 0L) {
+            return release.assetSizeBytes
+        }
+        val key = "${baseApk.absolutePath}:${baseApk.length()}:${baseApk.lastModified()}"
+        val baseSha = if (cachedBaseApkKey == key) {
+            cachedBaseApkSha256
+        } else {
+            runCatching { UpdateVerifier.computeSha256(baseApk).lowercase() }.getOrNull()?.also { digest ->
+                cachedBaseApkKey = key
+                cachedBaseApkSha256 = digest
+            }
+        }
+        return release.effectiveDownloadSizeBytes(baseSha)
     }
 
     companion object {

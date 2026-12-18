@@ -125,6 +125,10 @@ class UpdateVersionChecker(
         val pkg = obj.stringValue("packageName", "package_name", "applicationId", "application_id")
         val publishedAt = obj.stringValue("publishedAt", "published_at").orEmpty()
         val prerelease = obj.booleanValue("prerelease", "isPrerelease") ?: false
+        val deltaUrl = obj.stringValue("deltaUrl", "delta_url").orEmpty()
+        val deltaBaseSha256 = obj.stringValue("deltaBaseSha256", "delta_base_sha256").orEmpty()
+        val deltaSizeBytes = obj.longValue("deltaSizeBytes", "delta_size_bytes") ?: 0L
+        val deltaSha256 = obj.stringValue("deltaSha256", "delta_sha256").orEmpty()
         return UpdateReleaseMetadata(
             versionName = versionName,
             versionCode = versionCode,
@@ -141,6 +145,10 @@ class UpdateVersionChecker(
             publishedAt = publishedAt,
             isPrerelease = prerelease,
             source = source,
+            deltaUrl = deltaUrl.trim(),
+            deltaBaseSha256 = deltaBaseSha256.trim().lowercase(),
+            deltaSizeBytes = deltaSizeBytes,
+            deltaSha256 = deltaSha256.trim().lowercase(),
         )
     }
 

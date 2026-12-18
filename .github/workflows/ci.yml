@@ -130,6 +130,20 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "$apk_out"
           sha256sum "$apk_out" | awk '{print $1}' > "${apk_out}.sha256"
           size_bytes=$(stat -c %s "$apk_out")
+          delta_patch="redcode-android-${OC_VERSION_SUFFIX}-release.rcpatch"
+          prev_apk="prev-release.apk"
+          rm -f "$delta_patch" delta-stats.json "$prev_apk"
+          if curl -fsSL -L -o "$prev_apk" "https://github.com/${{ github.repository }}/releases/download/release-latest/redcode-android-release.apk" && [ -s "$prev_apk" ]; then
+            prev_sha=$(sha256sum "$prev_apk" | awk '{print $1}')
+            new_sha=$(cat "${apk_out}.sha256")
+            if [ "$prev_sha" != "$new_sha" ]; then
+              python3 scripts/build-apk-delta.py "$prev_apk" "$apk_out" "$delta_patch" --json-out delta-stats.json || rm -f "$delta_patch" delta-stats.json
+              if [ -f "$delta_patch" ] && [ "$(stat -c %s "$delta_patch")" -ge "$((size_bytes * 85 / 100))" ]; then
+                echo "Delta patch too large for this rootfs change; skipping delta manifest."
+                rm -f "$delta_patch" delta-stats.json
+              fi
+            fi
+          fi
           sdk_root="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           apksigner_bin=$(ls -1 "${sdk_root}"/build-tools/*/apksigner | sort -V | tail -n 1)
           cert_sha256=$("$apksigner_bin" verify --print-certs "$apk_out" | awk -F':' '/SHA-256 digest:/ {gsub(/[^0-9a-fA-F]/, "", $NF); print tolower($NF); exit}')
@@ -155,6 +169,14 @@ jobs:
               "source": "github-release-latest",
           }
           with open("redcode-update-release.json", "w", encoding="utf-8") as f:
+              import pathlib
+              delta_stats_path = pathlib.Path("delta-stats.json")
+              if delta_stats_path.is_file():
+                  dstats = json.loads(delta_stats_path.read_text(encoding="utf-8"))
+                  payload["deltaUrl"] = f"https://github.com/{repo}/releases/download/release-latest/redcode-android-release.rcpatch"
+                  payload["deltaBaseSha256"] = str(dstats["baseSha256"]).lower()
+                  payload["deltaSizeBytes"] = int(dstats["patchSizeBytes"])
+                  payload["deltaSha256"] = str(dstats["patchSha256"]).lower()
               json.dump(payload, f, indent=2)
           PY
           if [ "$BUILD_AAB" = "true" ]; then
@@ -172,6 +194,7 @@ jobs:
           path: |
             redcode-android-${{ env.OC_VERSION_SUFFIX }}-release.apk
             redcode-android-${{ env.OC_VERSION_SUFFIX }}-release.apk.sha256
+            redcode-android-${{ env.OC_VERSION_SUFFIX }}-release.rcpatch
             redcode-update-release.json
             redcode-android-${{ env.OC_VERSION_SUFFIX }}.aab
           if-no-files-found: ignore
@@ -311,6 +334,10 @@ jobs:
           if [ -f "redcode-update-release.json" ]; then
             cp "redcode-update-release.json" redcode-update.json
             assets+=("redcode-update.json")
+          fi
+          if [ -f "redcode-android-${SHORT}-release.rcpatch" ]; then
+            cp "redcode-android-${SHORT}-release.rcpatch" redcode-android-release.rcpatch
+            assets+=("redcode-android-release.rcpatch")
           fi
           if [ -f "redcode-android-${SHORT}.aab" ]; then
             cp "redcode-android-${SHORT}.aab" redcode-android-release.aab

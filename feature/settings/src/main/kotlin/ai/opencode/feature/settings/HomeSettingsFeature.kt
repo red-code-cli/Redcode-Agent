@@ -163,7 +163,8 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
                 val readiness = VoiceReadiness(
                     answers = shared(VoiceSharedKeys.voiceModelsByServer).value,
                     support = shared(VoiceSharedKeys.serverVoiceSupportByServer).value,
-                    hasPhoneKey = !shared(SharedKeys.geminiAPIKey).value.orEmpty().isBlank(),
+                    hasPhoneKey = !shared(SharedKeys.geminiAPIKey).value.isNullOrBlank() ||
+                        !shared(SharedKeys.geminiAPIKeyBackup).value.isNullOrBlank(),
                     engine = shared(VoiceSharedKeys.voiceEngine).value,
                 )
                 val pick = VoiceBroker(
@@ -208,7 +209,12 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
                 }
             }
             is Action.CallVoiceChanged -> setShared(VoiceSharedKeys.callVoice, action.voice)
-            is Action.GeminiAPIKeyChanged -> setShared(SharedKeys.geminiAPIKey, action.key)
+            is Action.GeminiAPIKeyChanged -> {
+                val cleaned = action.key?.trim()?.ifEmpty { null }
+                val changed = setShared(SharedKeys.geminiAPIKey, cleaned)
+                setShared(SharedKeys.geminiAPIKeyBackup, cleaned)
+                changed
+            }
             is Action.ThinkingLevelChanged -> setShared(SharedKeys.geminiThinkingLevel, action.level)
             is Action.VerifiedVoiceKeyFingerprintChanged ->
                 setShared(SharedKeys.verifiedVoiceKeyFingerprint, action.fingerprint)

@@ -400,6 +400,7 @@ class VoiceWorkClient(
         fun live(coordinator: VoiceWorkCoordinator): VoiceWorkClient =
             VoiceWorkClient(
                 submit = { target, text ->
+                    dependency(ai.opencode.feature.voice.phonecontrol.LocalServerWakeClient).ensureRunning(target.server)
                     val client = dependency(OpenCodeClient)
                     // One budget for the delegation, as for a delegator tool: creating,
                     // the model, and the prompt retry within what's left of it.
@@ -445,12 +446,22 @@ class VoiceWorkClient(
                     val clock = dependency(Clock)
                     coordinator.waitForIdleOrSettlement(server, sessionID, client)
                     coordinator.fetchReply(server, sessionID, promptID, client, clock)
+                        ?: runCatching {
+                            val transcript = client.transcript(server, sessionID)
+                            ai.opencode.feature.voice.phonecontrol.latestAgentReplyFromTranscript(transcript, promptID)
+                        }.getOrNull()
                 },
                 awaitIdle = { server, sessionID ->
                     coordinator.waitForIdleOrSettlement(server, sessionID, dependency(OpenCodeClient))
                 },
                 fetchReply = { server, sessionID, promptID ->
-                    coordinator.fetchReply(server, sessionID, promptID, dependency(OpenCodeClient), dependency(Clock))
+                    val client = dependency(OpenCodeClient)
+                    val clock = dependency(Clock)
+                    coordinator.fetchReply(server, sessionID, promptID, client, clock)
+                        ?: runCatching {
+                            val transcript = client.transcript(server, sessionID)
+                            ai.opencode.feature.voice.phonecontrol.latestAgentReplyFromTranscript(transcript, promptID)
+                        }.getOrNull()
                 },
                 fetchRunReply = { server, sessionID, promptID ->
                     dependency(OpenCodeClient).runReply(server, sessionID, promptID)

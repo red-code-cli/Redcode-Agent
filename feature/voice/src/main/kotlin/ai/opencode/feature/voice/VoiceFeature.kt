@@ -340,8 +340,10 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 return VoiceCallDiagnosis.diagnose(message = failed.message, route = activeRoute, place = callPlace?.name)
             }
 
-        /** The Google Gemini API key for direct phone calls. */
-        val apiKey: String? get() = shared(SharedKeys.geminiAPIKey).value
+        /** The Google Gemini API key for direct phone calls (Keychain + AppStorage fallback). */
+        val apiKey: String?
+            get() = shared(SharedKeys.geminiAPIKey).value?.takeIf { it.isNotBlank() }
+                ?: runCatching { shared(SharedKeys.geminiAPIKeyBackup).value }.getOrNull()?.takeIf { it.isNotBlank() }
 
         /** Settings' last accepted key and model: a call skips the preflight then. */
         val verifiedKeyFingerprint: String? get() = shared(SharedKeys.verifiedVoiceKeyFingerprint).value
@@ -960,6 +962,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 )
                 if (!wasHere || !next.isOnDraft || next.phase.isTerminal) return Reduced(next)
                 next = next.adoptDraftSession(action.session)
+                ai.opencode.feature.voice.phonecontrol.VoiceWorkTargetStore.update(next.target)
                 Reduced(
                     next,
                     Effect.merge(
@@ -975,6 +978,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 val session = action.session
                 if (!state.isOnDraft || state.target.directory != session.directory || state.phase.isTerminal) return Reduced(state)
                 val next = state.adoptDraftSession(session)
+                ai.opencode.feature.voice.phonecontrol.VoiceWorkTargetStore.update(next.target)
                 Reduced(next, updateAttachedInstructions(next))
             }
 
@@ -1182,6 +1186,18 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 var next = state
                 if (next.phase != State.Phase.Live) AppLog.voice.notice(if (next.connectedAt == null) "Call connected" else "Call reconnected")
                 next = next.withPhase(State.Phase.Live)
+                if (!next.activeRoute.isServer) {
+                    next.activeEngine?.let { eng ->
+                        val phoneKey = next.callAPIKey(eng)?.trim().orEmpty()
+                        if (phoneKey.isNotEmpty() && phoneKey != "lab") {
+                            runCatching {
+                                shared(SharedKeys.verifiedVoiceKeyFingerprint).set(
+                                    VoiceKeyFingerprint.make(key = phoneKey, model = eng.modelID),
+                                )
+                            }
+                        }
+                    }
+                }
                 if (next.connectedAt == null) next = next.copy(connectedAt = dependency(DateClient).now())
                 val (watch, watchEffects) = next.replyWatch.transition(ReplyWatch.Event.CallPhaseChanged(ReplyWatch.CallPhase.live))
                 val settled = settleSessionDelegatorTurns(next.copy(replyWatch = watch), watchEffects)
@@ -1261,6 +1277,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 }
 
                 in PhoneControlToolRegistry.toolNames -> {
+                    ai.opencode.feature.voice.phonecontrol.VoiceWorkTargetStore.update(state.target)
                     val executor = dependency(PhoneControlExecutor)
                     val callID = event.callID
                     val toolName = event.name
