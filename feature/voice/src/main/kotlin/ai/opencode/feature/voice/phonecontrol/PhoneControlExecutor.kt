@@ -120,10 +120,12 @@ class PhoneControlExecutor(
         val y = args.floatArg("y")
         val pressType = args.strArg("pressType")?.lowercase() ?: "tap"
 
-        if (isBlockedDestructiveTap(query)) {
+        if (isBlockedDestructiveTap(query) && !SensitiveActionGuard.consumeConfirmation(query, args.strArg("confirmToken"))) {
+            val token = SensitiveActionGuard.issueChallenge(action = "phone_tap", targetLabel = query.orEmpty())
             return RealtimeJSONs.obj(
                 "status" to RealtimeJSONs.string("confirmation_required"),
-                "message" to RealtimeJSONs.string("Button '$query' looks like a payment/checkout/delete confirmation. Ask the user explicitly before tapping."),
+                "confirm_token" to RealtimeJSONs.string(token),
+                "message" to RealtimeJSONs.string("Button '$query' looks like a payment/checkout/destructive confirmation. Ask the user explicitly before tapping."),
             ) as JsonObject
         }
 
@@ -469,9 +471,7 @@ class PhoneControlExecutor(
     private fun isBlockedDestructiveTap(query: String?): Boolean {
         val confirm = runCatching { shared(PhoneControlSharedKeys.confirmSensitiveActions).value }.getOrDefault(true)
         if (!confirm || query.isNullOrBlank()) return false
-        val lower = query.trim().lowercase()
-        val sensitiveWords = listOf("pay now", "place order", "complete payment", "confirm booking", "book ride", "upi pin", "delete forever")
-        return sensitiveWords.any { lower.contains(it) }
+        return SensitiveActionGuard.isSensitiveLabel(query)
     }
 
     private fun mapToJson(map: Map<String, String>): JsonObject =

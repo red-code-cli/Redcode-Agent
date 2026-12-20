@@ -191,9 +191,12 @@ open class VoiceCallService : Service() {
         }
         return try {
             startMicrophoneForeground(notification(target))
-            if (target.phase != VoiceCallServiceState.Phase.ended) acquireWakeLocks() else releaseWakeLocks()
+            val active = target.phase != VoiceCallServiceState.Phase.ended
+            VoiceDiagnosticsRegistry.updateForegroundService(active)
+            if (active) acquireWakeLocks() else releaseWakeLocks()
             true
         } catch (error: Exception) {
+            VoiceDiagnosticsRegistry.updateForegroundService(false)
             releaseWakeLocks()
             AppLog.voice.error("Call notification failed to start: ${error.javaClass.simpleName}")
             false
@@ -228,6 +231,7 @@ open class VoiceCallService : Service() {
     }
 
     private fun releaseWakeLocks() {
+        VoiceDiagnosticsRegistry.updateForegroundService(false)
         runCatching { wakeLock?.let { if (it.isHeld) it.release() } }
         wakeLock = null
         runCatching { wifiLock?.let { if (it.isHeld) it.release() } }

@@ -1,12 +1,14 @@
 package ai.opencode.feature.voice
 
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.log.AppLog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 
 class GeminiCallCoordinator(
     timing: VoiceCallTiming = VoiceCallTiming.live,
     diagnostics: VoiceCallDiagnostics = dependency(VoiceCallDiagnostics),
+    override val applyRetryJitter: Boolean = false,
 ) : VoiceSessionCoordinator<GeminiLiveServerEvent, GeminiLiveCommand, GeminiLiveContentTurn>(timing, diagnostics) {
     override val defaultSessionLimit = 10.0 * 60
     override val defaultDiagnosticDomain = "GeminiLiveClient"
@@ -27,22 +29,38 @@ class GeminiCallCoordinator(
     private var assistantSpeaking = false
     private var interactionStatus = "IDLE"
     private var resumptionHandle: String? = null
+    private var lastOpenUsedResumption = false
+    private var lastOpenWasSeeded = false
     private var nextItemSequence = 0
     private var attachingSocketID: Int? = null
+    private var droppedContextCount = 0
 
     suspend fun start(apiKey: String, config: GeminiLiveSessionConfig, gemini: GeminiLiveClient, audio: VoiceAudioClient): Flow<VoiceCallEvent> = serialized {
         this.apiKey = apiKey; this.config = config; this.gemini = gemini
+        val mode = if (config.serverVoice != null) "server" else "phone_key"
+        updateDiagnostics { it.copy(provider = config.model, serverMode = mode) }
         startAudioAndSocket(config.isAtEar, audio)
     }
     override suspend fun open(seeded: Boolean): VoiceCallSocket<GeminiLiveServerEvent, GeminiLiveCommand, GeminiLiveContentTurn> {
         val client = gemini ?: throw RealtimeClientError.Closed("The voice connection is closed.")
         val baseConfig = config ?: throw RealtimeClientError.Closed("The voice connection is closed.")
-        val effectiveConfig = if (seeded && !resumptionHandle.isNullOrEmpty()) baseConfig.copy(resumptionHandle = resumptionHandle) else baseConfig
+        val handle = if (seeded) resumptionHandle?.takeIf { it.isNotEmpty() } else null
+        lastOpenWasSeeded = seeded
+        lastOpenUsedResumption = handle != null
+        if (handle != null) transitionState(VoiceSessionState.RESUMING)
+        val effectiveConfig = if (handle != null) baseConfig.copy(resumptionHandle = handle) else baseConfig
         return try {
             openSocket(seeded, { client.connect(apiKey, effectiveConfig) })
+        } catch (cancel: CancellationException) {
+            throw cancel
         } catch (error: Throwable) {
-            if (seeded && !resumptionHandle.isNullOrEmpty()) {
+            if (handle != null) {
                 resumptionHandle = null
+                lastOpenUsedResumption = false
+                updateDiagnostics { it.copy(resumptionStatus = VoiceResumptionStatus.RESUME_FAILED) }
+                diagnostics.recordVoiceMark("voice_resume_failed_fresh_retry")
+                val freshSocket = openSocket(seeded = true, { client.connect(apiKey, baseConfig) })
+                return freshSocket
             }
             throw error
         }
@@ -71,13 +89,28 @@ class GeminiCallCoordinator(
         try { socket.connection.send(GeminiLiveCommand.RealtimeInputAudio(pcm16k)) }
         catch (error: CancellationException) { throw error }
         catch (_: Exception) { /* Best-effort audio path. */ }
-        finally { uplinkSendFinished() }
+        finally {
+            updateDiagnostics { it.copy(lastAudioPacketAtMs = System.currentTimeMillis()) }
+            uplinkSendFinished()
+        }
     }
     override suspend fun handleAudio(event: VoiceAudioEvent) {
         when (event) {
-            VoiceAudioEvent.playbackDrained -> { assistantSpeaking = false; emit(VoiceCallEvent.AssistantPlaybackFinished); swapToStandby() }
-            VoiceAudioEvent.interrupted, VoiceAudioEvent.mediaServicesReset -> { assistantSpeaking = false; emit(VoiceCallEvent.AudioInterrupted) }
-            VoiceAudioEvent.resumed -> emit(VoiceCallEvent.AudioResumed)
+            VoiceAudioEvent.playbackDrained -> {
+                assistantSpeaking = false
+                transitionState(VoiceSessionState.LISTENING)
+                emit(VoiceCallEvent.AssistantPlaybackFinished)
+                swapToStandby()
+            }
+            VoiceAudioEvent.interrupted, VoiceAudioEvent.mediaServicesReset -> {
+                assistantSpeaking = false
+                transitionState(VoiceSessionState.INTERRUPTING)
+                emit(VoiceCallEvent.AudioInterrupted)
+            }
+            VoiceAudioEvent.resumed -> {
+                transitionState(VoiceSessionState.LISTENING)
+                emit(VoiceCallEvent.AudioResumed)
+            }
             VoiceAudioEvent.routeChanged -> emit(VoiceCallEvent.RouteChanged)
         }
     }
@@ -92,28 +125,70 @@ class GeminiCallCoordinator(
         }
         if (finished || active?.id != socket) return
         when (event) {
-            GeminiLiveServerEvent.SetupComplete -> { noteSessionConfirmed(null); attachActiveSocket() }
-            GeminiLiveServerEvent.Interrupted -> { assistantSpeaking = false; audio?.flush?.invoke(); flushAssistantTextIfNeeded(); emit(VoiceCallEvent.UserSpeechStarted) }
+            GeminiLiveServerEvent.SetupComplete -> {
+                val resumeOutcome = when {
+                    lastOpenUsedResumption -> VoiceResumptionStatus.RESUMED
+                    lastOpenWasSeeded -> VoiceResumptionStatus.RECONNECTED
+                    else -> VoiceResumptionStatus.NEW_SESSION
+                }
+                updateDiagnostics { it.copy(resumptionStatus = resumeOutcome) }
+                noteSessionConfirmed(null)
+                attachActiveSocket()
+            }
+            GeminiLiveServerEvent.Interrupted -> {
+                assistantSpeaking = false
+                transitionState(VoiceSessionState.INTERRUPTING)
+                audio?.flush?.invoke()
+                flushAssistantTextIfNeeded()
+                emit(VoiceCallEvent.UserSpeechStarted)
+            }
             is GeminiLiveServerEvent.InputTranscription -> {
                 if (currentUserItemID == null) {
                     currentUserItemID = "gemini-user-${++nextItemSequence}"
-                    if (assistantSpeaking) { assistantSpeaking = false; audio?.flush?.invoke() }
+                    if (assistantSpeaking) {
+                        assistantSpeaking = false
+                        transitionState(VoiceSessionState.INTERRUPTING)
+                        audio?.flush?.invoke()
+                    } else {
+                        transitionState(VoiceSessionState.LISTENING)
+                    }
                     emit(VoiceCallEvent.UserSpeechStarted)
                 }
-                currentUserText += event.text
+                val id = currentUserItemID!!
+                val merged = mergeTranscriptChunk(currentUserText, event.text)
+                if (merged != currentUserText) {
+                    currentUserText = merged
+                    updateDiagnostics { it.copy(lastTranscriptAtMs = System.currentTimeMillis()) }
+                    if (!event.finished && currentUserText.isNotBlank()) {
+                        emit(VoiceCallEvent.UserTranscript(id, currentUserText.trim(), false))
+                    }
+                }
                 if (event.finished) flushUserTurnIfNeeded()
             }
-            is GeminiLiveServerEvent.Audio -> { flushUserTurnIfNeeded(); val id = ensureAssistantItemID(); assistantSpeaking = true; audio?.enqueue?.invoke(event.pcm, id) }
+            is GeminiLiveServerEvent.Audio -> {
+                flushUserTurnIfNeeded()
+                val id = ensureAssistantItemID()
+                assistantSpeaking = true
+                transitionState(VoiceSessionState.SPEAKING)
+                audio?.enqueue?.invoke(event.pcm, id)
+            }
             is GeminiLiveServerEvent.OutputTranscription -> { appendAssistantText(event.text); if (event.finished) flushAssistantTextIfNeeded() }
             is GeminiLiveServerEvent.ModelText -> appendAssistantText(event.text)
             is GeminiLiveServerEvent.FunctionCall -> {
-                flushUserTurnIfNeeded(); openCalls[event.call.id] = event.call.name
+                flushUserTurnIfNeeded()
+                openCalls[event.call.id] = event.call.name
+                transitionState(VoiceSessionState.THINKING)
                 emit(VoiceCallEvent.FunctionCall(event.call.id, event.call.name, event.call.args))
             }
             is GeminiLiveServerEvent.ToolCallCancellation -> event.ids.forEach { openCalls.remove(it); orphanCalls.remove(it) }
             is GeminiLiveServerEvent.InteractionStatusChanged -> {
                 interactionStatus = event.status
-                if (event.status == "IDLE") swapToStandby()
+                if (event.status == "IDLE") {
+                    if (!assistantSpeaking) transitionState(VoiceSessionState.LISTENING)
+                    swapToStandby()
+                } else {
+                    transitionState(VoiceSessionState.THINKING)
+                }
             }
             is GeminiLiveServerEvent.SessionResumptionUpdated -> {
                 if (event.resumable && !event.handle.isNullOrEmpty()) resumptionHandle = event.handle
@@ -121,10 +196,29 @@ class GeminiCallCoordinator(
             GeminiLiveServerEvent.TurnComplete -> {
                 flushUserTurnIfNeeded(); flushAssistantTextIfNeeded()
                 val supportsThinking = config?.supportsExtendedThinking == true
-                if (!supportsThinking || interactionStatus == "IDLE") swapToStandby()
+                if (!supportsThinking || interactionStatus == "IDLE") {
+                    if (!assistantSpeaking) transitionState(VoiceSessionState.LISTENING)
+                    swapToStandby()
+                }
             }
-            is GeminiLiveServerEvent.GoAway -> { prepareStandby(); swapToStandby(force = true) }
-            is GeminiLiveServerEvent.Error -> { emit(VoiceCallEvent.ServiceError(event.message)); finish(RealtimeClientError.Closed(event.message)) }
+            is GeminiLiveServerEvent.GoAway -> {
+                flushUserTurnIfNeeded()
+                flushAssistantTextIfNeeded()
+                prepareStandby()
+                if (standby?.ready == true) {
+                    swapToStandby(force = true)
+                }
+            }
+            is GeminiLiveServerEvent.Error -> {
+                val category = VoiceErrorCategory.classify(null, event.message)
+                updateDiagnostics { it.copy(lastErrorCategory = category) }
+                if (category.retryable && lifecycle.hasConnected) {
+                    socketLost(socket, VoiceSessionLoss.Expired(event.message, event.message))
+                } else {
+                    emit(VoiceCallEvent.ServiceError(event.message))
+                    finish(RealtimeClientError.Closed(event.message))
+                }
+            }
             GeminiLiveServerEvent.Unknown -> Unit
         }
     }
@@ -164,14 +258,14 @@ class GeminiCallCoordinator(
         val socket = active?.takeIf { it.ready && it.attached } ?: return@serialized
         try { socket.connection.send(GeminiLiveCommand.RealtimeInputVideo(jpegBytes)) }
         catch (error: CancellationException) { throw error }
-        catch (_: Exception) {}
+        catch (error: Exception) { AppLog.voice.debug("Gemini video frame dropped (${error.javaClass.simpleName})") }
     }
     suspend fun sendRealtimeText(text: String) = serialized {
         if (finished || text.isBlank()) return@serialized
         val socket = active?.takeIf { it.ready && it.attached } ?: return@serialized
         try { socket.connection.sendControl(GeminiLiveCommand.RealtimeInputText(text), "gemini.realtime_text") }
         catch (error: CancellationException) { throw error }
-        catch (_: Exception) {}
+        catch (error: Exception) { AppLog.voice.debug("Gemini realtime text send failed (${error.javaClass.simpleName})") }
     }
     override suspend fun setMutedImpl(muted: Boolean) {
         audio?.setMuted?.invoke(muted)
@@ -188,8 +282,13 @@ class GeminiCallCoordinator(
     }
     private fun appendAssistantText(text: String) {
         flushUserTurnIfNeeded()
-        val id = ensureAssistantItemID(); currentAssistantText += text
-        emit(VoiceCallEvent.AssistantDelta(id, text))
+        val id = ensureAssistantItemID()
+        val merged = mergeTranscriptChunk(currentAssistantText, text)
+        if (merged == currentAssistantText) return
+        val delta = if (merged.startsWith(currentAssistantText)) merged.substring(currentAssistantText.length) else text
+        currentAssistantText = merged
+        updateDiagnostics { it.copy(lastTranscriptAtMs = System.currentTimeMillis()) }
+        if (delta.isNotEmpty()) emit(VoiceCallEvent.AssistantDelta(id, delta))
     }
     private fun ensureAssistantItemID(): String = currentAssistantItemID ?: "gemini-assistant-${++nextItemSequence}".also { currentAssistantItemID = it }
     private fun flushUserTurnIfNeeded() {
@@ -233,10 +332,22 @@ class GeminiCallCoordinator(
     private suspend fun deliverContext(text: String, turnComplete: Boolean) {
         if (finished) return
         val socket = active?.takeIf { it.ready && it.attached }
-        if (socket == null) { undelivered += text; return }
+        if (socket == null) { enqueueUndelivered(text); return }
         try { socket.connection.sendControl(content(text, turnComplete), "gemini.context") }
         catch (error: CancellationException) { throw error }
-        catch (_: Exception) { if (!finished) undelivered += text }
+        catch (_: Exception) { if (!finished) enqueueUndelivered(text) }
+    }
+    private fun enqueueUndelivered(text: String) {
+        if (undelivered.size >= MAX_UNDELIVERED_CONTEXT) {
+            undelivered.removeAt(0)
+            droppedContextCount++
+            updateDiagnostics { it.copy(droppedContextCount = droppedContextCount) }
+        }
+        undelivered += text
     }
     override fun finishing() { undelivered.clear() }
+
+    companion object {
+        internal const val MAX_UNDELIVERED_CONTEXT = 24
+    }
 }

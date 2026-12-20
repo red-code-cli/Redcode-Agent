@@ -75,6 +75,7 @@ class VoiceSessionLifecycle<E, C, A> {
     var linkPoor = false
     var reportedPoor = false
     var finished = false
+    var sessionGeneration = 0L
 }
 
 /** Shared actor-confined socket rotation, reconnect backoff and audio lifecycle.
@@ -112,6 +113,19 @@ abstract class VoiceSessionCoordinator<E, C, A>(
     private var audioEventTask: Job? = null
     /** The audio session last told the call connected: each hears it once. */
     private var connectedAudio: VoiceAudioSession? = null
+    internal val stateMachine = VoiceSessionStateMachine(nowMs = { date.now().toEpochMilli() })
+    open val applyRetryJitter: Boolean = false
+    fun sessionSnapshot(): VoiceSessionSnapshot = stateMachine.current
+    internal fun transitionState(target: VoiceSessionState) {
+        if (stateMachine.transition(target, lifecycle.sessionGeneration)) {
+            VoiceDiagnosticsRegistry.publish(stateMachine.current)
+        }
+    }
+    internal fun updateDiagnostics(transform: (VoiceSessionSnapshot) -> VoiceSessionSnapshot) {
+        if (stateMachine.update(lifecycle.sessionGeneration, transform)) {
+            VoiceDiagnosticsRegistry.publish(stateMachine.current)
+        }
+    }
     abstract val defaultSessionLimit: Double
     abstract val defaultDiagnosticDomain: String
     abstract val expiredDiagnosticDomain: String
@@ -150,6 +164,8 @@ abstract class VoiceSessionCoordinator<E, C, A>(
     internal suspend fun startAudioAndSocket(atEar: Boolean, audioClient: VoiceAudioClient, concurrently: Boolean = false): Flow<VoiceCallEvent> {
         check(!streamMade)
         if (!running()) throw CancellationException()
+        lifecycle.sessionGeneration = stateMachine.beginNewSession(provider = defaultDiagnosticDomain)
+        VoiceDiagnosticsRegistry.publish(stateMachine.current)
         lifecycle.atEar = atEar
         this.audioClient = audioClient
         try {
@@ -161,6 +177,7 @@ abstract class VoiceSessionCoordinator<E, C, A>(
                 }
                 if (!concurrently) startedAudio.await()
                 if (!running()) throw CancellationException()
+                transitionState(VoiceSessionState.CONNECTING)
                 val socket = open(false)
                 if (!running()) { discard(socket); throw CancellationException() }
                 active = socket // Retain teardown responsibility while audio starts.
@@ -243,6 +260,7 @@ abstract class VoiceSessionCoordinator<E, C, A>(
         active?.expiresAt = expiresAt
         if (!lifecycle.hasConnected) {
             lifecycle.hasConnected = true
+            transitionState(VoiceSessionState.READY)
             audio?.let { connectedAudio = it; it.noteConnected() }
             emit(VoiceCallEvent.Connected)
         }
@@ -251,9 +269,11 @@ abstract class VoiceSessionCoordinator<E, C, A>(
     internal fun noteSocketAttached(resetLinkQuality: Boolean = false) {
         lifecycle.reconnectAttempts = 0
         if (resetLinkQuality) { lifecycle.linkPoor = false; reportConnectionQuality() }
+        updateDiagnostics { it.copy(reconnectAttempts = 0, lastErrorCategory = VoiceErrorCategory.NONE) }
         if (lifecycle.isReconnecting) {
             diagnostics.recordVoiceMark("voice_socket_reconnected")
             lifecycle.isReconnecting = false
+            transitionState(VoiceSessionState.READY)
             emit(VoiceCallEvent.Reconnected)
         }
     }
@@ -308,6 +328,11 @@ abstract class VoiceSessionCoordinator<E, C, A>(
             if (!running()) return@launch
             prepareStandby()
             sleepUntil(deadlines.forceAt)
+            if (!running()) return@launch
+            if (!canSwapToStandby) {
+                diagnostics.recordVoiceMark("voice_rotation_grace_wait")
+                clock.sleep(ROTATION_FORCE_GRACE_SECONDS.seconds)
+            }
             if (running()) swapToStandby(force = true)
         }
     }
@@ -365,19 +390,46 @@ abstract class VoiceSessionCoordinator<E, C, A>(
         failed?.task?.cancel()
         if (!lifecycle.isReconnecting) {
             lifecycle.isReconnecting = true
+            transitionState(VoiceSessionState.RECONNECTING)
             emit(VoiceCallEvent.Reconnecting)
         }
+        val category = VoiceErrorCategory.classify(loss.transportError, loss.expiredReason)
+        updateDiagnostics { it.copy(lastErrorCategory = category) }
         lifecycle.reconnectTask = scope.launch { reconnect(loss.transportError) }
         withContext(NonCancellable) { lost.connection.close(); failed?.connection?.close?.invoke() }
     }
     private suspend fun reconnect(error: Throwable?) {
         var lastError = error
+        val initialCategory = VoiceErrorCategory.classify(error)
+        if (error != null && !initialCategory.retryable) {
+            diagnostics.recordVoiceSocket("voice_reconnect_aborted_nonretryable", RealtimeTransportDiagnostic.of(error), error)
+            updateDiagnostics { it.copy(lastErrorCategory = initialCategory) }
+            finish(error)
+            return
+        }
         while (lifecycle.reconnectAttempts < timing.retryDelays.size) {
-            clock.sleep(timing.retryDelays[lifecycle.reconnectAttempts++].seconds)
+            val baseDelay = timing.retryDelays[lifecycle.reconnectAttempts++]
+            updateDiagnostics { it.copy(reconnectAttempts = lifecycle.reconnectAttempts) }
+            val delaySeconds = if (applyRetryJitter) {
+                (baseDelay * (0.8 + Math.random() * 0.4)).coerceAtMost(MAX_RETRY_BACKOFF_SECONDS)
+            } else {
+                baseDelay
+            }
+            clock.sleep(delaySeconds.seconds)
             if (!running()) return
             try { activate(open(true)); return }
             catch (cancel: CancellationException) { throw cancel }
-            catch (failure: Throwable) { if (!running()) return; lastError = failure }
+            catch (failure: Throwable) {
+                if (!running()) return
+                lastError = failure
+                val category = VoiceErrorCategory.classify(failure)
+                updateDiagnostics { it.copy(lastErrorCategory = category) }
+                if (!category.retryable) {
+                    diagnostics.recordVoiceSocket("voice_reconnect_aborted_nonretryable", RealtimeTransportDiagnostic.of(failure), failure)
+                    finish(failure)
+                    return
+                }
+            }
         }
         diagnostics.recordVoiceSocket("voice_reconnect_exhausted", lastError?.let(RealtimeTransportDiagnostic::of)
             ?: RealtimeTransportDiagnostic(defaultDiagnosticDomain, 0), lastError)
@@ -398,6 +450,13 @@ abstract class VoiceSessionCoordinator<E, C, A>(
     internal suspend fun finish(error: Throwable?) {
         if (finished) return
         lifecycle.finished = true
+        if (error != null) {
+            val category = VoiceErrorCategory.classify(error)
+            updateDiagnostics { it.copy(lastErrorCategory = category) }
+            transitionState(VoiceSessionState.ERROR)
+        } else {
+            transitionState(VoiceSessionState.ENDING)
+        }
         finishing()
         val sockets = listOfNotNull(active, standby)
         active = null; standby = null
@@ -406,10 +465,17 @@ abstract class VoiceSessionCoordinator<E, C, A>(
         scope.cancel()
         withContext(NonCancellable) {
             try { audio?.stop?.invoke() } finally {
+                if (error == null) stateMachine.resetToIdle(lifecycle.sessionGeneration)
+                VoiceDiagnosticsRegistry.publish(stateMachine.current)
                 events.close(error)
                 rtcAudio.stop()
                 for (socket in sockets) socket.connection.close()
             }
         }
+    }
+
+    companion object {
+        internal const val ROTATION_FORCE_GRACE_SECONDS = 20L
+        internal const val MAX_RETRY_BACKOFF_SECONDS = 30.0
     }
 }

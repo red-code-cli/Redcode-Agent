@@ -103,7 +103,8 @@ class VoiceWebSocket internal constructor(url: String, apiKey: String? = null) {
     private val opened = CompletableDeferred<Unit>()
     private val client = OkHttpClient.Builder()
         .retryOnConnectionFailure(false)
-        .pingInterval(20, TimeUnit.SECONDS)
+        .connectTimeout(CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+        .pingInterval(PING_INTERVAL_SECONDS, TimeUnit.SECONDS)
         .readTimeout(0, TimeUnit.MILLISECONDS)
         .build()
     @Volatile private var finished = false
@@ -144,7 +145,11 @@ class VoiceWebSocket internal constructor(url: String, apiKey: String? = null) {
         else messages.trySend(bytes)
     } }
     suspend fun sendVoiceHandshake(named: String, operation: suspend () -> Unit) {
-        try { opened.await(); operation() } catch (error: Throwable) {
+        try {
+            val connected = withTimeoutOrNull(HANDSHAKE_TIMEOUT_MS) { opened.await(); true } ?: false
+            if (!connected) throw IOException("WebSocket handshake timed out after ${HANDSHAKE_TIMEOUT_MS}ms")
+            operation()
+        } catch (error: Throwable) {
             VoiceControlSend.recordFailure(named, error); close(); throw error
         }
     }
@@ -160,8 +165,12 @@ class VoiceWebSocket internal constructor(url: String, apiKey: String? = null) {
         }
         // OkHttp.send only enqueues. Backpressure until its writer takes the frame,
         // rather than letting a capture loop pile seconds of audio behind a stall.
-        // Like URLSession.send this is NOT a server acknowledgement.
-        while (!finished && (task?.queueSize() ?: 0) > 0) clock.sleep(1.milliseconds)
+        // Bounded wait prevents a stalled socket from deadlocking sendLock indefinitely.
+        var waitedMs = 0L
+        while (!finished && (task?.queueSize() ?: 0) > 0 && waitedMs < MAX_QUEUE_WAIT_MS) {
+            clock.sleep(1.milliseconds)
+            waitedMs++
+        }
         if (finished) throw failure ?: RealtimeClientError.Closed("The voice connection is closed.")
     } }
     internal fun <Event> voiceEventStream(decode: (ByteArray) -> List<Event>): Flow<Event> = flow {
@@ -185,5 +194,11 @@ class VoiceWebSocket internal constructor(url: String, apiKey: String? = null) {
         task?.close(1000, null); task?.cancel(); task = null
         client.connectionPool.evictAll(); client.dispatcher.executorService.shutdown(); scope.cancel()
     }
-    companion object { const val maximumMessageSize = 8 * 1024 * 1024 }
+    companion object {
+        const val maximumMessageSize = 8 * 1024 * 1024
+        const val CONNECT_TIMEOUT_SECONDS = 15L
+        const val PING_INTERVAL_SECONDS = 20L
+        const val HANDSHAKE_TIMEOUT_MS = 20_000L
+        const val MAX_QUEUE_WAIT_MS = 5_000L
+    }
 }

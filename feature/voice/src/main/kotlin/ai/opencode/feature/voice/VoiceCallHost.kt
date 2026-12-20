@@ -27,6 +27,8 @@ class VoiceCallHost {
 
     internal suspend fun installForTesting(coordinator: VoiceCallTestingCoordinator) = withContext(dispatcher) { current = coordinator }
 
+    val snapshot: VoiceSessionSnapshot get() = coordinator?.sessionSnapshot() ?: VoiceSessionSnapshot()
+
     suspend fun start(apiKey: String, config: RealtimeSessionConfig, @Suppress("UNUSED_PARAMETER") realtime: RealtimeClient, @Suppress("UNUSED_PARAMETER") live: LiveClient,
         gemini: GeminiLiveClient = GeminiLiveClient.testValue, audio: VoiceAudioClient): Flow<VoiceCallEvent> = withContext(dispatcher) {
         val attemptID = dependency(UuidClient).next()
@@ -35,7 +37,7 @@ class VoiceCallHost {
         if (startingAttemptID != attemptID) throw CancellationException()
         val initial = pendingAtEar?.takeIf { it.attemptID == attemptID }?.let { config.copy(isAtEar = it.value) } ?: config
         pendingAtEar = null; startingAttemptID = null
-        val coordinator = GeminiCallCoordinator()
+        val coordinator = GeminiCallCoordinator(applyRetryJitter = true)
         launch(coordinator) { coordinator.start(apiKey, GeminiLiveSessionConfig.from(initial), gemini, audio) }
     }
     private suspend fun launch(coordinator: VoiceSessionCoordinator<*, *, *>, start: suspend () -> Flow<VoiceCallEvent>): Flow<VoiceCallEvent> {

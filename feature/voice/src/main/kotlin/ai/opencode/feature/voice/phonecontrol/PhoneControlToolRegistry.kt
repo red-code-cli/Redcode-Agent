@@ -131,6 +131,7 @@ object PhoneControlToolRegistry {
                 "pressType" to str("Press gesture kind.", listOf("tap", "double_tap", "long_press")),
                 "autoScroll" to bool("Automatically scroll down if element is below the visible viewport (default true)."),
                 "ocrFallback" to bool("Fallback to on-device ML Kit OCR text coordinates if Accessibility node omits label (default true)."),
+                "confirmToken" to str("Single-use token returned by confirmation_required after explicit user approval of a sensitive action."),
             ),
         ),
     )
@@ -375,6 +376,7 @@ object PhoneControlToolRegistry {
                 "waitSeconds" to int("Max seconds to wait for output on send_prompt before returning live status (default 15)."),
                 "limit" to int("Max transcript items to inspect on read_output (default 30)."),
                 "reply" to str("Permission reply when action is reply_permission.", listOf("once", "always", "reject")),
+                "permissionId" to str("Exact pending permission ID to reply to (required when multiple permissions are pending)."),
                 "message" to str("Optional note when replying to a permission."),
             ),
             required = listOf("action"),

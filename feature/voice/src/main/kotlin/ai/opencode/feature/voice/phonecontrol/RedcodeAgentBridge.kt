@@ -92,6 +92,7 @@ class RedcodeAgentBridge {
                 replyArg = args.strArg("reply") ?: "once",
                 message = args.strArg("message"),
                 requestedSessionID = args.strArg("sessionId"),
+                requestedPermissionID = args.strArg("permissionId") ?: args.strArg("permission_id"),
             )
             else -> err("Unknown redcode_agent action '$action'.")
         }
@@ -125,14 +126,22 @@ class RedcodeAgentBridge {
         } else {
             null
         }
+        val isLocal = isLocalServerUrl(server.url)
+        val pendingPerm = pending?.permissions?.firstOrNull()
+        if (pendingPerm != null && resolvedSessionId != null) {
+            PendingPermissionTracker.record(server.url, resolvedSessionId, pendingPerm.id, pendingPerm.action, pendingPerm.resources)
+        }
         return RealtimeJSONs.obj(
             "status" to RealtimeJSONs.string("connected"),
             "server_url" to RealtimeJSONs.string(server.url),
+            "server_mode" to RealtimeJSONs.string(if (isLocal) "local" else "remote"),
+            "is_local_server" to RealtimeJSONs.bool(isLocal),
             "directory" to RealtimeJSONs.string(target.directory),
             "current_session_id" to RealtimeJSONs.string(resolvedSessionId.orEmpty()),
             "is_running" to RealtimeJSONs.bool(isActive),
             "sessions_count" to RealtimeJSONs.number(snapshot?.sessions?.size ?: 0),
             "pending_permissions" to RealtimeJSONs.number(pending?.permissions?.size ?: 0),
+            "pending_permission_id" to RealtimeJSONs.string(pendingPerm?.id.orEmpty()),
             "pending_questions" to RealtimeJSONs.number(pending?.forms?.size ?: 0),
         ) as JsonObject
     }
@@ -178,7 +187,8 @@ class RedcodeAgentBridge {
         val pending = runCatching { client.familyPendingRequests(server, listOf(sessionID), target.directory) }.getOrNull()
         val pendingSummaries = buildList {
             pending?.permissions?.forEach { perm ->
-                add("Permission(${perm.action}): ${perm.resources.joinToString()}")
+                PendingPermissionTracker.record(server.url, perm.sessionID, perm.id, perm.action, perm.resources)
+                add("Permission(${perm.id} / ${perm.action}): ${perm.resources.joinToString()}")
             }
             pending?.forms?.forEach { form ->
                 add("Question/Form(${form.id})")
@@ -247,10 +257,25 @@ class RedcodeAgentBridge {
         requestedSessionID: String?,
     ): JsonObject {
         val sessionID = resolveSessionId(client, server, target, requestedSessionID)
-            ?: return err("No active Redcode session found to abort.")
-        val stopped = runCatching { client.interrupt(server, sessionID) }.getOrDefault(false)
+            ?: return RealtimeJSONs.obj(
+                "status" to RealtimeJSONs.string("no_session"),
+                "message" to RealtimeJSONs.string("No active Redcode session found to abort."),
+            ) as JsonObject
+        val wasActive = runCatching { client.isSessionActive(server, sessionID) }.getOrNull()
+        if (wasActive == false) {
+            return RealtimeJSONs.obj(
+                "status" to RealtimeJSONs.string("no_active_run"),
+                "session_id" to RealtimeJSONs.string(sessionID),
+            ) as JsonObject
+        }
+        val outcome = runCatching { client.interrupt(server, sessionID) }
+        val status = when {
+            outcome.isFailure -> "abort_failed"
+            outcome.getOrDefault(false) -> "abort_confirmed"
+            else -> "no_active_run"
+        }
         return RealtimeJSONs.obj(
-            "status" to RealtimeJSONs.string(if (stopped) "aborted" else "idle"),
+            "status" to RealtimeJSONs.string(status),
             "session_id" to RealtimeJSONs.string(sessionID),
         ) as JsonObject
     }
@@ -262,25 +287,56 @@ class RedcodeAgentBridge {
         replyArg: String,
         message: String?,
         requestedSessionID: String?,
+        requestedPermissionID: String? = null,
     ): JsonObject {
+        val normalizedReply = replyArg.trim().lowercase()
+        if (normalizedReply in setOf("all", "approve_all", "allow_all", "everything")) {
+            return err("Broad approval of all permissions is not allowed. Specify one pending permission ID.")
+        }
         val sessionID = resolveSessionId(client, server, target, requestedSessionID)
             ?: return err("No active Redcode session found.")
         val pending = client.familyPendingRequests(server, listOf(sessionID), target.directory)
-        val first = pending.permissions.firstOrNull()
-            ?: return RealtimeJSONs.obj(
-                "status" to RealtimeJSONs.string("none_pending"),
-                "session_id" to RealtimeJSONs.string(sessionID),
-            ) as JsonObject
-        val reply = when (replyArg.trim().lowercase()) {
+        val matched = when {
+            !requestedPermissionID.isNullOrBlank() -> {
+                if (PendingPermissionTracker.isExpired(requestedPermissionID.trim())) {
+                    return RealtimeJSONs.obj(
+                        "status" to RealtimeJSONs.string("permission_expired"),
+                        "permission_id" to RealtimeJSONs.string(requestedPermissionID.trim()),
+                    ) as JsonObject
+                }
+                pending.permissions.firstOrNull { it.id == requestedPermissionID.trim() }
+                    ?: return RealtimeJSONs.obj(
+                        "status" to RealtimeJSONs.string("permission_not_found"),
+                        "session_id" to RealtimeJSONs.string(sessionID),
+                        "permission_id" to RealtimeJSONs.string(requestedPermissionID.trim()),
+                    ) as JsonObject
+            }
+            pending.permissions.size > 1 -> {
+                return RealtimeJSONs.obj(
+                    "status" to RealtimeJSONs.string("ambiguous_permissions"),
+                    "session_id" to RealtimeJSONs.string(sessionID),
+                    "permission_ids" to RealtimeJSONs.array(pending.permissions.map { RealtimeJSONs.string(it.id) }),
+                    "message" to RealtimeJSONs.string("Multiple permissions are pending. Ask the user which permission ID to resolve."),
+                ) as JsonObject
+            }
+            else -> pending.permissions.firstOrNull()
+        } ?: return RealtimeJSONs.obj(
+            "status" to RealtimeJSONs.string("none_pending"),
+            "session_id" to RealtimeJSONs.string(sessionID),
+        ) as JsonObject
+
+        val reply = when (normalizedReply) {
             "always", "allow_always" -> OpenCodePermissionReply.Always
             "deny", "reject", "no" -> OpenCodePermissionReply.Reject
-            else -> OpenCodePermissionReply.Once
+            "once", "allow", "approve", "yes" -> OpenCodePermissionReply.Once
+            else -> return err("Unrecognized permission reply '$replyArg'. Use once, always, or deny.")
         }
-        client.replyPermission(server, first.sessionID, first.id, reply, message)
+        client.replyPermission(server, matched.sessionID, matched.id, reply, message)
+        PendingPermissionTracker.clear(matched.id)
         return RealtimeJSONs.obj(
             "status" to RealtimeJSONs.string("permission_replied"),
-            "session_id" to RealtimeJSONs.string(first.sessionID),
-            "permission_id" to RealtimeJSONs.string(first.id),
+            "session_id" to RealtimeJSONs.string(matched.sessionID),
+            "permission_id" to RealtimeJSONs.string(matched.id),
             "reply" to RealtimeJSONs.string(reply.name.lowercase()),
         ) as JsonObject
     }
@@ -348,12 +404,10 @@ internal fun latestAgentReplyFromTranscript(
         items.takeLast(8)
     }
     val chunks = mutableListOf<String>()
+    val seen = HashSet<String>()
     for (item in slice) {
-        when (item) {
-            is OpenCodeTranscriptItem.AssistantMarkdown -> {
-                val t = item.text.trim()
-                if (t.isNotEmpty()) chunks += t
-            }
+        val line = when (item) {
+            is OpenCodeTranscriptItem.AssistantMarkdown -> item.text.trim().takeIf { it.isNotEmpty() }
             is OpenCodeTranscriptItem.Tool -> {
                 val toolOut = item.call.output.joinToString("\n").trim()
                 val detail = when {
@@ -361,17 +415,97 @@ internal fun latestAgentReplyFromTranscript(
                     toolOut.isNotEmpty() -> toolOut.take(600)
                     else -> item.call.status.rawValue
                 }
-                chunks += "[Tool ${item.call.name}: $detail]"
+                "[Tool ${item.call.name}: $detail]"
             }
-            is OpenCodeTranscriptItem.RunError -> {
-                chunks += "[Error: ${item.error.message}]"
-            }
-            else -> Unit
-        }
+            is OpenCodeTranscriptItem.RunError -> "[Error: ${item.error.message}]"
+            else -> null
+        } ?: continue
+        if (seen.add(line)) chunks += line
     }
     val combined = chunks.joinToString("\n").trim()
     if (combined.isEmpty()) return null
     return if (combined.length > 6_000) combined.take(5_950) + "…" else combined
+}
+
+/** Tracks observed pending permissions with server/session binding and TTL expiry. */
+object PendingPermissionTracker {
+    const val DEFAULT_TTL_MS = 120_000L
+
+    data class Entry(
+        val serverUrl: String,
+        val sessionID: String,
+        val permissionID: String,
+        val action: String,
+        val resources: List<String>,
+        val recordedAtMs: Long,
+        val expiresAtMs: Long,
+    )
+
+    private val entries = LinkedHashMap<String, Entry>()
+
+    @Synchronized
+    fun record(
+        serverUrl: String,
+        sessionID: String,
+        permissionID: String,
+        action: String,
+        resources: List<String>,
+        nowMs: Long = System.currentTimeMillis(),
+        ttlMs: Long = DEFAULT_TTL_MS,
+    ) {
+        pruneExpired(nowMs)
+        entries[permissionID] = Entry(
+            serverUrl = serverUrl,
+            sessionID = sessionID,
+            permissionID = permissionID,
+            action = action,
+            resources = resources,
+            recordedAtMs = nowMs,
+            expiresAtMs = nowMs + ttlMs,
+        )
+        ai.opencode.feature.voice.VoiceDiagnosticsRegistry.publish(
+            ai.opencode.feature.voice.VoiceDiagnosticsRegistry.snapshot.value.copy(pendingPermissionID = permissionID),
+        )
+    }
+
+    @Synchronized
+    fun get(permissionID: String, nowMs: Long = System.currentTimeMillis()): Entry? {
+        val entry = entries[permissionID] ?: return null
+        return if (nowMs > entry.expiresAtMs) null else entry
+    }
+
+    @Synchronized
+    fun isExpired(permissionID: String, nowMs: Long = System.currentTimeMillis()): Boolean {
+        val entry = entries[permissionID] ?: return false
+        return nowMs > entry.expiresAtMs
+    }
+
+    @Synchronized
+    fun clear(permissionID: String) {
+        entries.remove(permissionID)
+        val snap = ai.opencode.feature.voice.VoiceDiagnosticsRegistry.snapshot.value
+        if (snap.pendingPermissionID == permissionID) {
+            ai.opencode.feature.voice.VoiceDiagnosticsRegistry.publish(snap.copy(pendingPermissionID = entries.keys.lastOrNull()))
+        }
+    }
+
+    @Synchronized
+    fun reset() {
+        entries.clear()
+        val snap = ai.opencode.feature.voice.VoiceDiagnosticsRegistry.snapshot.value
+        if (snap.pendingPermissionID != null) {
+            ai.opencode.feature.voice.VoiceDiagnosticsRegistry.publish(snap.copy(pendingPermissionID = null))
+        }
+    }
+
+    private fun pruneExpired(nowMs: Long) {
+        entries.entries.removeIf { nowMs > it.value.expiresAtMs }
+    }
+}
+
+internal fun isLocalServerUrl(url: String): Boolean {
+    val lower = url.trim().lowercase()
+    return lower.contains("127.0.0.1") || lower.contains("localhost") || lower.contains("::1")
 }
 
 internal fun RealtimeJSON.strArg(key: String): String? = this[key]?.stringValue

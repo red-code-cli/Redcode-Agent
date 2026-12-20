@@ -442,6 +442,8 @@ class VoiceAudioEngine(
         }
     }
     @Volatile private var hardwareRecovering = false
+    @Volatile private var hardwareRecoveryCount = 0
+    @Volatile private var lastRouteEventMs = 0L
 
     private fun hardwareFailed(code: Int) {
         AppLog.voice.error("Call audio hardware failed ($code)")
@@ -470,6 +472,9 @@ class VoiceAudioEngine(
                         }
                     }
                     if (record != null && track != null) {
+                        hardwareRecoveryCount++
+                        val snap = VoiceDiagnosticsRegistry.snapshot.value
+                        VoiceDiagnosticsRegistry.publish(snap.copy(hardwareRecoveries = hardwareRecoveryCount))
                         AppLog.voice.notice("Call audio hardware recovered after attempt ${attempt + 1}")
                         recovered = true
                         break
@@ -613,6 +618,9 @@ class VoiceAudioEngine(
                 is PlaybackScheduler.Placement.start -> placement.atFrame
             }
             queueEnd = start + samples.size
+            while (queue.size >= MAX_PLAYBACK_QUEUE_BUFFERS) {
+                queue.removeFirst()
+            }
             queue.addLast(Buffer(samples, start, queueEnd)); playback.enqueue(itemID, samples.size.toLong(), start)
             scheduledBuffers++
             decision.underrunFrames?.let { underruns++; quality.assistantStarved(it / PCM.sampleRate * 1000, scheduler.preroll / PCM.sampleRate * 1000) }
@@ -732,7 +740,13 @@ class VoiceAudioEngine(
             val route = when { demo || external -> "Route changed · "; atEar -> "At the ear: earpiece · "; else -> "Away from the ear: speaker · " }
             note(VoiceCallLog.Note.Kind.audio, route + session.routeDescription)
         }
-        events.trySend(VoiceAudioEvent.routeChanged)
+        val nowMs = System.currentTimeMillis()
+        if (nowMs - lastRouteEventMs >= ROUTE_CHANGE_DEBOUNCE_MS) {
+            lastRouteEventMs = nowMs
+            val snap = VoiceDiagnosticsRegistry.snapshot.value
+            VoiceDiagnosticsRegistry.publish(snap.copy(audioRoute = session.routeDescription))
+            events.trySend(VoiceAudioEvent.routeChanged)
+        }
     }
     suspend fun handleAudioFocusChange(change: Int) {
         if (!running || activationCancelled) return
@@ -882,6 +896,8 @@ class VoiceAudioEngine(
         val speakerRampDuration = 280.milliseconds
         const val speakerRampStartVolume = 0.15f
         const val speakerRampSteps = 7
+        const val MAX_PLAYBACK_QUEUE_BUFFERS = 250
+        const val ROUTE_CHANGE_DEBOUNCE_MS = 180L
     }
 }
 
